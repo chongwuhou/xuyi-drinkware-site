@@ -26,6 +26,29 @@ def _paragraph(value):
         m.group(2) + '/">' + m.group(1) + '</a>', text
     )
 
+def _faq_items(value):
+    """Normalize the two reviewed FAQ shapes used by older D1 batches.
+
+    New CMS writes use {question, answer} objects. A guarded migration may
+    encounter a legacy [question, answer] pair, so the static source renderer
+    accepts both without dropping the visible FAQ or FAQPage schema.
+    """
+    if not isinstance(value, list):
+        return []
+    result = []
+    for item in value:
+        if isinstance(item, dict):
+            question, answer = item.get("question"), item.get("answer")
+        elif isinstance(item, (list, tuple)) and len(item) == 2:
+            question, answer = item
+        else:
+            continue
+        question, answer = str(question or "").strip(), str(answer or "").strip()
+        if question and answer:
+            result.append({"question": question, "answer": answer})
+    return result
+
+
 
 def _product_notes(post, section_index, locale="en"):
     notes = post.get("product_notes", [])
@@ -169,8 +192,7 @@ def render(post, known_slugs=()):
         body += '<section class="blog-checklist"><h2>Buyer checklist</h2><ul>' + ''.join(
             '<li>' + esc(item) + '</li>' for item in checklist
         ) + '</ul></section>'
-    faqs = post.get("faqs") if isinstance(post.get("faqs"), list) else []
-    valid_faqs = [item for item in faqs if isinstance(item, dict) and item.get("question") and item.get("answer")]
+    valid_faqs = _faq_items(post.get("faqs"))
     if valid_faqs:
         body += '<section class="blog-faq"><h2>Frequently asked questions</h2>'
         for item in valid_faqs:
@@ -222,9 +244,7 @@ def enrich(document, post, origin="https://xuyibottles.com"):
         graph["keywords"] = keywords
     scripts = '<script type="application/ld+json">' + json.dumps(
         graph, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c") + '</script>'
-    faqs = post.get("faqs") if isinstance(post.get("faqs"), list) else []
-    valid = [item for item in faqs if isinstance(item, dict) and isinstance(item.get("question"), str)
-             and item["question"].strip() and isinstance(item.get("answer"), str) and item["answer"].strip()]
+    valid = _faq_items(post.get("faqs"))
     if valid:
         faq = {
             "@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "url": url,

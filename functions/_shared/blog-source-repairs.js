@@ -3,6 +3,11 @@
 // match.  It is called by the existing generic D1/CMS Blog batch entrypoint.
 const SLUG = "bicycle-shop-water-bottle-cage-fit-wholesale-buying";
 const locales = ["es", "pt", "ru", "tr"];
+const FAQ_PAIR_FORMAT_SLUGS = new Set([
+ "how-can-buyers-compare-wholesale-water-bottle-closure-cleaning-routines",
+ "what-should-importers-record-for-wholesale-water-bottle-batch-traceability",
+ "how-do-retailers-plan-a-reusable-water-bottle-launch-with-sample-gates"
+]);
 const FAQ_REPAIRS = {
  "clear-plastic-water-bottle-quality-wholesale-check":[
   {question:"What should a buyer check before ordering clear plastic water bottles wholesale?",answer:"Inspect transparency, haze, molding marks, base stability, cap fit, seals and the approved color under the same lighting used for the sample review. Record the exact SKU and finish before comparing bulk quotes."},
@@ -110,7 +115,7 @@ function repairLocaleHtml(html,locale){
 }
 
 export async function repairReviewedBlogSource(db){
- const postSlugs=[...new Set([SLUG,...Object.keys(FAQ_REPAIRS),...BOILERPLATE_SLUGS])];
+ const postSlugs=[...new Set([SLUG,...Object.keys(FAQ_REPAIRS),...BOILERPLATE_SLUGS,...FAQ_PAIR_FORMAT_SLUGS])];
  const postPatches=new Map(),states={tables:{},faqs:{},boilerplate:{}};
  for(const slug of postSlugs){
   const source=await db.prepare("SELECT status,content_json FROM xuyi_blog_posts WHERE slug=?").bind(slug).first();
@@ -121,6 +126,14 @@ export async function repairReviewedBlogSource(db){
    if(sameRows(post?.buyerDecisionTable?.rows,ENGLISH_NEW))states.tables.en="already-correct";
    else if(sameRows(post?.buyerDecisionTable?.rows,ENGLISH_OLD)){post.buyerDecisionTable.rows=ENGLISH_NEW;states.tables.en="changed";changed=true;}
    else throw Error("Reviewed table guard mismatch: en");
+  }
+  if(FAQ_PAIR_FORMAT_SLUGS.has(slug)){
+   const pairs=Array.isArray(post.faqs)?post.faqs.filter(item=>Array.isArray(item)&&item.length===2&&String(item[0]||"").trim()&&String(item[1]||"").trim()):[];
+   const validFaqs=Array.isArray(post.faqs)?post.faqs.filter(item=>item&&typeof item.question==="string"&&item.question.trim()&&typeof item.answer==="string"&&item.answer.trim()):[];
+   if(validFaqs.length>=4){states.faqs[slug]="already-correct";}
+   else if(pairs.length===4&&post.faqs.length===4){post.faqs=pairs.map(item=>({question:String(item[0]).trim(),answer:String(item[1]).trim()}));states.faqs[slug]="changed";changed=true;}
+   else throw Error("FAQ pair-format guard mismatch: "+slug);
+   if(!post.sources&&post.evidence&&typeof post.evidence==="object"){post.sources=post.evidence;changed=true;states.sources=states.sources||{};states.sources[slug]="changed";}
   }
   const faq=FAQ_REPAIRS[slug];
   if(faq){
