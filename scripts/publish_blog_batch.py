@@ -15,6 +15,13 @@ import sys
 import urllib.error
 import urllib.request
 from pathlib import Path
+
+# The workflow executes this file as scripts/publish_blog_batch.py. Add the
+# repository root explicitly so the shared, root-owned normalizer is importable
+# in both GitHub Actions and local manual runs.
+REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 from blog_content_normalization import dedupe_section_paragraphs
 
 ORIGIN = os.environ.get("XUYI_SITE_ORIGIN", "https://xuyibottles.com").rstrip("/")
