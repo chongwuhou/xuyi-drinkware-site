@@ -38,6 +38,7 @@ function validatePayload(payload, locales) {
         !Array.isArray(post.sections) || post.sections.length !== 7 || post.sections.some(section => String(section?.paragraph || "").length < 650) ||
         !Array.isArray(post.checklist) || post.checklist.length !== 10 ||
         !Array.isArray(post.faqs) || post.faqs.length !== 4 ||
+        post.faqs.some(item => !item || typeof item.question !== "string" || !item.question.trim() || typeof item.answer !== "string" || !item.answer.trim()) ||
         !Array.isArray(post.related) || post.related.length !== 3 ||
         !Array.isArray(post.product_notes) || post.product_notes.length !== 3 ||
         JSON.stringify(post).length > 100000) {
