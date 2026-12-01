@@ -29,6 +29,11 @@ def prefixes():
  if not result:raise RuntimeError("D1/config returned no public languages")
  return [p.rstrip("/") for p in result]
 def path_for(prefix,route):return prefix+route if prefix else route
+def faq_details(html):
+ start=html.find('<section class="blog-faq">')
+ if start<0:return 0
+ end=html.find("</section>",start)
+ return html[start:end if end>=0 else len(html)].count("<details>")
 def main():
  if len(sys.argv)!=2:raise SystemExit("usage: verify_blog_batch_live.py <reviewed-batch.json>")
  data=json.loads(Path(sys.argv[1]).read_text(encoding="utf-8")); posts=data.get("posts",[]) if isinstance(data,dict) else data; media=data.get("media",[]) if isinstance(data,dict) else []
@@ -46,7 +51,7 @@ def main():
    if status!=200 or link not in html:raise RuntimeError(f"Blog list missing new slug: {list_path} -> {link}")
    checked["lists"]+=1; status,ctype,raw=get(link); html=raw.decode("utf-8","replace")
    if status!=200 or "text/html" not in ctype.lower():raise RuntimeError(f"Blog detail HTTP contract failed: {link} HTTP {status}")
-   if html.count('class="blog-section"')!=7 or html.count("<details>")!=4:raise RuntimeError(f"Blog detail content contract failed: {link}")
+   if html.count('class="blog-section"')!=7 or faq_details(html)!=4:raise RuntimeError(f"Blog detail content contract failed: {link}")
    if "BreadcrumbList" not in html or 'rel="canonical"' not in html:raise RuntimeError(f"Blog detail SEO contract failed: {link}")
    if cover and cover not in html:raise RuntimeError(f"Blog detail cover mismatch: {link} -> {cover}")
    checked["details"]+=1
