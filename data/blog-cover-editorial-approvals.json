@@ -1071,7 +1071,90 @@
       "visualReview": "actual-image-and-article-compared",
       "provenance": "AI-generated editorial photograph; generated for XUYI's B2B clear-bottle quality guide and reviewed as a contextual sourcing image, not a real customer inspection, factory result, order or certification record.",
       "usageDisclosure": "Contextual editorial photograph; it does not prove a pictured XUYI SKU quality result, defect limit, leak test or shipment condition."
+    },
+    {
+      "slug": "what-should-a-wholesale-plastic-water-bottle-quality-agreement-include-before-sampling",
+      "visualScene": "Procurement manager and supplier quality engineer reviewing a plastic bottle quality agreement, sample checklist and carton details at a factory office table.",
+      "buyerContext": "Wholesale plastic bottle procurement and supplier quality approval teams",
+      "articleUse": "quality agreement, sampling acceptance and change-control decisions",
+      "sceneMatch": "The buyer and supplier reviewing a marked quality sheet, sample bottle and carton details directly match the article's pre-sampling agreement workflow.",
+      "topicAnchors": [
+        "quality agreement",
+        "sampling",
+        "carton"
+      ],
+      "productVisibility": "clearly-visible",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "articleTitle": "What Should a Wholesale Plastic Water Bottle Quality Agreement Include Before Sampling?",
+      "cover": "/media/blog/wholesale-plastic-bottle-quality-agreement-sampling-20261201.webp",
+      "source": "assets/blog/wholesale-plastic-bottle-quality-agreement-sampling-20261201.webp",
+      "sha256": "88adb70da408ba78fd5191c554fecc99de28c2d5648951275071e860e60b678d",
+      "reviewDecision": "owner-selected-reference-2026-12-01",
+      "visualReview": "owner-selected-three-covers",
+      "provenance": "AI-generated contextual illustration; not an exact XUYI SKU, factory record, customer, order or certification.",
+      "usageDisclosure": "Contextual illustration for a buyer guide; it does not claim a pictured XUYI customer, factory, exact SKU, test or certification."
+    },
+    {
+      "slug": "how-can-importers-test-water-bottle-label-adhesion-and-logo-durability-before-bulk-production",
+      "visualScene": "Quality inspector wiping and checking a printed reusable plastic bottle beside a marked sample plan and tools in a workshop.",
+      "buyerContext": "Importer, decoration supplier and quality team reviewing a private-label bottle",
+      "articleUse": "label adhesion, logo durability and artwork release checks",
+      "sceneMatch": "The inspector, printed bottle, marked sample plan and workshop tools match the article's physical decoration screening workflow.",
+      "topicAnchors": [
+        "label adhesion",
+        "logo durability",
+        "artwork"
+      ],
+      "productVisibility": "clearly-visible",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "articleTitle": "How Can Importers Test Water Bottle Label Adhesion and Logo Durability Before Bulk Production?",
+      "cover": "/media/blog/water-bottle-logo-durability-test-bulk-20261201.webp",
+      "source": "assets/blog/water-bottle-logo-durability-test-bulk-20261201.webp",
+      "sha256": "1fe6138b79d0bbe78a47917852127da2d5adf53b70acbf3dfe93aa7d54c8d0d4",
+      "reviewDecision": "owner-selected-reference-2026-12-01",
+      "visualReview": "owner-selected-three-covers",
+      "provenance": "AI-generated contextual illustration; not an exact XUYI SKU, factory record, customer, order or certification.",
+      "usageDisclosure": "Contextual illustration for a buyer guide; it does not claim a pictured XUYI customer, factory, exact SKU, test or certification."
+    },
+    {
+      "slug": "what-should-buyers-request-in-a-plastic-water-bottle-coa-and-test-report-before-shipment",
+      "visualScene": "Buyer and warehouse quality inspector reviewing a test report beside plastic bottles, cartons and shipment paperwork.",
+      "buyerContext": "B2B importer, warehouse and supplier quality teams before shipment release",
+      "articleUse": "COA, test report, lot identity and shipment document release",
+      "sceneMatch": "The buyer, warehouse inspector, report, bottles and cartons match the article's document-packet and pre-shipment release workflow.",
+      "topicAnchors": [
+        "COA",
+        "test report",
+        "shipment"
+      ],
+      "productVisibility": "clearly-visible",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "articleTitle": "What Should Buyers Request in a Plastic Water Bottle COA and Test Report Before Shipment?",
+      "cover": "/media/blog/water-bottle-coa-test-report-request-20261201.webp",
+      "source": "assets/blog/water-bottle-coa-test-report-request-20261201.webp",
+      "sha256": "c20a0c8bf6ae5ced5506d43a58a8c7a1e368c8502347ecd4a99b02f77d3f37da",
+      "reviewDecision": "owner-selected-reference-2026-12-01",
+      "visualReview": "owner-selected-three-covers",
+      "provenance": "AI-generated contextual illustration; not an exact XUYI SKU, factory record, customer, order or certification.",
+      "usageDisclosure": "Contextual illustration for a buyer guide; it does not claim a pictured XUYI customer, factory, exact SKU, test or certification."
     }
   ]
-}
-
+}\n
