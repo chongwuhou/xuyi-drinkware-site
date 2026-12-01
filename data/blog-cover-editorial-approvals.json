@@ -1155,6 +1155,92 @@
       "visualReview": "owner-selected-three-covers",
       "provenance": "AI-generated contextual illustration; not an exact XUYI SKU, factory record, customer, order or certification.",
       "usageDisclosure": "Contextual illustration for a buyer guide; it does not claim a pictured XUYI customer, factory, exact SKU, test or certification."
+    },
+    {
+      "slug": "what-should-a-wholesale-water-bottle-commercial-invoice-packing-list-include-before-export",
+      "visualScene": "A natural editorial warehouse scene with a buyer reviewing commercial invoice and packing list documents beside export cartons and reusable water bottles; shipping documents and export workflow are visible without pretending to be a factory record.",
+      "buyerContext": "Wholesale importers need commercial invoice, packing list and export shipment fields aligned before a water bottle order leaves the supplier.",
+      "articleUse": "Explains how buyers check commercial invoice, packing list, carton counts, weights, dimensions and export shipment details before booking freight.",
+      "sceneMatch": "The documents, export cartons and buyer review directly match the guide's commercial invoice, packing list and export shipment topic; the image is contextual, not a claimed transaction photograph.",
+      "topicAnchors": [
+        "commercial",
+        "invoice",
+        "packing",
+        "export"
+      ],
+      "productVisibility": "clearly-visible",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 4
+      },
+      "articleTitle": "What Should a Wholesale Water Bottle Commercial Invoice and Packing List Include Before Export Shipment?",
+      "cover": "/media/blog/wholesale-water-bottle-shipping-documents-20261202.webp",
+      "source": "assets/blog/wholesale-water-bottle-shipping-documents-20261202.webp",
+      "sha256": "ad870dff39909376eb0a24023920c4a740e24305f47df401b15712ce522eb3a3",
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "actual-image-and-article-compared",
+      "provenance": "Generated with built-in ImageGen as a topic-specific editorial illustration; no external stock photo and no claim of factory, customer, order or certification evidence.",
+      "usageDisclosure": "AI-generated editorial illustration for the buyer guide; it is not a claimed XUYI factory, customer, shipment, test or certification photograph."
+    },
+    {
+      "slug": "how-can-distributors-write-reusable-water-bottle-defect-returns-policy-before-wholesale-order",
+      "visualScene": "A natural wholesale receiving desk scene with a distributor comparing reusable water bottles, a defect log and returns policy checklist beside opened cartons; the review looks practical and operational rather than staged as proof.",
+      "buyerContext": "Distributors need a written defect and returns policy before placing a reusable water bottle wholesale order so inspection, evidence and replacement decisions are consistent.",
+      "articleUse": "Shows how a distributor can define defect categories, inspection windows, photo evidence, replacement thresholds and claim ownership before ordering.",
+      "sceneMatch": "The distributor, bottles, defect log and returns checklist directly match the guide's defect, returns and policy planning topic; the illustration is contextual and not a claimed customer case.",
+      "topicAnchors": [
+        "defect",
+        "returns",
+        "policy"
+      ],
+      "productVisibility": "clearly-visible",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 4
+      },
+      "articleTitle": "How Can Distributors Write a Reusable Water Bottle Defect and Returns Policy Before a Wholesale Order?",
+      "cover": "/media/blog/wholesale-water-bottle-defect-returns-20261202.webp",
+      "source": "assets/blog/wholesale-water-bottle-defect-returns-20261202.webp",
+      "sha256": "4bcb46557b103963c1a9751c3cd3de2823a952610d8feb44a5863d7582fc4039",
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "actual-image-and-article-compared",
+      "provenance": "Generated with built-in ImageGen as a topic-specific editorial illustration; no external stock photo and no claim of factory, customer, order or certification evidence.",
+      "usageDisclosure": "AI-generated editorial illustration for the buyer guide; it is not a claimed XUYI factory, customer, shipment, test or certification photograph."
+    },
+    {
+      "slug": "what-should-buyers-include-in-wholesale-water-bottle-carton-drop-test-plan-before-shipment",
+      "visualScene": "A natural pre-shipment quality desk scene with a buyer reviewing a carton drop test plan beside a packed reusable water bottle carton and sample bottle; the setup shows a practical checklist without claiming a measured laboratory result.",
+      "buyerContext": "Wholesale buyers can use a carton drop test plan to connect packaging design, handling risk, bottle protection and shipment release decisions before export.",
+      "articleUse": "Provides a buyer-facing drop test checklist covering carton condition, drop sequence, internal protection, bottle inspection, evidence capture and release criteria.",
+      "sceneMatch": "The carton, reusable bottle sample and drop-test planning checklist directly match the guide's carton, drop test and shipment topic; the image does not claim a certified test or specific result.",
+      "topicAnchors": [
+        "carton",
+        "drop",
+        "test",
+        "shipment"
+      ],
+      "productVisibility": "clearly-visible",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 4
+      },
+      "articleTitle": "What Should Buyers Include in a Wholesale Water Bottle Carton Drop-Test Plan Before Shipment?",
+      "cover": "/media/blog/wholesale-water-bottle-carton-drop-test-20261202.webp",
+      "source": "assets/blog/wholesale-water-bottle-carton-drop-test-20261202.webp",
+      "sha256": "c288f54d2ddf6e0c67f8d38c05333b44d9dc6d325577ebb37f4ce19156c7382a",
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "actual-image-and-article-compared",
+      "provenance": "Generated with built-in ImageGen as a topic-specific editorial illustration; no external stock photo and no claim of factory, customer, order or certification evidence.",
+      "usageDisclosure": "AI-generated editorial illustration for the buyer guide; it is not a claimed XUYI factory, customer, shipment, test or certification photograph."
     }
   ]
-}\n
+}
