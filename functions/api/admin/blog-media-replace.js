@@ -11,7 +11,7 @@ function decodeMedia(item) {
   const prefix = "/media/blog/";
   const filename = path.startsWith(prefix) ? path.slice(prefix.length) : "";
   const encoded = String(item?.contentBase64 || "");
-  if (!/^[a-z0-9_-]{20,70}\.(?:jpg|png|webp)$/.test(filename) ||
+  if (!/^[a-z0-9_-]{20,100}\.(?:jpg|png|webp)$/.test(filename) ||
       String(item?.contentType || "") !== "image/webp" ||
       !encoded || encoded.length > 500000 ||
       !/^[A-Za-z0-9+/]+={0,2}$/.test(encoded)) {

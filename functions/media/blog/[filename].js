@@ -1,5 +1,5 @@
 // Explicit public Blog R2 media route. D1 stores the public /media/blog/ path; R2 stores site-blog/.
-const BLOG_FILENAME=/^[a-z0-9_-]{20,70}\.(?:jpg|png|webp)$/;
+const BLOG_FILENAME=/^[a-z0-9_-]{20,100}\.(?:jpg|png|webp)$/;
 
 export async function onRequestGet({ params, env }) {
   if (!env.XUYI_ASSETS) return new Response("Media unavailable", { status: 503 });
