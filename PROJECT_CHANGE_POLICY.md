@@ -106,3 +106,12 @@ D1/CMS snapshot → 读取当前值和字段所有者 → 条件写入正式数�
 ## 2026-11-18 根因加固：禁止重复支付同一类成本
 
 近期复盘结论和永久门禁统一见 [docs/XUYI_OPERATIONAL_RUNBOOK_ZH.md](docs/XUYI_OPERATIONAL_RUNBOOK_ZH.md) 第 12 节。正式 workflow 只允许通用发布入口；Pages Functions 必须先做语法检查；共享渲染器不得依赖历史 HTML 精确替换；旧新组件契约、静态资源版本和并发取消策略必须有自动门禁。任何修复若没有对应回归测试、两次干净构建和线上证据，不得标记完成。
+
+
+## 2026-12-01 复盘门禁：发布必须证明线上结果
+
+- A green build, a successful D1 write, or a fresh build-meta revision is not sufficient publication evidence. A reviewed Blog batch must be checked after Pages deployment through every D1-configured public locale, its list route, detail route, and exact R2 media URL.
+- Blog media validation is a shared contract in `functions/_shared/blog-media-contract.js`; do not duplicate filename, MIME, or size rules in another Function.
+- New batch input must provide `publishedAt` separately from editable `updated`. Content, translation, SEO, image and template reviews must not rewrite publication dates without explicit owner instruction.
+- Treat D1/CMS conflicts as a stop condition. Preserve owner values and use the formal API or shared source/template; never repair generated HTML or retry a non-idempotent write blindly.
+- The production workflow runs `scripts/test_publish_contract.py` before deployment and `scripts/verify_blog_batch_live.py` after deployment when a reviewed batch is present. These are required gates, not advisory reports.

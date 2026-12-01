@@ -195,11 +195,11 @@ def main():
     posts, translations, cards = [], [], []
     for source in rows:
         content = {k: v for k, v in source.items() if k not in {"locales", "localized_related"}}
-        required = ("slug", "title", "description", "intro", "cover", "updated", "sections", "checklist", "faqs", "related", "product_notes", "buyerDecisionTable", "evidence")
+        required = ("slug", "title", "description", "intro", "cover", "updated", "publishedAt", "sections", "checklist", "faqs", "related", "product_notes", "buyerDecisionTable", "evidence")
         for key in required:
             if key not in content:
                 raise ValueError(source.get("slug", "") + " missing " + key)
-        posts.append({"slug": source["slug"], "publishedAt": source["updated"] + "T12:00:00.000Z", "post": content})
+        posts.append({"slug": source["slug"], "publishedAt": source["publishedAt"], "post": content})
         locales = source.get("locales") or {}
         if set(locales) != set(targets):
             raise ValueError(source["slug"] + " locale set mismatch; D1 configured targets are " + ",".join(targets))

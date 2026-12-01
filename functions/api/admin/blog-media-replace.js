@@ -1,5 +1,6 @@
 // Explicit owner-approved replacement for already-referenced Blog R2 media.
 import { authorizedExplicitPublishRequest } from "../../_shared/build-auth.js";
+import { BLOG_FILENAME_RE, BLOG_MEDIA_CONTENT_TYPE, BLOG_MEDIA_MIN_BYTES, BLOG_MEDIA_MAX_BYTES } from "../../_shared/blog-media-contract.js";
 
 const reply = (body, status = 200) => Response.json(body, {
   status,
@@ -11,15 +12,15 @@ function decodeMedia(item) {
   const prefix = "/media/blog/";
   const filename = path.startsWith(prefix) ? path.slice(prefix.length) : "";
   const encoded = String(item?.contentBase64 || "");
-  if (!/^[a-z0-9_-]{20,100}\.(?:jpg|png|webp)$/.test(filename) ||
-      String(item?.contentType || "") !== "image/webp" ||
+  if (!BLOG_FILENAME_RE.test(filename) ||
+      String(item?.contentType || "") !== BLOG_MEDIA_CONTENT_TYPE ||
       !encoded || encoded.length > 500000 ||
       !/^[A-Za-z0-9+/]+={0,2}$/.test(encoded)) {
     throw Error("Blog media replacement failed validation: " + path);
   }
   let binary;
   try { binary = atob(encoded); } catch { throw Error("Blog media replacement is not valid base64: " + path); }
-  if (binary.length < 30000 || binary.length > 350 * 1024) throw Error("Blog media replacement size is outside the approved range: " + path);
+  if (binary.length < BLOG_MEDIA_MIN_BYTES || binary.length > BLOG_MEDIA_MAX_BYTES) throw Error("Blog media replacement size is outside the approved range: " + path);
   const bytes = new Uint8Array(binary.length);
   for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index);
   return { path, key: "site-blog/" + filename, bytes };

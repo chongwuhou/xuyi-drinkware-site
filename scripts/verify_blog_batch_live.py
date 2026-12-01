@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""Verify a reviewed Blog batch through live locale, list, detail and media URLs."""
+from __future__ import annotations
+import json,os,sys,time
+from pathlib import Path
+from urllib.error import HTTPError,URLError
+from urllib.parse import quote
+from urllib.request import Request,urlopen
+ORIGIN=os.environ.get("SITE_ORIGIN","https://xuyibottles.com").rstrip("/")
+def get(path,attempts=4):
+ last=None
+ for n in range(attempts):
+  try:
+   req=Request(ORIGIN+path,headers={"Accept":"text/html,application/json,image/webp,*/*;q=.8","Cache-Control":"no-cache","User-Agent":"XUYI-Live-Blog-Batch-Verify/1.0"})
+   with urlopen(req,timeout=30) as r:return r.status,r.headers.get("content-type",""),r.read()
+  except (HTTPError,URLError,TimeoutError) as e:
+   last=e
+   if n+1<attempts:time.sleep(3)
+ raise RuntimeError(f"GET failed: {ORIGIN+path}: {last}")
+def prefixes():
+ status,_,raw=get("/api/site-settings")
+ if status!=200:raise RuntimeError(f"site-settings HTTP {status}")
+ lang=(json.loads(raw.decode()) or {}).get("languages") or {}; source=str(lang.get("sourceLocale") or "en"); result=[]
+ for item in lang.get("items") or []:
+  if item.get("public") is False:continue
+  code=str(item.get("code") or "").strip()
+  if not code:continue
+  p=str(item.get("pathPrefix") or ""); result.append("" if code==source else (p if p.startswith("/") else "/"+(p or code)))
+ if not result:raise RuntimeError("D1/config returned no public languages")
+ return [p.rstrip("/") for p in result]
+def path_for(prefix,route):return prefix+route if prefix else route
+def main():
+ if len(sys.argv)!=2:raise SystemExit("usage: verify_blog_batch_live.py <reviewed-batch.json>")
+ data=json.loads(Path(sys.argv[1]).read_text(encoding="utf-8")); posts=data.get("posts",[]) if isinstance(data,dict) else data; media=data.get("media",[]) if isinstance(data,dict) else []
+ if not posts:raise SystemExit("empty Blog batch")
+ checked={"media":0,"lists":0,"details":0}; langs=prefixes()
+ for item in media:
+  path=str(item.get("path","")); status,ctype,raw=get(path)
+  if status!=200 or "image/" not in ctype.lower() or len(raw)<30000:raise RuntimeError(f"Blog media live contract failed: {path} HTTP {status} {ctype} {len(raw)}")
+  checked["media"]+=1
+ for post in posts:
+  slug=quote(str(post.get("slug","")).strip(),safe="-_"); cover=str(post.get("cover",""))
+  if not slug:raise RuntimeError("Blog batch post has no slug")
+  for prefix in langs:
+   list_path=path_for(prefix,"/blog/"); status,_,raw=get(list_path); html=raw.decode("utf-8","replace"); link=path_for(prefix,"/blog/"+slug+"/")
+   if status!=200 or link not in html:raise RuntimeError(f"Blog list missing new slug: {list_path} -> {link}")
+   checked["lists"]+=1; status,ctype,raw=get(link); html=raw.decode("utf-8","replace")
+   if status!=200 or "text/html" not in ctype.lower():raise RuntimeError(f"Blog detail HTTP contract failed: {link} HTTP {status}")
+   if html.count('class="blog-section"')!=7 or html.count("<details>")!=4:raise RuntimeError(f"Blog detail content contract failed: {link}")
+   if "BreadcrumbList" not in html or 'rel="canonical"' not in html:raise RuntimeError(f"Blog detail SEO contract failed: {link}")
+   if cover and cover not in html:raise RuntimeError(f"Blog detail cover mismatch: {link} -> {cover}")
+   checked["details"]+=1
+ print("XUYI_LIVE_BLOG_BATCH_VERIFY_PASS",json.dumps(checked,sort_keys=True))
+if __name__=="__main__":main()

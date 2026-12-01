@@ -84,6 +84,8 @@ jobs:
         run: python scripts/test_repository_hygiene.py
       - name: Validate site isolation
         run: python scripts/preflight.py
+      - name: Verify shared publication contracts
+        run: python scripts/test_publish_contract.py
       - name: Verify D1-configured language and single Blog publish guards
         run: python scripts/test_dynamic_language_and_publish_guards.py
       - name: Check deployment credential
@@ -271,6 +273,15 @@ jobs:
           done
           echo "::error::XUYI production build-meta did not update"
           exit 1
+      - name: Verify reviewed Blog batch through live locale and media routes
+        if: steps.credential.outputs.ready == 'true' && (github.event_name == 'workflow_dispatch' && inputs.blog_batch_path != '' || github.event_name == 'push' && hashFiles('data/reviewed-blog-batch.json') != '')
+        env:
+          XUYI_BATCH_PATH: ${{ inputs.blog_batch_path }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          batch_path="${XUYI_BATCH_PATH:-data/reviewed-blog-batch.json}"
+          python scripts/verify_blog_batch_live.py "$batch_path"
       - name: Apply guarded Blog source migration after Pages deployment
         id: source-migration-after
         if: steps.credential.outputs.ready == 'true' && (github.event_name != 'schedule' || steps.revision.outputs.needed == 'true')
