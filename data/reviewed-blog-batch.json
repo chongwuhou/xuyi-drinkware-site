@@ -131,11 +131,11 @@
             "tr": "Model 2401 · 650ml (22 oz sınıfı)"
           },
           "text": {
-            "en": "Its catalog capacity is 650ml (22 oz class); keep that source value visible when the invoice groups multiple bottle variants.",
-            "es": "Su capacidad de catálogo es 650ml (clase 22 oz); conserva ese dato al agrupar variantes.",
-            "pt": "A capacidade de catálogo é 650ml (classe 22 oz); mantenha esse dado quando houver várias variantes.",
-            "ru": "Каталожная вместимость — 650 мл (класс 22 oz); сохраняйте это значение при группировке вариантов.",
-            "tr": "Katalog kapasitesi 650ml (22 oz sınıfı); farklı varyantlar gruplanırken bu değeri koruyun."
+            "en": "Use {product} as the capacity record; keep its catalog capacity at 650ml (22 oz class) when the invoice groups multiple bottle variants.",
+            "es": "Usa {product} como registro de capacidad; conserva su capacidad de catálogo de 650ml (clase 22 oz) al agrupar variantes.",
+            "pt": "Use {product} como registo de capacidade; mantenha a capacidade de catálogo de 650ml (classe 22 oz) quando houver várias variantes.",
+            "ru": "Используйте {product} как запись о вместимости; сохраняйте каталожное значение 650 мл (класс 22 oz) при группировке вариантов.",
+            "tr": "{product} kapasite kaydı olarak kullanın; varyantlar gruplanırken katalogdaki 650ml (22 oz sınıfı) değerini koruyun."
           }
         },
         {
@@ -149,11 +149,11 @@
             "tr": "Model 2280 · 1600ml (56 oz sınıfı)"
           },
           "text": {
-            "en": "For the 1600ml (56 oz class) jug, confirm carton count and dimensions separately from smaller bottle lines.",
-            "es": "Para la jarra de 1600ml (clase 56 oz), confirma cajas y dimensiones por separado de las botellas pequeñas.",
-            "pt": "Para o jarro de 1600ml (classe 56 oz), confirme caixas e dimensões separadamente das garrafas menores.",
-            "ru": "Для кувшина 1600 мл (класс 56 oz) подтвердите количество и размеры коробок отдельно от малых бутылок.",
-            "tr": "1600ml (56 oz sınıfı) sürahi için koli adedi ve ölçülerini küçük şişe satırlarından ayrı doğrulayın."
+            "en": "Use {product} as the carton reference; for the 1600ml (56 oz class) jug, confirm carton count and dimensions separately from smaller bottle lines.",
+            "es": "Usa {product} como referencia de caja; para la jarra de 1600ml (clase 56 oz), confirma cajas y dimensiones por separado de las botellas pequeñas.",
+            "pt": "Use {product} como referência da caixa; para o jarro de 1600ml (classe 56 oz), confirme caixas e dimensões separadamente das garrafas menores.",
+            "ru": "Используйте {product} как ссылку на короб; для кувшина 1600 мл (класс 56 oz) подтвердите количество и размеры отдельно от малых бутылок.",
+            "tr": "{product} koli referansı olsun; 1600ml (56 oz sınıfı) sürahi için koli adedi ve ölçülerini küçük şişe satırlarından ayrı doğrulayın."
           }
         }
       ],
@@ -1042,11 +1042,11 @@
             "tr": "Model 2470 · 800ml (28 oz sınıfı)"
           },
           "text": {
-            "en": "Its catalog capacity is 800ml (28 oz class); record that source capacity instead of using a generic “large bottle” label.",
-            "es": "Su capacidad de catálogo es 800ml (clase 28 oz); evita la etiqueta genérica “botella grande”.",
-            "pt": "A capacidade de catálogo é 800ml (classe 28 oz); evite a descrição genérica “garrafa grande”.",
-            "ru": "Каталожная вместимость — 800 мл (класс 28 oz); не заменяйте её общим словом «большая бутылка».",
-            "tr": "Katalog kapasitesi 800ml (28 oz sınıfı); genel “büyük şişe” ifadesi yerine bu değeri kaydedin."
+            "en": "Use {product} as the capacity record; keep its catalog capacity at 800ml (28 oz class) instead of using a generic “large bottle” label.",
+            "es": "Usa {product} como registro de capacidad; conserva su capacidad de catálogo de 800ml (clase 28 oz) en lugar de una etiqueta genérica.",
+            "pt": "Use {product} como registo de capacidade; mantenha a capacidade de catálogo de 800ml (classe 28 oz) em vez de uma descrição genérica.",
+            "ru": "Используйте {product} как запись о вместимости; сохраняйте каталожное значение 800 мл (класс 28 oz), а не общее слово «большая бутылка».",
+            "tr": "{product} kapasite kaydı olsun; genel “büyük şişe” ifadesi yerine katalogdaki 800ml (28 oz sınıfı) değerini kaydedin."
           }
         },
         {
@@ -1060,11 +1060,11 @@
             "tr": "Model 2501 · 550ml (18 oz sınıfı)"
           },
           "text": {
-            "en": "For Model 2501, link the claim to the 550ml (18 oz class) record and the approved colour or logo sample.",
-            "es": "Para el Modelo 2501, vincula la reclamación al registro de 550ml (clase 18 oz) y a la muestra aprobada.",
-            "pt": "Para o Modelo 2501, associe a reclamação ao registo de 550ml (classe 18 oz) e à amostra aprovada.",
-            "ru": "Для модели 2501 привяжите претензию к записи 550 мл (класс 18 oz) и утверждённому образцу.",
-            "tr": "Model 2501 için şikâyeti 550ml (18 oz sınıfı) kaydı ve onaylı renk veya logo numunesiyle eşleştirin."
+            "en": "Use {product} as the claim reference; link the 550ml (18 oz class) record to the approved colour or logo sample.",
+            "es": "Usa {product} como referencia de la reclamación; vincula el registro de 550ml (clase 18 oz) a la muestra aprobada.",
+            "pt": "Use {product} como referência da reclamação; associe o registo de 550ml (classe 18 oz) à amostra aprovada.",
+            "ru": "Используйте {product} как ссылку на претензию; привяжите запись 550 мл (класс 18 oz) к утверждённому образцу.",
+            "tr": "Şikâyet referansı olarak {product} kullanın; 550ml (18 oz sınıfı) kaydını onaylı renk veya logo numunesiyle eşleştirin."
           }
         }
       ],
@@ -1935,11 +1935,11 @@
             "tr": "Model 2400 · 380ml (12 oz sınıfı)"
           },
           "text": {
-            "en": "Model 2400 is listed at 380ml (12 oz class); confirm its actual closure, insert position and carton arrangement before using it as a test sample.",
-            "es": "El Modelo 2400 figura con 380ml (clase 12 oz); confirma cierre, inserto y disposición de caja antes de probarlo.",
-            "pt": "O Modelo 2400 está listado com 380ml (classe 12 oz); confirme fecho, inserto e disposição da caixa antes do teste.",
-            "ru": "Модель 2400 указана как 380 мл (класс 12 oz); перед тестом подтвердите крышку, вставку и раскладку в коробке.",
-            "tr": "Model 2400, 380ml (12 oz sınıfı) olarak listelenir; testten önce kapak, insert ve koli düzenini doğrulayın."
+            "en": "Use {product} as the test-sample reference; confirm its actual closure, insert position and carton arrangement before testing.",
+            "es": "Usa {product} como referencia de la muestra; confirma cierre, inserto y disposición de caja antes de probarlo.",
+            "pt": "Use {product} como referência da amostra; confirme fecho, inserto e disposição da caixa antes do teste.",
+            "ru": "Используйте {product} как ссылку на тестовый образец; перед тестом подтвердите крышку, вставку и раскладку в коробке.",
+            "tr": "{product} test numunesi referansı olsun; testten önce kapak, insert ve koli düzenini doğrulayın."
           }
         },
         {
@@ -1953,11 +1953,11 @@
             "tr": "Model 2095 · 500ml (16,9 oz sınıfı)"
           },
           "text": {
-            "en": "The 500ml (16.9 oz class) Model 2095 can be a control configuration only when its approved packing method matches the shipment.",
-            "es": "El Modelo 2095 de 500ml (clase 16,9 oz) solo puede ser control si coincide su método de embalaje aprobado.",
-            "pt": "O Modelo 2095 de 500ml (classe 16,9 oz) só pode servir de controlo se a embalagem aprovada for igual à do envio.",
-            "ru": "Модель 2095, 500 мл (класс 16,9 oz), можно использовать как контроль только при совпадении утверждённой упаковки.",
-            "tr": "500ml (16,9 oz sınıfı) Model 2095 yalnızca onaylı paketleme sevkiyatla aynıysa kontrol numunesi olabilir."
+            "en": "Use {product} as the control configuration; its 500ml (16.9 oz class) approved packing method must match the shipment.",
+            "es": "Usa {product} como configuración de control; su método de embalaje aprobado para 500ml (clase 16,9 oz) debe coincidir con el envío.",
+            "pt": "Use {product} como configuração de controlo; a embalagem aprovada de 500ml (classe 16,9 oz) deve ser igual à do envio.",
+            "ru": "Используйте {product} как контрольную конфигурацию; утверждённая упаковка 500 мл (класс 16,9 oz) должна совпадать с отправкой.",
+            "tr": "{product} kontrol konfigürasyonu olsun; onaylı 500ml (16,9 oz sınıfı) paketleme sevkiyatla aynı olmalıdır."
           }
         },
         {
@@ -1971,11 +1971,11 @@
             "tr": "Model 2281 · 2200ml (72 oz sınıfı)"
           },
           "text": {
-            "en": "For the 2200ml (72 oz class) Model 2281, check weight, empty space and insert compression independently from small-bottle cartons.",
-            "es": "Para el Modelo 2281 de 2200ml (clase 72 oz), revisa peso, espacio vacío y compresión del inserto por separado.",
-            "pt": "Para o Modelo 2281 de 2200ml (classe 72 oz), verifique peso, espaço vazio e compressão do inserto separadamente.",
-            "ru": "Для модели 2281, 2200 мл (класс 72 oz), отдельно проверьте вес, пустоты и сжатие вставки.",
-            "tr": "2200ml (72 oz sınıfı) Model 2281 için ağırlık, boşluk ve insert sıkışmasını küçük kolilerden ayrı kontrol edin."
+            "en": "Use {product} as the large-carton reference; check weight, empty space and insert compression independently from small-bottle cartons.",
+            "es": "Usa {product} como referencia de caja grande; revisa peso, espacio vacío y compresión del inserto por separado.",
+            "pt": "Use {product} como referência da caixa grande; verifique peso, espaço vazio e compressão do inserto separadamente.",
+            "ru": "Используйте {product} как ссылку на большой короб; отдельно проверьте вес, пустоты и сжатие вставки.",
+            "tr": "{product} büyük koli referansı olsun; ağırlık, boşluk ve insert sıkışmasını küçük kolilerden ayrı kontrol edin."
           }
         }
       ],
