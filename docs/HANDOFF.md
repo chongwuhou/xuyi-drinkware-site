@@ -62,14 +62,14 @@ python scripts/test_release.py
 - 多语言快照/语言注册入口统一；
 - 架构边界、构建隔离、多语种列表、图片、后台权限和二次构建测试。
 
-本轮工作区已完成的边界（尚未推送或部署；线上完成仍以 Pages build-meta 和探针为准）：
+本轮边界已推送并部署。线上 `build-meta.json` 已回读 `sourceRevision=4efbeb228ef9b390349938ef390536c9452c1fc8`，主发布工作流的构建验证、部署验证、二次构建、D1 迁移与线上探针均通过：
 
 - `render_locales.py` 已按内容、元数据、媒体拆分；
 - `site_renderer.py` 已按模板原语、站点 Shell、产品目录、Blog View 拆分；
 - Blog 的 D1/静态兼容合并已集中到 `blog_view_model.py`，列表和英文静态渲染使用同一 View Model；
 - 发布工作流已拆成 `build-and-validate` 与 `deploy-and-verify` 两个 Job，中间通过短期制品传递；
 - 已登记的多语种 Blog 源修复由 `functions/_shared/blog-source-repairs.js` 扫描全部 Blog 详情翻译记录，按旧片段精确匹配后条件写回；首发新迁移入口时 phase2 仅可在显式 pending 标记下临时记录旧片段，部署后的二次构建必须严格清零；
-- 当前工作区的本地 D1 snapshot 尚未执行这次远端迁移：bootstrap 门禁可验证其余结构，但严格 phase2 仍会明确拦截 8 个已登记的旧译文片段。没有迁移后的新 snapshot 和严格 phase2 通过，不得把本地构建称为线上收口；
+- 本地 `_local_ops/build-snapshot.json` 仍可能是迁移前快照，不能用它反推线上 D1；本次线上运行已从 D1 读取最新数据并通过严格 phase2。后续本地复现必须重新获取 D1 snapshot，再判断门禁结果；
 - 构建门禁、两次构建和线上校验仍保持在发布边界内。
 
 仍未强行迁移的高风险边界：
