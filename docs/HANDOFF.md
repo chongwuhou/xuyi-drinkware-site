@@ -44,7 +44,8 @@ python scripts/test_release.py
 ## 继续整顿时的顺序
 
 1. 收敛 Blog 数据模型和渲染模型。
-2. 收敛后台写入权，禁止跨领域接口直接写别的聚合。
-3. 把 `render_locales.py` 拆成显式阶段。
+2. 收敛后台写入权，继续禁止路由器直接写别的聚合；Blog/产品翻译服务已分域。
+3. 继续把 `render_locales.py` 的渲染、SEO、媒体和 sitemap 拆成显式阶段；快照和语言上下文已经移到 `scripts/locale_build_context.py`。
 4. 隔离翻译供应商适配器、队列和 D1 写入。
 5. 最后归档历史批次数据和重复文档。
+

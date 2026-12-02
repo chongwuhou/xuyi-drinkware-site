@@ -70,8 +70,24 @@ def main() -> None:
     assert "https://api-free.deepl.com" not in translation_queue
     assert "translation.googleapis.com" in translation_provider
 
+    page_router = source("functions/api/admin/page-translations.js")
+    assert 'from "../../_shared/blog-translation-service.js"' in page_router
+    assert 'from "../../_shared/product-translation-service.js"' in page_router
+    assert "sortLocalizedBlogIndexByD1Order" not in page_router
+    assert "canonicalProductSlug" not in page_router
+    assert "page:/blog/" not in page_router
+    assert "CREATE TABLE" not in page_router
+
+    locale_renderer = source("scripts/render_locales.py")
+    locale_context = source("scripts/locale_build_context.py")
+    assert "from locale_build_context import (" in locale_renderer
+    assert "SNAPSHOT=ROOT" not in locale_renderer
+    assert "def load_reviewed_snapshot" in locale_context
+    assert "def live_locales" in locale_context
+
     print("XUYI_ARCHITECTURE_BOUNDARIES_PASSED")
 
 
 if __name__ == "__main__":
     main()
+

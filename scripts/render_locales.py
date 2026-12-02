@@ -29,6 +29,17 @@ sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
 from home_banner_config import tag as banner_tag,for_locale as banner_slides
 
 from locale_registry import approved_locales,local_url
+from locale_build_context import (
+    DIST,
+    GALLERY_FALLBACK_TITLES,
+    LOCALIZED_DATE_LABELS,
+    ORIGIN,
+    ROOT,
+    RUNTIME_UI_TRANSLATIONS,
+    UI_TRANSLATIONS,
+    live_locales,
+    load_reviewed_snapshot,
+)
 
 from product_locale_seo import polish_product_head
 
@@ -39,30 +50,6 @@ from image_alt_quality import polish_image_alt
 from product_material_performance import inject as inject_materials
 
 from factory_catalog_locales import catalog_cards as factory_catalog_cards
-
-ROOT=Path(__file__).resolve().parent.parent
-
-DIST=ROOT/"dist"
-
-SNAPSHOT=ROOT/"_local_ops/build-snapshot.json"
-
-SITE_CONFIG=json.loads((ROOT/"deployment/site.config.json").read_text(encoding="utf-8"))
-
-ORIGIN=SITE_CONFIG["site"]["origin"]
-
-UI_TRANSLATIONS=json.loads((ROOT/"data/ui-translations.json").read_text(encoding="utf-8"))
-
-RUNTIME_UI_TRANSLATIONS=json.loads((ROOT/"data/runtime-ui-translations.json").read_text(encoding="utf-8"))
-
-LOCALIZED_DATE_LABELS={
-    locale:(labels["published"],labels["reviewed"])
-    for locale,labels in json.loads((ROOT/"data/blog-date-labels.json").read_text(encoding="utf-8")).items()
-}
-
-GALLERY_FALLBACK_TITLES={
-    locale:entry["title"]
-    for locale,entry in json.loads((ROOT/"data/gallery-short-titles.json").read_text(encoding="utf-8")).items()
-}
 
 def correct_reviewed_drinkware_terms(markup,locale):
 
@@ -610,29 +597,14 @@ def localized_contact_body(original, translated_body, locale):
 
 def main():
 
-    if not SNAPSHOT.is_file():
-
-        print("XUYI_LOCALES_SKIPPED: no reviewed D1 snapshot")
-
-        return
-
-    data=json.loads(SNAPSHOT.read_text(encoding="utf-8"))
-
-    if data.get("site")!="xuyi-drinkware-site":raise RuntimeError("Wrong locale source site")
-
-    languages=(data.get("languages") or {}).get("languages",[])
-
-    ready=approved_locales(data)
+    data=load_reviewed_snapshot()
+    if data is None:return
 
     # Preserve D1-reviewed UI copy while getting the supported code and URL
-
-    # prefix solely from the registry; no es/pt/ru/tr enumeration here.
-
-    original={r.get("code"):r for r in languages}
-
-    live={r["code"]:{**original.get(r["code"],{}),**r}
-
-          for r in ready if r["code"]!="en"}
+    # prefix solely from the registry; no fixed language count is used here.
+    languages=(data.get("languages") or {}).get("languages",[])
+    ready=approved_locales(data)
+    live=live_locales(data)
 
     translated={}
     blog_order=[str(row.get("slug")) for row in data.get("blogPosts",[])
@@ -1368,5 +1340,6 @@ def main():
     print("XUYI_REVIEWED_LOCALIZED_PAGES",created,"LANGUAGES",sorted(live),"ALTERNATE_SETS",len(alternates))
 
 if __name__=="__main__":main()
+
 
 

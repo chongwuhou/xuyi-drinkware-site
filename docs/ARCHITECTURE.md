@@ -40,7 +40,8 @@ Pages Functions（默认不接管 Blog，只在显式 dynamic 模式启用）
 ```text
 scripts/build_release.py
   ├─ build.py                  全站源页面编排
-  ├─ scripts/render_locales.py 多语言页面生成
+  ├─ scripts/locale_build_context.py 读取快照、语言注册和多语资源
+  ├─ scripts/render_locales.py 多语言页面生成与阶段编排
   ├─ shared renderers          SEO / schema / media / sitemap
   └─ scripts/test_*.py         发布门禁
 ```
@@ -58,8 +59,9 @@ scripts/build_release.py
 | 产品业务正文 | `/api/admin/product-content` |
 | 产品 SEO | `/api/admin/product-seo` |
 
-`page-translations` 中的 Blog/产品兼容分支仍属于待收敛边界。新代码不要再
-增加新的跨领域写入；迁移时必须保留现有后台能力，并用条件写入保护人工值。
+`page-translations.js` 现在只是兼容路由器；Blog 与产品分支分别位于
+`blog-translation-service.js` 和 `product-translation-service.js`。新代码不要再
+把跨领域写入塞回路由器；迁移时必须保留现有后台能力，并用条件写入保护人工值。
 
 ## 4. Blog 的静态与动态关系
 
@@ -82,3 +84,4 @@ scripts/build_release.py
 历史 `fix_*`、`repair_*`、`reviewed_*`、`curated_*`、`phase*` 文件不是新的
 业务入口。继续保留时必须注明：来源、适用范围、优先级、迁移目标和删除条件。
 任何兼容逻辑都不能覆盖 D1/CMS 已有人工值。
+

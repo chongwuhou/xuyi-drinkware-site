@@ -1,0 +1,55 @@
+"""Read-only inputs shared by the localized release stages.
+
+This module owns paths and reviewed source resources only. It does not render
+HTML, mutate D1/R2, or write ``dist/``; the locale pipeline consumes the
+validated snapshot and performs those stages explicitly.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from locale_registry import approved_locales
+
+ROOT = Path(__file__).resolve().parent.parent
+DIST = ROOT / "dist"
+SNAPSHOT = ROOT / "_local_ops" / "build-snapshot.json"
+SITE_CONFIG = json.loads((ROOT / "deployment/site.config.json").read_text(encoding="utf-8"))
+ORIGIN = SITE_CONFIG["site"]["origin"]
+UI_TRANSLATIONS = json.loads((ROOT / "data/ui-translations.json").read_text(encoding="utf-8"))
+RUNTIME_UI_TRANSLATIONS = json.loads((ROOT / "data/runtime-ui-translations.json").read_text(encoding="utf-8"))
+LOCALIZED_DATE_LABELS = {
+    locale: (labels["published"], labels["reviewed"])
+    for locale, labels in json.loads((ROOT / "data/blog-date-labels.json").read_text(encoding="utf-8")).items()
+}
+GALLERY_FALLBACK_TITLES = {
+    locale: entry["title"]
+    for locale, entry in json.loads((ROOT / "data/gallery-short-titles.json").read_text(encoding="utf-8")).items()
+}
+
+
+def load_reviewed_snapshot():
+    """Return the reviewed D1 snapshot or ``None`` when locale build is skipped."""
+
+    if not SNAPSHOT.is_file():
+        print("XUYI_LOCALES_SKIPPED: no reviewed D1 snapshot")
+        return None
+    data = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
+    if data.get("site") != "xuyi-drinkware-site":
+        raise RuntimeError("Wrong locale source site")
+    return data
+
+
+def live_locales(snapshot):
+    """Return the configured non-source locales with their reviewed labels."""
+
+    languages = (snapshot.get("languages") or {}).get("languages", [])
+    original = {row.get("code"): row for row in languages}
+    ready = approved_locales(snapshot)
+    return {
+        row["code"]: {**original.get(row["code"], {}), **row}
+        for row in ready
+        if row["code"] != snapshot.get("languages", {}).get("sourceLocale", "en")
+    }
+
