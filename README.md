@@ -10,6 +10,8 @@ READ BEFORE EVERY TASK: 先阅读 AGENTS.md、PROJECT_CHANGE_POLICY.md 和项目
 - [PROJECT_CHANGE_POLICY.md](PROJECT_CHANGE_POLICY.md)：源代码、D1、R2、构建和发布边界。
 - [XUYI 网站统一执行手册](docs/XUYI_OPERATIONAL_RUNBOOK_ZH.md)：人工后台与 AI/API 的统一流程。
 - [仓库维护与真源地图](docs/REPOSITORY_MAINTENANCE.md)：目录职责、清理规则和验收证据。
+- [系统架构与职责边界](docs/ARCHITECTURE.md)：D1/CMS、R2、GitHub、Pages 和后台 API 的唯一职责。
+- [新工程师接手卡](docs/HANDOFF.md)：不熟悉项目时的最短安全路径。
 - [项目圣经索引](项目圣经/目录.md)：架构、发布、内容、翻译和回滚规则。
 
 ## 真源与职责

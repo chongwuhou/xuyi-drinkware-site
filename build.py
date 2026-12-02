@@ -1,4 +1,34 @@
-from site_renderer import *
+import collections
+import json
+import re
+
+from site_renderer import (
+    ARTICLES,
+    BLOG_POSTS,
+    BODY_OVERRIDES,
+    BUILD_STATE,
+    CAT,
+    FAQS,
+    INDEXING_APPROVED,
+    ROOT,
+    SERIES,
+    SITE_ORIGIN,
+    URLS,
+    build_url,
+    category_card,
+    e,
+    faq_html,
+    filters,
+    intro,
+    pagination,
+    page,
+    photo,
+    product_grid,
+    public_display_name,
+    render_template,
+    whatsapp_display_number,
+    write,
+)
 from capability_editorial import CAPABILITY_DATA, render_capability, enrich_capability
 from product_content import details as structured_product_details, add_schema as product_schema, factory_catalog_seo_title
 from blog_editorial import cover_path, render_article, enrich_article_html
@@ -7,7 +37,6 @@ from why_us_content import schema_enhance
 WHY_DATA=json.loads((ROOT/"data/why-us-content.json").read_text(encoding="utf-8"))
 from resource_pages import (faq_page as faq_expanded, about_page as about_expanded, why_us_page as why_us_expanded, sample_page as sample_expanded, capabilities_page as capabilities_expanded, schema_add as resources_schema, DATA as RESOURCE_DATA)
 from home_enhancements import interactive_bottle_customization, dark_buyer_faq, company_strength_section, customer_logo_section, target_why_choose, target_production_capacity
-import json
 def sec(title,desc="",eyebrow="XUYI BOTTLES"):
  return render_template("section-heading",EYEBROW=e(eyebrow),TITLE=e(title),DESCRIPTION=e(desc))
 def features():
@@ -376,7 +405,7 @@ def generate():
  for product in SERIES.values():
   model=str(product['model'])
   public_name=public_display_name(product)
-  # Every real model has its own SEO title and description, as in Demalong's
+  # Every real model has its own SEO title and description from the content source.
   # evidence-backed model pages. Do not invent MOQ, certification or capacity.
   # Some catalog names already end in Model N: never append N twice.
   existing_model=public_name.casefold().endswith(('model '+model).casefold())

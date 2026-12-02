@@ -1,7 +1,8 @@
 """XUYI editorial page rendering. Article copy lives in data/blog-guides.json."""
 import json
 import re
-from site_renderer import BUILD_STATE, ROOT, e, photo, intro, SITE_ORIGIN
+from site_context import BUILD_STATE, ROOT
+from site_renderer import SITE_ORIGIN, e, photo, intro
 
 from blog_catalog_source import load_guides
 from blog_content_normalization import dedupe_section_paragraphs

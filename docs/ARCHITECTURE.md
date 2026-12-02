@@ -1,0 +1,84 @@
+# XUYI 网站架构与职责边界
+
+版本：2026-12-02
+
+这份文档是代码层面的架构说明。日常操作顺序仍以
+`docs/XUYI_OPERATIONAL_RUNBOOK_ZH.md` 为准，业务规则以 `项目圣经/` 和
+`AGENTS.md` 为准。
+
+## 1. 一句话模型
+
+```text
+D1/CMS（业务内容与状态） + R2（媒体对象）
+        ↓ snapshot / 引用
+GitHub 源码（模板、组件、构建器、测试、工作流）
+        ↓ clean build
+Cloudflare Pages dist（静态结果）
+        ↓ optional fallback
+Pages Functions（默认不接管 Blog，只在显式 dynamic 模式启用）
+```
+
+结果文件不是业务真源。任何内容、翻译、SEO、图片引用和发布状态的修复，
+必须回到 D1/CMS、R2 或共享源模板。
+
+## 2. 数据所有权
+
+| 领域 | 唯一正式所有者 | 允许的构建职责 | 禁止的职责 |
+| --- | --- | --- | --- |
+| 产品业务字段 | D1 product content / catalog source | 读取、组合、校验 | 在 HTML 或旧 JSON 中覆盖后台值 |
+| 产品 SEO | D1 product SEO | 读取、字段级回退、输出 meta/schema | 用历史批次全量覆盖人工值 |
+| Blog 正文与状态 | D1 Blog | 读取 published snapshot、生成静态页 | 以旧 `data/blog-guides.json` 作为发布清单 |
+| 多语言正文 | D1 translation overrides | 按 D1 language_config 输出 | 在模板中硬编码语言数量或译文 |
+| 图片对象 | R2 | 读取已审核路径并生成尺寸属性 | 线上 HTML 换图、用旧 SKU 图兜底 |
+| 模板与渲染器 | GitHub | 统一生成页面 | 直接提交 `dist/` 作为修复 |
+| 发布状态 | D1 publish revision + GitHub/Pages | 门禁与线上回读 | 只凭绿色构建宣称上线 |
+
+## 3. 当前正式入口
+
+### 3.1 构建入口
+
+```text
+scripts/build_release.py
+  ├─ build.py                  全站源页面编排
+  ├─ scripts/render_locales.py 多语言页面生成
+  ├─ shared renderers          SEO / schema / media / sitemap
+  └─ scripts/test_*.py         发布门禁
+```
+
+`site_context.py` 只负责加载并验证一次构建快照；它不渲染 HTML，也不写
+`dist/`。`site_renderer.py` 负责通用页面组件和产品/Blog 的共享展示函数。
+
+### 3.2 后台写入入口
+
+| 任务 | 正式入口 |
+| --- | --- |
+| Blog 单篇状态与正文 | `/api/admin/blog` |
+| Blog 批量发布与完整多语 | `/api/admin/blog-batch` |
+| 普通页面多语 | `/api/admin/page-translations` |
+| 产品业务正文 | `/api/admin/product-content` |
+| 产品 SEO | `/api/admin/product-seo` |
+
+`page-translations` 中的 Blog/产品兼容分支仍属于待收敛边界。新代码不要再
+增加新的跨领域写入；迁移时必须保留现有后台能力，并用条件写入保护人工值。
+
+## 4. Blog 的静态与动态关系
+
+- 默认公开结果是 Pages 静态 HTML。
+- Blog 动态 Function 只有 `XUYI_BLOG_RUNTIME_MODE=dynamic` 才接管。
+- 静态和动态必须使用相同的 D1 published 顺序、语言配置和字段优先级。
+- 新文章必须进入 D1 后再由下一次构建进入所有已发布语言列表。
+- 不能通过静态页面补丁、旧批次 slug 或固定总数修复列表。
+
+## 5. 修改前的最短路径
+
+1. 读取 `AGENTS.md`、`PROJECT_CHANGE_POLICY.md`、项目圣经和操作手册。
+2. 确认字段所有者和当前 D1 snapshot。
+3. 只改一个领域的正式入口。
+4. 运行源码门禁和两次干净构建。
+5. 验证 D1 配置语言、canonical/hreflang、sitemap、列表、详情、媒体和后台值。
+
+## 6. 兼容层规则
+
+历史 `fix_*`、`repair_*`、`reviewed_*`、`curated_*`、`phase*` 文件不是新的
+业务入口。继续保留时必须注明：来源、适用范围、优先级、迁移目标和删除条件。
+任何兼容逻辑都不能覆盖 D1/CMS 已有人工值。

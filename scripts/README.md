@@ -8,6 +8,7 @@ python scripts/fetch_build_snapshot.py
 python scripts/build_release.py
 python scripts/test_release.py
 python scripts/test_repository_hygiene.py
+python scripts/test_architecture_boundaries.py
 ```
 
 根据改动范围再运行多语言、Blog、产品、媒体、路由和 API 回归测试。生产发布只能使用标准构建生成的 `dist/`，不能直接发布仓库根目录。
@@ -21,5 +22,12 @@ python scripts/test_repository_hygiene.py
 - `publish_daily_product_reviews.py` 与 `run_publish_scheduler.py`：当前调度/评价链路的专用入口，只有对应 workflow 和授权条件满足时才运行。
 - Blog 批量发布、翻译修复、图片批次和 SEO 批次统一使用当前通用 D1/CMS API；按日期拆分的一次性入口已经移除，禁止重新创建。
 - 任何脚本不得直接修改 `dist/`、线上 HTML 或 R2 缓存来替代源模板、D1/CMS 或 R2 正式修改。
+- `test_architecture_boundaries.py` 保护构建上下文、显式导入、项目身份和 Blog 默认静态入口，防止后续整顿又退回隐式耦合。
 
 `test_repository_hygiene.py` 会阻止已清理的一次性发布入口和日期批次脚本重新进入仓库。若确实需要新能力，先扩展通用入口、字段所有权、幂等条件、回滚方式和回归测试，再接入 workflow。
+
+## 测试顺序与隔离
+
+- 不得把所有 `test_*.py` 并发执行，或按文件名无条件串行执行。部分 E2E 测试会临时替换 `_local_ops/build-snapshot.json` 并重建 `dist/`；多个测试同时运行会互相覆盖快照，产生大量假失败。
+- 先运行源代码门禁，再运行一次 `build_release.py`，然后运行 `test_release.py` 及依赖 `dist/` 的回归。会修改快照或产物的合成 E2E 测试必须单独运行，结束后确认快照恢复并重新构建。
+- 看到大量“缺少 dist 文件”时，先检查前一个测试是否清理了产物；不能把级联缺失当成全站数据丢失，也不能用修改 D1/静态页面的方式绕过测试。

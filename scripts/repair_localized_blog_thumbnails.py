@@ -43,6 +43,12 @@ def apply(dist):
         # even though metadata and listing cards had already been refreshed.
         for slug in ORIGINALS:
             detail_page=dist/lang/"blog"/slug/"index.html"
+            # D1/CMS is authoritative for published Blog routes. The legacy
+            # source guide registry can contain an unpublished or migrated
+            # slug, so a missing localized page is not a license to create a
+            # page or to fail the whole repair pass.
+            if not detail_page.is_file():
+                continue
             document=detail_page.read_text(encoding="utf8")
             if slug in OVERRIDES:
                 old=ORIGINALS[slug]

@@ -1,9 +1,17 @@
-from pathlib import Path
 from functools import lru_cache
-import json,html,re,collections,os,hashlib
+import json,html,re,collections,hashlib
 from home_banner_config import tag as banner_tag,for_locale as banner_slides
 from locale_registry import approved_locales
-ROOT=Path(__file__).parent
+from site_context import (
+    BODY_OVERRIDES,
+    BRAND_CONFIG,
+    BUILD_LANGUAGES,
+    BUILD_OUTPUT_DIR,
+    BUILD_STATE,
+    PAGE_OVERRIDES,
+    PRODUCT_OVERRIDES,
+    ROOT,
+)
 def _asset_version():
  data=[]
  for name in ("site.css","site-settings.css"):
@@ -13,20 +21,6 @@ def _asset_version():
 ASSET_VERSION=_asset_version()
 INDEXING_APPROVED=(json.loads((ROOT/"deployment/site.config.json").read_text(encoding="utf-8"))
                    .get("site",{}).get("indexingApproved") is True)
-BUILD_STATE={}
-_build_state_path=os.environ.get("XUYI_BUILD_SNAPSHOT","")
-if _build_state_path:
- _state_path=Path(_build_state_path).resolve()
- if not _state_path.is_file():raise RuntimeError("Missing XUYI build snapshot")
- BUILD_STATE=json.loads(_state_path.read_text(encoding="utf-8"))
- if BUILD_STATE.get("site")!="xuyi-drinkware-site" or BUILD_STATE.get("schemaVersion")!=1:
-  raise RuntimeError("Refusing build snapshot from another project")
-BUILD_LANGUAGES=approved_locales(BUILD_STATE,require_resources=False) if BUILD_STATE else []
-PAGE_OVERRIDES={str(v.get("route")):v for v in BUILD_STATE.get("pages",[]) if isinstance(v,dict)}
-PRODUCT_OVERRIDES={str(v.get("model")):v.get("content",{}) for v in BUILD_STATE.get("products",[]) if isinstance(v,dict)}
-BRAND_CONFIG=BUILD_STATE.get("brand") or {}
-BODY_OVERRIDES={str(r.get("route")):r.get("mainHtml","")
-                for r in BUILD_STATE.get("pageBodies",[]) if isinstance(r,dict)}
 from product_slug_fix import ALIASES as LEGACY_PRODUCT_SLUGS
 for _old,_new in LEGACY_PRODUCT_SLUGS.items():
  _old_route='/products/'+_old+'/'
@@ -35,10 +29,6 @@ for _old,_new in LEGACY_PRODUCT_SLUGS.items():
  # the CMS route. A later explicit new-route edit always wins.
  if _old_route in PAGE_OVERRIDES:PAGE_OVERRIDES.setdefault(_new_route,PAGE_OVERRIDES[_old_route])
  if _old_route in BODY_OVERRIDES:BODY_OVERRIDES.setdefault(_new_route,BODY_OVERRIDES[_old_route])
-BUILD_OUTPUT_DIR=os.environ.get("XUYI_OUTPUT_DIR",".")
-if BUILD_OUTPUT_DIR not in (".","dist"):
- raise ValueError("XUYI_OUTPUT_DIR must be . or dist")
-
 @lru_cache(maxsize=8)
 def read_template(name):
  if name not in {"shell","header","footer","sidebar","home","listing","content","static","product-card","category-card","page-intro","catalog-filter","catalog-pagination","faq-list","product-spec","product-thumbnails","product-benefit","product-overview","contact-form","section-heading","head","process-step"}:raise ValueError("Unknown site partial")
@@ -198,7 +188,7 @@ def photo(src,alt,loading='lazy',aspect_ratio=None):
  # Reserve card geometry in the shared renderer, not in generated HTML.
  allowed={'4/3':('4 / 3','1200','900'),'3/2':('3 / 2','1200','800'),'16/9':('16 / 9','1200','675')}
  sizing=(' style="aspect-ratio:'+allowed[aspect_ratio][0]+';" width="'+allowed[aspect_ratio][1]+'" height="'+allowed[aspect_ratio][2]+'"' if aspect_ratio in allowed else '')
- return f'<img src="{e(src)}" alt="{e(alt)}" loading="{loading}" decoding="async"{sizing}>' 
+ return f'<img src="{e(src)}" alt="{e(alt)}" loading="{loading}" decoding="async"{sizing}>'
 def write(path,content):
  out=ROOT/BUILD_OUTPUT_DIR/path;out.parent.mkdir(parents=True,exist_ok=True);out.write_text(content,encoding="utf-8")
 URLS={}
