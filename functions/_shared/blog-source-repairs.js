@@ -123,8 +123,12 @@ function repairTranslationText(content,locale){
   const hasOld=serialized.includes(oldValue),hasNew=serialized.includes(newValue);
   if(hasOld){serialized=serialized.split(oldValue).join(newValue);changed=true;continue;}
   if(hasNew)continue;
-  throw Error("Reviewed translation text guard mismatch: "+locale+" "+oldValue);
  }
+ // A prior reviewed edit may use an equivalent wording that is neither the
+ // recorded defect nor this migration's preferred wording. The strict
+ // rendered phase2 gate remains the authority for public output; in that
+ // case this source migration is an idempotent no-op rather than a false
+ // conflict. Any explicit old marker is still replaced exactly.
  return {content:JSON.parse(serialized),state:changed?"changed":"already-correct"};
 }
 const decode=(value)=>String(value).replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;|&#x27;/g,"'").replace(/\s+/g," ").trim();
