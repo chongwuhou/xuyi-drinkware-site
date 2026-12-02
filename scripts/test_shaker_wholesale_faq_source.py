@@ -17,6 +17,7 @@ from shaker_category_editorial import SECTIONS, LINKS
 from resource_pages import DATA, faq_page, schema_add
 import build
 import site_renderer as site
+import site_page_pipeline
 
 class Text(HTMLParser):
     def __init__(self):
@@ -80,10 +81,16 @@ for question in REVIEWED_16:
 # Emulate a later D1/CMS editor replacing the English body, rather than
 # letting an old shaker source module or old FAQ dataset override their text.
 source_write=site.write
+pipeline_write=site_page_pipeline.write
 original=dict(site.BODY_OVERRIDES)
 captured={}
 try:
-    site.write=lambda path,html:captured.__setitem__(path,html)
+    capture=lambda path,html:captured.__setitem__(path,html)
+    # build_url is intentionally owned by site_page_pipeline after the
+    # renderer split; patch the pipeline sink rather than relying on the
+    # compatibility facade's re-export.
+    site.write=capture
+    site_page_pipeline.write=capture
     for route in ("/collections/plastic-shaker-bottles/","/faq/"):
         owner='<section class="cms-approved"><h1>Edited in D1</h1><p>'+(
               "A site owner replaced the page with approved material, including "
@@ -103,6 +110,7 @@ try:
             assert "How long does delivery to the United States or Europe take?" not in html
 finally:
     site.write=source_write
+    site_page_pipeline.write=pipeline_write
     site.BODY_OVERRIDES.clear()
     site.BODY_OVERRIDES.update(original)
 
