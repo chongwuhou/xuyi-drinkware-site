@@ -12,6 +12,7 @@ from site_context import (
     PRODUCT_OVERRIDES,
     ROOT,
 )
+from catalog_view_model import CAT, NEW_PRODUCT_COUNT, SERIES
 def _asset_version():
  data=[]
  for name in ("site.css","site-settings.css"):
@@ -131,56 +132,6 @@ def render_d1_blog_index(body):
         return body[:main_close.start()]+listing+body[main_close.start():]
     return body+listing
 
-RAW=json.loads((ROOT/"data/products.json").read_text(encoding="utf-8"))
-IMAGES=json.loads((ROOT/"data/excel-images.json").read_text(encoding="utf-8"))
-CAT={
-"Plastic Sports Water Bottles":("Sports Water Bottles","sports-water-bottles","/media/ppt/slide-059.webp","Lightweight reusable plastic bottles for daily hydration and active lifestyles."),
-"Large Capacity Water Jugs":("Large Capacity Water Jugs","large-capacity-water-jugs","/media/ppt/slide-055.webp","Carry-friendly larger volume plastic water bottles for fitness, outdoor and everyday use."),
-"Kids Plastic Water Bottles":("Kids Water Bottles","kids-water-bottles","/media/ppt/slide-030.webp","Colorful children's plastic straw and carrying-strap bottle designs."),
-"Plastic Shaker Bottles":("Protein Shaker Bottles","plastic-shaker-bottles","/media/ppt/slide-094.webp","Plastic shaker cups for gym, fitness and sports nutrition buyers."),
-"Spray Water Bottles":("Spray Water Bottles","spray-water-bottles","/media/ppt/slide-059.webp","Spray water bottles for promotional, outdoor and everyday drinkware projects. Confirm nozzle, trigger and materials by model."),
-"Two-Way Drinking Cups":("Two-Way Drinking Cups","two-way-drinking-cups","/media/ppt/slide-055.webp","Dual-mode drinking cups for travel, retail and promotional collections. Confirm lid components and materials by exact model."),
-"Titanium Vacuum Cups":("Titanium Vacuum Cups","titanium-vacuum-cups","/media/ppt/slide-094.webp","Titanium vacuum cups for insulated drinkware sourcing. Verify grade, purity, vacuum construction and test documents for each SKU.")
-}
-SERIES=collections.OrderedDict()
-for i,p in enumerate(RAW):
- key=p["model"]
- if key not in SERIES:SERIES[key]={**p,"variants":[],"images":[]}
- obj=SERIES[key];obj["variants"].append(p)
- media=IMAGES.get(str(i+3))
- if media and media['sku']==key:obj["images"].append("/media/excel/row-%03d.webp"%(i+3))
-for model,slide in [('501',91),('502',92),('507',93),('509',94),('510',95),('5247',96),('5248',96)]:
- if model in SERIES:SERIES[model]["images"].append("/media/ppt/slide-%03d.webp"%slide)
-GALLERY_IMAGES=json.loads((ROOT/"data/verified-gallery.json").read_text(encoding="utf-8"))
-for m,item in SERIES.items():
- if m in GALLERY_IMAGES:item["images"]=GALLERY_IMAGES[m]+item["images"]
- if m=="2100":item["images"]=GALLERY_IMAGES["2099"]+item["images"]
- item["images"]=list(dict.fromkeys(item["images"]))
-from lo_catalog import add_products as add_lo_products
-add_lo_products(SERIES)
-from gallery_catalog import add_products as add_gallery_references
-add_gallery_references(SERIES)
-for row in BUILD_STATE.get("products",[]):
- model=str(row.get("model",""))
- override=row.get("content") or {}
- if model in SERIES and isinstance(override,dict):
-  for field in ("name","description","capacity","material","colors","packing","dimensions","carton_quantity","carton_size"):
-   if isinstance(override.get(field),str) and override[field].strip():
-    SERIES[model][field]=override[field].strip()
-    if field in ("capacity","material","colors","packing","dimensions","carton_quantity","carton_size"):
-     for variant in SERIES[model]["variants"]:
-      variant[field]=override[field].strip()
-  img=override.get("image")
-  if isinstance(img,str) and img.startswith(("/assets/","/media/")) and ".." not in img:
-   if img.startswith("/media/product/"):
-    SERIES[model]["images"]=[img]
-   else:
-    SERIES[model]["images"]=[img]+[old for old in SERIES[model]["images"] if old!=img]
-
-from catalog_extensions import append_new_products
-NEW_PRODUCT_COUNT=append_new_products(SERIES,BUILD_STATE.get("products",[]))
-assert SERIES,("No product models loaded from the authoritative catalog",)
-assert all(v["images"] for v in SERIES.values()),[(k,v["images"]) for k,v in SERIES.items() if not v["images"]]
 def e(v):return html.escape(str(v or ""),quote=True)
 def photo(src,alt,loading='lazy',aspect_ratio=None):
  from product_source_identity import GENERIC_ALT
@@ -722,5 +673,6 @@ for _d1_post in BUILD_STATE.get("blogPosts",[]):
  if _slug in BLOG_POSTS and isinstance(_d1_post.get("sections"),list) and len(_d1_post["sections"])>=2:
   BLOG_POSTS[_slug]={**BLOG_POSTS[_slug],**_d1_post}
 ARTICLES=[(post["slug"],post["title"],post["description"]) for post in reversed(list(BLOG_POSTS.values()))]
+
 
 

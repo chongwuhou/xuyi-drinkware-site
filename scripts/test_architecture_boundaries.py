@@ -92,6 +92,14 @@ def main() -> None:
     assert "<urlset" not in english_build
     assert "def write_english_sitemap" in english_sitemap
     assert "def write_english_sitemap" not in english_build
+    catalog_renderer = source("site_renderer.py")
+    catalog_model = source("catalog_view_model.py")
+    assert "from catalog_view_model import CAT, NEW_PRODUCT_COUNT, SERIES" in catalog_renderer
+    assert "data/products.json" not in catalog_renderer
+    assert "data/excel-images.json" not in catalog_renderer
+    assert "def append_new_products" not in catalog_renderer
+    assert "from site_renderer" not in catalog_model
+    assert "D1 product-field overrides" in catalog_model
     legacy_map = source("docs/LEGACY_SOURCE_MAP.md")
     assert "Cloudflare D1/CMS" in legacy_map
     assert "禁止创建新的日期批次文件" in legacy_map
