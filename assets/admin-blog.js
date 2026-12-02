@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const KEY='xuyiAdminToken',API='/api/admin/blog';
 const $=sel=>document.querySelector(sel),status=(message)=>{const e=$('#blog-admin-status');if(e)e.textContent=message};
-let loaded=false,current='';
+let loaded=false,current='',editorialMeta={},sourceSignature='';
 function token(){return sessionStorage.getItem(KEY)||''}
 async function api(method='GET',data=null,url=API){
  const r=await fetch(url,{method,headers:{authorization:'Bearer '+token(),...(data?{'content-type':'application/json'}:{})},body:data?JSON.stringify(data):undefined,cache:'no-store'});
@@ -17,8 +17,12 @@ function toSections(text){
  return {heading,paragraph:lines.join('\n').trim()};
  });
 }
+const editorialKeys=['sources','editorialEvidence','depthEvidence','reviewed_inline','related_cards','buyerPathway','featurePathways','product_notes','inline_links','editorial_reviewed_at','editorial_source_version','relatedReading','authorPerson','buyerDecisionTable'];
+function signature(post){return JSON.stringify({title:post?.title||'',description:post?.description||'',intro:post?.intro||'',sections:post?.sections||[]})}
 function setForm(post={},existing=false){
  current=existing?post.slug:'';
+ editorialMeta=Object.fromEntries(editorialKeys.filter(key=>post?.[key]!==undefined).map(key=>[key,post[key]]));
+ sourceSignature=signature(post);
  const form=$('#blog-editor-form');
  form.hidden=false;
  $('#blog-admin-list').hidden=true;
@@ -46,13 +50,18 @@ function fromForm(){
    const index=line.indexOf('|');if(index<0)throw Error('FAQ 格式应为：问题 | 回答');
    return {question:line.slice(0,index).trim(),answer:line.slice(index+1).trim()};
  });
- return {
+ const post={
   slug:v('slug').toLowerCase(),group:v('group'),title:v('title'),description:v('description'),
   primary_keyword:v('keyword'),secondary_keywords:v('secondary').split('\n').map(x=>x.trim()).filter(Boolean),
   cover:v('cover'),intro:v('intro'),sections:toSections(v('sections')),
   faqs,checklist:v('checklist').split('\n').map(x=>x.trim()).filter(Boolean),
   related:v('related').split('\n').map(x=>x.trim()).filter(Boolean)
  };
+ // The simple editor has no fields for reviewed evidence and product notes.
+ // Preserve them only when the source copy is unchanged; once the owner edits
+ // the article body, stale source-dependent overlays must not be reattached.
+ if(signature(post)===sourceSignature)Object.assign(post,editorialMeta);
+ return post;
 }
 async function list(){
  if(!token())return;

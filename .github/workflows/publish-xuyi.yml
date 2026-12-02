@@ -97,6 +97,8 @@ jobs:
         run: python scripts/preflight.py
       - name: Verify shared publication contracts
         run: python scripts/test_publish_contract.py
+      - name: Verify Blog migration only enriches untouched D1 rows
+        run: node scripts/test_blog_migration_data.mjs
       - name: Verify D1-configured language and single Blog publish guards
         run: python scripts/test_dynamic_language_and_publish_guards.py
       - name: Check deployment credential

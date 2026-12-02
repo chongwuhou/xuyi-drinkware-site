@@ -19,7 +19,9 @@ const SOURCE_GUIDE_BY_SLUG=Object.fromEntries(SOURCE_BLOG_GUIDES.map(p=>[p.slug,
  * intro, section heading and paragraph. Owner changes take priority.
  */
 export function reviewedBlogParagraphNote(post,section,index){
- const source=SOURCE_GUIDE_BY_SLUG[post?.slug],reviewed=REVIEWED_INLINE[post?.slug];
+ const stored=post?.reviewed_inline;
+ const source=stored?{intro:stored.baselineIntro,sections:stored.baselineSections}:SOURCE_GUIDE_BY_SLUG[post?.slug];
+ const reviewed=stored?.notes||REVIEWED_INLINE[post?.slug];
  if(!source||!reviewed||post?.intro!==source.intro
     ||!Array.isArray(post?.sections)||post.sections.length!==source.sections.length
     ||section?.heading!==source.sections[index]?.heading
@@ -38,17 +40,19 @@ export function reviewedBlogRelatedAtEnd(post){
  // related-guide selections; use the reviewed editorial source ONLY while
  // the published article body remains unchanged. Later owner-picked related
  // slugs take priority. An explicit relatedReading=false suppresses this.
+ const stored=post?.related_cards;
  const source=SOURCE_GUIDE_BY_SLUG[post?.slug];
  if(post?.relatedReading===false)return "";
  const chosen=Array.isArray(post?.related)?post.related:[];
  const pristine=Boolean(source)&&post.intro===source.intro &&
    Array.isArray(post.sections)&&post.sections.length===source.sections.length &&
    post.sections.every((s,i)=>s.heading===source.sections[i].heading&&s.paragraph===source.sections[i].paragraph);
- const selected=chosen.length?chosen:(pristine?source.related:[]);
+ const storedSlugs=Array.isArray(stored)?stored.map(item=>String(item?.slug||"")).filter(Boolean):[];
+ const selected=chosen.length?chosen:(pristine?source?.related:storedSlugs);
  const used=new Set(),items=[];
  for(const slug of selected){
   if(typeof slug!=="string"||slug===post.slug||used.has(slug))continue;
-  const info=SOURCE_GUIDE_BY_SLUG[slug];
+  const info=(Array.isArray(stored)?stored.find(item=>item?.slug===slug):null)||SOURCE_GUIDE_BY_SLUG[slug];
   if(!info)continue;
   items.push(info);used.add(slug);
   if(items.length===3)break;
@@ -63,7 +67,7 @@ const ORIGINAL_GUIDE_INTROS=Object.fromEntries(SOURCE_BLOG_GUIDES.map(post=>[pos
 const DEEP_ENTRIES={...BLOG_DEPTH.articles,...DEEP_PART1.articles,...DEEP_PART2.articles,...DEEP_PART3.articles};
 
 export function renderDepthEvidence(post){
- const row=DEEP_ENTRIES[post?.slug];
+ const row=post?.depthEvidence&&typeof post.depthEvidence==="object"?post.depthEvidence:DEEP_ENTRIES[post?.slug];
  // Any D1 editor update to the article intro overrides this stock source
  // expansion. An explicit false also wins and survives normalized CMS saves.
  const original=row?.baselineIntro??ORIGINAL_GUIDE_INTROS[post?.slug];
@@ -126,7 +130,7 @@ function dedupeSectionParagraphs(sections){
  });
 }
 function verifiedEvidence(post){
- const evidence=EDITORIAL_EVIDENCE[post?.slug];
+ const evidence=post?.editorialEvidence&&typeof post.editorialEvidence==="object"?post.editorialEvidence:EDITORIAL_EVIDENCE[post?.slug];
  if(!evidence)return "";
  const sourceLinks=evidence.sources.filter(s=>
   /^https:\/\/(?:www\.fda\.gov|support\.gs1\.org|food\.ec\.europa\.eu|eur-lex\.europa\.eu|www\.iso\.org|www\.eastman\.com|www\.uspto\.gov|www\.pantone\.com|health\.clevelandclinic\.org)\//.test(s.url))
@@ -136,6 +140,8 @@ function verifiedEvidence(post){
 }
 function contentModifiedDate(post){
  const value=String(post?.updated||"").slice(0,10);
+ const reviewed=String(post?.editorial_reviewed_at||"").slice(0,10);
+ if(reviewed&&reviewed>value)return reviewed;
  if(renderDepthEvidence(post)&&value<"2026-10-14")return "2026-10-14";
  return EDITORIAL_EVIDENCE[post?.slug] && value<"2026-10-10"?"2026-10-10":value;
 }
@@ -167,6 +173,21 @@ function normalizeBuyerDecisionTable(raw){
   throw Error("Buyer decision table needs 3 headings, 4+ valid rows and local links");
  return {title,intro,head,rows,links};
 }
+const EDITORIAL_FIELDS=[
+ "sources","editorialEvidence","depthEvidence","reviewed_inline","related_cards",
+ "buyerPathway","featurePathways","product_notes","inline_links","editorial_reviewed_at",
+ "editorial_source_version","relatedReading","authorPerson"
+];
+function preserveEditorialFields(raw){
+ const kept={};
+ for(const key of EDITORIAL_FIELDS){
+  if(raw?.[key]===undefined)continue;
+  const serialized=JSON.stringify(raw[key]);
+  if(serialized.length>50000)throw Error("Editorial field is too large: "+key);
+  kept[key]=JSON.parse(serialized);
+ }
+ return kept;
+}
 export function normalizeBlogPost(raw){
  const slug=str(raw?.slug,140).toLowerCase();if(!slugOk(slug))throw Error('Invalid slug.');
  const title=str(raw?.title,125),description=str(raw?.description,250),intro=str(raw?.intro,2000);
@@ -185,6 +206,7 @@ export function normalizeBlogPost(raw){
  const primary_keyword=str(raw?.primary_keyword,110),secondary_keywords=(Array.isArray(raw?.secondary_keywords)?raw.secondary_keywords:[]).slice(0,12).map(v=>str(v,110)).filter(Boolean);
  const buyerDecisionTable=normalizeBuyerDecisionTable(raw?.buyerDecisionTable);
  return {slug,title,description,intro,cover,coverAlt,sections,faqs,checklist,related,group,category:'Buyer Resources',primary_keyword,secondary_keywords,updated,
+  ...preserveEditorialFields(raw),
   ...(buyerDecisionTable!==undefined?{buyerDecisionTable}:{}),
   ...(raw?.depthEvidence===false?{depthEvidence:false}:{}),
   ...(raw?.relatedReading===false?{relatedReading:false}:{}),

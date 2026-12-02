@@ -1,6 +1,8 @@
 // Reviewed Blog source repairs.  This module accepts no arbitrary copy: it
 // only repairs the exact bicycle decision-table defect after a full old-value
 // match.  It is called by the existing generic D1/CMS Blog batch entrypoint.
+import { reviewedEditorialPatch } from "./blog-migration-data.js";
+
 const SLUG = "bicycle-shop-water-bottle-cage-fit-wholesale-buying";
 const locales = ["es", "pt", "ru", "tr"];
 // Exact, reviewed translation repairs for one legacy article. These are
@@ -147,14 +149,57 @@ function repairLocaleHtml(html,locale){
  return {html:String(html).replace(parsed.match,tableHtml(spec.head,spec.rows)),state:"changed"};
 }
 
+async function applyGuardedChanges(db,changes){
+ // D1 batches have a bounded statement/parameter budget.  Keep each source
+ // migration retryable and small; a later run safely resumes any unfinished
+ // chunk because every update is still guarded by its exact old JSON.
+ const chunkSize=32;
+ for(let offset=0;offset<changes.length;offset+=chunkSize){
+  const chunk=changes.slice(offset,offset+chunkSize);
+  const guards=[],guardArgs=[];
+  for(const item of chunk){
+   if(item.kind==="post"){
+    guards.push("(SELECT COUNT(*) FROM xuyi_blog_posts WHERE slug=? AND status='published' AND content_json=?)");
+    guardArgs.push(item.slug,item.old);
+   }else{
+    guards.push("(SELECT COUNT(*) FROM xuyi_translation_overrides WHERE resource_id=? AND locale=? AND translated_json=?)");
+    guardArgs.push(item.resource,item.locale,item.old);
+   }
+  }
+  const guard=guards.join("+")+"="+chunk.length+" AND EXISTS (SELECT 1 FROM site_state WHERE key='publish_revision')";
+  const statements=[db.prepare("UPDATE site_state SET value=CAST(CAST(value AS INTEGER)+1 AS TEXT),updated_at=CURRENT_TIMESTAMP WHERE key='publish_revision' AND ("+guard+")").bind(...guardArgs)];
+  for(const item of chunk){
+   if(item.kind==="post"){
+    const itemGuard="EXISTS (SELECT 1 FROM xuyi_blog_posts WHERE slug=? AND status='published' AND content_json=?)";
+    statements.push(db.prepare("UPDATE xuyi_blog_posts SET content_json=?,updated_at=CURRENT_TIMESTAMP WHERE slug=? AND status='published' AND content_json=? AND "+itemGuard).bind(item.new,item.slug,item.old,item.slug,item.old));
+   }else{
+    const itemGuard="EXISTS (SELECT 1 FROM xuyi_translation_overrides WHERE resource_id=? AND locale=? AND translated_json=?)";
+    statements.push(db.prepare("UPDATE xuyi_translation_overrides SET translated_json=?,reviewed_at=CURRENT_TIMESTAMP WHERE resource_id=? AND locale=? AND translated_json=? AND "+itemGuard).bind(item.new,item.resource,item.locale,item.old,item.resource,item.locale,item.old));
+   }
+  }
+  const results=await db.batch(statements);
+  const counts=results.map(row=>Number(row?.meta?.changes??-1));
+  if(counts[0]!==1||counts.slice(1).some(value=>value!==1))throw Error("Guarded Blog source repair did not update exactly one row per statement: "+JSON.stringify(counts));
+ }
+ return changes.length;
+}
+
 export async function repairReviewedBlogSource(db){
- const postSlugs=[...new Set([SLUG,...Object.keys(FAQ_REPAIRS),...Object.keys(BUYER_TABLE_REPAIRS),...BOILERPLATE_SLUGS,...FAQ_PAIR_FORMAT_SLUGS])];
- const postPatches=new Map(),states={tables:{},buyerTables:{},faqs:{},boilerplate:{}};
+ const publishedRows=(await db.prepare("SELECT slug,status,content_json FROM xuyi_blog_posts WHERE status='published'").all()).results||[];
+ const publishedBySlug=new Map(publishedRows.map(row=>[String(row.slug),row]));
+ const postSlugs=[...new Set([...publishedBySlug.keys(),SLUG,...Object.keys(FAQ_REPAIRS),...Object.keys(BUYER_TABLE_REPAIRS),...BOILERPLATE_SLUGS,...FAQ_PAIR_FORMAT_SLUGS])];
+ const postPatches=new Map(),states={editorial:{},tables:{},buyerTables:{},faqs:{},boilerplate:{}};
  for(const slug of postSlugs){
-  const source=await db.prepare("SELECT status,content_json FROM xuyi_blog_posts WHERE slug=?").bind(slug).first();
+  const source=publishedBySlug.get(slug)||await db.prepare("SELECT status,content_json FROM xuyi_blog_posts WHERE slug=?").bind(slug).first();
   if(!source||source.status!=="published")throw Error("Reviewed Blog source is not published: "+slug);
   let post;try{post=JSON.parse(source.content_json||"")}catch{throw Error("Reviewed Blog source JSON is invalid: "+slug)}
   let changed=false;
+  const editorialPatch=reviewedEditorialPatch(post);
+  if(Object.keys(editorialPatch).length){
+   Object.assign(post,editorialPatch);
+   states.editorial[slug]=Object.keys(editorialPatch);
+   changed=true;
+  }
   if(slug===SLUG){
    if(sameRows(post?.buyerDecisionTable?.rows,ENGLISH_NEW))states.tables.en="already-correct";
    else if(sameRows(post?.buyerDecisionTable?.rows,ENGLISH_OLD)){post.buyerDecisionTable.rows=ENGLISH_NEW;states.tables.en="changed";changed=true;}
@@ -228,22 +273,7 @@ export async function repairReviewedBlogSource(db){
   }
  }
  if(!changes.length)return {success:true,sourceRepair:true,changed:0,states};
- const guards=[];const guardArgs=[];
- for(const item of changes){if(item.kind==="post"){guards.push("(SELECT COUNT(*) FROM xuyi_blog_posts WHERE slug=? AND status='published' AND content_json=?)");guardArgs.push(item.slug,item.old)}else{guards.push("(SELECT COUNT(*) FROM xuyi_translation_overrides WHERE resource_id=? AND locale=? AND translated_json=?)");guardArgs.push(item.resource,item.locale,item.old)}}
- const guard=guards.join("+")+"="+changes.length+" AND EXISTS (SELECT 1 FROM site_state WHERE key='publish_revision')";
- const statements=[db.prepare("UPDATE site_state SET value=CAST(CAST(value AS INTEGER)+1 AS TEXT),updated_at=CURRENT_TIMESTAMP WHERE key='publish_revision' AND ("+guard+")").bind(...guardArgs)];
- for(const item of changes){
-  if(item.kind==="post"){
-   const itemGuard="EXISTS (SELECT 1 FROM xuyi_blog_posts WHERE slug=? AND status='published' AND content_json=?)";
-   statements.push(db.prepare("UPDATE xuyi_blog_posts SET content_json=?,updated_at=CURRENT_TIMESTAMP WHERE slug=? AND status='published' AND content_json=? AND "+itemGuard).bind(item.new,item.slug,item.old,item.slug,item.old));
-  }else{
-   const itemGuard="EXISTS (SELECT 1 FROM xuyi_translation_overrides WHERE resource_id=? AND locale=? AND translated_json=?)";
-   statements.push(db.prepare("UPDATE xuyi_translation_overrides SET translated_json=?,reviewed_at=CURRENT_TIMESTAMP WHERE resource_id=? AND locale=? AND translated_json=? AND "+itemGuard).bind(item.new,item.resource,item.locale,item.old,item.resource,item.locale,item.old));
-  }
- }
- const results=await db.batch(statements);
- const counts=results.map(row=>Number(row?.meta?.changes??-1));
- if(counts[0]!==1||counts.slice(1).some(value=>value!==1))throw Error("Guarded Blog source repair did not update exactly one row per statement: "+JSON.stringify(counts));
+ await applyGuardedChanges(db,changes);
  return {success:true,sourceRepair:true,changed:changes.length,states};
 }
 
