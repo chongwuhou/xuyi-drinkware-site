@@ -1,7 +1,7 @@
 // Reviewed Blog source repairs.  This module accepts no arbitrary copy: it
 // only repairs the exact bicycle decision-table defect after a full old-value
 // match.  It is called by the existing generic D1/CMS Blog batch entrypoint.
-import { reviewedEditorialPatch } from "./blog-migration-data.js";
+import { reviewedEditorialPatch, reviewedLocalizedMedia, reviewedLocalizedTranslation } from "./blog-migration-data.js";
 
 const SLUG = "bicycle-shop-water-bottle-cage-fit-wholesale-buying";
 const locales = ["es", "pt", "ru", "tr"];
@@ -248,7 +248,7 @@ export async function repairReviewedBlogSource(db){
   // A reviewed fragment may be copied into related cards, titles or
   // descriptions on more than one Blog detail page. Scan the D1 source for
   // every detail record so a later rebuild cannot reintroduce the defect.
-  {resourcePrefix:"page:/blog/",text:true}
+  {resourcePrefix:"page:/blog/",text:true,localizedEditorial:true}
  ];
  for(const plan of resources){
   const translations=plan.resourcePrefix
@@ -260,14 +260,22 @@ export async function repairReviewedBlogSource(db){
    if(!locales.includes(locale))continue;
    const resource=String(row.resource_id||plan.resource||"");
    let content;try{content=JSON.parse(row.translated_json||"")}catch{throw Error("Invalid reviewed Blog translation JSON: "+(plan.resourcePrefix||plan.resource)+" "+locale)}
+   let prepared=content;
+   if(plan.localizedEditorial){
+    const slug=resource.slice("page:/blog/".length,-1);
+    const post=publishedBySlug.get(slug);
+    prepared=await reviewedLocalizedTranslation(prepared,post,locale);
+    prepared={...prepared,mainHtml:reviewedLocalizedMedia(prepared.mainHtml||"",locale)};
+   }
+   const editorialChanged=prepared.mainHtml!==content.mainHtml;
    const repaired=plan.table
-    ?repairLocaleHtml(content.mainHtml||"",locale)
-    :repairTranslationText(content,locale);
+    ?repairLocaleHtml(prepared.mainHtml||"",locale)
+    :repairTranslationText(prepared,locale);
    if(plan.table)states[locale]=repaired.state;
    else{states.translationText=states.translationText||{};states.translationText[resource+"|"+locale]=repaired.state;}
-   if(repaired.state==="changed"){
+   if(repaired.state==="changed"||editorialChanged){
     if(plan.table)content.mainHtml=repaired.html;
-    else content=repaired.content;
+    else content=repaired.state==="changed"?repaired.content:prepared;
     changes.push({kind:"locale",locale,resource,old:row.translated_json,new:JSON.stringify(content)});
    }
   }

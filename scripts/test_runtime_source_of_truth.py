@@ -11,13 +11,30 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 CHECKS = {
+    "blog_view_model.py": [
+        ("from blog_catalog_source import", "Blog build source fallback"),
+        ("blog-guides.json", "Blog build source fallback"),
+    ],
+    "blog_editorial.py": [
+        ("data/", "Blog editorial repository data read"),
+        ("blog_editorial_inline", "Blog editorial repository data read"),
+    ],
+    "site_page_pipeline.py": [
+        ("from blog_media_source import", "Blog media repository fallback"),
+    ],
+    "functions/_shared/blog-cms.js": [
+        ("../../data/", "Blog CMS repository fallback"),
+        ("SOURCE_BLOG_GUIDES", "Blog CMS repository fallback"),
+        ("(?:en|es|pt|ru|tr)", "Blog card locale regex"),
+        ("https://xuyibottles.com", "Blog canonical origin"),
+    ],
+    "functions/_shared/blog-route-view.js": [
+        ("../../data/", "Blog route repository fallback"),
+        ("SEARCH_ROLES", "Blog route repository fallback"),
+    ],
     "functions/_shared/publish-scheduler.js": [
         ("const locales=[\"es\",\"pt\",\"ru\",\"tr\"]", "scheduler locale array"),
         ("locale IN ('es','pt','ru','tr')", "scheduler locale CHECK"),
-    ],
-    "functions/_shared/blog-cms.js": [
-        ("(?:en|es|pt|ru|tr)", "Blog card locale regex"),
-        ("https://xuyibottles.com", "Blog canonical origin"),
     ],
     "functions/api/admin/page-translations.js": [
         ("[a-z]{2}", "translation route locale regex"),
@@ -39,12 +56,12 @@ CHECKS = {
         ("LOCALES.length", "legacy Blog batch locale count"),
     ],
     "blog_media_source.py": [
-        ("locale not in ('en','es','pt','ru','tr')", "Blog media locale tuple"),
-        ("https://xuyibottles.com", "Blog media origin"),
+        ("data/blog-", "Blog media repository data read"),
+        ("blog-cover-overrides", "Blog media repository data read"),
     ],
     "blog_editorial_inline.py": [
-        ('LANGS=("en","es","pt","ru","tr")', "Blog editorial locale tuple"),
-        ('locale=="en"', "Blog editorial source locale"),
+        ("data/blog-", "Blog inline repository data read"),
+        ("blog-inline-edits-reviewed", "Blog inline repository data read"),
     ],
     "assets/admin-content.js": [
         ('["en","es","pt","ru","tr"]', "CMS product ALT locale list"),
@@ -57,7 +74,7 @@ CHECKS = {
     "scripts/admin_route.py": [
         ('"es","pt","ru","tr"', "admin route locale list"),
     ],
-    "scripts/render_locales.py": [
+    "scripts/locale_release_pipeline.py": [
         ("BLOG_DATE_LABELS={", "Blog date labels in code"),
         ("https://xuyibottles.com", "renderer origin"),
         ('{"es":"Botella deportiva"', "gallery locale titles in code"),

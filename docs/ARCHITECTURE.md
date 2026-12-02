@@ -27,7 +27,7 @@ Pages Functions（默认不接管 Blog，只在显式 dynamic 模式启用）
 | --- | --- | --- | --- |
 | 产品业务字段 | D1 product content / catalog source | 读取、组合、校验 | 在 HTML 或旧 JSON 中覆盖后台值 |
 | 产品 SEO | D1 product SEO | 读取、字段级回退、输出 meta/schema | 用历史批次全量覆盖人工值 |
-| Blog 正文与状态 | D1 Blog | 读取 published snapshot、生成静态页 | 以旧 `data/blog-guides.json` 作为发布清单 |
+| Blog 正文与状态 | D1 Blog | 读取 published snapshot、生成静态页 | 以旧 JSON 作为发布清单或回退 |
 | 多语言正文 | D1 translation overrides | 按 D1 language_config 输出 | 在模板中硬编码语言数量或译文 |
 | 图片对象 | R2 | 读取已审核路径并生成尺寸属性 | 线上 HTML 换图、用旧 SKU 图兜底 |
 | 模板与渲染器 | GitHub | 统一生成页面 | 直接提交 `dist/` 作为修复 |
@@ -43,9 +43,9 @@ scripts/build_release.py
   ├─ catalog_view_model.py     产品目录聚合与 D1 字段覆盖
   ├─ scripts/english_sitemap.py 英文发布清单与 sitemap
   ├─ scripts/locale_build_context.py 读取快照、语言注册和多语资源
-  ├─ scripts/render_locales.py 多语言页面生成与阶段编排
+  ├─ scripts/render_locales.py 快照入口；locale_release_pipeline.py 负责阶段编排
   ├─ scripts/locale_release_finalize.py hreflang、locale sitemap、manifest 收尾
-  ├─ functions/_shared/blog-route-view.js 动态 Blog 兼容视图规则
+  ├─ functions/_shared/blog-route-view.js 动态 Blog 请求视图（只读 D1）
   ├─ shared renderers          SEO / schema / media / sitemap
   └─ scripts/test_*.py         发布门禁
 ```
@@ -93,13 +93,13 @@ D1 产品字段覆盖逻辑。
 - 默认公开结果是 Pages 静态 HTML。
 - Blog 动态 Function 只有 `XUYI_BLOG_RUNTIME_MODE=dynamic` 才接管。
 - 静态和动态必须使用相同的 D1 published 顺序、语言配置和字段优先级。
-- 动态 Blog 路由只负责请求、D1 读取和静态模板组合；文章装饰规则（审核封面、
-  搜索意图兼容、列表卡片）统一由 `functions/_shared/blog-route-view.js` 提供。
-  这些规则只允许对精确旧值做展示层兼容，不能写回或覆盖 D1/CMS。
+- 动态 Blog 路由只负责请求、D1 读取和模板组合；标题、描述、封面、证据、
+  相关阅读和搜索意图全部来自 D1。`functions/_shared/blog-route-view.js` 只保留
+  无状态的视图门面，不再从仓库 JSON 做展示层覆盖。
 - 新文章必须进入 D1 后再由下一次构建进入所有已发布语言列表。
 - 不能通过静态页面补丁、旧批次 slug 或固定总数修复列表。
-- Blog 列表与英文静态详情统一使用 `blog_view_model.py`；`data/blog-guides.json`
-  只作为已登记的兼容/审核输入，不能独立增加公开路由。
+- Blog 列表与英文静态详情统一使用 `blog_view_model.py`，只读取 D1 snapshot 的
+  `blogPosts`；历史 `data/blog-*` 文件仅由迁移/审计入口读取，不能独立增加公开路由。
 
 ## 5. 修改前的最短路径
 

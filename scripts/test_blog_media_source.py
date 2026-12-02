@@ -1,26 +1,25 @@
-"""Source-driven legacy/late D1 Blog image repair; owner edits always win."""
+"""D1-owned Blog media alignment; no repository cover fallback is allowed."""
 from pathlib import Path
 import sys
 
-ROOT=Path(__file__).resolve().parent.parent
-sys.path.insert(0,str(ROOT))
-from blog_media_source import blog_cover_from_cms_source,SOURCE_REPAIRS
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from blog_media_source import blog_cover_from_cms_source, article_social_image_from_cms_source
 
-assert len(SOURCE_REPAIRS)>=13
-for slug,(old,new) in SOURCE_REPAIRS.items():
-    assert new.startswith(('/assets/','/media/')),(slug,new)
-    for loc in ('es','pt','ru','tr'):
-        index='<div class="blog-listing__grid"><a class="news-card__image" href="/blog/'+slug+'/"><img src="'+old+'" alt="CMS title"></a></div>'
-        detail='<div class="blog-detail__cover"><img src="'+old+'" alt="CMS title"></div>'
-        related='<article class="blog-related__item"><a href="/blog/'+slug+'/"><img src="'+old+'" alt="CMS title"></a></article>'
-        for route,markup in [('/blog/',index),('/blog/'+slug+'/',detail),('/blog/another-guide/',related)]:
-            fixed=blog_cover_from_cms_source(markup,route,loc)
-            assert new in fixed and old not in fixed,(slug,route,loc,'baseline upgrade')
-            assert blog_cover_from_cms_source(fixed,route,loc)==fixed,(slug,route,loc,'idempotent')
-            manual=markup.replace(old,'/assets/blog/admin-approved-new-photo.webp')
-            assert blog_cover_from_cms_source(manual,route,loc)==manual,(slug,route,loc,'CMS owner wins')
-    assert blog_cover_from_cms_source('<section>New article</section>','/blog/unrelated/', 'en')=='<section>New article</section>'
-
-assert 'repair_localized_blog_thumbnails(DIST)' not in (ROOT/'scripts/build_release.py').read_text(encoding='utf8')
-assert 'blog_cover_from_cms_source(main,route,"en")' in (ROOT/'site_renderer.py').read_text(encoding='utf8')
-print('XUYI_BLOG_MEDIA_SOURCE_CMS_OVERRIDE_AND_MISSING_PAGE_SAFE_PASSED')
+post = {"slug": "owner-guide", "title": "Owner guide", "cover": "/media/blog/d1-cover.webp", "coverAlt": "D1 approved cover"}
+card = '<article class="news-card"><a href="/blog/owner-guide/" class="news-card__image"><img src="/media/blog/old.webp" alt="old"></a></article>'
+index = '<div class="blog-listing__grid">' + card + '</div>'
+fixed = blog_cover_from_cms_source(index, "/blog/", "pt", posts={"owner-guide": post})
+assert "/media/blog/d1-cover.webp" in fixed and "old.webp" not in fixed
+assert blog_cover_from_cms_source(fixed, "/blog/", "pt", posts={"owner-guide": post}) == fixed
+detail = '<div class="blog-detail__cover"><img src="/media/blog/old.webp" alt="old"></div>'
+fixed_detail = blog_cover_from_cms_source(detail, "/blog/owner-guide/", "pt", post=post)
+assert "/media/blog/d1-cover.webp" in fixed_detail and 'alt="D1 approved cover"' in fixed_detail
+assert blog_cover_from_cms_source(detail, "/blog/owner-guide/", "pt", post=None) == detail
+page = ('<meta property="og:image" content="https://xuyibottles.com/media/blog/old.webp">'
+        '<meta name="twitter:image" content="https://xuyibottles.com/media/blog/old.webp">'
+        '<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","image":[]}</script>')
+updated = article_social_image_from_cms_source(page, "/blog/owner-guide/", post=post)
+assert updated.count("https://xuyibottles.com/media/blog/d1-cover.webp") == 3
+assert article_social_image_from_cms_source(updated, "/blog/owner-guide/", post=post) == updated
+print("XUYI_BLOG_MEDIA_D1_OWNER_PRIORITY_PASSED")

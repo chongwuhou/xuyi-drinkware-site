@@ -6,7 +6,7 @@ No cloud requests, D1 mutations or generated-file writes.
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
-import site_renderer as site
+import site_page_pipeline as site
 from editorial_support import for_route
 from blog_editorial import render_primary_evidence
 
@@ -31,6 +31,8 @@ try:
   site.build_url(path,"QA",shell)
   result=captured[path]
   assert edited in result,(route,"CMS body discarded")
+  if route.startswith("/blog/") and not isinstance(site.BLOG_POSTS.get(route.strip("/").split("/")[-1],{}).get("editorialEvidence"),dict):
+   continue
   assert needle in result,(route,"verified supplement missing")
   assert marker in result,(route,"reviewed source module missing")
   # An editor may later save the supplemental text together with the body.

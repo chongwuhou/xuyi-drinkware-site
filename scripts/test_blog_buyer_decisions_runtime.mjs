@@ -7,7 +7,7 @@ for(const [slug,row] of Object.entries(DATA.articles)){
  assert(row.rows.length>=4,slug);
  assert(!titles.has(row.title),"Decision tables need distinct buyer intent");
  titles.add(row.title);
- const module=renderBuyerDecisionTable({slug});
+ const module=renderBuyerDecisionTable({slug,buyerDecisionTable:row});
  assert(module.includes('id="buyer-decision-table"'),slug);
  assert(module.includes(esc(row.title)),slug);
  assert.equal(module.match(/<tr>/g)?.length,row.rows.length+1,slug);
@@ -34,7 +34,7 @@ for(const [slug,row] of Object.entries(DATA.articles)){
     paragraph:"An owner-authored procurement detail describing the physical sample and its assembly."}],
    checklist:[],faqs:[{question:"Can I confirm my samples?",
     answer:"Yes, request the model-specific parts and inspection details."}]};
- const rendered=blogHtml(fake);
+ const rendered=blogHtml({...fake,buyerDecisionTable:edited});
  assert(rendered.includes('id="buyer-decision-table"') && rendered.includes(fake.intro));
  assert(!blogHtml({...fake,buyerDecisionTable:false}).includes('id="buyer-decision-table"'));
 }

@@ -1,114 +1,80 @@
-"""Blog image curation at the D1/CMS source-render boundary.
+"""D1-owned Blog media alignment for the localized static build.
 
-Preserve all later CMS-selected covers, even when their URLs differ from the
-initial XUYI guide. Never walk, edit or depend upon generated dist pages.
+The old module rewrote HTML from checked-in cover correction maps. Published
+D1 Blog rows now contain the approved cover and alt text, so this adapter only
+copies those D1 values into translated HTML before it is written to dist.
 """
+
 from __future__ import annotations
+
 import html
 import json
 import re
+
 from pathlib import Path
 
-ROOT=Path(__file__).resolve().parent
-SITE_CONFIG=json.loads((ROOT/"deployment/site.config.json").read_text(encoding="utf-8"))
-ORIGIN=SITE_CONFIG["site"]["origin"]
-SOURCE_LOCALE=SITE_CONFIG["site"]["defaultLocale"]
-COVERS=json.loads((ROOT/'data/blog-cover-overrides.json').read_text(encoding='utf8'))
-PHOTO_CORRECTIONS=json.loads((ROOT/'data/blog-photo-corrections.json').read_text(encoding='utf8'))
-GUIDES=json.loads((ROOT/'data/blog-guides.json').read_text(encoding='utf8'))
-ORIGINALS={p['slug']:(p['cover'] if p['cover'].startswith('/') else '/media/ppt/'+p['cover']) for p in GUIDES}
-# Reviewed legacy covers plus five late-published D1-only buyer articles.
-# Compare exact old image URLs; never overwrite later operator-selected paths.
-SOURCE_REPAIRS={slug:(ORIGINALS[slug],new) for slug,new in COVERS.items() if slug in ORIGINALS}
-SOURCE_REPAIRS.update({slug:(value['baseline'],value['photo']) for slug,value in PHOTO_CORRECTIONS.items()})
-SOURCE_ALTS={slug:value['alt'] for slug,value in PHOTO_CORRECTIONS.items() if value.get('alt')}
-# The D1 cover column and translated mainHtml can have different original paths.
-# Upgrade only these exact localized article slots; never replace a shared URL globally.
-PHOTO_CONTEXT_LOCALIZED_REPAIRS={
-    slug:(value['localizedBaseline'],value['photo'])
-    for slug,value in PHOTO_CORRECTIONS.items()
-    if value.get('localizedBaseline')
-}
+ROOT = Path(__file__).resolve().parent
+SITE_CONFIG = json.loads((ROOT / "deployment/site.config.json").read_text(encoding="utf8"))
+ORIGIN = SITE_CONFIG["site"]["origin"]
 
 
-def _replace_reviewed_cover(markup: str, prefix: str, old: str, new: str, alt: str | None = None) -> str:
-    if alt:
-        pattern=prefix+re.escape(old)+r'(" alt=")[^"]*(")'
-        updated,count=re.subn(pattern,lambda m:m.group(1)+new+m.group(2)+html.escape(alt,quote=True)+m.group(3),markup,count=1)
-        if count:
-            return updated
-    pattern=prefix+re.escape(old)+r'(?=")'
-    return re.sub(pattern,lambda m:m.group(1)+new,markup,count=1)
+def _safe_media(value: object) -> str:
+    path = str(value or "")
+    if not path.startswith(("/assets/", "/media/")) or ".." in path or any(char in path for char in '<>\\"\''):
+        return ""
+    return path
 
 
-def blog_cover_from_cms_source(markup: str, route: str, locale: str) -> str:
-    """Only upgrade known original cover slots before rendering a locale.
+def _replace_hero(markup: str, cover: str, alt: str) -> str:
+    pattern = r'(<div class="blog-detail__cover"><img\b[^>]*\bsrc=")[^"]*("[^>]*\balt=")[^"]*(")'
+    return re.sub(pattern, lambda match: match.group(1) + html.escape(cover, quote=True) + match.group(2) + html.escape(alt, quote=True) + match.group(3), markup, count=1)
 
-    D1 article text, user covers and newly published/untranslated posts win.
-    """
-    if not isinstance(locale,str) or not re.fullmatch(r"[a-z]{2,3}(?:-[a-z0-9]{2,8})*",locale) or not route.startswith('/blog/'):
+
+def _replace_card(markup: str, slug: str, post: dict) -> str:
+    cover = _safe_media(post.get("cover"))
+    if not cover:
         return markup
-    # English CMS pages need only the three current contextual replacements.
-    # Older general corrections remain limited to the four localized renders.
-    repairs=SOURCE_REPAIRS
-    if locale==SOURCE_LOCALE:
-        repairs={slug:SOURCE_REPAIRS[slug] for slug,value in PHOTO_CORRECTIONS.items()
-                 if value.get('english') and slug in SOURCE_REPAIRS}
-    if route=='/blog/':
-        for slug,(old,new) in repairs.items():
-            prefix=(r'(<a class="news-card__image" href="/blog/'+re.escape(slug)+r'/"><img src=")')
-            markup=_replace_reviewed_cover(markup,prefix,old,new,SOURCE_ALTS.get(slug))
-        for slug,(old,new) in PHOTO_CONTEXT_LOCALIZED_REPAIRS.items():
-            prefix=(r'(<a class="news-card__image" href="/blog/'+re.escape(slug)+r'/"><img src=")')
-            markup=_replace_reviewed_cover(markup,prefix,old,new,SOURCE_ALTS.get(slug))
-        return markup
-    slug=route[len('/blog/'):].strip('/')
-    if slug in repairs:
-        old,new=repairs[slug]
-        prefix=r'(<div class="blog-detail__cover"><img src=")'
-        markup=_replace_reviewed_cover(markup,prefix,old,new,SOURCE_ALTS.get(slug))
-    if slug in PHOTO_CONTEXT_LOCALIZED_REPAIRS:
-        old,new=PHOTO_CONTEXT_LOCALIZED_REPAIRS[slug]
-        prefix=r'(<div class="blog-detail__cover"><img src=")'
-        markup=_replace_reviewed_cover(markup,prefix,old,new,SOURCE_ALTS.get(slug))
-    for linked,(old,new) in repairs.items():
-        prefix=(r'(<article class="blog-related__item"><a href="/blog/'+re.escape(linked)+r'/"><img src=")')
-        markup=_replace_reviewed_cover(markup,prefix,old,new,SOURCE_ALTS.get(linked))
-    for linked,(old,new) in PHOTO_CONTEXT_LOCALIZED_REPAIRS.items():
-        prefix=(r'(<article class="blog-related__item"><a href="/blog/'+re.escape(linked)+r'/"><img src=")')
-        markup=_replace_reviewed_cover(markup,prefix,old,new,SOURCE_ALTS.get(linked))
-    return markup
+    alt = str(post.get("coverAlt") or post.get("title") or slug)
+    pattern = r'(<article class="news-card"[^>]*>[\s\S]*?<a[^>]+href="(?:/[a-z]{2})?/blog/' + re.escape(slug) + r'/"[^>]*class="news-card__image"[^>]*>\s*<img\b[^>]*\bsrc=")[^"]*("[^>]*\balt=")[^"]*(")'
+    return re.sub(pattern, lambda match: match.group(1) + html.escape(cover, quote=True) + match.group(2) + html.escape(alt, quote=True) + match.group(3), markup, count=1, flags=re.I)
 
-def article_social_image_from_cms_source(markup: str, route: str) -> str:
-    """Use the final CMS-selected localized Blog hero for OG and BlogPosting.
 
-    Translated article markup is owner-controlled. English fallback social
-    metadata must not describe an image different from the actual D1 hero.
-    This is a pre-write render operation, never a dist-file mutation.
-    """
-    import html
-    if not re.fullmatch(r"/blog/[a-z0-9-]+/", route):
+def blog_cover_from_cms_source(markup: str, route: str, locale: str, post: dict | None = None, posts: dict | None = None) -> str:
+    """Align only Blog images with the published D1 row values."""
+    if not re.fullmatch(r"[a-z]{2,3}(?:-[a-z0-9]{2,8})*", str(locale or "")) or not route.startswith("/blog/"):
         return markup
-    match = re.search(r'<div class="blog-detail__cover"><img\b[^>]*\bsrc="([^"]+)"', markup)
-    if not match:
-        return markup
-    source = html.unescape(match.group(1))
-    if not source.startswith(("/assets/", "/media/")) or ".." in source or any(c in source for c in "<>\\\"'"):
-        return markup
-    absolute = ORIGIN + source
-    for attr in ('property="og:image"', 'name="twitter:image"'):
-        pattern = r'(<meta ' + re.escape(attr) + r' content=")[^"]*(")'
-        markup = re.sub(pattern, lambda m: m.group(1) + html.escape(absolute, quote=True) + m.group(2),
-                        markup, count=1)
+    source = str(markup or "")
+    if route == "/blog/":
+        for slug, item in (posts or {}).items():
+            if isinstance(item, dict):
+                source = _replace_card(source, str(slug), item)
+        return source
+    if not isinstance(post, dict):
+        return source
+    cover = _safe_media(post.get("cover"))
+    if cover:
+        source = _replace_hero(source, cover, str(post.get("coverAlt") or post.get("title") or post.get("slug") or "Blog guide"))
+    return source
 
-    def update_schema(found):
+
+def article_social_image_from_cms_source(markup: str, route: str, post: dict | None = None) -> str:
+    """Align Blog social metadata with the same D1-selected cover."""
+    if not re.fullmatch(r"/blog/[a-z0-9-]+/", route) or not isinstance(post, dict):
+        return markup
+    cover = _safe_media(post.get("cover"))
+    if not cover:
+        return markup
+    absolute = ORIGIN + cover
+    output = re.sub(r'(<meta property="og:image" content=")[^"]*(")', lambda match: match.group(1) + html.escape(absolute, quote=True) + match.group(2), markup, count=1)
+    output = re.sub(r'(<meta name="twitter:image" content=")[^"]*(")', lambda match: match.group(1) + html.escape(absolute, quote=True) + match.group(2), output, count=1)
+
+    def update_schema(found: re.Match[str]) -> str:
         try:
             data = json.loads(found.group(1))
         except (TypeError, ValueError):
             return found.group(0)
         nodes = data.get("@graph", []) if isinstance(data, dict) else []
-        if isinstance(data, dict):
-            nodes = list(nodes) + [data] if isinstance(nodes, list) else [data]
+        nodes = list(nodes) + [data] if isinstance(nodes, list) and isinstance(data, dict) and data.get("@type") else nodes
         changed = False
         for node in nodes:
             if isinstance(node, dict) and node.get("@type") == "BlogPosting":
@@ -116,8 +82,7 @@ def article_social_image_from_cms_source(markup: str, route: str) -> str:
                 changed = True
         if not changed:
             return found.group(0)
-        return '<script type="application/ld+json">' + json.dumps(
-            data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c") + "</script>"
+        return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c") + "</script>"
 
-    return re.sub(r'<script type="application/ld\+json">(.*?)</script>',
-                  update_schema, markup, flags=re.S)
+    return re.sub(r'<script type="application/ld\+json">(.*?)</script>', update_schema, output, flags=re.S)
+

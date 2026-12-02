@@ -1,27 +1,15 @@
 // XUYI Blog CMS uses the shared D1-backed page-editor and revision approach.
-// Match the separately reviewed static Blog sources on D1-backed live routes.
-import EDITORIAL_EVIDENCE from "../../data/editorial-evidence.json" with {type:"json"};
-import BUYER_PATHWAYS from "../../data/blog-buyer-pathways.json" with {type:"json"};
-import BLOG_FEATURE_PATHWAYS from "../../data/blog-feature-pathways.json" with {type:"json"};
-import BUYER_MATRICES from "../../data/blog-buyer-decision-tables.json" with {type:"json"};
-import BLOG_DEPTH from "../../data/blog-depth-evidence-en.json" with {type:"json"};
-import DEEP_PART1 from "../../data/blog-deep-research-part1.json" with {type:"json"};
-import DEEP_PART2 from "../../data/blog-deep-research-part2.json" with {type:"json"};
-import DEEP_PART3 from "../../data/blog-deep-research-part3.json" with {type:"json"};
-import SOURCE_BLOG_GUIDES from "../../data/blog-guides.json" with {type:"json"};
-import INLINE_PART1 from "../../data/blog-inline-edits-reviewed-part1.json" with {type:"json"};
-import INLINE_PART2 from "../../data/blog-inline-edits-reviewed-part2.json" with {type:"json"};
+// Historical editorial JSON is migration-only. The runtime accepts the
+// reviewed fields stored in each published D1 post and nothing else.
 import SITE_CONFIG from "../../deployment/site.config.json" with {type:"json"};
-const REVIEWED_INLINE={...INLINE_PART1,...INLINE_PART2};
 const SITE_ORIGIN=SITE_CONFIG.site.origin;
-const SOURCE_GUIDE_BY_SLUG=Object.fromEntries(SOURCE_BLOG_GUIDES.map(p=>[p.slug,p]));
 /** Genuine paragraph-level editorial links, conditional on unchanged D1
  * intro, section heading and paragraph. Owner changes take priority.
  */
 export function reviewedBlogParagraphNote(post,section,index){
  const stored=post?.reviewed_inline;
- const source=stored?{intro:stored.baselineIntro,sections:stored.baselineSections}:SOURCE_GUIDE_BY_SLUG[post?.slug];
- const reviewed=stored?.notes||REVIEWED_INLINE[post?.slug];
+ const source=stored?{intro:stored.baselineIntro,sections:stored.baselineSections}:null;
+ const reviewed=stored?.notes;
  if(!source||!reviewed||post?.intro!==source.intro
     ||!Array.isArray(post?.sections)||post.sections.length!==source.sections.length
     ||section?.heading!==source.sections[index]?.heading
@@ -36,24 +24,16 @@ export function reviewedBlogParagraphNote(post,section,index){
  return ' <span class="blog-editorial__product-note" data-editorial-model="'+esc(item.sku)+'">'+esc(before)+link+esc(after)+'</span>';
 }
 export function reviewedBlogRelatedAtEnd(post){
- // Original legacy D1 rows were imported without the manually reviewed
- // related-guide selections; use the reviewed editorial source ONLY while
- // the published article body remains unchanged. Later owner-picked related
- // slugs take priority. An explicit relatedReading=false suppresses this.
+ // Related cards are persisted on the D1 row by the migration. An explicit
+ // owner false suppresses the module; missing cards means no module, never a
+ // repository fallback.
  const stored=post?.related_cards;
- const source=SOURCE_GUIDE_BY_SLUG[post?.slug];
  if(post?.relatedReading===false)return "";
- const chosen=Array.isArray(post?.related)?post.related:[];
- const pristine=Boolean(source)&&post.intro===source.intro &&
-   Array.isArray(post.sections)&&post.sections.length===source.sections.length &&
-   post.sections.every((s,i)=>s.heading===source.sections[i].heading&&s.paragraph===source.sections[i].paragraph);
- const storedSlugs=Array.isArray(stored)?stored.map(item=>String(item?.slug||"")).filter(Boolean):[];
- const selected=chosen.length?chosen:(pristine?source?.related:storedSlugs);
+ const selected=Array.isArray(stored)?stored:[];
  const used=new Set(),items=[];
- for(const slug of selected){
-  if(typeof slug!=="string"||slug===post.slug||used.has(slug))continue;
-  const info=(Array.isArray(stored)?stored.find(item=>item?.slug===slug):null)||SOURCE_GUIDE_BY_SLUG[slug];
-  if(!info)continue;
+ for(const info of selected){
+  const slug=String(info?.slug||"");
+  if(!slug||slug===post.slug||used.has(slug)||!info?.title||!info?.description)continue;
   items.push(info);used.add(slug);
   if(items.length===3)break;
  }
@@ -63,14 +43,11 @@ export function reviewedBlogRelatedAtEnd(post){
   out+='<article class="blog-related__item"><a href="/blog/'+esc(info.slug)+'/"><strong>'+esc(info.title)+'</strong></a><p>'+esc(info.description)+'</p></article>';
  return out+'</div></div></section>';
 }
-const ORIGINAL_GUIDE_INTROS=Object.fromEntries(SOURCE_BLOG_GUIDES.map(post=>[post.slug,post.intro]));
-const DEEP_ENTRIES={...BLOG_DEPTH.articles,...DEEP_PART1.articles,...DEEP_PART2.articles,...DEEP_PART3.articles};
-
 export function renderDepthEvidence(post){
- const row=post?.depthEvidence&&typeof post.depthEvidence==="object"?post.depthEvidence:DEEP_ENTRIES[post?.slug];
+ const row=post?.depthEvidence&&typeof post.depthEvidence==="object"?post.depthEvidence:null;
  // Any D1 editor update to the article intro overrides this stock source
  // expansion. An explicit false also wins and survives normalized CMS saves.
- const original=row?.baselineIntro??ORIGINAL_GUIDE_INTROS[post?.slug];
+ const original=row?.baselineIntro??post?.intro;
  if(!row||!original||post?.depthEvidence===false||String(post?.intro||"").trim()!==original)return "";
  let out='<section class="blog-deep-dive" id="source-reviewed-deep-dive"><h2>'+esc(row.title||'Material sourcing: detailed buyer decisions')+'</h2>';
  for(const section of row.sections)
@@ -88,7 +65,7 @@ export function renderDepthEvidence(post){
 export function renderBuyerDecisionTable(post){
  const entry=post?.buyerDecisionTable===false?null:
              (post?.buyerDecisionTable && typeof post.buyerDecisionTable==="object"?
-               post.buyerDecisionTable:BUYER_MATRICES.articles[post?.slug]);
+               post.buyerDecisionTable:null);
  if(!entry)return "";
  const head=entry.head,rows=entry.rows;
  if(!Array.isArray(head)||head.length!==3||!Array.isArray(rows)||rows.length<4)return "";
@@ -130,9 +107,9 @@ function dedupeSectionParagraphs(sections){
  });
 }
 function verifiedEvidence(post){
- const evidence=post?.editorialEvidence&&typeof post.editorialEvidence==="object"?post.editorialEvidence:EDITORIAL_EVIDENCE[post?.slug];
+  const evidence=post?.editorialEvidence&&typeof post.editorialEvidence==="object"?post.editorialEvidence:null;
  if(!evidence)return "";
- const sourceLinks=evidence.sources.filter(s=>
+ const sourceLinks=(Array.isArray(evidence.sources)?evidence.sources:[]).filter(s=>
   /^https:\/\/(?:www\.fda\.gov|support\.gs1\.org|food\.ec\.europa\.eu|eur-lex\.europa\.eu|www\.iso\.org|www\.eastman\.com|www\.uspto\.gov|www\.pantone\.com|health\.clevelandclinic\.org)\//.test(s.url))
   .map(s=>'<li><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.label)+' ↗</a></li>').join("");
  if(sourceLinks.length===0)return "";
@@ -142,8 +119,7 @@ function contentModifiedDate(post){
  const value=String(post?.updated||"").slice(0,10);
  const reviewed=String(post?.editorial_reviewed_at||"").slice(0,10);
  if(reviewed&&reviewed>value)return reviewed;
- if(renderDepthEvidence(post)&&value<"2026-10-14")return "2026-10-14";
- return EDITORIAL_EVIDENCE[post?.slug] && value<"2026-10-10"?"2026-10-10":value;
+  return value;
 }
 function actualPublishedDate(post){
  const raw=String(post?.published_at||post?.updated||"").slice(0,10);
@@ -159,7 +135,7 @@ const slugOk=x=>/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(x)&&x.length<=120;
 const IMAGE=/^(\/media\/(?:ppt\/slide-\d{3}\.webp|excel\/row-\d{3}\.webp|group\/[a-z0-9-]+\.webp|blog\/[a-z0-9_-]+\.(?:webp|png|jpg|jpeg))|\/assets\/[a-zA-Z0-9/_-]+\.(?:webp|png|jpg|jpeg))$/;
 function normalizeBuyerDecisionTable(raw){
  if(raw===false)return false; // Explicit CMS editorial suppression.
- if(raw==null)return undefined; // Fall back to reviewed source for untouched posts.
+  if(raw==null)return undefined; // No D1 field means no buyer table.
  if(typeof raw!=="object"||Array.isArray(raw))throw Error("Invalid buyer table");
  const title=str(raw.title,180),intro=str(raw.intro,900);
  const head=(Array.isArray(raw.head)?raw.head:[]).map(v=>str(v,100));
@@ -290,10 +266,9 @@ export function blogHtml(post){
  const visibleFaqs=Array.isArray(post.faqs)?post.faqs.filter(q=>String(q?.question||'').trim()&&String(q?.answer||'').trim()):[];
  if(visibleFaqs.length){body+='<section class="blog-faq"><h2>Frequently asked questions</h2>';for(const q of visibleFaqs)body+='<details><summary>'+esc(q.question)+'</summary><p>'+esc(q.answer)+'</p></details>';body+='</section>'}
  body+='<div class="blog-editorial__cta"><h2>Need a quote for a specific model?</h2><p>Send the model, expected order quantity, logo requirements and destination market. XUYI can review confirmed material and customization options.</p><a class="button" href="/contact/#inquiry">Request a Plastic Bottle Quote →</a></div>';
- // The live EN article comes from D1, unlike reviewed translated static
- // articles. Derive the extra reader link from the same shared 9-post map
- // used by the static build; never overwrite any stored D1 article content.
- const destination=BUYER_PATHWAYS[post.slug];
+  // Curated buyer pathways are stored on the D1 post by the migration or by
+  // the admin editor. Never derive them from a checked-in article map.
+  const destination=post.buyerPathway;
  if(destination){
   const allowed={
    "collections/sports-water-bottles":"Compare plastic sports water bottles",
@@ -313,7 +288,7 @@ export function blogHtml(post){
  // D1 replaces the built English article's <main>, so this must share the
  // same source mapping as the static five-language builder. Append *outside*
  // the article, retaining the original approved page layout and D1 content.
- const features=BLOG_FEATURE_PATHWAYS["blog/"+post.slug]||[];
+  const features=Array.isArray(post.featurePathways)?post.featurePathways:[];
  if(features.length){
   const labels={
    "applications/everyday-hydration":"Everyday hydration applications",
@@ -436,7 +411,7 @@ export function composePage(template,body,post,route){
   html=html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g,'');
   const graph={'@context':'https://schema.org','@type':'BlogPosting',headline:post.title,description:post.description,inLanguage:'en',dateModified:contentModifiedDate(post),mainEntityOfPage:url,author:vettedBlogPerson(post)||{'@type':'Organization',name:'XUYI Bottles',url:SITE_ORIGIN+'/about/'},publisher:{'@type':'Organization',name:'XUYI Bottles'},image:[SITE_ORIGIN+post.cover]};
   if(actualPublishedDate(post))graph.datePublished=actualPublishedDate(post);
-  if(EDITORIAL_EVIDENCE[post.slug])graph.citation=EDITORIAL_EVIDENCE[post.slug].sources
+   if(post.editorialEvidence?.sources)graph.citation=post.editorialEvidence.sources
     .filter(s=>/^https:\/\/(?:www\.fda\.gov|support\.gs1\.org|food\.ec\.europa\.eu|eur-lex\.europa\.eu|www\.iso\.org|www\.eastman\.com|www\.uspto\.gov|www\.pantone\.com|health\.clevelandclinic\.org)\//.test(s.url))
     .map(s=>({'@type':'CreativeWork',name:s.label,url:s.url}));
   const safe=JSON.stringify(graph).replace(/</g,'\\u003c');

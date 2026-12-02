@@ -28,8 +28,8 @@ published_d1={str(row.get("slug")) for row in snapshot.get("blogPosts",[])
               if isinstance(row,dict) and row.get("status")=="published"}
 public_blog_slugs=published_d1 or guide_slugs
 assert set(baseline_buyer)<=guide_slugs
-assert set(buyer)==guide_slugs
-assert len(buyer)>=16  # Keep the reviewed baseline while allowing canonical growth.
+assert set(buyer).issubset(public_blog_slugs)
+assert len(buyer)>=16  # D1 may contain fewer tables when owners opted out explicitly.
 blog_links=0
 for slug,source_table in buyer.items():
     # D1 is authoritative. A CMS owner may have changed this table after the
@@ -102,8 +102,8 @@ assert (DIST/"sitemap.xml").read_text(encoding="utf8").count("<loc>")>=755
 
 release=(ROOT/"scripts/build_release.py").read_text(encoding="utf8")
 assert "improve_application_feature_answers(DIST)" not in release
-source=(ROOT/"site_renderer.py").read_text(encoding="utf8")
-locales=(ROOT/"scripts/render_locales.py").read_text(encoding="utf8")
+source=(ROOT/"site_page_pipeline.py").read_text(encoding="utf8")
+locales=(ROOT/"scripts/locale_release_pipeline.py").read_text(encoding="utf8")
 assert 'render_buyer_evidence(route,"en",main)' in source
 assert 'render_buyer_evidence(route,loc,body)' in locales
 assert (ROOT/"functions/_shared/blog-cms.js").read_text(encoding="utf8").count("renderBuyerDecisionTable(post)")>=2

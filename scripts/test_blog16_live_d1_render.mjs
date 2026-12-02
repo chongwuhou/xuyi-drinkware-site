@@ -9,7 +9,12 @@ assert(GUIDES.length>=Object.keys(changes).length);
 for(const post of GUIDES.filter(p=>changes[p.slug])){
  const authored=changes[post.slug];
  assert.equal(authored.length,2,post.slug);
- const actual=blogHtml(post);
+ const related_cards=post.related.map(slug=>{
+  const related=GUIDES.find(item=>item.slug===slug);
+  return {slug,title:related.title,description:related.description};
+ });
+ const d1Post={...post,reviewed_inline:{baselineIntro:post.intro,baselineSections:post.sections,notes:authored},related_cards};
+ const actual=blogHtml(d1Post);
  assert.equal((actual.match(/data-editorial-model="/g)||[]).length,2,post.slug);
  assert.equal((actual.match(/class="blog-related__item"/g)||[]).length,3,post.slug);
  assert.equal((actual.match(/class="section section--soft blog-related"/g)||[]).length,1,post.slug);
@@ -35,16 +40,16 @@ for(const post of GUIDES.filter(p=>changes[p.slug])){
   assert.equal(reviewedBlogParagraphNote(modified,modified.sections[item.section],item.section),"",post.slug+':owner paragraph');
   assert(blogHtml(modified).includes('CMS editor changed this.'),post.slug);
  }
- const newRelated={...post,related:[post.related[1],post.related[0]]};
+ const newRelated={...d1Post,related_cards:[related_cards[1],related_cards[0]]};
  const swapped=blogHtml(newRelated);
  assert.equal((swapped.match(/class="blog-related__item"/g)||[]).length,2);
  assert(swapped.indexOf('/blog/'+post.related[1]+'/')<swapped.indexOf('/blog/'+post.related[0]+'/'));
- const legacyNoRelated={...post,related:[]};
- assert.equal((blogHtml(legacyNoRelated).match(/class="blog-related__item"/g)||[]).length,3,post.slug+':legacy D1 fallback');
- assert.equal(reviewedBlogRelatedAtEnd({...post,related:[],relatedReading:false}),"",post.slug+':owner explicit optout');
- assert.equal(reviewedBlogRelatedAtEnd({...ownerIntro,related:[]}),"",post.slug+':owner intro edit');
+ const d1NoRelated={...d1Post,related_cards:[]};
+ assert.equal((blogHtml(d1NoRelated).match(/class="blog-related__item"/g)||[]).length,0,post.slug+':no historical related fallback');
+ assert.equal(reviewedBlogRelatedAtEnd({...d1Post,related_cards:[],relatedReading:false}),"",post.slug+':owner explicit optout');
+ assert.equal(reviewedBlogRelatedAtEnd({...ownerIntro,related_cards:[]}),"",post.slug+':owner intro edit');
 }
-const newArticle={...GUIDES[0],slug:"a-new-2027-guide",related:[],sections:[...GUIDES[0].sections]};
+const newArticle={...GUIDES[0],slug:"a-new-2027-guide",related:[],related_cards:[],reviewed_inline:undefined,sections:[...GUIDES[0].sections]};
 assert.equal((blogHtml(newArticle).match(/data-editorial-model="/g)||[]).length,0);
 assert.equal((blogHtml(newArticle).match(/class="blog-related__item"/g)||[]).length,0);
 console.log("XUYI_ENGLISH_D1_RUNTIME_16_POSTS_WITH_NATURAL_SKU_LINKS_END_RELATED_OWNER_FIRST_PASSED",GUIDES.length);

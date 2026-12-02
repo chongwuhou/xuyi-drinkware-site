@@ -184,7 +184,7 @@ def main():
         "pageSeo":"cloudflare-d1:site_pages" if state.get("pages") else "source-fallback:page-metadata",
         "products":"cloudflare-d1:xuyi_product_content+source-catalog" if state.get("products") else "source-fallback:data/products.json",
         "pageBodies":"cloudflare-d1:xuyi_page_content" if state.get("pageBodies") else "source-fallback:python-page-modules",
-        "blogPosts":"cloudflare-d1:xuyi_blog_posts" if state.get("blogPosts") else "source-fallback:static-editorial-guides",
+        "blogPosts":"cloudflare-d1:xuyi_blog_posts" if state.get("blogPosts") else "not-published:no-d1-blog-snapshot",
         "locales":"cloudflare-d1:reviewed-translations" if state.get("translations") else "not-published:no-reviewed-translations"
     }
     metadata={

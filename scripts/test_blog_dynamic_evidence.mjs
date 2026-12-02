@@ -8,7 +8,8 @@ for(const [slug,evidence] of Object.entries(EVIDENCE)){
   slug,title:"A Model-Specific Plastic Water Bottle Buyer Guide",
   description:"Check current requirements for a reusable plastic bottle order.",cover:"/media/ppt/slide-030.webp",
   intro:"This buyer guide links relevant primary rules to supplier sourcing decisions.",
-  updated:"2026-10-09",sections:[{heading:"Define the SKU",paragraph:"Specify materials and destination market for this SKU."}],
+  updated:"2026-10-09",editorial_reviewed_at:"2026-10-10",editorialEvidence:evidence,
+  sections:[{heading:"Define the SKU",paragraph:"Specify materials and destination market for this SKU."}],
   checklist:["Confirm the assembled bottle"],faqs:[],related:[]
  };
  const body=blogHtml(post);

@@ -35,11 +35,11 @@ assert set(slug for slug,_,_ in ARTICLES)==(loaded_published or set(BLOG_POSTS))
 body=blog_index()
 for slug in expected:
  assert '/blog/'+slug+'/' in body
- assert BLOG_POSTS[slug].get("updated")=="2026-11-01",slug
  if (Path(ROOT)/"_local_ops"/"build-snapshot.json").is_file():
   d1_row=next((row for row in snapshot_blog_rows
                if isinstance(row,dict) and row.get("slug")==slug
                and row.get("status")=="published"),None)
+  assert d1_row and BLOG_POSTS[slug].get("updated")==d1_row.get("updated"),slug
   expected_lastmod=str((d1_row or {}).get("updated") or BLOG_POSTS[slug].get("updated") or "")[:10]
   assert source_lastmod("/blog/"+slug+"/")==expected_lastmod,slug
   assert source_lastmod("/pt/blog/"+slug+"/")==expected_lastmod,slug
@@ -53,7 +53,7 @@ BUILD_STATE["blogPosts"]=[
   "title":"CMS-only published buyer guide","description":"A complete CMS article description for the catalogue regression.",
   "cover":"/media/blog/cms-only-published-guide.webp","group":"BUYER RESOURCES"},
  {"slug":static_slug,"status":"published","title":static_post["title"],
-  "description":static_post["description"],"cover":static_post["cover"],"group":static_post["group"]}
+  "description":static_post["description"],"cover":static_post["cover"],"group":static_post.get("group","BUYER RESOURCES")}
 ]
 rows=blog_index_rows()
 assert [row["slug"] for row in rows[:2]]==["cms-only-published-guide",static_slug]

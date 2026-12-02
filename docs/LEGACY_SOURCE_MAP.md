@@ -15,13 +15,14 @@
 | 模板、渲染器、门禁 | GitHub | 源码和测试必须通过正式工作流发布 |
 | 公开结果 | Cloudflare Pages | `dist/` 只允许被干净构建生成，不得手动编辑 |
 
-## 当前仍参与正式构建的兼容输入
+## 当前仍保留但不参与正式运行时构建的历史输入
 
-这些文件目前有明确的读取方，不能仅凭文件名归档：
+这些文件只允许由一次性迁移、离线审计或历史测试读取，不能再作为线上 Blog/产品发布清单、静态回退或动态路由数据源：
 
-- `data/blog-guides.json`：旧 Blog 编辑内容的静态兼容回退；现在由 `blog_view_model.py` 统一合并，D1 已发布内容优先，不能作为线上 Blog 数量或状态判断。只要当前 snapshot 有已发布 D1 Blog，source-only slug 不再生成公开详情路由或列表卡片；文件仍保留到对应内容完成 D1/R2 迁移。
-- `data/blog-inline-edits-reviewed-part*.json`：已审核的 Blog 源渲染补充；由 `blog_editorial_inline.py` 读取。
-- `data/blog-deep-research-part*.json`、`data/blog-depth-evidence-en.json`：已审核的证据与深度内容；由 `blog_editorial.py` 读取。
+- `data/blog-guides.json`：一次性 Blog 迁移和离线完整性审计输入；运行时由 D1 snapshot 提供发布行。
+- `data/blog-inline-edits-reviewed-part*.json`、`data/blog-product-proof-source.json`：一次性多语正文迁移的旧值/哈希 guard；不得被静态构建读取。
+- `data/editorial-evidence.json`、`data/blog-buyer-decision-tables.json`、`data/blog-depth-evidence-en.json`、`data/blog-deep-research-part*.json`：一次性把证据、表格和深度字段写入 D1 的迁移输入；运行时只读 D1 字段。
+- `data/blog-cover-overrides.json`、`data/blog-photo-corrections.json`、`data/gpt-reviewed-shaker-hd-20261013.json`、`data/search-intent-three-landing-roles.json`：一次性媒体/标题迁移输入；运行时使用 D1 的 `cover`、`coverAlt`、`title`、`description`。
 - `data/phase2-*` 至 `data/phase8-*`、`data/product-*-phase*.json`：产品多语正文、事实模块和兼容基线；由 `sku_unique_openings_phase2.py`、`sku_factual_sections.py` 等正式模块读取。
 - `data/factory-catalog-manifest-2026-11-03.json` 与对应 `scripts/fixtures/`：当前工厂目录导入和图片契约的固定输入；替换前必须完成 D1/R2 对照迁移。
 - `data/*baseline*.json`、`data/*hashes*.json`：防止重建覆盖人工内容的证据，不得当作新的业务字段写回线上。

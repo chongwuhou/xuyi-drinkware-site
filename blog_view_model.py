@@ -1,18 +1,16 @@
 """Single build-time Blog view model.
 
-Cloudflare D1 owns the published Blog catalogue and article fields.  The
-checked-in editorial file is only a compatibility source for rows that have
-not yet completed their D1/R2 migration.  Keeping that merge here prevents
-the English build, localized build and editorial helpers from each inventing
-their own fallback rules.
+The reviewed D1 snapshot is the only build input for published Blog rows.
+Historical JSON files are migration/audit inputs and are deliberately not
+read by the renderer.  This keeps static output, the optional dynamic route
+and the admin editor on the same data contract.
 """
 
 from __future__ import annotations
 
 import re
 
-from blog_catalog_source import load_guides
-from site_context import BUILD_STATE, ROOT
+from site_context import BUILD_STATE
 
 
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -39,46 +37,13 @@ def _published_rows() -> list[dict]:
     return result
 
 
-def _merge_source_rows() -> dict[str, dict]:
-    """Return D1 published rows, using the checked-in source only at bootstrap.
-
-    The old implementation loaded ``blog-guides.json`` first and then overlaid
-    D1 rows. That made the repository list look like a hidden second catalogue
-    and forced the static renderer to discard published D1-only articles. A
-    non-empty reviewed snapshot is now the complete model; the checked-in file
-    is read only when D1 has no published rows at all.
-    """
-    d1 = _published_rows()
-    if d1:
-        return {str(row["slug"]): dict(row) for row in d1}
-    return {str(row["slug"]): dict(row) for row in load_guides(ROOT)}
-
-
-BLOG_POSTS = _merge_source_rows()
+BLOG_POSTS = {str(row["slug"]): dict(row) for row in _published_rows()}
 GUIDES = BLOG_POSTS
 
 
 def published_blog_rows() -> list[dict]:
-    """Return the complete public Blog row set in D1 order.
-
-    An empty snapshot is treated as the bootstrap case only.  Once D1 has
-    published rows, source-only slugs are never reintroduced into the public
-    catalogue by a static rebuild.
-    """
-    rows = _published_rows()
-    if rows:
-        return rows
-    return [
-        {
-            "slug": slug,
-            "title": post["title"],
-            "description": post["description"],
-            "cover": post.get("cover", ""),
-            "group": post.get("group", "Buyer Resources"),
-            "status": "published",
-        }
-        for slug, post in reversed(list(BLOG_POSTS.items()))
-    ]
+    """Return every valid published Blog row in D1 snapshot order."""
+    return _published_rows()
 
 
 def published_blog_index_rows() -> list[dict]:
@@ -86,10 +51,9 @@ def published_blog_index_rows() -> list[dict]:
     result = []
     for row in published_blog_rows():
         slug = str(row.get("slug") or "")
-        source = BLOG_POSTS.get(slug, {})
-        title = str(row.get("title") or source.get("title") or "").strip()
-        description = str(row.get("description") or source.get("description") or "").strip()
-        cover = str(row.get("cover") or source.get("cover") or "").strip()
+        title = str(row.get("title") or "").strip()
+        description = str(row.get("description") or "").strip()
+        cover = str(row.get("cover") or "").strip()
         if not title or not description or not cover:
             continue
         if not cover.startswith("/"):
@@ -99,7 +63,7 @@ def published_blog_index_rows() -> list[dict]:
             "title": title,
             "description": description,
             "cover": cover,
-            "group": str(row.get("group") or source.get("group") or "BUYER RESOURCES"),
+            "group": str(row.get("group") or "BUYER RESOURCES"),
         })
     return result
 

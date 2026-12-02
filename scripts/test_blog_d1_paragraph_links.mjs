@@ -15,7 +15,7 @@ for(const post of GUIDES.filter(p=>reviewed[p.slug])){
  const html=blogHtml(updated);
  assert.equal((html.match(/class="blog-editorial__product-link"/g)||[]).length,2,post.slug);
  assert.equal((html.match(/data-editorial-model="/g)||[]).length,0,post.slug);
- assert.equal((html.match(/class="blog-related__item"/g)||[]).length,3,post.slug);
+ assert.equal((html.match(/class="blog-related__item"/g)||[]).length,0,post.slug);
  assert(html.indexOf('class="blog-related__item"')<html.indexOf('</article>'),post.slug);
  for(const note of source){
   const s='<section class="blog-section" id="article-section-'+note.section+'">';

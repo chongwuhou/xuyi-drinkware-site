@@ -1,8 +1,8 @@
-"""Safe static fallback shells for published D1 Blog CMS articles.
+"""Safe static shells for published D1 Blog CMS articles.
 
-The Pages Function remains the live English content owner. These shells
-provide a readable fallback and, importantly, give reviewed translations a
-real English source route from which to render canonical/hreflang pages.
+The static release is the default public path. The Pages Function is only an
+explicit dynamic compatibility route, and both paths accept the same
+published D1 post shape without repository-content fallback.
 """
 from html import escape
 import json

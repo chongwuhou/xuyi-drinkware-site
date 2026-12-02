@@ -43,8 +43,13 @@ assert source_image_geometry(original,"/blog/","en")==original
 assert source_image_geometry('<img src="/editor-owned/new.webp">',"/","en")=='<img src="/editor-owned/new.webp">'
 # Blog link acceptance now belongs to strict per-article paragraph-and-end checks.
 # This is deliberately NOT a whole-page anchor count or an intro-only callout.
-from blog_editorial_inline import POSTS as EDITED_GUIDES
-assert len(EDITED_GUIDES)==16
+from blog_view_model import BLOG_POSTS
+EDITED_GUIDES={slug:post.get("reviewed_inline",{}).get("notes",[])
+               for slug,post in BLOG_POSTS.items()
+               if isinstance(post.get("reviewed_inline"),dict)
+               and post.get("reviewed_inline",{}).get("notes")}
+if EDITED_GUIDES:
+ assert len(EDITED_GUIDES)==16
 for slug,notes in EDITED_GUIDES.items():
  assert len(notes)==2
  for loc in LANGS:

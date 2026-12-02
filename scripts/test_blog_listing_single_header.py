@@ -53,7 +53,7 @@ assert 'Sourcing Knowledge Center' not in fixed
 assert fixed.count('class="news-card"')==legacy_main.count('class="news-card"')
 assert single_blog_index_heading(fixed,'en')==fixed
 
-renderer=(ROOT/'site_renderer.py').read_text(encoding='utf8')
+renderer=(ROOT/'site_page_pipeline.py').read_text(encoding='utf8')
 assert 'main=single_blog_index_heading(main,"en")' in renderer
 
 source=(ROOT/'build.py').read_text(encoding='utf8')

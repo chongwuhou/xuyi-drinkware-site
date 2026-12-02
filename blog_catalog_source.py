@@ -1,7 +1,7 @@
-"""Canonical XUYI Blog source registry.
+"""Historical Blog registry used only by migration and offline audit tests.
 
-The checked-in catalog is an editorial fallback only. Published content,
-translations and SEO remain authoritative in D1/CMS.
+Published content, translations, ordering and SEO are authoritative in D1/CMS;
+production renderers must not import this module.
 """
 import json
 from pathlib import Path

@@ -4,7 +4,6 @@ import re
 
 from site_renderer import (
     ARTICLES,
-    BLOG_POSTS,
     BODY_OVERRIDES,
     BUILD_STATE,
     CAT,
@@ -217,42 +216,10 @@ def contact():
  h+='<section class="section"><div class="shell"><div class="contact-layout"><div><span class="eyebrow">BUSINESS ENQUIRIES</span><h2 class="section__title">Let’s Talk About Your Project.</h2><p class="copy-muted">Tell us the model, material, quantity, desired customization and destination market.</p><div class="benefit"><h3>What to include</h3><p>Model or photo, capacity, preferred PC / Tritan / PP / PETG material, BPA-free requirements, logo, quantity and shipping details.</p></div><div class="benefit"><h3>Company</h3><p>台州市旭一家居用品有限公司<br>Taizhou, Zhejiang, China</p><p><a data-site-email href="mailto:Janey@xuyibottles.com">Janey@xuyibottles.com</a></p><p><a data-site-whatsapp data-site-whatsapp-number href="https://wa.me/8615395897937" target="_blank" rel="noopener noreferrer">WhatsApp: '+e(whatsapp_display_number())+' · Chat →</a></p></div></div>' + render_template("contact-form") + '</div></div></section>'
  return h
 
-# Illustrations use XUYI's own approved product imagery.
-def blog_index_rows():
- # The published D1 snapshot is the complete Blog catalogue and its order.
- # The versioned source registry remains a safe fallback for a first build or
- # an older snapshot, but it must never hide a published CMS article.
- static={post["slug"]:post for post in BLOG_POSTS.values()}
- rows=[];seen=set()
- for post in BUILD_STATE.get("blogPosts",[]):
-  if not isinstance(post,dict) or post.get("status")!="published":continue
-  slug=str(post.get("slug") or "")
-  if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*",slug) or slug in seen:continue
-  fallback=static.get(slug,{})
-  title=str(post.get("title") or fallback.get("title") or "").strip()
-  description=str(post.get("description") or fallback.get("description") or "").strip()
-  cover=str(post.get("cover") or fallback.get("cover") or "").strip()
-  if not title or not description or not cover:continue
-  if not cover.startswith("/"):cover="/media/ppt/"+cover
-  rows.append({"slug":slug,"title":title,"description":description,
-               "cover":cover,"group":str(post.get("group") or "BUYER RESOURCES")})
-  seen.add(slug)
- if BUILD_STATE.get("blogPosts"):
-  return rows
- for slug,title,description in ARTICLES:
-  if slug in seen:continue
-  source=static.get(slug,{})
-  cover=str(source.get("cover") or "").strip()
-  if not cover.startswith("/"):cover="/media/ppt/"+cover
-  rows.append({"slug":slug,"title":title,"description":description,
-               "cover":cover,"group":str(source.get("group") or "BUYER RESOURCES")})
- return rows
-
 def news_cover(slug,title,alt_suffix="",cover=None):
  return photo(cover or cover_path(slug),title+" | XUYI bottle sourcing guide"+alt_suffix,aspect_ratio="4/3")
 
-# The compatibility implementation above remains readable for older source
-# audits, but all active index cards now use the shared D1-backed view model.
+# English Blog listing cards come from the shared D1-backed view model.
 from blog_view_model import published_blog_index_rows
 blog_index_rows=published_blog_index_rows
 

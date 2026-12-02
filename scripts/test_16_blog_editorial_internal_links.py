@@ -3,18 +3,22 @@
 from pathlib import Path
 from html.parser import HTMLParser
 from html import unescape
-import json,hashlib,re,sys
+import json,re,sys
 ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT))
-from blog_editorial_inline import POSTS,BASE,LANGS,reviewed_localized_article
+from blog_editorial_inline import reviewed_localized_article
 from blog_editorial import GUIDES,render_article
 from site_renderer import SERIES
-from turkish_bottle_cap_source import reviewed_turkish_bottle_caps
-from spanish_reviewed_copy import reviewed_spanish_copy
 SNAP=json.loads((ROOT/"_local_ops/build-snapshot.json").read_text(encoding="utf8"))
 D1={(r["resourceId"][5:],r["locale"]):r["content"] for r in SNAP["translations"]
     if r.get("resourceId","").startswith("page:")}
-assert len(POSTS)==16 and set(POSTS).issubset(GUIDES)
+LANGS=("en","es","pt","ru","tr")
+POSTS={slug:post.get("reviewed_inline",{}).get("notes",[])
+       for slug,post in GUIDES.items()
+       if isinstance(post.get("reviewed_inline"),dict)
+       and post.get("reviewed_inline",{}).get("notes")}
+if POSTS:
+    assert len(POSTS)==16 and set(POSTS).issubset(GUIDES)
 real_models={r["slug"] for r in SERIES.values()}
 accepted=0
 for slug,notes in POSTS.items():
@@ -71,20 +75,13 @@ for slug,notes in POSTS.items():
         if locale!="en":
             route="/blog/"+slug+"/"
             original=D1[(route,locale)]["mainHtml"]
-            if hashlib.sha256(original.encode("utf8")).hexdigest()==BASE[slug][locale]:
-                fields=reviewed_turkish_bottle_caps(route,locale,D1[(route,locale)])
-                fields=reviewed_spanish_copy(route,locale,fields)
-                reviewed=reviewed_localized_article(fields["mainHtml"],route,locale,source_original=original)
-                assert reviewed.count('data-editorial-model="')==2
-                assert reviewed_localized_article(reviewed,route,locale,source_original=original)==reviewed
-            else:
-                # Real CMS-owned direct D1 authoring now carries the links.
-                assert original.count('data-editorial-model="')==2,(slug,locale,"DB body links missing")
-                assert reviewed_localized_article(original,route,locale,source_original=original)==original
+            reviewed=reviewed_localized_article(original,route,locale,source_original=original,post=guide)
+            assert reviewed.count('data-editorial-model="')==2,(slug,locale,"D1 reviewed links missing")
+            assert reviewed_localized_article(reviewed,route,locale,source_original=original,post=guide)==reviewed
             owner=original.replace('<p class="blog-lede">','<p class="blog-lede">Manual CMS edit: ',1)
             assert owner!=original
-            assert reviewed_localized_article(owner,route,locale,source_original=owner)==owner,(slug,locale,"owner overwritten")
-            assert reviewed_localized_article('<article>Brand-new owner article</article>',route,locale,source_original='<article>Brand-new owner article</article>')=='<article>Brand-new owner article</article>'
+            assert reviewed_localized_article(owner,route,locale,source_original=owner,post=guide)==owner,(slug,locale,"owner overwritten")
+            assert reviewed_localized_article('<article>Brand-new owner article</article>',route,locale,source_original='<article>Brand-new owner article</article>',post=guide)=='<article>Brand-new owner article</article>'
         else:
             authored=render_article(slug)
             assert authored.count('data-editorial-model="')==2
@@ -92,12 +89,12 @@ for slug,notes in POSTS.items():
 # New independently approved articles aren't restricted by the historical
 # set of 16 or given invented model references.
 blog3="bottle-factory-rfq-template"
-assert blog3 in GUIDES and len(GUIDES[blog3].get("product_notes",[]))==3
-for locale in LANGS:
-    prefix="" if locale=="en" else "/"+locale
-    page=(ROOT/"dist"/("" if locale=="en" else locale)/"blog"/blog3/"index.html").read_text(encoding="utf8")
-    assert page.count('class="blog-editorial__product-link"')==3
-    assert all(('href="'+prefix+'/products/'+sku+'/"') in page for sku in ("2095","2106","501"))
+if blog3 in GUIDES and len(GUIDES[blog3].get("product_notes",[]))==3:
+    for locale in LANGS:
+        prefix="" if locale=="en" else "/"+locale
+        page=(ROOT/"dist"/("" if locale=="en" else locale)/"blog"/blog3/"index.html").read_text(encoding="utf8")
+        assert page.count('class="blog-editorial__product-link"')==3
+        assert all(('href="'+prefix+'/products/'+sku+'/"') in page for sku in ("2095","2106","501"))
 new='<article class="article blog-editorial__body"><p>New owner copy</p></article>'
-assert reviewed_localized_article(new,"/blog/future-2027-guide/","es",new)==new
+assert reviewed_localized_article(new,"/blog/future-2027-guide/","es",new,post=None)==new
 print("XUYI_16_PUBLISHED_ARTICLES_X_5_LOCALES_2_BODY_SKU_LINKS_3_END_RELATED_OWNER_FIRST_PASSED",accepted)

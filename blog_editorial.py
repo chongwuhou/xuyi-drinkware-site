@@ -1,27 +1,15 @@
-"""XUYI editorial page rendering from the D1-first Blog view model."""
+"""XUYI editorial page rendering from the D1 Blog view model.
+
+Historical editorial JSON is migrated by the Cloudflare Function before a
+release.  This renderer intentionally reads only the reviewed D1 snapshot;
+otherwise a later admin save could be silently masked by repository data.
+"""
 import json
 import re
-from site_context import BUILD_STATE, ROOT
 from site_renderer import SITE_ORIGIN, e, photo, intro
 
 from blog_view_model import BLOG_POSTS as GUIDES
 from blog_content_normalization import dedupe_section_paragraphs
-STATIC_GUIDE_UPDATED = {slug: str(post.get("updated") or "") for slug, post in GUIDES.items()}
-# D1/static merging is centralized in blog_view_model.py so the English build,
-# localized build and editorial helpers cannot drift into separate fallbacks.
-COVER_OVERRIDES = json.loads((ROOT / "data/blog-cover-overrides.json").read_text(encoding="utf-8"))
-assert set(COVER_OVERRIDES).issubset(GUIDES), "Unknown blog cover override"
-EVIDENCE={slug:item for slug,item in json.loads(
-    (ROOT / "data/editorial-evidence.json").read_text(encoding="utf-8")
-).items() if slug in GUIDES}
-LEGACY_GUIDES = {
-    "wholesale-plastic-water-bottle-buying-guide",
-    "plastic-bottle-material-selection",
-    "custom-logo-water-bottle-checklist",
-    "sports-bottle-vs-water-jug",
-    "kids-water-bottle-procurement",
-    "shaker-bottle-wholesale"
-}
 
 CONTEXT_LINKS = {
     "wholesale-plastic-water-bottle-buying-guide": [("Browse all bottle models", "/products/"), ("OEM/ODM services", "/capabilities/oem-odm/")],
@@ -43,8 +31,8 @@ CONTEXT_LINKS = {
 }
 
 def cover_path(slug):
-    cover=GUIDES[slug]["cover"]
-    return COVER_OVERRIDES.get(slug, cover if str(cover).startswith("/") else "/media/ppt/" + cover)
+    cover = str(GUIDES[slug].get("cover") or "")
+    return cover if cover.startswith("/") else "/media/ppt/" + cover
 
 def anchor(heading):
     return re.sub(r"[^a-z0-9-]+", "-", heading.lower().replace("’", "").replace("'", "")).strip("-")[:90]
@@ -60,20 +48,21 @@ def render_copy(value):
     return re.sub(r"\[([^\]]+)\]\((/[^)\s]+)\)", replace, escaped)
 
 def render_primary_evidence(slug):
-    evidence=EVIDENCE.get(slug)
+    evidence=GUIDES.get(slug, {}).get("editorialEvidence")
     if not evidence:return ""
     h='<section class="blog-evidence" id="primary-sources" aria-labelledby="primary-sources-heading"><span class="eyebrow">SOURCE-CHECKED BUYER NOTES</span><h2 id="primary-sources-heading">'+e(evidence["title"])+'</h2>'
     h+='<p>'+e(evidence["insight"])+'</p><p><strong>Practical next step:</strong> '+e(evidence["next_step"])+'</p>'
     h+='<h3>Primary references</h3><ul>'
-    for source in evidence["sources"]:
+    for source in evidence.get("sources", []):
         assert source["url"].startswith(("https://www.fda.gov/","https://eur-lex.europa.eu/","https://support.gs1.org/","https://food.ec.europa.eu/","https://www.iso.org/","https://www.eastman.com/","https://www.uspto.gov/","https://www.pantone.com/","https://health.clevelandclinic.org/"))
         h+='<li><a href="'+e(source["url"])+'" target="_blank" rel="noopener noreferrer">'+e(source["label"])+' ↗</a></li>'
     h+='</ul><p class="blog-evidence__caveat">External regulations and standards are independent references, not product certification or proof of testing by XUYI. Confirm applicability and the latest rules for the exact product, destination and transaction date.</p></section>'
     return h
 
 BUYER_MATRICES = {
-    **json.loads((ROOT / "data/blog-buyer-decision-tables.json").read_text(encoding="utf-8"))["articles"],
-    **{post["slug"]:post["buyerDecisionTable"] for post in GUIDES.values() if "buyerDecisionTable" in post}
+    post["slug"]: post["buyerDecisionTable"]
+    for post in GUIDES.values()
+    if isinstance(post.get("buyerDecisionTable"), dict)
 }
 assert set(BUYER_MATRICES).issubset(GUIDES),"Every buyer table must target a published Blog guide"
 
@@ -96,19 +85,9 @@ def render_buyer_matrix(slug, override=None):
         h+='<a href="'+e(url)+'">'+e(label)+' →</a>'
     return h+'</nav></section>'
 
-BLOG_DEPTH=json.loads((ROOT/"data/blog-depth-evidence-en.json").read_text(encoding="utf8"))["articles"]
-
-for dataset in ("part1","part2","part3"):
-    extra=json.loads((ROOT/("data/blog-deep-research-"+dataset+".json")).read_text(encoding="utf8"))["articles"]
-    for slug,entry in extra.items():
-        if slug not in GUIDES:raise ValueError("Unknown deep article source: "+slug)
-        if slug in BLOG_DEPTH:raise ValueError("Duplicate reviewed deep article: "+slug)
-        # The published CMS article is authoritative: if its introduction
-        # differs, do not insert a baseline supplement on the live route.
-        BLOG_DEPTH[slug]={**entry,"baselineIntro":GUIDES[slug]["intro"]}
-
-def render_depth_evidence(slug):
-    entry=BLOG_DEPTH.get(slug)
+def render_depth_evidence(slug, post=None):
+    owner = post if isinstance(post, dict) else GUIDES.get(slug, {})
+    entry = owner.get("depthEvidence") if isinstance(owner, dict) else None
     if not entry:return ""
     out='<section class="blog-deep-dive" id="source-reviewed-deep-dive"><h2>'+e(entry.get("title","Material sourcing: detailed buyer decisions"))+'</h2>'
     for item in entry["sections"]:
@@ -123,16 +102,17 @@ def render_depth_evidence(slug):
         out+='</ul><p>These are independent educational sources; they do not certify any XUYI bottle, factory or material.</p></nav>'
     return out+'</section>'
 
-def owner_safe_depth(route,body):
+def owner_safe_depth(route,body,post=None):
     """Never add baseline text when a D1 owner changed the article introduction."""
     slug=route.strip("/").split("/")[-1]
-    entry=BLOG_DEPTH.get(slug)
+    owner = post if isinstance(post, dict) else GUIDES.get(slug, {})
+    entry = owner.get("depthEvidence") if isinstance(owner, dict) else None
     if not entry or 'id="source-reviewed-deep-dive"' in body:return ""
     match=re.search(r'<p class="blog-lede">(.*?)</p>',body,re.S)
     if not match:return ""
     from html import unescape
     intro=unescape(re.sub(r'<[^>]*>','',match.group(1))).strip()
-    return render_depth_evidence(slug) if intro==entry["baselineIntro"] else ""
+    return render_depth_evidence(slug, owner) if intro==entry["baselineIntro"] else ""
 
 def render_product_notes(post, section_index, locale="en"):
     notes=[x for x in post.get("product_notes",[]) if x.get("section")==section_index]
@@ -148,9 +128,36 @@ def render_product_notes(post, section_index, locale="en"):
         out+=' <span class="blog-editorial__product-note" data-editorial-model="'+e(sku)+'">'+e(front)+link+e(back)+'</span>'
     return out
 
+def render_reviewed_note(post, section_index):
+    """Render a D1-owned English product note when its baseline still matches."""
+    reviewed = post.get("reviewed_inline")
+    if not isinstance(reviewed, dict):
+        return ""
+    baseline = reviewed.get("baselineSections")
+    notes = reviewed.get("notes")
+    if post.get("intro") != reviewed.get("baselineIntro") or not isinstance(baseline, list):
+        return ""
+    if section_index >= len(baseline) or section_index >= len(post.get("sections", [])):
+        return ""
+    current = post["sections"][section_index]
+    expected = baseline[section_index]
+    if current.get("heading") != expected.get("heading") or current.get("paragraph") != expected.get("paragraph"):
+        return ""
+    matching = [item for item in (notes or []) if item.get("section") == section_index]
+    if not matching:
+        return ""
+    item = matching[0]
+    pattern = str((item.get("text") or {}).get("en") or "")
+    sku = str(item.get("sku") or "")
+    if pattern.count("{model}") != 1 or not re.fullmatch(r"[0-9]+", sku):
+        raise ValueError("Invalid reviewed model annotation " + str(post.get("slug")))
+    front, back = pattern.split("{model}")
+    link = '<a class="blog-editorial__product-link" href="/products/' + e(sku) + '/">model ' + e(sku) + '</a>'
+    return ' <span class="blog-editorial__product-note" data-editorial-model="' + e(sku) + '">' + e(front) + link + e(back) + '</span>'
+
 def article_modified_date(slug,post):
-    reviewed="2026-10-14" if slug in BLOG_DEPTH else "2026-10-10" if slug in EVIDENCE else post["updated"]
-    return max(post["updated"],reviewed)
+    reviewed=str(post.get("editorial_reviewed_at") or "")[:10]
+    return max(str(post.get("updated") or ""), reviewed or str(post.get("updated") or ""))
 
 def ensure_related_guides(route, body):
     """Add three selected related cards only when an English CMS article has none."""
@@ -207,9 +214,8 @@ def render_article(slug):
     h+='<div class="blog-takeaway"><strong>Before requesting a quote</strong><ul>'
     for tip in post["checklist"][:3]:h+='<li>'+e(tip)+'</li>'
     h+='</ul></div>'
-    from blog_editorial_inline import english_note
     for index,section in enumerate(sections):
-        h+='<section class="blog-section" id="'+anchor(section["heading"])+'"><h2>'+e(section["heading"])+'</h2><p>'+render_copy(section["paragraph"])+english_note(slug,index)+render_product_notes(post,index,'en')+'</p></section>'
+        h+='<section class="blog-section" id="'+anchor(section["heading"])+'"><h2>'+e(section["heading"])+'</h2><p>'+render_copy(section["paragraph"])+render_reviewed_note(post,index)+render_product_notes(post,index,'en')+'</p></section>'
     if post.get("inline_links"):
         h+='<nav class="blog-buyer-matrix__links blog-inline-links" aria-label="Related reading">'
         for label,href in post["inline_links"]:
@@ -269,8 +275,9 @@ def enrich_article_html(document, slug):
       "publisher":{"@type":"Organization","name":"XUYI Bottles","url":SITE_ORIGIN+"/"}}
     if keyword_text:
         blogpost["keywords"]=keyword_text
-    if slug in EVIDENCE:
-        blogpost["citation"]=[{"@type":"CreativeWork","name":ref["label"],"url":ref["url"]} for ref in EVIDENCE[slug]["sources"]]
+    evidence=GUIDES.get(slug,{}).get("editorialEvidence")
+    if isinstance(evidence,dict):
+        blogpost["citation"]=[{"@type":"CreativeWork","name":ref["label"],"url":ref["url"]} for ref in evidence.get("sources",[])]
     # Legacy articles also have D1-published Oct 9 dates, not just new guides.
     valid_faqs=[qa for qa in post.get("faqs",[]) if isinstance(qa,dict) and str(qa.get("question") or "").strip() and str(qa.get("answer") or "").strip()]
     graph_nodes=[blogpost,breadcrumb]

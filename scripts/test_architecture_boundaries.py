@@ -37,10 +37,19 @@ def main() -> None:
     assert "XUYI_BUILD_SNAPSHOT" not in renderer, (
         "snapshot loading belongs to site_context.py, not the HTML renderer"
     )
+    page_pipeline = source("site_page_pipeline.py")
+    assert "def build_url" in page_pipeline
+    assert "from site_page_pipeline import URLS, build_url, dedupe_catalog_cards" in renderer
+    assert "def build_url" not in renderer, "site_renderer.py must remain a public facade, not the route pipeline"
 
     editorial = source("blog_editorial.py")
-    assert "from site_context import BUILD_STATE, ROOT" in editorial
-    assert "from site_renderer import BUILD_STATE" not in editorial
+    assert "from blog_view_model import BLOG_POSTS as GUIDES" in editorial
+    assert "data/blog-guides.json" not in editorial
+    assert "blog_editorial_inline" not in editorial
+    assert "data/" not in editorial
+    blog_model = source("blog_view_model.py")
+    assert "blog_catalog_source" not in blog_model
+    assert "data/blog-guides.json" not in blog_model
 
     mapping = json.loads(source("project-mapping.json"))
     forbidden_runtime_status = {
@@ -68,6 +77,10 @@ def main() -> None:
     assert "prepareBlogPost" in runtime and "renderBlogListing" in runtime
     assert "ORIGINAL_COVERS" not in runtime
     assert "SEARCH_ROLES" not in runtime
+    assert "../../data/" not in route_view
+    blog_cms = source("functions/_shared/blog-cms.js")
+    assert "../../data/" not in blog_cms
+    assert "SOURCE_BLOG_GUIDES" not in blog_cms
 
     translation_queue = source("functions/_shared/translation.js")
     translation_provider = source("functions/_shared/translation-provider.js")
@@ -85,16 +98,20 @@ def main() -> None:
     assert "CREATE TABLE" not in page_router
 
     locale_renderer = source("scripts/render_locales.py")
+    locale_pipeline = source("scripts/locale_release_pipeline.py")
     locale_context = source("scripts/locale_build_context.py")
-    assert "from locale_build_context import (" in locale_renderer
+    assert "from locale_build_context import load_reviewed_snapshot" in locale_renderer
+    assert "from locale_release_pipeline import (" in locale_renderer
+    assert "def render_locales(data)" in locale_pipeline
+    assert "from locale_build_context import (" in locale_pipeline
     assert "SNAPSHOT=ROOT" not in locale_renderer
     assert "def load_reviewed_snapshot" in locale_context
     assert "def live_locales" in locale_context
-    assert "from locale_content_stages import (" in locale_renderer
-    assert "from locale_metadata_stages import (" in locale_renderer
-    assert "from locale_media_stages import ensure_blog_image_geometry" in locale_renderer
+    assert "from locale_content_stages import (" in locale_pipeline
+    assert "from locale_metadata_stages import (" in locale_pipeline
+    assert "from locale_media_stages import ensure_blog_image_geometry" in locale_pipeline
     for moved in ("def localize_structured_data", "def translate_chrome", "def ensure_blog_image_geometry"):
-        assert moved not in locale_renderer
+        assert moved not in locale_pipeline
 
     english_build = source("build.py")
     english_sitemap = source("scripts/english_sitemap.py")
@@ -120,7 +137,7 @@ def main() -> None:
     assert "D1 product-field overrides" in catalog_model
     locale_finalize = source("scripts/locale_release_finalize.py")
     assert "def finalize_locale_release" in locale_finalize
-    assert "finalize_locale_release(DIST, ORIGIN, ready, live, translated, created)" in locale_renderer
+    assert "finalize_locale_release(DIST, ORIGIN, ready, live, translated, created)" in locale_pipeline
     assert "XUYI_REVIEWED_LOCALIZED_PAGES" not in locale_renderer
     legacy_map = source("docs/LEGACY_SOURCE_MAP.md")
     assert "Cloudflare D1/CMS" in legacy_map

@@ -18,9 +18,16 @@ for slug,item in items.items():
         assert not path.exists(),slug
         continue
     doc=path.read_text(encoding="utf-8")
+    d1_evidence=published[slug].get("editorialEvidence")
+    if not isinstance(d1_evidence,dict):
+        # A stale local snapshot may predate the one-time D1 migration. The
+        # important contract is that the renderer does not resurrect the old
+        # JSON evidence on its own.
+        assert 'class="blog-evidence"' not in doc,slug
+        continue
     assert 'class="blog-evidence"' in doc,slug
     assert 'id="primary-sources"' in doc,slug
-    assert html.escape(item["title"],quote=True) in doc,slug
+    assert html.escape(d1_evidence["title"],quote=True) in doc,slug
     # Original Oct 10 primary-source annotations were independently expanded
     # on Oct 14. Read real source editorial ownership rather than freeze 2026-10-10.
     reviewed=json.loads((ROOT/"data/blog-depth-evidence-en.json").read_text(encoding="utf8"))["articles"]
@@ -38,7 +45,7 @@ for slug,item in items.items():
     else:
         date=max(post["updated"],"2026-10-14" if slug in reviewed else "2026-10-10")
     assert f'article:modified_time" content="{date}"' in doc,slug
-    for ref in item["sources"]:
+    for ref in d1_evidence["sources"]:
         assert ref["url"] in doc,(slug,ref["url"])
         assert ref["url"].startswith(("https://www.fda.gov/","https://eur-lex.europa.eu/","https://support.gs1.org/","https://food.ec.europa.eu/","https://www.iso.org/","https://www.eastman.com/","https://www.uspto.gov/","https://www.pantone.com/","https://health.clevelandclinic.org/"))
     assert 'not product certification' in doc,slug

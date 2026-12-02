@@ -10,10 +10,9 @@ const source={
  updated:"2026-10-09",cover:"/media/ppt/slide-030.webp",sections:[],checklist:[],faqs:[]
 };
 const revised=withInformationalIntent(source);
-assert.equal(revised.title,role.preferred.title);
-assert.equal(revised.description,role.preferred.description);
+assert.deepEqual(revised,source,"D1 title and description must not be rewritten by route code");
 assert.equal(source.title,role.baseline.title);
-assert(blogHtml(revised).includes("<h1>"+role.preferred.title+"</h1>"));
+assert(blogHtml(revised).includes("<h1>"+source.title+"</h1>"));
 const customTitle=withInformationalIntent({...source,title:"OWNER ALTERNATE TITLE"});
 assert.equal(customTitle.title,"OWNER ALTERNATE TITLE");
 assert.equal(customTitle.description,source.description);
@@ -24,6 +23,6 @@ assert.deepEqual(withInformationalIntent({...source,slug:"another-post"}),{...so
 assert.deepEqual(withInformationalIntent(revised),revised);
 const shell='<html><head><title>Old</title><meta name="description" content="Old"><link rel="canonical" href="https://xuyibottles.com/blog/sports-water-bottle-customization/"></head><body><main id="main-content">Old</main></body></html>';
 const html=composePage(shell,blogHtml(revised),revised,"/blog/sports-water-bottle-customization/");
-assert(html.includes("<title>"+role.preferred.title+"</title>"));
-assert(html.includes("<h1>"+role.preferred.title+"</h1>"));
+assert(html.includes("<title>"+source.title+"</title>"));
+assert(html.includes("<h1>"+source.title+"</h1>"));
 console.log("XUYI_DYNAMIC_D1_BLOG_INFORMATION_INTENT_OWNER_PASSED");
