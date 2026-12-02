@@ -10,7 +10,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 CSS = (ROOT / "assets" / "site.css").read_text(encoding="utf-8")
-RENDERER = (ROOT / "site_renderer.py").read_text(encoding="utf-8")
+RENDERER = (ROOT / "site_blog_view.py").read_text(encoding="utf-8")
 HEAD = (ROOT / "templates" / "site" / "head.html").read_text(encoding="utf-8")
 
 def fail(message):
@@ -23,7 +23,7 @@ for selector in (".news-card__image", ".news-card__image img", ".news-card__medi
 if not re.search(r"object-fit\s*:\s*cover", CSS):
     fail("Blog card images must use object-fit: cover")
 if 'class="news-card__image"' not in RENDERER:
-    fail("canonical Blog renderer no longer emits news-card__image")
+    fail("canonical Blog view renderer no longer emits news-card__image")
 if "{{ASSET_VERSION}}" not in HEAD or "/assets/site.css?v={{ASSET_VERSION}}" not in HEAD:
     fail("shared CSS must use the renderer asset version")
 

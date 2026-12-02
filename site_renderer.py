@@ -1,4 +1,3 @@
-from functools import lru_cache
 import json,html,re,collections,hashlib
 from home_banner_config import tag as banner_tag,for_locale as banner_slides
 from locale_registry import approved_locales
@@ -13,15 +12,22 @@ from site_context import (
     ROOT,
 )
 from catalog_view_model import CAT, NEW_PRODUCT_COUNT, SERIES
-def _asset_version():
- data=[]
- for name in ("site.css","site-settings.css"):
-  asset=ROOT/"assets"/name
-  if asset.is_file():data.append(asset.read_bytes())
- return hashlib.sha256(b"\0".join(data)).hexdigest()[:12]
-ASSET_VERSION=_asset_version()
-INDEXING_APPROVED=(json.loads((ROOT/"deployment/site.config.json").read_text(encoding="utf-8"))
-                   .get("site",{}).get("indexingApproved") is True)
+from blog_view_model import ARTICLES, BLOG_POSTS
+from site_blog_view import render_d1_blog_index, sort_d1_blog_index
+from site_template_render import e, photo, read_template, render_template, write
+from site_page_shell import (
+    ICONS,
+    MINI_MENUS,
+    PRODUCT_COLUMNS,
+    category_links,
+    footer,
+    header,
+    intro,
+    page,
+    whatsapp_display_number,
+)
+from site_render_context import ASSET_VERSION, INDEXING_APPROVED, SITE_CONFIG, SITE_ORIGIN
+from site_catalog_render import FAQS, category_card, faq_html, filters, model_label, pagination, product_card, product_grid, public_display_name
 from product_slug_fix import ALIASES as LEGACY_PRODUCT_SLUGS
 for _old,_new in LEGACY_PRODUCT_SLUGS.items():
  _old_route='/products/'+_old+'/'
@@ -30,16 +36,6 @@ for _old,_new in LEGACY_PRODUCT_SLUGS.items():
  # the CMS route. A later explicit new-route edit always wins.
  if _old_route in PAGE_OVERRIDES:PAGE_OVERRIDES.setdefault(_new_route,PAGE_OVERRIDES[_old_route])
  if _old_route in BODY_OVERRIDES:BODY_OVERRIDES.setdefault(_new_route,BODY_OVERRIDES[_old_route])
-@lru_cache(maxsize=8)
-def read_template(name):
- if name not in {"shell","header","footer","sidebar","home","listing","content","static","product-card","category-card","page-intro","catalog-filter","catalog-pagination","faq-list","product-spec","product-thumbnails","product-benefit","product-overview","contact-form","section-heading","head","process-step"}:raise ValueError("Unknown site partial")
- return (ROOT/"templates"/"site"/(name+".html")).read_text(encoding="utf-8").rstrip(chr(10))
-
-def render_template(name,**parts):
- template=read_template(name)
- for key,value in parts.items():template=template.replace("{{"+key+"}}",value)
- if "{{" in template or "}}" in template:raise ValueError("Unfilled template placeholder: "+name)
- return template
 def dedupe_catalog_cards(body):
     """Keep one card per href before locale/catalog enrichers append reviewed cards."""
     seen=set()
@@ -57,94 +53,7 @@ def dedupe_catalog_cards(body):
         return card
     return pattern.sub(replace,body)
 
-def sort_d1_blog_index(body):
-    """Keep the static English Blog index in the D1 published order."""
-    ordered=[str(row.get("slug")) for row in BUILD_STATE.get("blogPosts",[])
-             if isinstance(row,dict) and row.get("status")=="published"
-             and re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*",str(row.get("slug","")))]
-    if not ordered or len(ordered)!=len(set(ordered)):
-        return body
-    cards=list(re.finditer(r'<article class="news-card">[\s\S]*?</article>',body,re.I))
-    if len(cards)!=len(ordered):
-        return body
-    parsed=[]
-    for match in cards:
-        links=re.findall(r'href=["\']/((?:[a-z0-9_-]+/)?blog/([a-z0-9]+(?:-[a-z0-9]+)*)/)["\']',match.group(0),re.I)
-        slugs={slug for _,slug in links}
-        if len(slugs)!=1:
-            return body
-        parsed.append((next(iter(slugs)),match.group(0)))
-    if len(set(slug for slug,_ in parsed))!=len(parsed) or set(slug for slug,_ in parsed)!=set(ordered):
-        return body
-    by_slug=dict(parsed)
-    separator=body[cards[0].end():cards[1].start()] if len(cards)>1 else ""
-    replacement=separator.join(by_slug[slug] for slug in ordered)
-    return body[:cards[0].start()]+replacement+body[cards[-1].end()]
-
-def render_d1_blog_index(body):
-    """Render every published D1 Blog row into the static English index."""
-    posts=[row for row in BUILD_STATE.get("blogPosts",[])
-           if isinstance(row,dict) and row.get("status")=="published"
-           and re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*",str(row.get("slug","")))]
-    if not posts:
-        return body
-    cards=[]
-    for post in posts:
-        slug=str(post["slug"])
-        title=str(post.get("title") or "").strip()
-        description=str(post.get("description") or "").strip()
-        cover=str(post.get("cover") or "").strip()
-        # Preserve an owner-edited D1 cover. If the row still contains the
-        # known legacy source cover, use the already reviewed source image.
-        try:
-            from blog_editorial import cover_path
-            if slug in BLOG_POSTS:
-                baseline=str(BLOG_POSTS[slug].get("cover") or "")
-                if baseline and not baseline.startswith("/"):
-                    baseline="/media/ppt/"+baseline
-                if cover==baseline:
-                    cover=cover_path(slug)
-        except (ImportError,KeyError):
-            pass
-        if len(title)<12 or len(description)<25 or not cover.startswith("/"):
-            raise ValueError("Published D1 Blog row has incomplete index fields: "+slug)
-        url="/blog/"+e(slug)+"/"
-        category=e(str(post.get("group") or "Buyer Resources").upper())
-        cards.append('<article class="news-card"><a class="news-card__image" href="'+url+'"><img src="'+e(cover)+'" alt="'+e(str(post.get("coverAlt") or title))+'" loading="lazy"></a><div class="news-card__info"><span class="news-card__category">'+category+'</span><h3><a href="'+url+'">'+e(title)+'</a></h3><p>'+e(description)+'</p><a class="news-card__read" href="'+url+'">Read Article →</a></div></article>')
-    # D1 owns the published rows, while the surrounding page body may be
-    # owner-edited and therefore may not keep the historical wrapper exactly.
-    # Replace the known wrapper when present; otherwise replace any existing
-    # card run or append a controlled grid without discarding owner content.
-    pattern=re.compile(r'(<section class="section blog-listing"><div class="shell"><div class="blog-listing__grid">)[\s\S]*?(</div></div></section>)',re.I)
-    updated,count=pattern.subn(lambda m:m.group(1)+''.join(cards)+m.group(2),body,count=1)
-    if count==1:
-        return updated
-
-    existing=list(re.finditer(r'<article class="news-card">[\s\S]*?</article>',body,re.I))
-    if existing:
-        separator=body[existing[0].end():existing[1].start()] if len(existing)>1 else ""
-        replacement=separator.join(cards)
-        return body[:existing[0].start()]+replacement+body[existing[-1].end():]
-
-    listing='<section class="section blog-listing"><div class="shell"><div class="blog-listing__grid">'+''.join(cards)+'</div></div></section>'
-    main_close=re.search(r'</main>',body,re.I)
-    if main_close:
-        return body[:main_close.start()]+listing+body[main_close.start():]
-    return body+listing
-
-def e(v):return html.escape(str(v or ""),quote=True)
-def photo(src,alt,loading='lazy',aspect_ratio=None):
- from product_source_identity import GENERIC_ALT
- if src in GENERIC_ALT:alt=GENERIC_ALT[src]
- # Reserve card geometry in the shared renderer, not in generated HTML.
- allowed={'4/3':('4 / 3','1200','900'),'3/2':('3 / 2','1200','800'),'16/9':('16 / 9','1200','675')}
- sizing=(' style="aspect-ratio:'+allowed[aspect_ratio][0]+';" width="'+allowed[aspect_ratio][1]+'" height="'+allowed[aspect_ratio][2]+'"' if aspect_ratio in allowed else '')
- return f'<img src="{e(src)}" alt="{e(alt)}" loading="{loading}" decoding="async"{sizing}>'
-def write(path,content):
- out=ROOT/BUILD_OUTPUT_DIR/path;out.parent.mkdir(parents=True,exist_ok=True);out.write_text(content,encoding="utf-8")
 URLS={}
-SITE_CONFIG=json.loads((ROOT/"deployment/site.config.json").read_text(encoding="utf-8"))
-SITE_ORIGIN=SITE_CONFIG["site"]["origin"]
 def build_url(path,title,content):
  # Canonical URL for all generated static routes on the already-live production hostname.
  route="/"+path[:-len("index.html")] if path.endswith("index.html") else "/"+path
@@ -398,294 +307,3 @@ def build_url(path,title,content):
  content=apply_product_hreflang(content,route,'en',BUILD_LANGUAGES)
  URLS[path]=title
  write(path,content)
-ICONS={
-"search":'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>',
-"menu":'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>',
-"mail":'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
-"form":'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/><path d="m14 17 2 2 4-4"/></svg>',
-"phone":'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h5l1 5-2 2a15 15 0 0 0 4 4l2-2 5 1v5l-2 3C9 19 5 15 3 6z"/></svg>',
-"whatsapp":'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 3.6A11.6 11.6 0 0 0 2.6 17.7L1 23l5.4-1.6A11.6 11.6 0 0 0 20.4 3.6Z"/><path d="M8.1 7.1c-.4.2-1.5 1.5-1 3.4.7 2.9 3.6 5.7 6.2 6.5 1.6.5 3.3-.7 3.5-1.3l-2.4-1.4-1.2 1.1c-1.9-.7-3.2-2-4.1-4l1-1.2-1.4-2.9Z"/></svg>',
-"top":'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 14 7-7 7 7"/></svg>',
-"chevron":'<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>'
-}
-def category_links():
- nav={r.get("url"):r.get("label") for r in BUILD_STATE.get("navigation",[]) if isinstance(r,dict)}
- return [(nav.get("/collections/"+v[1]+"/") or v[0],"/collections/"+v[1]+"/") for v in CAT.values()]
-# Navigation mirrors the target's information architecture, while retaining XUYI-only products.
-# Both desktop and mobile reuse one category/menu data file.
-# D1 site_navigation remains the runtime business source for labels and order.
-MENU_DEFAULTS=json.loads((ROOT/"data/site-navigation-defaults.json").read_text(encoding="utf-8"))
-if MENU_DEFAULTS.get("schemaVersion")!=1:raise ValueError("Unsupported navigation defaults")
-PRODUCT_COLUMNS=[(group["heading"],group["image"],
-                 [(link["label"],link["url"]) for link in group["links"]])
-                for group in MENU_DEFAULTS["productColumns"]]
-MINI_MENUS={name:[(link["label"],link["url"]) for link in links]
-            for name,links in MENU_DEFAULTS["miniMenus"].items()}
-if len(PRODUCT_COLUMNS)!=4:raise ValueError("Expected four XUYI mega-menu categories")
-def header():
- navitems=[]
- defaults=["Home","Products","Capabilities","About","Why Us","Blog","FAQ","Contact Us"]
- top_urls={"Home":"/","Products":"/products/","Capabilities":"/capabilities/",
-           "About":"/about/","Why Us":"/why-us/","Blog":"/blog/","FAQ":"/faq/","Contact Us":"/contact/"}
- nav_rows=BUILD_STATE.get("navigation",[])
- def custom_children(parent):
-  """Keep new D1 child rows inside the parent's existing menu; no new columns."""
-  rows=[row for row in nav_rows if isinstance(row,dict) and row.get("parent_id")==parent]
-  rows.sort(key=lambda row:(int(row.get("sort_order",999)),str(row.get("id",""))))
-  return rows
- def safe_extra(row):
-  url=str(row.get("url") or "")
-  if not (url.startswith("/") and not url.startswith("//") or
-          url.startswith("https://") or url.startswith("mailto:") or url.startswith("tel:")):
-   return ""
-  if any(c in url for c in ("<",">",chr(34),chr(39),"\\","\n","\r")):return ""
-  label=e(str(row.get("label") or "").strip()[:80])
-  if not label:return ""
-  blank=bool(row.get("new_window",row.get("newWindow",False)))
-  return '<a href="'+e(url)+'"'+(' target="_blank" rel="noopener noreferrer"' if blank else '')+'>'+label+'</a>'
- by_url={x.get("url"):x for x in nav_rows if isinstance(x,dict)}
- labels={name:(by_url.get(url,{}).get("label") or name) for name,url in top_urls.items()}
- sorted_names=[name for name in defaults if top_urls[name] in by_url and not by_url[top_urls[name]].get("parent_id")]
- if sorted_names:
-  sorted_names.sort(key=lambda name:(int(by_url[top_urls[name]].get("sort_order",999)),defaults.index(name)))
- else:sorted_names=defaults
- # FAQ was accidentally dropped when Quick Links was removed. Keep it present
- # even on older D1 navigation snapshots that do not yet contain an FAQ row.
- if "FAQ" not in sorted_names:sorted_names.append("FAQ")
- for name in defaults:
-  if name=="Home":navitems.append('<a class="nav__link" href="/">Home</a>')
-  elif name in ("About","Blog","FAQ","Contact Us"):
-   uri={"About":"/about/","Blog":"/blog/","FAQ":"/faq/","Contact Us":"/contact/"}[name]
-   navitems.append('<a class="nav__link" href="'+uri+'">'+name+'</a>')
-  elif name=="Products":
-   cols=[]
-   for group,img,links in PRODUCT_COLUMNS:
-    heading='<a class="mega__heading" href="'+e(links[0][1])+'">'+e(group)+'</a>'
-    pic='<a class="mega__image" href="'+e(links[0][1])+'">'+photo(img,"XUYI "+group+" catalog photo")+'</a>'
-    column='<div class="mega__column">'+heading+pic+'<div class="mega__links">'+''.join('<a href="'+e(uri)+'">'+e(by_url.get(uri,{}).get('label') or label)+'</a>' for label,uri in links)+'</div></div>'
-    if group=="OEM & Wholesale":
-     known_urls={u for _,_,items in PRODUCT_COLUMNS for _,u in items}
-     additional="".join(safe_extra(row) for row in custom_children("products") if row.get("url") not in known_urls)
-     if additional:column=column.replace("</div></div>","<div class=\"mega__links mega__links--custom\">"+additional+"</div></div></div>",1)
-    cols.append(column)
-   submenu='<div class="mega" id="menu-products"><div class="mega__grid">'+''.join(cols)+'</div></div>'
-   navitems.append('<div class="nav__drop nav__drop--mega"><button class="nav__toggle" data-mega-toggle type="button" aria-expanded="false" aria-controls="menu-products">Products'+ICONS['chevron']+'</button>'+submenu+'</div>')
-  else:
-   items=''.join('<a href="'+e(uri)+'">'+e(by_url.get(uri,{}).get('label') or label)+'</a>' for label,uri in MINI_MENUS[name])
-   known_urls={u for _,u in MINI_MENUS[name]}
-   submenu_parent={"Capabilities":"capabilities","Why Us":"why-us"}[name]
-   items+="".join(safe_extra(row) for row in custom_children(submenu_parent) if row.get("url") not in known_urls)
-   menu_id='menu-'+name.lower().replace(' ','-')
-   navitems.append('<div class="nav__drop nav__drop--mini"><button class="nav__toggle" data-mega-toggle type="button" aria-controls="'+menu_id+'" aria-expanded="false">'+name+ICONS['chevron']+'</button><div class="mini-menu" id="'+menu_id+'">'+items+'</div></div>')
- nav_parts=dict(zip(defaults,navitems))
- navitems=[]
- for key in sorted_names:
-  markup=nav_parts[key]
-  label=labels[key]
-  if key in ("Products","Capabilities","Why Us"):
-   markup=markup.replace(key+ICONS["chevron"],e(label)+ICONS["chevron"],1)
-  else:markup=markup.replace(">"+key+"</a>",">"+e(label)+"</a>",1)
-  navitems.append(markup)
- # All navigational targets are XUYI pages, no stainless steel or competitor-branded items.
- mobile_parts={}
- mobile_parts["Home"]='<a href="/">'+e(labels["Home"])+'</a>'
- groups=[]
- for group,img,links in PRODUCT_COLUMNS:
-  item='<div class="mobile-nav__group"><div class="mobile-nav__group-title">'+photo(img,group+' plastic bottles')+'<strong>'+e(group)+'</strong></div>'
-  item+=''.join('<a href="'+e(uri)+'">'+e(by_url.get(uri,{}).get("label") or label)+'</a>' for label,uri in links)+'</div>'
-  if group=="OEM & Wholesale":
-   known_urls={u for _,_,items in PRODUCT_COLUMNS for _,u in items}
-   item+="".join(safe_extra(row) for row in custom_children("products") if row.get("url") not in known_urls)
-  groups.append(item)
- mobile_parts["Products"]='<details><summary>'+e(labels["Products"])+'</summary>'+''.join(groups)+'</details>'
- for nav_name in ("Capabilities","Why Us"):
-  submenu=''.join('<a href="'+e(uri)+'">'+e(by_url.get(uri,{}).get("label") or label)+'</a>' for label,uri in MINI_MENUS[nav_name])
-  known_urls={u for _,u in MINI_MENUS[nav_name]}
-  submenu+="".join(safe_extra(row) for row in custom_children({"Capabilities":"capabilities","Why Us":"why-us"}[nav_name]) if row.get("url") not in known_urls)
-  mobile_parts[nav_name]='<details><summary>'+e(labels[nav_name])+'</summary>'+submenu+'</details>'
- for nav_name in ("About","Blog","FAQ","Contact Us"):
-  mobile_parts[nav_name]='<a href="'+top_urls[nav_name]+'">'+e(labels[nav_name])+'</a>'
- mobile=''.join(mobile_parts[k] for k in sorted_names)
- # Let D1 append genuine, approved top-level links to both menus. The
- # existing four-column product group remains the XUYI design source.
- custom_top=sorted((r for r in nav_rows if isinstance(r,dict) and not r.get("parent_id")
-     and r.get("url") not in top_urls.values()),
-     key=lambda r:(int(r.get("sort_order",999)),str(r.get("id",""))))
- extra_top={}
- for item in custom_top:
-  uri=str(item.get("url") or "")
-  markup=safe_extra(item)
-  if not markup:continue
-  label=e(str(item.get("label") or "")[:80])
-  extra_top[str(item.get("id"))]=(
-    '<a class="nav__link"'+markup.removeprefix("<a"),
-    markup)
- # Reorder all top-level items (native and extra) according to D1 sortOrder.
- combined=[]
- for name in sorted_names:
-  item=by_url.get(top_urls[name],{})
-  combined.append((int(item.get("sort_order",defaults.index(name)*10+10)),
-                   defaults.index(name),nav_parts[name],mobile_parts[name]))
- for item in custom_top:
-  pair=extra_top.get(str(item.get("id")))
-  if pair:
-   combined.append((int(item.get("sort_order",999)),100+len(combined),pair[0],pair[1]))
- combined.sort(key=lambda t:(t[0],t[1]))
- navitems=[a[2] for a in combined]
- mobile="".join(a[3] for a in combined)
- mobile+='<a href="/request-sample/">Request Sample</a><a href="/contact/#inquiry">Instant Quote →</a>'
- top='<div class="topbar"><div class="shell topbar__inner"><a href="/about/" aria-label="XUYI company">XUYI · Taizhou, China</a><a href="/request-sample/">Request Sample</a><a href="/contact/#inquiry">Contact</a></div></div>'
- logo='<a href="/" class="logo" aria-label="XUYI Bottles home">XUYI<small>BOTTLES</small></a>'
- identity=BRAND_CONFIG.get("identity") or {}
- if isinstance(identity.get("displayName"),str) and identity["displayName"].strip() and identity["displayName"].strip()!="XUYI Bottles":
-  brand=e(identity["displayName"].strip()[:120])
-  logo='<a href="/" class="logo" aria-label="'+brand+' home">'+brand+'</a>'
-  top=top.replace("XUYI · Taizhou, China",brand+" · Taizhou, China",1)
- locale_options="".join('<option value="'+e(lang["code"])+'">'+e(lang["nativeName"])+'</option>'
-                        for lang in approved_locales(BUILD_STATE))
- actions='<div class="header__actions"><select class="language-switch" data-language-switch aria-label="Choose language">'+locale_options+'</select><button class="icon-button" id="search-toggle" aria-label="Search products" aria-expanded="false" type="button">'+ICONS['search']+'</button><a class="button header__quote" href="/contact/#inquiry">Instant Quote</a><button class="icon-button menu-button" id="mobile-menu" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-navigation" type="button">'+ICONS['menu']+'<span class="menu-label">Menu</span></button></div>'
- search='<div id="search-panel" class="search-panel"><form class="shell search-panel__form" action="/products/" method="get"><input type="search" name="q" placeholder="Search product model or type…" aria-label="Search product models"><button class="button" type="submit">Search →</button></form></div>'
- from home_source_image_geometry import source_image_geometry
- return source_image_geometry(render_template("header",TOPBAR=top,LOGO=logo,NAV_DESKTOP=''.join(navitems),ACTIONS=actions,SEARCH=search,NAV_MOBILE=mobile),"/","en")
-def whatsapp_display_number():
- contact=BRAND_CONFIG.get("contact") or {}
- digits=re.search(r"^https://wa\.me/([1-9][0-9]{7,14})$",str(contact.get("whatsappUrl") or ""))
- value=digits.group(1) if digits else "8615395897937"
- display=str(contact.get("phoneDisplay") or "").strip()
- if display and re.sub(r"\D","",display)==value and display.startswith("+"):
-  return display
- if value.startswith("86") and len(value)==13:
-  return "+86 "+value[2:5]+" "+value[5:9]+" "+value[9:]
- return "+"+value
-
-def footer():
- links=''.join('<p><a href="'+uri+'">'+e(label)+'</a></p>' for label,uri in category_links())
- result=render_template("footer",PRODUCT_LINKS=links,WHATSAPP_NUMBER=e(whatsapp_display_number()))
- footer_config=BRAND_CONFIG.get("footer") or {}
- identity=BRAND_CONFIG.get("identity") or {}
- brand_name=str(identity.get("displayName","")).strip()
- if brand_name and brand_name!="XUYI Bottles":
-  result=result.replace("XUYI<small>BOTTLES</small>",e(brand_name),1)
-  result=result.replace("© 2026 XUYI Bottles", "© 2026 "+e(brand_name),1)
- if footer_config.get("about"):
-  result=result.replace("Factory-backed plastic water bottles for wholesale, branding and OEM/ODM projects.",
-                        e(str(footer_config["about"])[:1000]),1)
- contact=BRAND_CONFIG.get("contact") or {}
- if contact.get("email"):
-  email=str(contact["email"]).strip()
-  if re.fullmatch(r"[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+",email):
-   result=result.replace("Janey@xuyibottles.com",e(email))
- if contact.get("whatsappUrl") and str(contact["whatsappUrl"]).startswith("https://wa.me/"):
-  result=result.replace("https://wa.me/8615395897937",e(str(contact["whatsappUrl"])))
- return result
-def page(title,description,body,canonical=None,blog_pager=False):
- # The release gate defaults to noindex until business approval. Once explicitly
- # enabled, all public locales inherit the same indexable head from this template.
- head=render_template("head",TITLE=e(title),DESCRIPTION=e(description)[:220],ASSET_VERSION=ASSET_VERSION)
- if blog_pager:
-  # Blog-only shared source component; the English D1 runtime and all four
-  # localized builds inherit this exact head. Never patch generated HTML.
-  pager='<link rel="stylesheet" href="/assets/blog-pagination.css"><script defer src="/assets/blog-pagination.js"></script>'
-  head=head.replace('</head>',pager+'</head>',1)
- if INDEXING_APPROVED:
-  head=head.replace('<meta name="robots" content="noindex,nofollow">',
-                    '<meta name="robots" content="index,follow">',1)
-  rail=render_template("sidebar",ICON_FORM=ICONS["form"],ICON_MAIL=ICONS["mail"],ICON_WHATSAPP=ICONS["whatsapp"],ICON_TOP=ICONS["top"])
-  return render_template("shell",HEAD=head,HEADER=header(),SIDEBAR=rail,BODY=body,FOOTER=footer())
-def intro(crumb,title,subtitle=""):
- return render_template("page-intro",CRUMB=e(crumb),TITLE=e(title),SUBTITLE=e(subtitle))
-def category_card(cat):
- n,slug,im,desc=cat
- category=next((key for key,value in CAT.items() if value[1]==slug),None)
- if category:
-  product=next((item for item in SERIES.values() if item.get("category")==category and item.get("manualNew") and item.get("images")),None)
-  if product:im=product["images"][0]
- return render_template("category-card",URL="/collections/"+e(slug)+"/",IMAGE=photo(im,n),TITLE=e(n))
-def public_display_name(item):
- # The source lists model 2506 as 60ml; this is unverified and likely a catalog data error.
- if str(item.get("model"))=="2506":return "Plastic Sports Water Bottle — Model 2506"
- # Some original workbook variant labels contain Chinese suffixes. Preserve
- # model/slugs but make their English search snippets readable.
- return str(item["name"]).replace("透明款"," (Transparent Variant)")
-def model_label(value):
- return str(value).replace("透明款"," (Transparent Variant)")
-
-def product_card(item):
-  img=item["images"][0]
-  two_way=item.get("category")=="Two-Way Drinking Cups"
-  if two_way:
-   from factory_catalog_locales import _card_title
-   title=_card_title(item,"en")
-  else:
-   # Manual/D1 product modules retain the owner's display name. The
-   # catalog post-render pass applies B2B source titles only to default cards.
-   title=public_display_name(item)
-  model=model_label(item["model"])
-  from scripts.source_catalog_capacity_oz import catalog_volume_numbers,volume_terms,verified_source_material
-  numbers=catalog_volume_numbers(item)
-  capacity=volume_terms(numbers,"en") if numbers else ""
-  material=verified_source_material(item)
-  procurement="wholesale B2B OEM factory manufacturer custom plastic material options"
-  searchable=(title+" "+model+" "+str(item.get("capacity",""))+" "+capacity+" "+material+" "+procurement).lower()
-  capacity_html='<span class="product-card__capacity">'+e(capacity)+'</span>' if capacity and not two_way else ""
-  alt=title+" model "+model
-  return render_template("product-card",
-   CATEGORY=e(CAT[item["category"]][1]),SEARCH=e(searchable),
-   URL="/products/"+e(item["slug"])+"/",
-   IMAGE=photo(img,alt),MODEL=e(model),TITLE=e(title),CAPACITY=capacity_html)
-def product_grid(items):return '<div class="grid grid--4 product-grid">'+''.join(product_card(x) for x in items)+'</div>'
-def filters(with_categories=True):
- options='<option value="">All product categories</option>'+''.join('<option value="'+x[1]+'">'+e(x[0])+'</option>' for x in CAT.values())
- category='<select aria-label="Filter category" data-catalog-category>'+options+'</select>' if with_categories else ""
- return render_template("catalog-filter",CATEGORY_FILTER=category)
-def pagination(count=None):
- if count is not None:
-  from catalog_crawlable_pagination import navigation
-  return navigation(count)
- return render_template("catalog-pagination")
-def faq_html(items=None):
- arr=items or FAQS
- rows="".join("<details><summary>"+e(q)+"</summary><p>"+e(a)+"</p></details>" for q,a in arr)
- return render_template("faq-list",CONTENT=rows)
-FAQS=[
-("Can you customize bottle colors and logos?","We can review logo artwork, colors and packaging for each selected model. Available decoration methods and order requirements are confirmed during quotation."),
-("What is your MOQ for wholesale orders?","Minimum order quantity depends on bottle model, stock availability and customization. Send us the products and estimated volume to get an accurate answer."),
-("Do you offer samples before bulk production?","Sample availability, lead time and cost are confirmed according to the product and destination. Please include your model number and required custom work."),
-("Which bottle materials can you supply?","PC, Tritan, PP and PETG options are available according to customer requirements. Ask about BPA-free options for a selected model and request documentation for your destination market."),
-("Do you have your own factory?","XUYI operates its own manufacturing facility and may coordinate production through selected partner facilities for some products. We confirm project requirements and applicable quality controls."),
-("How long does production and shipping take?","Production and shipping timelines depend on model, order quantity, materials, custom artwork and destination. We provide an order-specific timeline after reviewing requirements."),
-("Can I send a product drawing or a similar product sample?","Yes, you can describe the target design and send artwork or specifications. Our team can evaluate what can be supplied or customized and whether tooling is needed."),
-("Can we mix colors or different models in one order?","Possible combinations depend on the bottle series, packing process and order quantity. Include your requested color and model breakdown when asking for a quote."),
-("Can you provide test reports for my export market?","Please specify the model, destination country and required standards. Any documents offered must match the actual product, material and valid test scope."),
-("Are there online prices or a shopping cart?","No. This is a business-to-business quotation website. We quote based on model, quantity, customization and delivery terms.")
-]
-from blog_catalog_source import load_guides
-BLOG_POSTS={post["slug"]:post for post in load_guides(ROOT)}
-# D1 is the editable source of truth for published Blog bodies. The build
-# snapshot may contain summary rows for the index and full rows for CMS-owned
-# articles; when a full row is present, overlay the matching static guide so
-# the default static build reflects the reviewed D1 content without changing
-# its existing slug or route. Incomplete summary rows never erase the
-# reviewed template fallback.
-for _d1_post in BUILD_STATE.get("blogPosts",[]):
- if not isinstance(_d1_post,dict):continue
- _slug=str(_d1_post.get("slug") or "")
- if _slug in BLOG_POSTS and isinstance(_d1_post.get("sections"),list) and len(_d1_post["sections"])>=2:
-  BLOG_POSTS[_slug]={**BLOG_POSTS[_slug],**_d1_post}
-# The static registry remains a compatibility source for an empty/first build,
-# but a non-empty D1 published snapshot is the complete public Blog route set.
-# This prevents an old source-only article from reappearing after a rebuild
-# while retaining the source file for a guarded migration or rollback review.
-_published_d1_articles=[
- (str(row.get("slug")),str(row.get("title") or ""),str(row.get("description") or ""))
- for row in BUILD_STATE.get("blogPosts",[])
- if isinstance(row,dict) and row.get("status")=="published"
- and re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*",str(row.get("slug") or ""))
- and str(row.get("slug")) in BLOG_POSTS
-]
-ARTICLES=_published_d1_articles if BUILD_STATE.get("blogPosts") else [
- (post["slug"],post["title"],post["description"])
- for post in reversed(list(BLOG_POSTS.values()))
-]
-
-

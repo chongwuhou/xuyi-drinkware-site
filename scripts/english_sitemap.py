@@ -35,4 +35,3 @@ def write_english_sitemap(dist, origin, urls, series, build_state, body_override
     sitemap.append("</urlset>")
     path = Path(dist) / "sitemap.xml"
     path.write_text("\n".join(sitemap) + "\n", encoding="utf-8")
-

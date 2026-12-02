@@ -6,11 +6,14 @@ import json
 import re
 import shutil
 import tempfile
+import sys
 
 ROOT = Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location("xuyi_locale_renderer", ROOT / "scripts/render_locales.py")
 locale = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(locale)
+sys.path.insert(0, str(ROOT / "scripts"))
+import locale_build_context as locale_context
 
 with tempfile.TemporaryDirectory(prefix="xuyi-locale-qa-") as workspace:
     root = Path(workspace)
@@ -43,8 +46,12 @@ with tempfile.TemporaryDirectory(prefix="xuyi-locale-qa-") as workspace:
         ]}
     fixture=root/"snapshot.json"
     fixture.write_text(json.dumps(snapshot),encoding="utf-8")
+    # The locale context owns both the output root and reviewed snapshot after
+    # the renderer split. Patch that owner directly so this fixture cannot
+    # accidentally read the production snapshot or write the real dist.
     locale.DIST=dist
-    locale.SNAPSHOT=fixture
+    locale_context.DIST=dist
+    locale_context.SNAPSHOT=fixture
     locale.main()
     home=(dist/"es/index.html").read_text(encoding="utf-8")
     about=(dist/"es/about/index.html").read_text(encoding="utf-8")

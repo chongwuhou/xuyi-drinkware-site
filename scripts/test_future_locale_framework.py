@@ -10,6 +10,7 @@ import importlib.util,json,re,shutil,tempfile,sys
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
 import locale_registry as registry
 import home_banner_config as banner
+import locale_build_context as locale_context
 ROOT=Path(__file__).resolve().parent.parent
 spec=importlib.util.spec_from_file_location("future_locale_renderer",ROOT/"scripts/render_locales.py")
 renderer=importlib.util.module_from_spec(spec)
@@ -80,7 +81,8 @@ with tempfile.TemporaryDirectory(prefix="xuyi-future-locale-test-") as folder:
         fixture=temp/"reviewed-snapshot.json"
         fixture.write_text(json.dumps(state,ensure_ascii=False),encoding="utf-8")
         renderer.DIST=dist
-        renderer.SNAPSHOT=fixture
+        locale_context.DIST=dist
+        locale_context.SNAPSHOT=fixture
         # No approved localized homepage? Publishing MUST fail.
         without_home=deepcopy(state)
         without_home["translations"]=[x for x in state["translations"] if x["resourceId"]!="page:/"]

@@ -51,7 +51,10 @@ scripts/build_release.py
 ```
 
 `site_context.py` 只负责加载并验证一次构建快照；它不渲染 HTML，也不写
-`dist/`。`site_renderer.py` 负责通用页面组件和产品/Blog 的共享展示函数。
+`dist/`。页面渲染职责按边界分布在 `site_template_render.py`（模板原语）、
+`site_page_shell.py`（页面外壳与导航）、`site_catalog_render.py`（产品目录）和
+`site_blog_view.py`（Blog 列表）；`site_renderer.py` 仅保留兼容编排与导出，不再
+作为新的通用功能堆放点。
 
 ### 3.2 后台写入入口
 
@@ -77,6 +80,10 @@ D1 产品字段覆盖逻辑。
 多语言主循环只负责从 D1 快照生成页面；hreflang、英文-only 兜底、多语 sitemap 和
 `locale-manifest.json` 由 `scripts/locale_release_finalize.py` 统一收尾。
 
+`render_locales.py` 只负责快照编排；内容、元数据和媒体阶段分别由
+`scripts/locale_content_stages.py`、`scripts/locale_metadata_stages.py`、
+`scripts/locale_media_stages.py` 负责。
+
 历史 `phase/baseline/reviewed` 文件不按名称猜测是否废弃。正式构建读取关系见
 [`LEGACY_SOURCE_MAP.md`](LEGACY_SOURCE_MAP.md)；在完成 D1/R2 迁移和无回归证明前，
 不得移动或删除这些输入。
@@ -91,6 +98,8 @@ D1 产品字段覆盖逻辑。
   这些规则只允许对精确旧值做展示层兼容，不能写回或覆盖 D1/CMS。
 - 新文章必须进入 D1 后再由下一次构建进入所有已发布语言列表。
 - 不能通过静态页面补丁、旧批次 slug 或固定总数修复列表。
+- Blog 列表与英文静态详情统一使用 `blog_view_model.py`；`data/blog-guides.json`
+  只作为已登记的兼容/审核输入，不能独立增加公开路由。
 
 ## 5. 修改前的最短路径
 

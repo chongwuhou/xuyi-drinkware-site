@@ -2,7 +2,6 @@
 // only repairs the exact bicycle decision-table defect after a full old-value
 // match.  It is called by the existing generic D1/CMS Blog batch entrypoint.
 const SLUG = "bicycle-shop-water-bottle-cage-fit-wholesale-buying";
-const TRANSLATION_TEXT_SLUG = "tritan-vs-pp-petg-pc";
 const locales = ["es", "pt", "ru", "tr"];
 // Exact, reviewed translation repairs for one legacy article. These are
 // source migrations, not render-time substitutions: after the guarded D1
@@ -201,23 +200,30 @@ export async function repairReviewedBlogSource(db){
  const changes=[...postPatches.values()];
  const resources=[
   {resource:"page:/blog/"+SLUG+"/",table:true},
-  {resource:"page:/blog/"+TRANSLATION_TEXT_SLUG+"/",text:true}
+  // A reviewed fragment may be copied into related cards, titles or
+  // descriptions on more than one Blog detail page. Scan the D1 source for
+  // every detail record so a later rebuild cannot reintroduce the defect.
+  {resourcePrefix:"page:/blog/",text:true}
  ];
  for(const plan of resources){
-  const translations=(await db.prepare("SELECT locale,translated_json FROM xuyi_translation_overrides WHERE resource_id=? AND locale IN ('es','pt','ru','tr')").bind(plan.resource).all()).results||[];
-  const byLocale=new Map(translations.map(row=>[String(row.locale),row]));
-  for(const locale of locales){
-   const row=byLocale.get(locale);if(!row)throw Error("Missing reviewed Blog translation: "+plan.resource+" "+locale);
-   let content;try{content=JSON.parse(row.translated_json||"")}catch{throw Error("Invalid reviewed Blog translation JSON: "+plan.resource+" "+locale)}
+  const translations=plan.resourcePrefix
+   ?((await db.prepare("SELECT resource_id,locale,translated_json FROM xuyi_translation_overrides WHERE resource_id LIKE 'page:/blog/%/' AND resource_id!='page:/blog/' AND locale IN ('es','pt','ru','tr')").all()).results||[])
+   :((await db.prepare("SELECT resource_id,locale,translated_json FROM xuyi_translation_overrides WHERE resource_id=? AND locale IN ('es','pt','ru','tr')").bind(plan.resource).all()).results||[]);
+  if(!translations.length)throw Error("Missing reviewed Blog translation source: "+(plan.resourcePrefix||plan.resource));
+  for(const row of translations){
+   const locale=String(row.locale||"");
+   if(!locales.includes(locale))continue;
+   const resource=String(row.resource_id||plan.resource||"");
+   let content;try{content=JSON.parse(row.translated_json||"")}catch{throw Error("Invalid reviewed Blog translation JSON: "+(plan.resourcePrefix||plan.resource)+" "+locale)}
    const repaired=plan.table
     ?repairLocaleHtml(content.mainHtml||"",locale)
     :repairTranslationText(content,locale);
    if(plan.table)states[locale]=repaired.state;
-   else{states.translationText=states.translationText||{};states.translationText[locale]=repaired.state;}
+   else{states.translationText=states.translationText||{};states.translationText[resource+"|"+locale]=repaired.state;}
    if(repaired.state==="changed"){
     if(plan.table)content.mainHtml=repaired.html;
     else content=repaired.content;
-    changes.push({kind:"locale",locale,resource:plan.resource,old:row.translated_json,new:JSON.stringify(content)});
+    changes.push({kind:"locale",locale,resource,old:row.translated_json,new:JSON.stringify(content)});
    }
   }
  }

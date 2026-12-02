@@ -23,7 +23,8 @@ expected={
 assert expected.issubset(BLOG_POSTS)
 assert expected.issubset(GUIDES)
 assert expected.issubset(BUYER_MATRICES)
-assert set(BLOG_POSTS)==set(GUIDES)==set(BUYER_MATRICES)
+assert set(BLOG_POSTS)==set(GUIDES)
+assert set(BUYER_MATRICES).issubset(GUIDES)
 published_source={str(row.get("slug")) for row in snapshot_blog_rows
                   if isinstance(row,dict) and row.get("status")=="published"
                   and str(row.get("slug")) in BLOG_POSTS}

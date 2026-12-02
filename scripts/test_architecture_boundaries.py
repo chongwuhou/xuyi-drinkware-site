@@ -90,6 +90,11 @@ def main() -> None:
     assert "SNAPSHOT=ROOT" not in locale_renderer
     assert "def load_reviewed_snapshot" in locale_context
     assert "def live_locales" in locale_context
+    assert "from locale_content_stages import (" in locale_renderer
+    assert "from locale_metadata_stages import (" in locale_renderer
+    assert "from locale_media_stages import ensure_blog_image_geometry" in locale_renderer
+    for moved in ("def localize_structured_data", "def translate_chrome", "def ensure_blog_image_geometry"):
+        assert moved not in locale_renderer
 
     english_build = source("build.py")
     english_sitemap = source("scripts/english_sitemap.py")
@@ -104,6 +109,13 @@ def main() -> None:
     assert "data/products.json" not in catalog_renderer
     assert "data/excel-images.json" not in catalog_renderer
     assert "def append_new_products" not in catalog_renderer
+    assert "from blog_view_model import ARTICLES, BLOG_POSTS" in catalog_renderer
+    assert "def render_d1_blog_index" not in catalog_renderer
+    assert "def sort_d1_blog_index" not in catalog_renderer
+    assert "from site_template_render import" in catalog_renderer
+    assert "def read_template" not in catalog_renderer
+    assert "from site_page_shell import" in catalog_renderer
+    assert "from site_catalog_render import" in catalog_renderer
     assert "from site_renderer" not in catalog_model
     assert "D1 product-field overrides" in catalog_model
     locale_finalize = source("scripts/locale_release_finalize.py")

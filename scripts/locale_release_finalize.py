@@ -112,4 +112,3 @@ def finalize_locale_release(dist, origin, ready, live, translated, created):
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     print("XUYI_REVIEWED_LOCALIZED_PAGES", created, "LANGUAGES", sorted(live), "ALTERNATE_SETS", len(alternates))
-

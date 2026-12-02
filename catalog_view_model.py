@@ -81,4 +81,3 @@ assert SERIES, "No product models loaded from the authoritative catalog"
 assert all(item["images"] for item in SERIES.values()), [
     (model, item["images"]) for model, item in SERIES.items() if not item["images"]
 ]
-

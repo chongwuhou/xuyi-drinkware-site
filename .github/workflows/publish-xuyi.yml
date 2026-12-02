@@ -31,6 +31,8 @@ on:
       - "resource_pages.py"
       - "why_us_*.py"
       - "data/**"
+      - "site_*.py"
+      - "blog_view_model.py"
       - "lo_catalog.py"
       - "assets/**"
       - "admin/**"
@@ -57,7 +59,12 @@ permissions:
   contents: read
 
 jobs:
-  build-and-deploy:
+  build-and-validate:
+    outputs:
+      credential_ready: ${{ steps.credential.outputs.ready }}
+      build_needed: ${{ steps.plan.outputs.needed }}
+      publish_revision: ${{ steps.release-meta.outputs.revision }}
+      migration_pending: ${{ steps.source-migration-before.outputs.pending }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -84,6 +91,8 @@ jobs:
         run: python scripts/test_repository_hygiene.py
       - name: Verify architecture boundaries
         run: python scripts/test_architecture_boundaries.py
+      - name: Verify release workflow boundaries
+        run: python scripts/test_release_workflow_split.py
       - name: Validate site isolation
         run: python scripts/preflight.py
       - name: Verify shared publication contracts
@@ -128,6 +137,7 @@ jobs:
             "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/xuyi-drinkware-site" \
             | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const j=JSON.parse(s);if(!j.success||j.result?.name!=='xuyi-drinkware-site')throw new Error('XUYI project identity mismatch');const c=j.result?.source?.config||{};if(c.production_deployments_enabled!==false||c.preview_deployment_setting!=='none')throw new Error('Disable old Git auto deploy for XUYI before enabling the CI publisher');console.log('One controlled production publisher verified')})"
       - name: Apply guarded Blog source migrations before build
+        id: source-migration-before
         if: steps.credential.outputs.ready == 'true'
         shell: bash
         run: |
@@ -137,9 +147,12 @@ jobs:
           set -e
           if [ "$code" -eq 2 ]; then
             echo "XUYI_BLOG_SOURCE_MIGRATION_PENDING=true" >> "$GITHUB_ENV"
+            echo "pending=true" >> "$GITHUB_OUTPUT"
             echo "New migration entrypoint will be activated by the bootstrap deployment."
           elif [ "$code" -ne 0 ]; then
             exit "$code"
+          else
+            echo "pending=false" >> "$GITHUB_OUTPUT"
           fi
       - name: Read XUYI D1 publish revision
         if: steps.credential.outputs.ready == 'true' && github.event_name == 'schedule'
@@ -156,6 +169,15 @@ jobs:
             echo "needed=true" >> "$GITHUB_OUTPUT"
           else
             echo "needed=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Plan validated build
+        id: plan
+        shell: bash
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ "${{ steps.revision.outputs.needed }}" != "true" ]; then
+            echo "needed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "needed=true" >> "$GITHUB_OUTPUT"
           fi
       - name: Verify XUYI CMS APIs against D1 (read-only)
         if: steps.credential.outputs.ready == 'true' && (github.event_name != 'schedule' || steps.revision.outputs.needed == 'true')
@@ -223,7 +245,7 @@ jobs:
           node scripts/test_blog_pagination_runtime.mjs
           node scripts/test_blog_route_view.mjs
           python scripts/test_seo_multilingual_launch.py
-          python scripts/test_phase2_blog_seo.py
+          XUYI_ALLOW_REVIEWED_MIGRATION_PENDING=1 python scripts/test_phase2_blog_seo.py
           XUYI_ALLOW_REVIEWED_MIGRATION_PENDING=1 python scripts/test_d1_blog_field_authority.py
           python scripts/test_priority_seo.py
           python scripts/test_cms_seo_rebuild_policy.py
@@ -245,37 +267,75 @@ jobs:
           python scripts/test_blog_source_migrations.py
           XUYI_ALLOW_REVIEWED_MIGRATION_PENDING=1 python scripts/test_d1_blog_field_authority.py
           python scripts/test_blog_d1_route_boundary.py
-          python scripts/test_phase2_blog_seo.py
+          XUYI_ALLOW_REVIEWED_MIGRATION_PENDING=1 python scripts/test_phase2_blog_seo.py
           python scripts/test_cms_seo_rebuild_policy.py
           python scripts/test_seo_multilingual_launch.py
-          python scripts/test_phase2_blog_seo.py
+          XUYI_ALLOW_REVIEWED_MIGRATION_PENDING=1 python scripts/test_phase2_blog_seo.py
           python scripts/test_blog_listing_single_header.py
           python scripts/test_blog_pagination_source.py
           python scripts/test_blog_card_contract.py
           node scripts/test_blog_pagination_runtime.mjs
           echo "XUYI_SECOND_CLEAN_GENERIC_REBUILD_PASSED"
+      - name: Expose validated publish revision
+        id: release-meta
+        if: steps.plan.outputs.needed == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          revision="$(python -c 'import json; print(int(json.load(open("_local_ops/build-snapshot.json", encoding="utf-8")).get("publishRevision", 0)))')"
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+      - name: Upload validated static release
+        if: steps.plan.outputs.needed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: xuyi-pages-release-${{ github.run_id }}
+          path: |
+            dist
+            _local_ops/model-overflow
+          if-no-files-found: error
+          retention-days: 1
       - name: No changes in the XUYI D1 publish revision
         if: github.event_name == 'schedule' && steps.revision.outputs.needed == 'false'
         run: echo "No changes; skipped build and deploy to preserve GitHub Actions usage."
       - name: Skip when controller is unconfigured
         if: steps.credential.outputs.ready != 'true'
         run: echo "Build verified; production unchanged. Add the XUYI-only GitHub Actions secrets."
+  deploy-and-verify:
+    needs: build-and-validate
+    if: needs.build-and-validate.outputs.credential_ready == 'true' && needs.build-and-validate.outputs.build_needed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      XUYI_INDEXNOW_KEY: ${{ secrets.XUYI_INDEXNOW_KEY }}
+      CLOUDFLARE_ACCOUNT_ID: a4032d0251103d6ef680b2aaddce1afc
+      SITE_ORIGIN: https://xuyibottles.com
+      XUYI_PUBLISH_REVISION: ${{ needs.build-and-validate.outputs.publish_revision }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install pinned build-only image encoder
+        run: python -m pip install --disable-pip-version-check "Pillow==11.3.0"
+      - name: Download validated static release
+        uses: actions/download-artifact@v4
+        with:
+          name: xuyi-pages-release-${{ github.run_id }}
       - name: Synchronize approved overflow model bundles to XUYI R2
-        if: steps.credential.outputs.ready == 'true' && (github.event_name != 'schedule' || steps.revision.outputs.needed == 'true')
         run: node scripts/sync_model_overflow.mjs
       - name: Deploy XUYI production
-        if: steps.credential.outputs.ready == 'true' && (github.event_name != 'schedule' || steps.revision.outputs.needed == 'true')
         run: npx --yes wrangler@4.148.0 pages deploy dist --project-name xuyi-drinkware-site --branch main
       - name: Verify XUYI live deployment
-        if: steps.credential.outputs.ready == 'true' && (github.event_name != 'schedule' || steps.revision.outputs.needed == 'true')
         shell: bash
         run: |
           set -euo pipefail
-          # A just-added Functions endpoint cannot be probed before its first deployment.
-          # Verify it here, after Pages deploy, with the existing authenticated build token.
           curl --fail --silent --show-error --retry 2 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$SITE_ORIGIN/api/admin/home-banners" -o /dev/null
           for n in 1 2 3 4 5 6; do
-            if curl --fail --silent --show-error --retry 2 "$SITE_ORIGIN/build-meta.json?xuyi_check=$n&sha=$GITHUB_SHA" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const v=JSON.parse(s);process.exit(v.pagesProject==='xuyi-drinkware-site'&&v.sourceRevision===process.env.GITHUB_SHA&&Number(v.publishRevision)>=Number(process.env.XUYI_PUBLISH_REVISION)?0:1)})"; then
+            if curl --fail --silent --show-error --retry 2 "$SITE_ORIGIN/build-meta.json?xuyi_check=$n&sha=$GITHUB_SHA" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const v=JSON.parse(s);process.exit(v.pagesProject==='xuyi-drinkware-site'&&v.sourceRevision===process.env.GITHUB_SHA&&Number(v.publishRevision)>=Number(process.env.XUYI_PUBLISH_REVISION||0)?0:1)})"; then
               echo "XUYI production revision verified"
               exit 0
             fi
@@ -284,7 +344,7 @@ jobs:
           echo "::error::XUYI production build-meta did not update"
           exit 1
       - name: Verify reviewed Blog batch through live locale and media routes
-        if: steps.credential.outputs.ready == 'true' && (github.event_name == 'workflow_dispatch' && inputs.blog_batch_path != '' || github.event_name == 'push' && hashFiles('data/reviewed-blog-batch.json') != '')
+        if: (github.event_name == 'workflow_dispatch' && inputs.blog_batch_path != '') || (github.event_name == 'push' && hashFiles('data/reviewed-blog-batch.json') != '')
         env:
           XUYI_BATCH_PATH: ${{ inputs.blog_batch_path }}
         shell: bash
@@ -302,10 +362,14 @@ jobs:
           exit 1
       - name: Apply guarded Blog source migration after Pages deployment
         id: source-migration-after
-        if: steps.credential.outputs.ready == 'true' && (github.event_name != 'schedule' || steps.revision.outputs.needed == 'true')
         run: python scripts/repair_blog_source.py
+      - name: Require bootstrap Blog migration to change D1
+        if: needs.build-and-validate.outputs.migration_pending == 'true' && steps.source-migration-after.outputs.changed == '0'
+        run: |
+          echo "::error::The bootstrap Blog migration was pending but changed no D1 rows; refusing to publish the known stale multilingual copy."
+          exit 1
       - name: Rebuild and republish after source migration
-        if: steps.credential.outputs.ready == 'true' && (github.event_name != 'schedule' || steps.revision.outputs.needed == 'true') && steps.source-migration-after.outputs.changed != '0'
+        if: steps.source-migration-after.outputs.changed != '0'
         shell: bash
         run: |
           set -euo pipefail
@@ -322,12 +386,12 @@ jobs:
           python scripts/test_phase2_blog_seo.py
           npx --yes wrangler@4.148.0 pages deploy dist --project-name xuyi-drinkware-site --branch main
       - name: Verify final XUYI deployment after source migration
-        if: steps.credential.outputs.ready == 'true' && (github.event_name != 'schedule' || steps.revision.outputs.needed == 'true') && steps.source-migration-after.outputs.changed != '0'
+        if: steps.source-migration-after.outputs.changed != '0'
         shell: bash
         run: |
           set -euo pipefail
           for n in 1 2 3 4 5 6; do
-            if curl --fail --silent --show-error --retry 2 "$SITE_ORIGIN/build-meta.json?xuyi_final_check=$n&sha=$GITHUB_SHA" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const v=JSON.parse(s);process.exit(v.pagesProject==='xuyi-drinkware-site'&&v.sourceRevision===process.env.GITHUB_SHA&&Number(v.publishRevision)>=Number(process.env.XUYI_PUBLISH_REVISION)?0:1)})"; then
+            if curl --fail --silent --show-error --retry 2 "$SITE_ORIGIN/build-meta.json?xuyi_final_check=$n&sha=$GITHUB_SHA" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const v=JSON.parse(s);process.exit(v.pagesProject==='xuyi-drinkware-site'&&v.sourceRevision===process.env.GITHUB_SHA&&Number(v.publishRevision)>=Number(process.env.XUYI_PUBLISH_REVISION||0)?0:1)})"; then
               echo "XUYI final production revision verified"
               exit 0
             fi
@@ -336,7 +400,6 @@ jobs:
           echo "::error::XUYI final production build-meta did not update"
           exit 1
       - name: Notify IndexNow of verified changed URLs
-        if: steps.credential.outputs.ready == 'true' && (github.event_name != 'schedule' || steps.revision.outputs.needed == 'true')
         continue-on-error: true
         shell: bash
         run: |
@@ -346,8 +409,4 @@ jobs:
             exit 0
           fi
           python scripts/search_submission.py --submit
-
-
-
-
 

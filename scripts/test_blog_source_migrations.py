@@ -18,6 +18,11 @@ from blog_source_migrations import (  # noqa: E402
 
 
 def main() -> None:
+    source = (ROOT / "functions/_shared/blog-source-repairs.js").read_text(encoding="utf-8")
+    assert "resourcePrefix:\"page:/blog/\"" in source
+    assert "resource_id,locale,translated_json" in source
+    assert "resource_id LIKE 'page:/blog/%/'" in source
+    assert "TRANSLATION_TEXT_SLUG" not in source, "translation repairs must not be limited to one Blog slug"
     assert set(LOCALIZED_BICYCLE_TABLES) == {"es", "pt", "ru", "tr"}
     post = {"buyerDecisionTable": {"rows": deepcopy(__import__("blog_source_migrations").ENGLISH_BICYCLE_TABLE_OLD)}}
     assert repair_english_table(post) == "changed"

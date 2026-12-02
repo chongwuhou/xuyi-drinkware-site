@@ -52,4 +52,3 @@ def live_locales(snapshot):
         for row in ready
         if row["code"] != snapshot.get("languages", {}).get("sourceLocale", "en")
     }
-

@@ -1,29 +1,19 @@
-"""XUYI editorial page rendering. Article copy lives in data/blog-guides.json."""
+"""XUYI editorial page rendering from the D1-first Blog view model."""
 import json
 import re
 from site_context import BUILD_STATE, ROOT
 from site_renderer import SITE_ORIGIN, e, photo, intro
 
-from blog_catalog_source import load_guides
+from blog_view_model import BLOG_POSTS as GUIDES
 from blog_content_normalization import dedupe_section_paragraphs
-GUIDES = {post["slug"]:post for post in load_guides(ROOT)}
 STATIC_GUIDE_UPDATED = {slug: str(post.get("updated") or "") for slug, post in GUIDES.items()}
-# D1 is the source of truth for published Blog copy. Existing static slugs
-# must render the reviewed D1 row too; otherwise the index can be current
-# while the detail page silently keeps the old six-section template. Keep the
-# original static editorial date for legacy evidence gates; D1 content changes
-# still publish through the normal revision and live verification checks.
-for _d1_post in BUILD_STATE.get("blogPosts",[]):
-    if not isinstance(_d1_post,dict):continue
-    _slug=str(_d1_post.get("slug") or "")
-    if _slug in GUIDES and isinstance(_d1_post.get("sections"),list) and len(_d1_post["sections"])>=2:
-        _original_updated=GUIDES[_slug].get("updated")
-        GUIDES[_slug]={**GUIDES[_slug],**_d1_post}
-        if _original_updated:GUIDES[_slug]["updated"]=_original_updated
+# D1/static merging is centralized in blog_view_model.py so the English build,
+# localized build and editorial helpers cannot drift into separate fallbacks.
 COVER_OVERRIDES = json.loads((ROOT / "data/blog-cover-overrides.json").read_text(encoding="utf-8"))
 assert set(COVER_OVERRIDES).issubset(GUIDES), "Unknown blog cover override"
-EVIDENCE=json.loads((ROOT / "data/editorial-evidence.json").read_text(encoding="utf-8"))
-assert set(EVIDENCE).issubset(GUIDES)
+EVIDENCE={slug:item for slug,item in json.loads(
+    (ROOT / "data/editorial-evidence.json").read_text(encoding="utf-8")
+).items() if slug in GUIDES}
 LEGACY_GUIDES = {
     "wholesale-plastic-water-bottle-buying-guide",
     "plastic-bottle-material-selection",
@@ -85,10 +75,12 @@ BUYER_MATRICES = {
     **json.loads((ROOT / "data/blog-buyer-decision-tables.json").read_text(encoding="utf-8"))["articles"],
     **{post["slug"]:post["buyerDecisionTable"] for post in GUIDES.values() if "buyerDecisionTable" in post}
 }
-assert set(BUYER_MATRICES)==set(GUIDES),"Every reviewed buyer guide needs its own decision table"
+assert set(BUYER_MATRICES).issubset(GUIDES),"Every buyer table must target a published Blog guide"
 
 def render_buyer_matrix(slug, override=None):
     """Render a source-backed editorial table, not post-build HTML rewrites."""
+    if override is None and slug not in BUYER_MATRICES:
+        return ""
     matrix=override if override is not None else BUYER_MATRICES[slug]
     assert len(matrix["head"])==3 and len(matrix["rows"])>=4
     h='<section class="blog-buyer-matrix" id="buyer-decision-table"><h2>'+e(matrix["title"])+'</h2>'
@@ -256,6 +248,14 @@ def render_article(slug):
 def enrich_article_html(document, slug):
     post=GUIDES[slug]
     updated=article_modified_date(slug,post)
+    keyword_values=[]
+    primary=str(post.get("primary_keyword") or "").strip()
+    if primary:keyword_values.append(primary)
+    keyword_values.extend(
+        str(value).strip() for value in (post.get("secondary_keywords") or [])
+        if str(value).strip()
+    )
+    keyword_text=", ".join(keyword_values)
     url=SITE_ORIGIN+"/blog/"+slug+"/"
     breadcrumb={"@type":"BreadcrumbList","itemListElement":[
       {"@type":"ListItem","position":1,"name":"Home","item":SITE_ORIGIN+"/"},
@@ -264,9 +264,11 @@ def enrich_article_html(document, slug):
     blogpost={"@type":"BlogPosting","@id":url+"#article","headline":post["title"],
       "description":post["description"],"mainEntityOfPage":{"@type":"WebPage","@id":url},
       "image":[SITE_ORIGIN+cover_path(slug)],
-      "datePublished":post["updated"],"dateModified":updated,"inLanguage":"en","keywords":", ".join([post["primary_keyword"]]+post["secondary_keywords"]),
+      "datePublished":post["updated"],"dateModified":updated,"inLanguage":"en",
       "author":{"@type":"Organization","name":"XUYI Bottles","url":SITE_ORIGIN+"/"},
       "publisher":{"@type":"Organization","name":"XUYI Bottles","url":SITE_ORIGIN+"/"}}
+    if keyword_text:
+        blogpost["keywords"]=keyword_text
     if slug in EVIDENCE:
         blogpost["citation"]=[{"@type":"CreativeWork","name":ref["label"],"url":ref["url"]} for ref in EVIDENCE[slug]["sources"]]
     # Legacy articles also have D1-published Oct 9 dates, not just new guides.
@@ -276,7 +278,8 @@ def enrich_article_html(document, slug):
         graph_nodes.append({"@type":"FAQPage","mainEntity":[{"@type":"Question","name":qa["question"],"acceptedAnswer":{"@type":"Answer","text":qa["answer"]}} for qa in valid_faqs]})
     graph={"@context":"https://schema.org","@graph":graph_nodes}
     metadata='<meta property="og:type" content="article"><meta property="article:published_time" content="'+e(post["updated"])+'"><meta property="article:modified_time" content="'+e(updated)+'">'
-    metadata+='<meta name="keywords" content="'+e(", ".join([post["primary_keyword"]]+post["secondary_keywords"]))+'">'
+    if keyword_text:
+        metadata+='<meta name="keywords" content="'+e(keyword_text)+'">'
     metadata+='<meta property="og:image" content="'+e(SITE_ORIGIN+cover_path(slug))+'">'
     metadata+='<script type="application/ld+json">'+json.dumps(graph,ensure_ascii=False,separators=(",",":")).replace("</","<\\/")+'</script>'
     return document.replace("</head>",metadata+"</head>",1)

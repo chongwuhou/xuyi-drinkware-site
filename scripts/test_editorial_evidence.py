@@ -28,10 +28,15 @@ for slug,item in items.items():
         reviewed.update(json.loads((ROOT/f"data/blog-deep-research-part{batch}.json").read_text(encoding="utf8"))["articles"])
     guides=load_guides(ROOT)
     post=next(item for item in guides if item["slug"]==slug)
-    # The static legacy renderer intentionally preserves the source article's
-    # publication/review date while D1 owns mutable copy; a body rebuild must
-    # not turn a content edit into a new publication date.
-    date=max(post["updated"],"2026-10-14" if slug in reviewed else "2026-10-10")
+    # D1 owns the mutable published copy and its review date.  The JSON
+    # evidence file is only a compatibility fallback for a local bootstrap
+    # without a published D1 snapshot; a rebuild must never infer a newer
+    # publication date from the legacy source file.
+    if slug in published:
+        date=str(published[slug].get("updated") or "")[:10]
+        assert date, slug
+    else:
+        date=max(post["updated"],"2026-10-14" if slug in reviewed else "2026-10-10")
     assert f'article:modified_time" content="{date}"' in doc,slug
     for ref in item["sources"]:
         assert ref["url"] in doc,(slug,ref["url"])

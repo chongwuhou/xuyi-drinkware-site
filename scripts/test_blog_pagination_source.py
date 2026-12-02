@@ -2,7 +2,7 @@
 from pathlib import Path
 import re
 ROOT=Path(__file__).resolve().parent.parent
-site=(ROOT/"site_renderer.py").read_text(encoding="utf8")
+site=(ROOT/"site_page_shell.py").read_text(encoding="utf8")
 build=(ROOT/"build.py").read_text(encoding="utf8")
 route=(ROOT/"functions/blog/[[path]].js").read_text(encoding="utf8")
 cms=(ROOT/"functions/_shared/blog-cms.js").read_text(encoding="utf8")
