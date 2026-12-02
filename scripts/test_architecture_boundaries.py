@@ -85,6 +85,17 @@ def main() -> None:
     assert "def load_reviewed_snapshot" in locale_context
     assert "def live_locales" in locale_context
 
+    english_build = source("build.py")
+    english_sitemap = source("scripts/english_sitemap.py")
+    assert "from scripts.english_sitemap import write_english_sitemap" in english_build
+    assert "write_english_sitemap(" in english_build
+    assert "<urlset" not in english_build
+    assert "def write_english_sitemap" in english_sitemap
+    assert "def write_english_sitemap" not in english_build
+    legacy_map = source("docs/LEGACY_SOURCE_MAP.md")
+    assert "Cloudflare D1/CMS" in legacy_map
+    assert "禁止创建新的日期批次文件" in legacy_map
+
     print("XUYI_ARCHITECTURE_BOUNDARIES_PASSED")
 
 

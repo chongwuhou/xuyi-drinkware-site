@@ -37,6 +37,8 @@ from why_us_content import schema_enhance
 WHY_DATA=json.loads((ROOT/"data/why-us-content.json").read_text(encoding="utf-8"))
 from resource_pages import (faq_page as faq_expanded, about_page as about_expanded, why_us_page as why_us_expanded, sample_page as sample_expanded, capabilities_page as capabilities_expanded, schema_add as resources_schema, DATA as RESOURCE_DATA)
 from home_enhancements import interactive_bottle_customization, dark_buyer_faq, company_strength_section, customer_logo_section, target_why_choose, target_production_capacity
+from scripts.english_sitemap import write_english_sitemap
+from site_context import BUILD_OUTPUT_DIR
 def sec(title,desc="",eyebrow="XUYI BOTTLES"):
  return render_template("section-heading",EYEBROW=e(eyebrow),TITLE=e(title),DESCRIPTION=e(desc))
 def features():
@@ -501,25 +503,9 @@ def generate():
  # Maintain the current English URL inventory even while indexing is withheld.
  # This stays ready for the later approved SEO launch without publishing
  # unreviewed multilingual paths.
- sitemap=['<?xml version="1.0" encoding="utf-8"?>',
-          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
- from sitemap_modification import source_lastmod,review_change_dates
- from product_image_sitemap import xml_image_for_product
- reviewed_date_changes=review_change_dates(SERIES,BUILD_STATE.get("productReviews",[]))
- for file_path in sorted(path for path in URLS if path.endswith('index.html')):
-  route='/'+file_path[:-len('index.html')]
-  lastmod=source_lastmod(route,'en',next((x for x in BUILD_STATE.get('pages',[]) if x.get('route')==route),None),
-                         review_dates=reviewed_date_changes)
-  # Published canonical main image is selected from the shared catalog
-  # and the active D1 product/page body, not a guessed filename or R2 rename.
-  body_owner=BODY_OVERRIDES.get(route) if route in BODY_OVERRIDES else None
-  image_xml=xml_image_for_product(route,SERIES,body_owner,SITE_ORIGIN)
-  sitemap.append(' <url><loc>'+e(SITE_ORIGIN+route)+'</loc>'
-                 +('<lastmod>'+e(lastmod)+'</lastmod>' if lastmod else '')
-                 +image_xml+'</url>')
- sitemap.append('</urlset>')
- write('sitemap.xml','\n'.join(sitemap)+'\n')
+ write_english_sitemap(ROOT/BUILD_OUTPUT_DIR,SITE_ORIGIN,URLS,SERIES,BUILD_STATE,BODY_OVERRIDES,e)
  write('data/route-manifest.json',json.dumps([{'path':'/'+x.replace('index.html',''),'title':title} for x,title in sorted(URLS.items()) if x.endswith('index.html')],ensure_ascii=False,indent=2))
  print('BUILD_OK','HTML_FILES',len(URLS),'PRODUCT_PAGES',len(SERIES),'CAT_PAGES',len(CAT),'CAPABILITY_PAGES',len(CAPABILITIES),'ARTICLES',len(ARTICLES))
 if __name__=='__main__':generate()
+
 

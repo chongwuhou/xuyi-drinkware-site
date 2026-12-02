@@ -40,6 +40,7 @@ Pages Functions（默认不接管 Blog，只在显式 dynamic 模式启用）
 ```text
 scripts/build_release.py
   ├─ build.py                  全站源页面编排
+  ├─ scripts/english_sitemap.py 英文发布清单与 sitemap
   ├─ scripts/locale_build_context.py 读取快照、语言注册和多语资源
   ├─ scripts/render_locales.py 多语言页面生成与阶段编排
   ├─ shared renderers          SEO / schema / media / sitemap
@@ -62,6 +63,13 @@ scripts/build_release.py
 `page-translations.js` 现在只是兼容路由器；Blog 与产品分支分别位于
 `blog-translation-service.js` 和 `product-translation-service.js`。新代码不要再
 把跨领域写入塞回路由器；迁移时必须保留现有后台能力，并用条件写入保护人工值。
+
+`build.py` 只编排页面和发布清单，不再内嵌英文 sitemap 的日期、图片和 URL 逻辑；
+这些逻辑由 `scripts/english_sitemap.py` 统一负责。
+
+历史 `phase/baseline/reviewed` 文件不按名称猜测是否废弃。正式构建读取关系见
+[`LEGACY_SOURCE_MAP.md`](LEGACY_SOURCE_MAP.md)；在完成 D1/R2 迁移和无回归证明前，
+不得移动或删除这些输入。
 
 ## 4. Blog 的静态与动态关系
 
