@@ -65,6 +65,7 @@ def main() -> None:
         if ALLOW_BOOTSTRAP and (
             "A reviewed Blog batch must contain posts, translations and index cards" in str(error)
             or "Guarded Blog source repair did not update exactly one row per statement" in str(error)
+            or "Reviewed translation text guard mismatch:" in str(error)
         ):
             print("XUYI_BLOG_SOURCE_MIGRATION_PENDING")
             raise SystemExit(2) from error
