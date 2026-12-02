@@ -29,7 +29,8 @@ REQUIRED=(
     "scripts/repair_blog_source.py",
     "scripts/test_blog_source_migrations.py",
     "docs/XUYI_OPERATIONAL_RUNBOOK_ZH.md",
-    "data/archive/blog-migration-20261202/blog-guides.json",
+    "functions/_shared/blog-migration-archive.js",
+    *tuple(f"data/archive/blog-migration-20261202/blog-guides-{part:02d}.json" for part in range(1, 8)),
     "data/product-editorial-modules.json",
     "data/blog-photo-corrections.json",
 )

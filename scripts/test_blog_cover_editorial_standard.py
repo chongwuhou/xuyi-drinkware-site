@@ -9,10 +9,13 @@ from __future__ import annotations
 
 import copy
 import hashlib
-import json
 import re
 from pathlib import Path
 from PIL import Image, ImageOps
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from blog_catalog_source import load_guides
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -30,10 +33,8 @@ def require(condition: bool, reason: str) -> None:
 
 def guide_sources():
     found = []
-    path = DATA / "blog-guides.json"
-    require(path.is_file(), "missing canonical Blog source")
-    value = json.loads(path.read_text(encoding="utf-8"))
-    for post in value if isinstance(value, list) else [value]:
+    path = DATA / "archive" / "blog-migration-20261202"
+    for post in load_guides(ROOT):
         require(isinstance(post, dict) and post.get("slug") and post.get("title"), "invalid source " + str(path))
         if str(post.get("updated", "")).replace("-", "") >= START_DAY:
             found.append((post, path))

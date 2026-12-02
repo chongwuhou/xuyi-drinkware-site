@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
-import BLOGS from "../data/archive/blog-migration-20261202/blog-guides.json" with {type:"json"};
+import {BLOG_GUIDES as SOURCE_BLOGS} from "../functions/_shared/blog-migration-archive.js";
+import {reviewedEditorialPatch} from "../functions/_shared/blog-migration-data.js";
 import PART1 from "../data/blog-deep-research-part1.json" with {type:"json"};
 import PART2 from "../data/blog-deep-research-part2.json" with {type:"json"};
 import PART3 from "../data/blog-deep-research-part3.json" with {type:"json"};
 import {esc,blogHtml,renderDepthEvidence,composePage,normalizeBlogPost} from "../functions/_shared/blog-cms.js";
+const BLOGS=SOURCE_BLOGS.map(post=>({...post,...reviewedEditorialPatch(post)}));
 const parts=[PART1,PART2,PART3];
 const all={...PART1.articles,...PART2.articles,...PART3.articles};
 assert.equal(Object.keys(all).length,15);

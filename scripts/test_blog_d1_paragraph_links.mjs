@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import GUIDES from "../data/archive/blog-migration-20261202/blog-guides.json" with {type:"json"};
+import {BLOG_GUIDES as GUIDES} from "../functions/_shared/blog-migration-archive.js";
 import P1 from "../data/blog-inline-edits-reviewed-part1.json" with {type:"json"};
 import P2 from "../data/blog-inline-edits-reviewed-part2.json" with {type:"json"};
 import {blogHtml,renderEditableParagraph} from "../functions/_shared/blog-cms.js";

@@ -2,7 +2,7 @@
 // The migration must prepare historical fields only for an untouched source
 // row and must not reattach source overlays after an owner edits the body.
 import { reviewedEditorialPatch } from "../functions/_shared/blog-migration-data.js";
-import guides from "../data/archive/blog-migration-20261202/blog-guides.json" with {type:"json"};
+import {BLOG_GUIDES as guides} from "../functions/_shared/blog-migration-archive.js";
 
 const source=guides.find(row=>row.slug==="plastic-bottle-material-selection");
 if(!source)throw new Error("migration fixture source guide missing");

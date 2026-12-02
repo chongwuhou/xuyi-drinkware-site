@@ -3,7 +3,7 @@
 // This module is intentionally imported only by blog-source-repairs.js.  It
 // is not a renderer fallback: its job is to move reviewed editorial data into
 // the D1 post record before the runtime stops reading the historical files.
-import SOURCE_BLOG_GUIDES from "../../data/archive/blog-migration-20261202/blog-guides.json" with {type:"json"};
+import {BLOG_GUIDES as SOURCE_BLOG_GUIDES} from "./blog-migration-archive.js";
 import EDITORIAL_EVIDENCE from "../../data/editorial-evidence.json" with {type:"json"};
 import BUYER_MATRICES from "../../data/blog-buyer-decision-tables.json" with {type:"json"};
 import BLOG_DEPTH from "../../data/blog-depth-evidence-en.json" with {type:"json"};
