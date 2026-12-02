@@ -19,7 +19,7 @@
 
 这些文件目前有明确的读取方，不能仅凭文件名归档：
 
-- `data/blog-guides.json`：旧 Blog 编辑内容的静态兼容回退；D1 已发布内容优先，不能作为线上 Blog 数量或状态判断。
+- `data/blog-guides.json`：旧 Blog 编辑内容的静态兼容回退；D1 已发布内容优先，不能作为线上 Blog 数量或状态判断。只要当前 snapshot 有已发布 D1 Blog，source-only slug 不再生成公开详情路由或列表卡片；文件仍保留到对应内容完成 D1/R2 迁移。
 - `data/blog-inline-edits-reviewed-part*.json`：已审核的 Blog 源渲染补充；由 `blog_editorial_inline.py` 读取。
 - `data/blog-deep-research-part*.json`、`data/blog-depth-evidence-en.json`：已审核的证据与深度内容；由 `blog_editorial.py` 读取。
 - `data/phase2-*` 至 `data/phase8-*`、`data/product-*-phase*.json`：产品多语正文、事实模块和兼容基线；由 `sku_unique_openings_phase2.py`、`sku_factual_sections.py` 等正式模块读取。
@@ -37,4 +37,3 @@
 5. 项目圣经和本清单同步更新。
 
 在这些条件完成前，保留文件比“看起来干净”更安全。禁止创建新的日期批次文件；新内容必须进入 D1/CMS，新的模板规则进入共享源模块和测试。
-

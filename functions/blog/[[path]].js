@@ -1,50 +1,13 @@
-import { ensureBlogSchema, listBlogPosts, findBlogPost, esc, blogCard, blogHtml, composePage } from "../_shared/blog-cms.js";
+import { ensureBlogSchema, listBlogPosts, findBlogPost, blogHtml, composePage } from "../_shared/blog-cms.js";
 import {englishAltFor} from "../_shared/media-alt.js";
-import COVER_OVERRIDES from "../../data/blog-cover-overrides.json" with {type:"json"};
-import PHOTO_CORRECTIONS from "../../data/blog-photo-corrections.json" with {type:"json"};import SHAKER_IMAGES from "../../data/gpt-reviewed-shaker-hd-20261013.json" with {type:"json"};
-import SEARCH_ROLES from "../../data/search-intent-three-landing-roles.json" with {type:"json"};
+import { prepareBlogPost, renderBlogListing, reviewedCoverAlt, withInformationalIntent, withReviewedCover } from "../_shared/blog-route-view.js";
 
-// D1 text is authoritative. Only the original reviewed article headline and
-// description acquire the new informational search intent.
-export function withInformationalIntent(post){
- if(post?.slug!=="sports-water-bottle-customization")return post;
- const role=SEARCH_ROLES.languages.en.blog;
- if(post.title!==role.baseline.title || post.description!==role.baseline.description)return post;
- return {...post,title:role.preferred.title,description:role.preferred.description};
-}
+// Keep these exports for the existing runtime regression test and for any
+// external compatibility import. The implementation lives in one shared view
+// module so the route itself stays a request/data-orchestration boundary.
+export { prepareBlogPost, renderBlogListing, reviewedCoverAlt, withInformationalIntent, withReviewedCover };
 
-// Keep D1 as the source of published article text/status and preserve future
-// editor-chosen photos. Only the eight known, duplicated legacy image paths
-// receive an approved presentation-only override; never write to D1.
-const ORIGINAL_COVERS=Object.freeze({
- "plastic-bottle-material-selection":"/media/ppt/slide-066.webp",
- "custom-logo-water-bottle-checklist":"/media/ppt/slide-061.webp",
- "tritan-vs-pp-petg-pc":"/media/ppt/slide-037.webp",
- "water-bottle-lid-leakproof-testing":"/media/ppt/slide-055.webp",
- "custom-water-bottle-moq-pricing":"/media/ppt/slide-061.webp",
- "water-bottle-quality-control-checklist":"/media/ppt/slide-030.webp",
- "custom-water-bottle-export-packaging":"/media/ppt/slide-059.webp",
- "how-to-start-private-label-water-bottle-brand":"/media/ppt/slide-049.webp"
-});
-export function withReviewedCover(post){
-  // Upgrade only the exact baseline selected in the reviewed correction
-  // registry. Any later CMS image remains authoritative.
-  const approved=PHOTO_CORRECTIONS[post?.slug];
-  if(approved?.runtime && post.cover===approved.baseline)return {...post,cover:approved.photo,coverAlt:approved.alt||post.coverAlt};
-  const old=ORIGINAL_COVERS[post.slug],newCover=COVER_OVERRIDES[post.slug];
-  if(old && newCover && post.cover===old)return {...post,cover:newCover};
-  // Only this originally unique shaker-guide cover uses the same approved
-  // 6-bottle source as model 501. Respect new images chosen through D1 CMS.
-  if(post.slug==="shaker-bottle-wholesale"){
-   const photo=SHAKER_IMAGES.approved.find(x=>x.old==="/media/ppt/slide-091.webp");
-   if(photo && post.cover===photo.old)return {...post,cover:photo.new};
-  }
-  return post;
-}
-export function reviewedCoverAlt(post){
-  const approved=PHOTO_CORRECTIONS[post?.slug];
-  return approved && post?.cover===approved.photo ? approved.alt : "";
-}async function assetHtml(context,path){
+async function assetHtml(context,path){
  const url=new URL(path,context.request.url);
  const res=await context.env.ASSETS.fetch(new Request(url.toString()));
  if(!res.ok)throw Error("Asset template is unavailable: "+res.status);
@@ -88,16 +51,14 @@ export async function onRequestGet(context){
    }
    // The route slug, not an editable content_json field, identifies which
    // article is published and which source-reviewed notes belong to it.
-   const published=withInformationalIntent(withReviewedCover({...post,slug:tail}));
+   const published=prepareBlogPost({...post,slug:tail});
     published.coverAlt=reviewedCoverAlt(published)||published.coverAlt||await englishAltFor(db,published.cover);   return response(composePage(shell,blogHtml(published),published,"/blog/"+tail+"/"));
   }
-  const posts=(await listBlogPosts(db,"published")).map(withReviewedCover).map(withInformationalIntent);
+  const posts=(await listBlogPosts(db,"published")).map(prepareBlogPost);
   if(!posts.length)return context.next();
    for(const post of posts)post.coverAlt=reviewedCoverAlt(post)||post.coverAlt||await englishAltFor(db,post.cover);  const template=await assetHtml(context,"/blog/index.html");
-  let body='<section class="page-intro"><div class="shell"><div class="breadcrumb"><a href="/">Home</a> / Blog</div><span class="eyebrow">XUYI · PLASTIC DRINKWARE</span><h1>Water Bottle Buying Guides</h1><p>Practical guides to material choice, wholesale sourcing, OEM customization and quality assurance.</p></div></section>';
   // One shared page header, followed directly by the D1-owned article grid.
-  body+='<section class="section blog-listing"><div class="shell">';
-  body+='<div class="blog-listing__grid">'+posts.map(blogCard).join('')+'</div></div></section>';
+  const body=renderBlogListing(posts);
   return response(composePage(template,body,null,"/blog/"));
  }catch(error){
   // Availability of the site must not depend on D1; untouched static pages stay accessible.

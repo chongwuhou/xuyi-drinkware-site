@@ -672,7 +672,20 @@ for _d1_post in BUILD_STATE.get("blogPosts",[]):
  _slug=str(_d1_post.get("slug") or "")
  if _slug in BLOG_POSTS and isinstance(_d1_post.get("sections"),list) and len(_d1_post["sections"])>=2:
   BLOG_POSTS[_slug]={**BLOG_POSTS[_slug],**_d1_post}
-ARTICLES=[(post["slug"],post["title"],post["description"]) for post in reversed(list(BLOG_POSTS.values()))]
-
+# The static registry remains a compatibility source for an empty/first build,
+# but a non-empty D1 published snapshot is the complete public Blog route set.
+# This prevents an old source-only article from reappearing after a rebuild
+# while retaining the source file for a guarded migration or rollback review.
+_published_d1_articles=[
+ (str(row.get("slug")),str(row.get("title") or ""),str(row.get("description") or ""))
+ for row in BUILD_STATE.get("blogPosts",[])
+ if isinstance(row,dict) and row.get("status")=="published"
+ and re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*",str(row.get("slug") or ""))
+ and str(row.get("slug")) in BLOG_POSTS
+]
+ARTICLES=_published_d1_articles if BUILD_STATE.get("blogPosts") else [
+ (post["slug"],post["title"],post["description"])
+ for post in reversed(list(BLOG_POSTS.values()))
+]
 
 

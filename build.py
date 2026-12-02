@@ -237,6 +237,8 @@ def blog_index_rows():
   rows.append({"slug":slug,"title":title,"description":description,
                "cover":cover,"group":str(post.get("group") or "BUYER RESOURCES")})
   seen.add(slug)
+ if BUILD_STATE.get("blogPosts"):
+  return rows
  for slug,title,description in ARTICLES:
   if slug in seen:continue
   source=static.get(slug,{})
@@ -507,5 +509,4 @@ def generate():
  write('data/route-manifest.json',json.dumps([{'path':'/'+x.replace('index.html',''),'title':title} for x,title in sorted(URLS.items()) if x.endswith('index.html')],ensure_ascii=False,indent=2))
  print('BUILD_OK','HTML_FILES',len(URLS),'PRODUCT_PAGES',len(SERIES),'CAT_PAGES',len(CAT),'CAPABILITY_PAGES',len(CAPABILITIES),'ARTICLES',len(ARTICLES))
 if __name__=='__main__':generate()
-
 

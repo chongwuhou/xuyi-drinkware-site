@@ -9,8 +9,15 @@ sys.path.insert(0,str(ROOT))
 from blog_catalog_source import load_guides
 items=json.loads((ROOT/"data/editorial-evidence.json").read_text(encoding="utf-8"))
 assert len(items)>=6
+snapshot=json.loads((ROOT/"_local_ops/build-snapshot.json").read_text(encoding="utf8")) if (ROOT/"_local_ops/build-snapshot.json").is_file() else {}
+published={str(row.get("slug")):row for row in snapshot.get("blogPosts",[])
+           if isinstance(row,dict) and row.get("status")=="published"}
 for slug,item in items.items():
-    doc=(DIST/"blog"/slug/"index.html").read_text(encoding="utf-8")
+    path=DIST/"blog"/slug/"index.html"
+    if slug not in published:
+        assert not path.exists(),slug
+        continue
+    doc=path.read_text(encoding="utf-8")
     assert 'class="blog-evidence"' in doc,slug
     assert 'id="primary-sources"' in doc,slug
     assert html.escape(item["title"],quote=True) in doc,slug
@@ -21,6 +28,9 @@ for slug,item in items.items():
         reviewed.update(json.loads((ROOT/f"data/blog-deep-research-part{batch}.json").read_text(encoding="utf8"))["articles"])
     guides=load_guides(ROOT)
     post=next(item for item in guides if item["slug"]==slug)
+    # The static legacy renderer intentionally preserves the source article's
+    # publication/review date while D1 owns mutable copy; a body rebuild must
+    # not turn a content edit into a new publication date.
     date=max(post["updated"],"2026-10-14" if slug in reviewed else "2026-10-10")
     assert f'article:modified_time" content="{date}"' in doc,slug
     for ref in item["sources"]:

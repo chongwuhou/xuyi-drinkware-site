@@ -15,23 +15,30 @@ sys.path.insert(0, str(ROOT))
 from blog_catalog_source import load_guides
 
 source_slugs = {str(row["slug"]) for row in load_guides(ROOT)}
-base = json.loads((ROOT / "data/blog-buyer-decision-tables.json").read_text(encoding="utf8"))
-source_slugs.update(str(slug) for slug in (base.get("articles") or {}))
 published = {
     str(row.get("slug")): row
     for row in state.get("blogPosts", [])
     if isinstance(row, dict) and row.get("status") == "published"
 }
-missing = []
 invalid = []
-for slug in sorted(source_slugs):
-    row = published.get(slug)
-    table = row.get("buyerDecisionTable") if row else None
-    if not row:
-        missing.append(slug)
+owned_tables = 0
+for slug, row in sorted(published.items()):
+    # buyerDecisionTable is an optional D1-owned editorial field. When it is
+    # absent, the reviewed static compatibility table may still render for a
+    # legacy article; it is not silently claimed to be a D1 field.
+    table = row.get("buyerDecisionTable")
+    if table is None:
         continue
     if not isinstance(table, dict) or len(table.get("head") or []) != 3 or len(table.get("rows") or []) < 4:
         invalid.append(slug)
-if missing or invalid:
-    raise SystemExit("D1 Blog field authority failed: missing="+repr(missing)+" invalid="+repr(invalid))
-print("XUYI_D1_BLOG_BUYER_FIELDS_AUTHORITY_PASSED", len(source_slugs), "source slugs", len(published), "published D1 rows")
+        continue
+    owned_tables += 1
+if invalid:
+    raise SystemExit("D1 Blog field authority failed: invalid D1 buyerDecisionTable="+repr(invalid))
+legacy_not_published = sorted(source_slugs - set(published))
+print(
+    "XUYI_D1_BLOG_FIELD_AUTHORITY_PASSED",
+    "published_rows=", len(published),
+    "d1_owned_tables=", owned_tables,
+    "legacy_source_only=", len(legacy_not_published),
+)

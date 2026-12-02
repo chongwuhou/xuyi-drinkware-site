@@ -23,6 +23,10 @@ guides=json.loads((ROOT/"data/blog-guides.json").read_text(encoding="utf8"))
 baseline_buyer=json.loads((ROOT/"data/blog-buyer-decision-tables.json").read_text(encoding="utf8"))["articles"]
 buyer=blog_editorial.BUYER_MATRICES
 guide_slugs={item["slug"] for item in guides}
+snapshot=json.loads((ROOT/"_local_ops/build-snapshot.json").read_text(encoding="utf8")) if (ROOT/"_local_ops/build-snapshot.json").is_file() else {}
+published_d1={str(row.get("slug")) for row in snapshot.get("blogPosts",[])
+              if isinstance(row,dict) and row.get("status")=="published"}
+public_blog_slugs=published_d1 or guide_slugs
 assert set(baseline_buyer)<=guide_slugs
 assert set(buyer)==guide_slugs
 assert len(buyer)>=16  # Keep the reviewed baseline while allowing canonical growth.
@@ -34,6 +38,12 @@ for slug,source_table in buyer.items():
     table=blog_editorial.GUIDES[slug].get("buyerDecisionTable") or source_table
     assert len(table["head"])==3 and len(table["rows"])>=4
     for cells in table["rows"]:assert len(cells)==3 and all(len(str(x).strip())>=2 for x in cells)
+    # A populated D1 snapshot is the public route boundary. Legacy source-only
+    # rows remain available for guarded migration review but must not require a
+    # generated public page or re-enter the index after a rebuild.
+    if slug not in public_blog_slugs:
+        assert not (DIST/"blog"/slug/"index.html").exists(),slug
+        continue
     page=(DIST/"blog"/slug/"index.html").read_text(encoding="utf8")
     # The visible module is the stable contract. Its copy may be an
     # owner-maintained D1 value and therefore must not be compared with an old

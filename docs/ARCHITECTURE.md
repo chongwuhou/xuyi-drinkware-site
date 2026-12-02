@@ -45,6 +45,7 @@ scripts/build_release.py
   ├─ scripts/locale_build_context.py 读取快照、语言注册和多语资源
   ├─ scripts/render_locales.py 多语言页面生成与阶段编排
   ├─ scripts/locale_release_finalize.py hreflang、locale sitemap、manifest 收尾
+  ├─ functions/_shared/blog-route-view.js 动态 Blog 兼容视图规则
   ├─ shared renderers          SEO / schema / media / sitemap
   └─ scripts/test_*.py         发布门禁
 ```
@@ -85,6 +86,9 @@ D1 产品字段覆盖逻辑。
 - 默认公开结果是 Pages 静态 HTML。
 - Blog 动态 Function 只有 `XUYI_BLOG_RUNTIME_MODE=dynamic` 才接管。
 - 静态和动态必须使用相同的 D1 published 顺序、语言配置和字段优先级。
+- 动态 Blog 路由只负责请求、D1 读取和静态模板组合；文章装饰规则（审核封面、
+  搜索意图兼容、列表卡片）统一由 `functions/_shared/blog-route-view.js` 提供。
+  这些规则只允许对精确旧值做展示层兼容，不能写回或覆盖 D1/CMS。
 - 新文章必须进入 D1 后再由下一次构建进入所有已发布语言列表。
 - 不能通过静态页面补丁、旧批次 slug 或固定总数修复列表。
 
@@ -101,4 +105,3 @@ D1 产品字段覆盖逻辑。
 历史 `fix_*`、`repair_*`、`reviewed_*`、`curated_*`、`phase*` 文件不是新的
 业务入口。继续保留时必须注明：来源、适用范围、优先级、迁移目标和删除条件。
 任何兼容逻辑都不能覆盖 D1/CMS 已有人工值。
-

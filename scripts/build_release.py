@@ -73,9 +73,13 @@ def main():
     subprocess.run([sys.executable,"build.py"],cwd=ROOT,env=env,check=True)
     # Keep static artifacts and Functions separate; Wrangler bundles sibling
     # functions/ during Pages deploy. Never publish source, backups or secrets.
-    shutil.copytree(ROOT/"assets",DIST/"assets",ignore=shutil.ignore_patterns("*.md"))
+    # build.py may already stage a small generated assets tree (for example
+    # the English sitemap/indexing artifacts).  The release tree is clean at
+    # this point, so merging the authoritative source assets is deterministic
+    # and keeps repeated clean builds idempotent.
+    shutil.copytree(ROOT/"assets",DIST/"assets",ignore=shutil.ignore_patterns("*.md"),dirs_exist_ok=True)
     admin_slug=resolve_admin_path(state.get("adminPath","admin") if snapshot.is_file() else "admin")
-    shutil.copytree(ROOT/"admin",DIST/admin_slug)
+    shutil.copytree(ROOT/"admin",DIST/admin_slug,dirs_exist_ok=True)
     subprocess.run([sys.executable,"scripts/render_locales.py"],cwd=ROOT,env=env,check=True)
     shutil.copytree(image_stage,DIST/"assets"/"responsive",dirs_exist_ok=True)
     # Product SEO metadata, hreflang, structured data, editorial imagery,

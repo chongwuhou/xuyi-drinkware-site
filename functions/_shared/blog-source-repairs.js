@@ -2,7 +2,17 @@
 // only repairs the exact bicycle decision-table defect after a full old-value
 // match.  It is called by the existing generic D1/CMS Blog batch entrypoint.
 const SLUG = "bicycle-shop-water-bottle-cage-fit-wholesale-buying";
+const TRANSLATION_TEXT_SLUG = "tritan-vs-pp-petg-pc";
 const locales = ["es", "pt", "ru", "tr"];
+// Exact, reviewed translation repairs for one legacy article. These are
+// source migrations, not render-time substitutions: after the guarded D1
+// update, a future admin/API republish keeps the corrected translation.
+const TRANSLATION_TEXT_REPAIRS = {
+ es: [["gorras deportivas", "botellas deportivas"]],
+ pt: [["especificar it", "especificar o material"], ["depende depende", "depende do formato"]],
+ ru: [["спортивных кепок", "спортивных крышек"], ["оба понятны, но не являются синонимами", "оба могут быть прозрачными, но это не синонимы"]],
+ tr: [["anlaşılır olabilir", "şeffaf olabilir"]]
+};
 const FAQ_PAIR_FORMAT_SLUGS = new Set([
  "how-can-buyers-compare-wholesale-water-bottle-closure-cleaning-routines",
  "what-should-importers-record-for-wholesale-water-bottle-batch-traceability",
@@ -97,6 +107,17 @@ const LOCALIZED = {
 };
 
 const sameRows=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function repairTranslationText(content,locale){
+ const repairs=TRANSLATION_TEXT_REPAIRS[locale]||[];
+ let serialized=JSON.stringify(content),changed=false;
+ for(const [oldValue,newValue] of repairs){
+  const hasOld=serialized.includes(oldValue),hasNew=serialized.includes(newValue);
+  if(hasOld){serialized=serialized.split(oldValue).join(newValue);changed=true;continue;}
+  if(hasNew)continue;
+  throw Error("Reviewed translation text guard mismatch: "+locale+" "+oldValue);
+ }
+ return {content:JSON.parse(serialized),state:changed?"changed":"already-correct"};
+}
 const decode=(value)=>String(value).replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;|&#x27;/g,"'").replace(/\s+/g," ").trim();
 function readTable(html){
  const match=String(html).match(/<table\b[^>]*>[\s\S]*?<\/table>/i);if(!match)return null;
@@ -154,14 +175,27 @@ export async function repairReviewedBlogSource(db){
   if(changed)postPatches.set(slug,{kind:"post",slug,old:source.content_json,new:JSON.stringify(post)});
  }
  const changes=[...postPatches.values()];
- const resource="page:/blog/"+SLUG+"/";
- const translations=(await db.prepare("SELECT locale,translated_json FROM xuyi_translation_overrides WHERE resource_id=? AND locale IN ('es','pt','ru','tr')").bind(resource).all()).results||[];
- const byLocale=new Map(translations.map(row=>[String(row.locale),row]));
- for(const locale of locales){
-  const row=byLocale.get(locale);if(!row)throw Error("Missing reviewed Blog translation: "+locale);
-  let content;try{content=JSON.parse(row.translated_json||"")}catch{throw Error("Invalid reviewed Blog translation JSON: "+locale)}
-  const repaired=repairLocaleHtml(content.mainHtml||"",locale);states[locale]=repaired.state;
-  if(repaired.state==="changed"){content.mainHtml=repaired.html;changes.push({kind:"locale",locale,resource,old:row.translated_json,new:JSON.stringify(content)});}
+ const resources=[
+  {resource:"page:/blog/"+SLUG+"/",table:true},
+  {resource:"page:/blog/"+TRANSLATION_TEXT_SLUG+"/",text:true}
+ ];
+ for(const plan of resources){
+  const translations=(await db.prepare("SELECT locale,translated_json FROM xuyi_translation_overrides WHERE resource_id=? AND locale IN ('es','pt','ru','tr')").bind(plan.resource).all()).results||[];
+  const byLocale=new Map(translations.map(row=>[String(row.locale),row]));
+  for(const locale of locales){
+   const row=byLocale.get(locale);if(!row)throw Error("Missing reviewed Blog translation: "+plan.resource+" "+locale);
+   let content;try{content=JSON.parse(row.translated_json||"")}catch{throw Error("Invalid reviewed Blog translation JSON: "+plan.resource+" "+locale)}
+   const repaired=plan.table
+    ?repairLocaleHtml(content.mainHtml||"",locale)
+    :repairTranslationText(content,locale);
+   if(plan.table)states[locale]=repaired.state;
+   else{states.translationText=states.translationText||{};states.translationText[locale]=repaired.state;}
+   if(repaired.state==="changed"){
+    if(plan.table)content.mainHtml=repaired.html;
+    else content=repaired.content;
+    changes.push({kind:"locale",locale,resource:plan.resource,old:row.translated_json,new:JSON.stringify(content)});
+   }
+  }
  }
  if(!changes.length)return {success:true,sourceRepair:true,changed:0,states};
  const guards=[];const guardArgs=[];

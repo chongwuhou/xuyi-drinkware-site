@@ -11,6 +11,10 @@ from blog_editorial import GUIDES,BUYER_MATRICES
 from build import blog_index,blog_index_rows
 from sitemap_modification import source_lastmod
 
+snapshot_path=Path(ROOT)/"_local_ops"/"build-snapshot.json"
+snapshot_state=json.loads(snapshot_path.read_text(encoding="utf8")) if snapshot_path.is_file() else {}
+snapshot_blog_rows=snapshot_state.get("blogPosts",[])
+
 expected={
  "homeware-store-reusable-water-bottles-wholesale",
  "tennis-club-team-water-bottles-bulk-buying",
@@ -20,14 +24,24 @@ assert expected.issubset(BLOG_POSTS)
 assert expected.issubset(GUIDES)
 assert expected.issubset(BUYER_MATRICES)
 assert set(BLOG_POSTS)==set(GUIDES)==set(BUYER_MATRICES)
-assert len(ARTICLES)==len(BLOG_POSTS)
+published_source={str(row.get("slug")) for row in snapshot_blog_rows
+                  if isinstance(row,dict) and row.get("status")=="published"
+                  and str(row.get("slug")) in BLOG_POSTS}
+loaded_published={str(row.get("slug")) for row in BUILD_STATE.get("blogPosts",[])
+                  if isinstance(row,dict) and row.get("status")=="published"
+                  and str(row.get("slug")) in BLOG_POSTS}
+assert set(slug for slug,_,_ in ARTICLES)==(loaded_published or set(BLOG_POSTS))
 body=blog_index()
 for slug in expected:
  assert '/blog/'+slug+'/' in body
  assert BLOG_POSTS[slug].get("updated")=="2026-11-01",slug
  if (Path(ROOT)/"_local_ops"/"build-snapshot.json").is_file():
-  assert source_lastmod("/blog/"+slug+"/")=="2026-11-01",slug
-  assert source_lastmod("/pt/blog/"+slug+"/")=="2026-11-01",slug
+  d1_row=next((row for row in snapshot_blog_rows
+               if isinstance(row,dict) and row.get("slug")==slug
+               and row.get("status")=="published"),None)
+  expected_lastmod=str((d1_row or {}).get("updated") or BLOG_POSTS[slug].get("updated") or "")[:10]
+  assert source_lastmod("/blog/"+slug+"/")==expected_lastmod,slug
+  assert source_lastmod("/pt/blog/"+slug+"/")==expected_lastmod,slug
 # A static build with a live D1 snapshot must render the full published D1
 # catalogue, including CMS-only articles not yet in the source registry.
 static_slug=ARTICLES[0][0]
@@ -43,7 +57,7 @@ BUILD_STATE["blogPosts"]=[
 rows=blog_index_rows()
 assert [row["slug"] for row in rows[:2]]==["cms-only-published-guide",static_slug]
 assert len({row["slug"] for row in rows})==len(rows)
-assert len(rows)==len(ARTICLES)+1
+assert len(rows)==len(BUILD_STATE["blogPosts"])
 
 # Owner-edited D1 page bodies may use a different wrapper. The renderer must
 # still inject every published D1 card without replacing the owner content.
@@ -74,5 +88,5 @@ with TemporaryDirectory() as tmp:
   assert "Duplicate Blog slug" in str(exc)
  else:
   raise AssertionError("Duplicate future slug not rejected")
-print("XUYI_BLOG_SOURCE_CANONICAL_GROWTH_OK",len(BLOG_POSTS),"articles; canonical growth and duplicate rejection validated")
+print("XUYI_BLOG_SOURCE_CANONICAL_GROWTH_OK",len(BLOG_POSTS),"compatibility guides; D1 route boundary and duplicate rejection validated")
 

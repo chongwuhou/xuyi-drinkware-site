@@ -62,6 +62,12 @@ def main() -> None:
 
     runtime = source("functions/blog/[[path]].js")
     assert '||"static"' in runtime, "Blog runtime must remain static by default"
+    route_view = source("functions/_shared/blog-route-view.js")
+    assert "export function prepareBlogPost" in route_view
+    assert "export function renderBlogListing" in route_view
+    assert "prepareBlogPost" in runtime and "renderBlogListing" in runtime
+    assert "ORIGINAL_COVERS" not in runtime
+    assert "SEARCH_ROLES" not in runtime
 
     translation_queue = source("functions/_shared/translation.js")
     translation_provider = source("functions/_shared/translation-provider.js")
@@ -108,9 +114,12 @@ def main() -> None:
     assert "Cloudflare D1/CMS" in legacy_map
     assert "禁止创建新的日期批次文件" in legacy_map
 
+    release_builder = source("scripts/build_release.py")
+    assert 'shutil.copytree(ROOT/"assets",DIST/"assets",ignore=shutil.ignore_patterns("*.md"),dirs_exist_ok=True)' in release_builder
+    assert 'shutil.copytree(ROOT/"admin",DIST/admin_slug,dirs_exist_ok=True)' in release_builder
+
     print("XUYI_ARCHITECTURE_BOUNDARIES_PASSED")
 
 
 if __name__ == "__main__":
     main()
-

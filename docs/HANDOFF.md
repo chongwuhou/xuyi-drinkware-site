@@ -43,7 +43,8 @@ python scripts/test_release.py
 
 ## 继续整顿时的顺序
 
-1. 收敛 Blog 数据模型和渲染模型。
+1. 收敛 Blog 数据模型和渲染模型；动态兼容路由的装饰与列表视图已集中到
+   `functions/_shared/blog-route-view.js`，后续只在该模块增加展示兼容规则。
 2. 收敛后台写入权，继续禁止路由器直接写别的聚合；Blog/产品翻译服务已分域。
 3. 继续把 `render_locales.py` 的渲染、SEO、媒体和 sitemap 拆成显式阶段；快照和语言上下文已经移到 `scripts/locale_build_context.py`。
 4. 隔离翻译供应商适配器、队列和 D1 写入。
@@ -69,4 +70,3 @@ python scripts/test_release.py
 
 这些项目不能仅凭文件名处理。必须先完成 D1/R2 线上回读、构建前后 URL/内容/媒体
 一致性和可回滚迁移，再移动或删除；清单见 `docs/LEGACY_SOURCE_MAP.md`。
-
