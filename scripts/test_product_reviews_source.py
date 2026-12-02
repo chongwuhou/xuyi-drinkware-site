@@ -106,8 +106,8 @@ for loc in ("en","es","pt","ru","tr"):
 
 assert "productReviews" in (ROOT/"functions/api/build-snapshot.js").read_text("utf8")
 assert "status='published'" in (ROOT/"functions/api/build-snapshot.js").read_text("utf8")
-assert "product_reviews_source import at_product_source" in (ROOT/"site_page_pipeline.py").read_text("utf8")
-assert "product_reviews_source import at_product_source" in (ROOT/"scripts/locale_release_pipeline.py").read_text("utf8")
+assert "product_reviews_source import at_product_source" in (ROOT/"site_route_pipeline.py").read_text("utf8")
+assert "product_reviews_source import at_product_source" in (ROOT/"scripts/locale_route_renderer.py").read_text("utf8")
 admin=(ROOT/"admin/index.html").read_text("utf8")
 assert 'data-admin-target="reviews"' in admin and 'id="review-admin-panel"' in admin
 assert '<script src="/assets/admin-reviews.js" defer></script>' in admin

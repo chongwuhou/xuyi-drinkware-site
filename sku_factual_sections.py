@@ -5,37 +5,27 @@ Only reviewed SKU cohorts receive these modules, and only when the
 individual D1/native section is *byte-identical* to its approved baseline.
 Do not infer the body's, lid's, straw's or seal's polymer from a combined list.
 """
-from pathlib import Path
 from hashlib import sha256
 from html import escape
-import json,re
+import re
 
-ROOT=Path(__file__).resolve().parent
-DATA=json.loads((ROOT/"data/product-20-module-source-baselines.json").read_text(encoding="utf8"))
+from product_editorial_source import factual_source
+
+DATA=factual_source("base")
 FIRST20=DATA["models"]
-NEXT20_DATA=json.loads((ROOT/"data/product-20-module-source-baselines-phase10.json").read_text(encoding="utf8"))
+NEXT20_DATA=factual_source("phase10")
 NEXT20=NEXT20_DATA["models"]
-THIRD20_DATA=json.loads((ROOT/"data/product-20-module-source-baselines-phase11.json").read_text(encoding="utf8"))
+THIRD20_DATA=factual_source("phase11")
 THIRD20=THIRD20_DATA["models"]
-FOURTH20_DATA=json.loads((ROOT/"data/product-20-module-source-baselines-phase12.json").read_text(encoding="utf8"))
+FOURTH20_DATA=factual_source("phase12")
 FOURTH20=FOURTH20_DATA["models"]
-FIFTH10_DATA=json.loads((ROOT/"data/product-10-module-source-baselines-phase13.json").read_text(encoding="utf8"))
+FIFTH10_DATA=factual_source("phase13")
 FIFTH10=FIFTH10_DATA["models"]
 assert len(set(FIRST20)|set(NEXT20)|set(THIRD20)|set(FOURTH20)|set(FIFTH10))==sum(map(len,(FIRST20,NEXT20,THIRD20,FOURTH20,FIFTH10))), "SKU editorial releases overlap"
 PEERS={**FIRST20,**NEXT20,**THIRD20,**FOURTH20,**FIFTH10}
 BASE={**DATA["baselines"],**NEXT20_DATA["baselines"],**THIRD20_DATA["baselines"],**FOURTH20_DATA["baselines"],**FIFTH10_DATA["baselines"]}
 LANGS=("en","es","pt","ru","tr")
-FOCUS={}
-for group in ("sports","kids","jugs","shakers"):
-    FOCUS.update(json.loads((ROOT/f"data/sku20-focus-{group}.json").read_text(encoding="utf8")))
-for group in ("sports","kids","jugs"):
-    FOCUS.update(json.loads((ROOT/f"data/sku20-phase10-focus-{group}.json").read_text(encoding="utf8")))
-for group in ("sports","kids","jugs"):
-    FOCUS.update(json.loads((ROOT/f"data/sku20-phase11-focus-{group}.json").read_text(encoding="utf8")))
-for group in ("sports-a","sports-b","sports-c","kids","jugs"):
-    FOCUS.update(json.loads((ROOT/f"data/sku20-phase12-focus-{group}.json").read_text(encoding="utf8")))
-for group in ("transparent","lo"):
-    FOCUS.update(json.loads((ROOT/f"data/sku10-phase13-focus-{group}.json").read_text(encoding="utf8")))
+FOCUS=factual_source("focus")
 assert set(FOCUS)==set(PEERS)
 assert all(set(item)==set(LANGS)|{"topic"} for item in FOCUS.values())
 # Each locale has approved native questions and procurement-oriented wording,

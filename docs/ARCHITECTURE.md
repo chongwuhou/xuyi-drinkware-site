@@ -80,13 +80,14 @@ D1 产品字段覆盖逻辑。
 多语言主循环只负责从 D1 快照生成页面；hreflang、英文-only 兜底、多语 sitemap 和
 `locale-manifest.json` 由 `scripts/locale_release_finalize.py` 统一收尾。
 
-`render_locales.py` 只负责快照编排；内容、元数据和媒体阶段分别由
-`scripts/locale_content_stages.py`、`scripts/locale_metadata_stages.py`、
-`scripts/locale_media_stages.py` 负责。
+`render_locales.py` 只负责快照入口；`locale_release_pipeline.py` 负责 D1
+翻译记录收集与发布收尾，`locale_route_renderer.py` 负责单路由渲染；内容、元数据
+和媒体阶段分别由 `scripts/locale_content_stages.py`、
+`scripts/locale_metadata_stages.py`、`scripts/locale_media_stages.py` 负责。
 
-历史 `phase/baseline/reviewed` 文件不按名称猜测是否废弃。正式构建读取关系见
-[`LEGACY_SOURCE_MAP.md`](LEGACY_SOURCE_MAP.md)；在完成 D1/R2 迁移和无回归证明前，
-不得移动或删除这些输入。
+历史 `phase/baseline/reviewed` 输入已合并到 `data/product-editorial-modules.json`，
+原始文件已移动到 `data/archive/product-editorial-20261202/`，只用于回滚审计；正式
+构建不再读取归档文件。正式构建读取关系见 [`LEGACY_SOURCE_MAP.md`](LEGACY_SOURCE_MAP.md)。
 
 ## 4. Blog 的静态与动态关系
 
@@ -99,7 +100,8 @@ D1 产品字段覆盖逻辑。
 - 新文章必须进入 D1 后再由下一次构建进入所有已发布语言列表。
 - 不能通过静态页面补丁、旧批次 slug 或固定总数修复列表。
 - Blog 列表与英文静态详情统一使用 `blog_view_model.py`，只读取 D1 snapshot 的
-  `blogPosts`；历史 `data/blog-*` 文件仅由迁移/审计入口读取，不能独立增加公开路由。
+  `blogPosts`；历史 `data/archive/blog-migration-20261202/` 文件仅由迁移/审计入口读取，
+  不能独立增加公开路由。
 
 ## 5. 修改前的最短路径
 

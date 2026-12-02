@@ -3,8 +3,9 @@
 Stable model identifiers and source specifications are never changed.
 Five malformed URL slugs are now fixed with explicit canonical aliases.
 """
-import re,html,json
-from pathlib import Path
+import re,html
+
+from product_editorial_source import BUNDLE
 
 TRANSPARENT={
  "en":"Transparent Variant",
@@ -32,7 +33,7 @@ def polish_product_head(markup,locale,route):
                     lambda _:"2401 ("+label+")",head,flags=re.I)
     # Only rewrite the exact reviewed legacy title. Later D1 owner edits
     # always outrank source SEO curation and must survive future rebuilds.
-    reviewed=json.loads((Path(__file__).resolve().parent/"data/transparent-variant-title-baselines.json").read_text(encoding="utf8"))
+    reviewed=BUNDLE["transparentVariantTitles"]
     candidate=reviewed.get(locale,{}).get(slug,{})
     title=re.search(r"<title>(.*?)</title>",head,re.S)
     if title and html.unescape(title.group(1))==candidate.get("baseline"):

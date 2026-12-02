@@ -7,10 +7,11 @@ exclusive SKU or material by implication.
 from collections import Counter
 from html import escape,unescape
 import re
-import json,hashlib
-from pathlib import Path
+import hashlib
 
-OWNER_BASELINES=json.loads((Path(__file__).parent/'data/product-identity-d1-baselines.json').read_text(encoding='utf8'))['locales']
+from product_editorial_source import BUNDLE
+
+OWNER_BASELINES=BUNDLE['productIdentity']['locales']
 # No shared image path is allowed to override a model-specific ALT without a reviewed mapping.
 GENERIC_ALT={}
 

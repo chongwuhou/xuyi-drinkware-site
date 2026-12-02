@@ -37,9 +37,10 @@ def main() -> None:
     assert "XUYI_BUILD_SNAPSHOT" not in renderer, (
         "snapshot loading belongs to site_context.py, not the HTML renderer"
     )
-    page_pipeline = source("site_page_pipeline.py")
+    page_pipeline = source("site_route_pipeline.py")
     assert "def build_url" in page_pipeline
     assert "from site_page_pipeline import URLS, build_url, dedupe_catalog_cards" in renderer
+    assert "import site_route_pipeline as _route" in source("site_page_pipeline.py")
     assert "def build_url" not in renderer, "site_renderer.py must remain a public facade, not the route pipeline"
 
     editorial = source("blog_editorial.py")
@@ -99,10 +100,13 @@ def main() -> None:
 
     locale_renderer = source("scripts/render_locales.py")
     locale_pipeline = source("scripts/locale_release_pipeline.py")
+    locale_routes = source("scripts/locale_route_renderer.py")
     locale_context = source("scripts/locale_build_context.py")
     assert "from locale_build_context import load_reviewed_snapshot" in locale_renderer
     assert "from locale_release_pipeline import (" in locale_renderer
     assert "def render_locales(data)" in locale_pipeline
+    assert "from locale_route_renderer import render_localized_routes" in locale_pipeline
+    assert "def render_localized_routes" in locale_routes
     assert "from locale_build_context import (" in locale_pipeline
     assert "SNAPSHOT=ROOT" not in locale_renderer
     assert "def load_reviewed_snapshot" in locale_context

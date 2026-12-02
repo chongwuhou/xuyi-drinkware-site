@@ -11,8 +11,9 @@ from product_slug_fix import route as canonical_product_route
 from sku_unique_openings import editor_intro
 from sku_unique_openings_phase2 import COPY,SELECTED_GROUP,CATEGORY
 LANGS=("en","es","pt","ru","tr")
-CATEGORIES=json.loads((ROOT/"data/phase5-next14-openings-en.json").read_text(encoding="utf8"))["groups"]
-BASELINES=json.loads((ROOT/"data/phase5-next14-d1-baselines.json").read_text(encoding="utf8"))["hashes"]
+from product_editorial_source import opening_source
+CATEGORIES=opening_source("phase5-next14")["en"]
+BASELINES=opening_source("phase5-next14")["owner"]
 SELECTED={slug:group for group,entries in CATEGORIES.items() for slug in entries}
 EXPECTED=set("2470 2400-transparent 2401-transparent 2212 2400 2099 2100 5299 5340 8563 2307-transparent 2306-transparent 2308-transparent 6252".split())
 assert len(SELECTED)==14 and set(SELECTED)==EXPECTED

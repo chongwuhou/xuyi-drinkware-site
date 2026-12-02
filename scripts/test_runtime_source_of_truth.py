@@ -19,7 +19,7 @@ CHECKS = {
         ("data/", "Blog editorial repository data read"),
         ("blog_editorial_inline", "Blog editorial repository data read"),
     ],
-    "site_page_pipeline.py": [
+    "site_route_pipeline.py": [
         ("from blog_media_source import", "Blog media repository fallback"),
     ],
     "functions/_shared/blog-cms.js": [

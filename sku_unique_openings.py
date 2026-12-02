@@ -4,22 +4,20 @@ This renderer owns a *narrow* pilot editorial introduction, not the whole D1
 product body. A later D1 edit of any translated mainHtml field is authoritative.
 English D1 body owner edits are guarded by site_renderer itself.
 """
-from pathlib import Path
 from html import escape
 from hashlib import sha256
-import json,re
+import re
 
-ROOT=Path(__file__).resolve().parent
-EN=json.loads((ROOT/"data/pilot-20-sku-openings-en.json").read_text(encoding="utf8"))["groups"]
-LOCALES={
- group:json.loads((ROOT/f"data/pilot-20-sku-openings-{group}-locales.json").read_text(encoding="utf8"))
- for group in ("sports","kids","jugs","shakers")
-}
-OWNER=json.loads((ROOT/"data/pilot-20-sku-d1-body-baselines.json").read_text(encoding="utf8"))["hashes"]
+from product_editorial_source import opening_source
+
+PILOT=opening_source("pilot")
+EN=PILOT["en"]
+LOCALES=PILOT["locales"]
+OWNER=PILOT["owner"]
 COPY={slug:{"en":paragraph,**LOCALES[group][slug]} for group,items in EN.items() for slug,paragraph in items.items()}
 # Native-language additions complete the intended 100–150-word buyer
 # introductions without repeating the same generic category paragraph.
-ADDENDA=json.loads((ROOT/"data/pilot-20-sku-openings-locale-addenda.json").read_text(encoding="utf8"))
+ADDENDA=PILOT["addenda"]
 for sku,language_lines in ADDENDA.items():
     for locale,extra in language_lines.items():
         COPY[sku][locale]=COPY[sku][locale].rstrip()+" "+extra.strip()

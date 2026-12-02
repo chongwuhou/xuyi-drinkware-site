@@ -10,8 +10,9 @@ from sku_unique_openings import editor_intro
 from sku_unique_openings_phase2 import COPY,CATEGORY,SELECTED_GROUP
 from site_renderer import SERIES
 LANGS=("en","es","pt","ru","tr")
-GROUPS=json.loads((ROOT/"data/phase8-last3-buyer-intros-en.json").read_text(encoding="utf8"))["groups"]
-BASE=json.loads((ROOT/"data/phase8-last3-d1-baselines.json").read_text(encoding="utf8"))["hashes"]
+from product_editorial_source import opening_source, BUNDLE
+GROUPS=opening_source("phase8-last3")["en"]
+BASE=opening_source("phase8-last3")["owner"]
 SELECTED={sku:group for group,items in GROUPS.items() for sku in items}
 assert SELECTED=={"2506":"sports","5247":"shakers","5248":"shakers"}
 assert set(BASE)==set(SELECTED) and all(set(value)==set(LANGS[1:]) for value in BASE.values())
@@ -83,7 +84,7 @@ with TemporaryDirectory() as d:
     with p.open(encoding="utf-8-sig",newline="") as f:
         reader=csv.DictReader(f)
         assert "sku" in reader.fieldnames and list(reader)==[], "zero remaining must be valid"
-flags=json.loads((ROOT/"data/phase8-factory-fact-verification-pending.json").read_text(encoding="utf8"))["items"]
+flags=BUNDLE["pendingFactoryFactVerification"]["items"]
 assert set(x["sku"] for x in flags)==set(SELECTED)
 assert all(x["verificationStatus"]=="pending_factory" and x["requestedEvidence"] for x in flags)
 print("XUYI_LAST3_FACTUALLY_QUALIFIED_15_LOCALE_CMS_PASSED",len(records),"model/locale pages")

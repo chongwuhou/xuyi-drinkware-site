@@ -65,18 +65,21 @@ python scripts/test_release.py
 本轮线上收口已推送并部署。此前线上 `build-meta.json` 已回读对应 source revision，主发布工作流的构建验证、部署验证、二次构建、D1 迁移与线上探针均通过；本次代码重构继续以新的 CI 运行和线上回读为完成条件：
 
 - `render_locales.py` 是快照入口，页面阶段由 `locale_release_pipeline.py` 和三个 stage 模块负责；
-- `site_renderer.py` 是稳定公共门面，页面流水线位于 `site_page_pipeline.py`；
+- `site_renderer.py` 是稳定公共门面，实际页面流水线位于 `site_route_pipeline.py`；
+  `site_page_pipeline.py` 仅保留兼容导出和测试写入钩子；
 - Blog 静态 View Model、英文静态渲染、动态 CMS 都以 D1 published 数据为唯一运行时输入；历史 Blog JSON 仅保留在一次性迁移/审计入口；
 - 发布工作流已拆成 `build-and-validate` 与 `deploy-and-verify` 两个 Job，中间通过短期制品传递；
 - 已登记的多语种 Blog 源修复由 `functions/_shared/blog-source-repairs.js` 扫描全部 Blog 详情翻译记录，按旧片段精确匹配后条件写回；首发新迁移入口时 phase2 仅可在显式 pending 标记下临时记录旧片段，部署后的二次构建必须严格清零；
 - 本地 `_local_ops/build-snapshot.json` 仍可能是迁移前快照，不能用它反推线上 D1；本次线上运行已从 D1 读取最新数据并通过严格 phase2。后续本地复现必须重新获取 D1 snapshot，再判断门禁结果；
 - 构建门禁、两次构建和线上校验仍保持在发布边界内。
 
-仍未强行迁移的高风险边界：
+已完成的重构边界：
 
-- 部分 Blog 翻译历史记录仍需通过线上 D1/R2 回读后再归档；不能把本地旧 snapshot 无字段误判成线上缺失；
-- `phase/baseline/reviewed` 产品基线仍被正式模块读取，尚未整体归档；
-- 这些文件必须先完成 D1/R2 迁移和可回滚证明，才允许移动到 `archive/` 或删除。
+- 产品 `phase/baseline/reviewed` 输入已合并为 `data/product-editorial-modules.json`，原始文件已移动到
+  `data/archive/product-editorial-20261202/`，正式模块不再读取归档文件；
+- Blog 历史源已移动到 `data/archive/blog-migration-20261202/`，仅供迁移和离线审计；
+- `locale_route_renderer.py` 与 `site_route_pipeline.py` 已分别承接多语路由和英文路由职责，
+  两个兼容门面不再承载完整渲染逻辑。
 
-这些项目不能仅凭文件名处理。必须先完成 D1/R2 线上回读、构建前后 URL/内容/媒体
-一致性和可回滚迁移，再移动或删除；清单见 `docs/LEGACY_SOURCE_MAP.md`。
+归档输入不得重新成为正式构建入口；任何新增产品编辑规则只能写入统一 bundle 或 D1/CMS
+正式字段，并通过两次干净构建和线上 URL/内容/媒体回读。清单见 `docs/LEGACY_SOURCE_MAP.md`。

@@ -10,8 +10,9 @@ from site_renderer import SERIES
 from sku_unique_openings import editor_intro
 from sku_unique_openings_phase2 import COPY,SELECTED_GROUP,CATEGORY
 LANGS=("en","es","pt","ru","tr")
-CATEGORIES=json.loads((ROOT/"data/phase3-next14-openings-en.json").read_text(encoding="utf8"))["groups"]
-BASELINES=json.loads((ROOT/"data/phase3-next14-d1-baselines.json").read_text(encoding="utf8"))["hashes"]
+from product_editorial_source import opening_source
+CATEGORIES=opening_source("phase3-next14")["en"]
+BASELINES=opening_source("phase3-next14")["owner"]
 SELECTED={slug:group for group,entries in CATEGORIES.items() for slug in entries}
 EXPECTED=set("2515 2516 2517 2312 2405 2407 2317 2318 2487 2303 2291 2417 2307 2419".split())
 assert len(SELECTED)==14 and set(SELECTED)==EXPECTED

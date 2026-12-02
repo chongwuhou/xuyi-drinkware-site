@@ -11,8 +11,9 @@ from gallery_catalog import GALLERY,detail
 from sku_unique_openings import editor_intro
 from sku_unique_openings_phase2 import COPY,CATEGORY
 LANGS=("en","es","pt","ru","tr")
-GROUPS=json.loads((ROOT/"data/phase7-g8-buyer-guides-en.json").read_text(encoding="utf8"))["groups"]
-BASE=json.loads((ROOT/"data/phase7-g8-gallery-template-baselines.json").read_text(encoding="utf8"))["hashes"]
+from product_editorial_source import opening_source
+GROUPS=opening_source("phase7-g8")["en"]
+BASE=opening_source("phase7-g8")["owner"]
 SELECTED={sku:group for group,items in GROUPS.items() for sku in items}
 INDEX={g["slug"]:g for g in GALLERY}
 assert len(SELECTED)==8 and set(SELECTED)==set(INDEX)==set(BASE)

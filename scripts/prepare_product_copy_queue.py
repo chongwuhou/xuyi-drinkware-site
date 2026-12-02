@@ -43,7 +43,8 @@ def main():
  assert len(rows)==len(SERIES)-len(PILOT)-len(PHASE2)
  target=ROOT/"_local_ops/phase2-remaining-sku-priority.csv"
  write_queue(rows,target)
- pending=json.loads((ROOT/"data/phase8-factory-fact-verification-pending.json").read_text(encoding="utf8"))["items"]
+ from product_editorial_source import BUNDLE
+ pending=BUNDLE["pendingFactoryFactVerification"]["items"]
  print("REMAINING_PRODUCT_EDITORIAL_QUEUE",len(rows),"manual_next",len(PRIORITY),"FACTORY_VERIFICATION_PENDING",sum(x["verificationStatus"]=="pending_factory" for x in pending))
  print("FILE",target)
 if __name__=="__main__":main()

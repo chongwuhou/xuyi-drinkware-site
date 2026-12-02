@@ -29,7 +29,8 @@ REQUIRED=(
     "scripts/repair_blog_source.py",
     "scripts/test_blog_source_migrations.py",
     "docs/XUYI_OPERATIONAL_RUNBOOK_ZH.md",
-    "data/blog-guides.json",
+    "data/archive/blog-migration-20261202/blog-guides.json",
+    "data/product-editorial-modules.json",
     "data/blog-photo-corrections.json",
 )
 paths=[p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*") if p.is_file() and ".git" not in p.parts]

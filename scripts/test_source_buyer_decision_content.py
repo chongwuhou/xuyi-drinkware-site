@@ -19,7 +19,7 @@ from site_renderer import SERIES
 from scripts.render_locales import CONTACT_FORM_TRANSLATIONS
 DIST=ROOT/"dist"
 
-guides=json.loads((ROOT/"data/blog-guides.json").read_text(encoding="utf8"))
+guides=json.loads((ROOT/"data/archive/blog-migration-20261202/blog-guides.json").read_text(encoding="utf8"))
 baseline_buyer=json.loads((ROOT/"data/blog-buyer-decision-tables.json").read_text(encoding="utf8"))["articles"]
 buyer=blog_editorial.BUYER_MATRICES
 guide_slugs={item["slug"] for item in guides}
@@ -104,8 +104,8 @@ assert (DIST/"sitemap.xml").read_text(encoding="utf8").count("<loc>")>=755
 
 release=(ROOT/"scripts/build_release.py").read_text(encoding="utf8")
 assert "improve_application_feature_answers(DIST)" not in release
-source=(ROOT/"site_page_pipeline.py").read_text(encoding="utf8")
-locales=(ROOT/"scripts/locale_release_pipeline.py").read_text(encoding="utf8")
+source=(ROOT/"site_route_pipeline.py").read_text(encoding="utf8")
+locales=(ROOT/"scripts/locale_route_renderer.py").read_text(encoding="utf8")
 assert 'render_buyer_evidence(route,"en",main)' in source
 assert 'render_buyer_evidence(route,loc,body)' in locales
 assert (ROOT/"functions/_shared/blog-cms.js").read_text(encoding="utf8").count("renderBuyerDecisionTable(post)")>=2

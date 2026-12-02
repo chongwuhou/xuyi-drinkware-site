@@ -6,11 +6,10 @@ production renderers must not import this module.
 import json
 from pathlib import Path
 
-SOURCE_NAME = "blog-guides.json"
+SOURCE_NAME = "archive/blog-migration-20261202/blog-guides.json"
 
 def load_guides(root):
-    data = Path(root) / "data"
-    source = data / SOURCE_NAME
+    source = Path(root) / "data" / SOURCE_NAME
     if not source.is_file():
         raise FileNotFoundError(f"Missing canonical Blog source: {source}")
     seen = set()

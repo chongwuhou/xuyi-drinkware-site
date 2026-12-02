@@ -23,6 +23,7 @@ sys.path.insert(0,str(ROOT))
 from site_renderer import SERIES
 from scripts.cms_seo_curation_guard import current_field
 from scripts.verified_capacity_gradient_en import SOURCE_LO
+from product_editorial_source import BUNDLE, VOLUME_SEO_BASELINES
 from product_locale_seo import TRANSPARENT
 
 MILLILITERS_PER_US_FL_OZ=29.5735295625
@@ -44,13 +45,8 @@ LOCALES=tuple(SIZE_NOTE)
 # Catalog says 60ml for 2506; other source checks identify that value as
 # suspicious. Never manufacture a 2 fl oz claim until its SKU is verified.
 DISPUTED_CAPACITY_MODELS={"2506"}
-BASELINES={
- locale:json.loads((ROOT/"data"/f"volume-oz-cms-baseline-{locale}.json").read_text(encoding="utf8"))["hashes"]
- for locale in LOCALES
-}
-NO_CAPACITY_META_DIGESTS=json.loads(
-    (ROOT/"data/no-volume-source-seo-baseline.json").read_text(encoding="utf8")
-)["descriptionSha256"]
+BASELINES={locale:source["hashes"] for locale,source in VOLUME_SEO_BASELINES.items()}
+NO_CAPACITY_META_DIGESTS=BUNDLE["noVolumeSeo"]["descriptionSha256"]
 NO_CAPACITY_MARKETING={
     "en":"{model} XUYI factory bottle. Capacity to confirm. Ask about custom Tritan or BPA-free materials; check resin, components and finished-product testing.",
     "es":"Modelo de fábrica {model} XUYI. Capacidad por confirmar. Consulte Tritan o materiales sin BPA (BPA-free) a medida; verifique componentes y pruebas.",

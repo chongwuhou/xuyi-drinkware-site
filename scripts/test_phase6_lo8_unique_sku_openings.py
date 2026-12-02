@@ -11,8 +11,9 @@ from sku_unique_openings_phase2 import COPY, CATEGORY
 from sku_factual_sections import FIFTH10, BASE as H2_BASE, section as native_h2_section
 LANGS=("en","es","pt","ru","tr")
 from scripts.ci_current_owner_assertions import check_product_page
-EN=json.loads((ROOT/"data/phase6-lo8-openings-en.json").read_text(encoding="utf8"))["groups"]
-BASE=json.loads((ROOT/"data/phase6-lo8-template-baselines.json").read_text(encoding="utf8"))["hashes"]
+from product_editorial_source import opening_source
+EN=opening_source("phase6-lo8")["en"]
+BASE=opening_source("phase6-lo8")["owner"]
 LO={x["slug"]:x for x in LO_PRODUCTS}
 MODEL_GROUP={sku:g for g,items in EN.items() for sku in items}
 assert len(MODEL_GROUP)==8 and set(MODEL_GROUP).issubset(LO) and set(MODEL_GROUP)==set(BASE)

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import BLOGS from "../data/blog-guides.json" with {type:"json"};
+import BLOGS from "../data/archive/blog-migration-20261202/blog-guides.json" with {type:"json"};
 import PART1 from "../data/blog-deep-research-part1.json" with {type:"json"};
 import PART2 from "../data/blog-deep-research-part2.json" with {type:"json"};
 import PART3 from "../data/blog-deep-research-part3.json" with {type:"json"};
