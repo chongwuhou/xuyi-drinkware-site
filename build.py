@@ -223,9 +223,10 @@ def news_cover(slug,title,alt_suffix="",cover=None):
 from blog_view_model import published_blog_index_rows
 blog_index_rows=published_blog_index_rows
 
-# Keep the homepage's eight editorial slots intentionally curated. New blog
-# posts still appear first on /blog/, but must not silently replace approved
-# homepage imagery each time the editorial catalog grows.
+# Keep the homepage's eight editorial slots intentionally curated when the
+# source row still exists. D1 is authoritative, so an unpublished/deleted
+# curated row must not make a release fail; fill only missing slots from the
+# current published D1 order.
 HOME_ARTICLE_SLUGS = [
  "replacement-water-bottle-lids-bulk",
  "water-bottle-capacity-sizes-wholesale",
@@ -236,7 +237,11 @@ HOME_ARTICLE_SLUGS = [
  "sports-water-bottle-customization",
  "water-bottle-logo-printing-methods",
 ]
-HOME_ARTICLES = [next(item for item in ARTICLES if item[0] == slug) for slug in HOME_ARTICLE_SLUGS]
+_articles_by_slug = {item[0]: item for item in ARTICLES}
+HOME_ARTICLES = [_articles_by_slug[slug] for slug in HOME_ARTICLE_SLUGS if slug in _articles_by_slug]
+_home_article_slugs = {item[0] for item in HOME_ARTICLES}
+HOME_ARTICLES.extend(item for item in ARTICLES if item[0] not in _home_article_slugs)
+HOME_ARTICLES = HOME_ARTICLES[:8]
 
 def target_news_and_blogs():
  intro='<section class="news-section" id="news-and-blogs" aria-labelledby="news-title"><div class="shell">'
