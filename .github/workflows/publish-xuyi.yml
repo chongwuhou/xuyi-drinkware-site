@@ -206,7 +206,7 @@ jobs:
           python scripts/test_model_catalog_buyer_comparison.py
           python scripts/test_curated_application_feature_answers.py
           python scripts/test_source_buyer_decision_content.py
-          python scripts/test_d1_blog_field_authority.py
+          XUYI_ALLOW_REVIEWED_MIGRATION_PENDING=1 python scripts/test_d1_blog_field_authority.py
           python scripts/test_blog_d1_route_boundary.py
           python scripts/test_about_company_source.py
           python scripts/test_visible_catalog_schemas.py
@@ -243,6 +243,9 @@ jobs:
           python scripts/test_shared_templates.py
           python scripts/test_source_of_truth_policy.py
           python scripts/test_blog_source_migrations.py
+          python scripts/test_d1_blog_field_authority.py
+          python scripts/test_blog_d1_route_boundary.py
+          python scripts/test_phase2_blog_seo.py
           python scripts/test_cms_seo_rebuild_policy.py
           python scripts/test_seo_multilingual_launch.py
           python scripts/test_phase2_blog_seo.py
