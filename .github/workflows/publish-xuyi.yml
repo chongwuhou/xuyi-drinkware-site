@@ -224,7 +224,7 @@ jobs:
           node scripts/test_blog_route_view.mjs
           python scripts/test_seo_multilingual_launch.py
           python scripts/test_phase2_blog_seo.py
-          python scripts/test_d1_blog_field_authority.py
+          XUYI_ALLOW_REVIEWED_MIGRATION_PENDING=1 python scripts/test_d1_blog_field_authority.py
           python scripts/test_priority_seo.py
           python scripts/test_cms_seo_rebuild_policy.py
           python scripts/test_source_of_truth_policy.py
@@ -243,7 +243,7 @@ jobs:
           python scripts/test_shared_templates.py
           python scripts/test_source_of_truth_policy.py
           python scripts/test_blog_source_migrations.py
-          python scripts/test_d1_blog_field_authority.py
+          XUYI_ALLOW_REVIEWED_MIGRATION_PENDING=1 python scripts/test_d1_blog_field_authority.py
           python scripts/test_blog_d1_route_boundary.py
           python scripts/test_phase2_blog_seo.py
           python scripts/test_cms_seo_rebuild_policy.py
@@ -317,6 +317,9 @@ jobs:
           python scripts/test_shared_templates.py
           python scripts/test_source_of_truth_policy.py
           python scripts/test_blog_source_migrations.py
+          python scripts/test_d1_blog_field_authority.py
+          python scripts/test_blog_d1_route_boundary.py
+          python scripts/test_phase2_blog_seo.py
           npx --yes wrangler@4.148.0 pages deploy dist --project-name xuyi-drinkware-site --branch main
       - name: Verify final XUYI deployment after source migration
         if: steps.credential.outputs.ready == 'true' && (github.event_name != 'schedule' || steps.revision.outputs.needed == 'true') && steps.source-migration-after.outputs.changed != '0'
