@@ -44,6 +44,7 @@ scripts/build_release.py
   ├─ scripts/english_sitemap.py 英文发布清单与 sitemap
   ├─ scripts/locale_build_context.py 读取快照、语言注册和多语资源
   ├─ scripts/render_locales.py 多语言页面生成与阶段编排
+  ├─ scripts/locale_release_finalize.py hreflang、locale sitemap、manifest 收尾
   ├─ shared renderers          SEO / schema / media / sitemap
   └─ scripts/test_*.py         发布门禁
 ```
@@ -71,6 +72,9 @@ scripts/build_release.py
 产品目录聚合由 `catalog_view_model.py` 负责；`site_renderer.py` 仅兼容导出
 `CAT`、`SERIES` 和 `NEW_PRODUCT_COUNT`，不得重新放回产品数据读取、媒体聚合或
 D1 产品字段覆盖逻辑。
+
+多语言主循环只负责从 D1 快照生成页面；hreflang、英文-only 兜底、多语 sitemap 和
+`locale-manifest.json` 由 `scripts/locale_release_finalize.py` 统一收尾。
 
 历史 `phase/baseline/reviewed` 文件不按名称猜测是否废弃。正式构建读取关系见
 [`LEGACY_SOURCE_MAP.md`](LEGACY_SOURCE_MAP.md)；在完成 D1/R2 迁移和无回归证明前，

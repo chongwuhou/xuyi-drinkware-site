@@ -100,6 +100,10 @@ def main() -> None:
     assert "def append_new_products" not in catalog_renderer
     assert "from site_renderer" not in catalog_model
     assert "D1 product-field overrides" in catalog_model
+    locale_finalize = source("scripts/locale_release_finalize.py")
+    assert "def finalize_locale_release" in locale_finalize
+    assert "finalize_locale_release(DIST, ORIGIN, ready, live, translated, created)" in locale_renderer
+    assert "XUYI_REVIEWED_LOCALIZED_PAGES" not in locale_renderer
     legacy_map = source("docs/LEGACY_SOURCE_MAP.md")
     assert "Cloudflare D1/CMS" in legacy_map
     assert "禁止创建新的日期批次文件" in legacy_map
