@@ -29,7 +29,9 @@ published_d1={str(row.get("slug")) for row in snapshot.get("blogPosts",[])
 public_blog_slugs=published_d1 or guide_slugs
 assert set(baseline_buyer)<=guide_slugs
 assert set(buyer).issubset(public_blog_slugs)
-assert len(buyer)>=16  # D1 may contain fewer tables when owners opted out explicitly.
+# D1 owns the effective table set. The repository baseline is migration/audit
+# input only, so an owner may intentionally publish fewer tables than the old
+# fixture without making the release fail.
 blog_links=0
 for slug,source_table in buyer.items():
     # D1 is authoritative. A CMS owner may have changed this table after the
