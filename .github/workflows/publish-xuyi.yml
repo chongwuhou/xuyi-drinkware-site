@@ -281,7 +281,15 @@ jobs:
         run: |
           set -euo pipefail
           batch_path="${XUYI_BATCH_PATH:-data/reviewed-blog-batch.json}"
-          python scripts/verify_blog_batch_live.py "$batch_path"
+          for n in 1 2 3 4 5 6; do
+            if python scripts/verify_blog_batch_live.py "$batch_path"; then
+              echo "XUYI_BLOG_BATCH_LIVE_VERIFIED"
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "::error::XUYI reviewed Blog batch did not pass the live route gate after bounded propagation retries"
+          exit 1
       - name: Apply guarded Blog source migration after Pages deployment
         id: source-migration-after
         if: steps.credential.outputs.ready == 'true' && (github.event_name != 'schedule' || steps.revision.outputs.needed == 'true')
