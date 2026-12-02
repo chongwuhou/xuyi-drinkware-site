@@ -13,6 +13,15 @@ const TRANSLATION_TEXT_REPAIRS = {
  ru: [["спортивных кепок", "спортивных крышек"], ["оба понятны, но не являются синонимами", "оба могут быть прозрачными, но это не синонимы"]],
  tr: [["anlaşılır olabilir", "şeffaf olabilir"]]
 };
+// Three D1-only buyer guides were published with a three-row decision matrix.
+// The shared CMS contract requires four or more rows. Extend only these
+// reviewed slugs with one topic-specific approval row; never invent a matrix
+// for an unrelated article or overwrite a valid owner edit.
+const BUYER_TABLE_REPAIRS = {
+ "how-can-distributors-write-reusable-water-bottle-defect-returns-policy-before-wholesale-order": ["Close the claim with a root-cause action", "Disposition, affected quantity, cause, corrective action and next-order check", "Approve claim closure"],
+ "what-should-a-wholesale-water-bottle-commercial-invoice-packing-list-include-before-export": ["Run a three-way document reconciliation", "Purchase order, commercial invoice, packing list, cartons, weights and delivery term", "Approve shipment documents"],
+ "what-should-buyers-include-in-wholesale-water-bottle-carton-drop-test-plan-before-shipment": ["Set acceptance and escalation rules", "Carton, bottle, closure, decoration, test record and release decision", "Approve release or retest"]
+};
 const FAQ_PAIR_FORMAT_SLUGS = new Set([
  "how-can-buyers-compare-wholesale-water-bottle-closure-cleaning-routines",
  "what-should-importers-record-for-wholesale-water-bottle-batch-traceability",
@@ -136,8 +145,8 @@ function repairLocaleHtml(html,locale){
 }
 
 export async function repairReviewedBlogSource(db){
- const postSlugs=[...new Set([SLUG,...Object.keys(FAQ_REPAIRS),...BOILERPLATE_SLUGS,...FAQ_PAIR_FORMAT_SLUGS])];
- const postPatches=new Map(),states={tables:{},faqs:{},boilerplate:{}};
+ const postSlugs=[...new Set([SLUG,...Object.keys(FAQ_REPAIRS),...Object.keys(BUYER_TABLE_REPAIRS),...BOILERPLATE_SLUGS,...FAQ_PAIR_FORMAT_SLUGS])];
+ const postPatches=new Map(),states={tables:{},buyerTables:{},faqs:{},boilerplate:{}};
  for(const slug of postSlugs){
   const source=await db.prepare("SELECT status,content_json FROM xuyi_blog_posts WHERE slug=?").bind(slug).first();
   if(!source||source.status!=="published")throw Error("Reviewed Blog source is not published: "+slug);
@@ -147,6 +156,17 @@ export async function repairReviewedBlogSource(db){
    if(sameRows(post?.buyerDecisionTable?.rows,ENGLISH_NEW))states.tables.en="already-correct";
    else if(sameRows(post?.buyerDecisionTable?.rows,ENGLISH_OLD)){post.buyerDecisionTable.rows=ENGLISH_NEW;states.tables.en="changed";changed=true;}
    else throw Error("Reviewed table guard mismatch: en");
+  }
+  const buyerTableRepair=BUYER_TABLE_REPAIRS[slug];
+  if(buyerTableRepair){
+   const table=post?.buyerDecisionTable;
+   const validRows=table&&typeof table==="object"&&!Array.isArray(table)&&Array.isArray(table.rows)
+    &&Array.isArray(table.head)&&table.head.length===3&&table.rows.every(row=>Array.isArray(row)&&row.length===3);
+   if(validRows&&table.rows.length>=4)states.buyerTables[slug]="already-correct";
+   else if(validRows&&table.rows.length===3){
+    post.buyerDecisionTable={...table,rows:[...table.rows,buyerTableRepair]};
+    states.buyerTables[slug]="changed";changed=true;
+   }else throw Error("Reviewed buyer table guard mismatch: "+slug);
   }
   if(FAQ_PAIR_FORMAT_SLUGS.has(slug)){
    const pairs=Array.isArray(post.faqs)?post.faqs.filter(item=>Array.isArray(item)&&item.length===2&&String(item[0]||"").trim()&&String(item[1]||"").trim()):[];
