@@ -79,7 +79,7 @@ python scripts/test_release.py
   `publish-scheduler.js` 仅保留导出兼容；多语言路由已抽出 `locale_route_source.py`；
 - Blog 静态 View Model、英文静态渲染、动态 CMS 都以 D1 published 数据为唯一运行时输入；历史 Blog JSON 仅保留在一次性迁移/审计入口；
 - 发布工作流已拆成 `build-and-validate` 与 `deploy-and-verify` 两个 Job，中间通过短期制品传递；
-- 已登记的多语种 Blog 源修复由 `functions/_shared/blog-source-repairs.js` 扫描全部 Blog 详情翻译记录，按旧片段精确匹配后条件写回；首发新迁移入口时 phase2 仅可在显式 pending 标记下临时记录旧片段，部署后的二次构建必须严格清零；
+- 已登记的多语种 Blog 源修复由 `functions/_shared/blog-source-repairs.js` 扫描全部 Blog 详情和 `page:/blog/` 列表翻译记录，按旧片段精确匹配后条件写回；首发新迁移入口时 phase2 仅可在显式 pending 标记下临时记录旧片段，部署后的二次构建必须严格清零；
 - 本地 `_local_ops/build-snapshot.json` 仍可能是迁移前快照，不能用它反推线上 D1；本次线上运行已从 D1 读取最新数据并通过严格 phase2。后续本地复现必须重新获取 D1 snapshot，再判断门禁结果；
 - 构建门禁、两次构建和线上校验仍保持在发布边界内。
 
