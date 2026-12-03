@@ -40,6 +40,7 @@ on:
       - "deployment/**"
       - "AGENTS.md"
       - "PROJECT_CHANGE_POLICY.md"
+      - "docs/**"
       - "docs/BLOG_COVER_VISUAL_STANDARD.md"
       - "docs/BLOG_EDITORIAL_PUBLISH_CHECKLIST.md"
       - "_headers"
