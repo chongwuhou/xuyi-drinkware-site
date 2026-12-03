@@ -5,7 +5,7 @@ ROOT=Path(__file__).resolve().parent.parent
 site=(ROOT/"site_page_shell.py").read_text(encoding="utf8")
 build=(ROOT/"site_build_pipeline.py").read_text(encoding="utf8")
 route=(ROOT/"functions/blog/[[path]].js").read_text(encoding="utf8")
-cms=(ROOT/"functions/_shared/blog-cms.js").read_text(encoding="utf8")
+cms=(ROOT/"functions/_shared/blog-cms-page.js").read_text(encoding="utf8")
 source=(ROOT/"assets/blog-pagination.js").read_text(encoding="utf8")
 assert 'blog_pager=False' in site
 assert 'blog_pager=(slug=="blog")' in build
