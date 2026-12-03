@@ -43,6 +43,7 @@ class D1Mock{
     }return null;
    },
    async all(){
+      if(sql.startsWith("SELECT model,catalog_json,publication_status,sort_order FROM xuyi_product_catalog"))throw Error("no such table: xuyi_product_catalog");
      if(sql.startsWith("SELECT daily_limit FROM xuyi_publish_tasks"))return {results:[...db.tasks.values()].filter(x=>x.content_type==="reviews"&&x.enabled===1).map(x=>({daily_limit:x.daily_limit}))};
      if(sql.startsWith("SELECT review_id,model,source_file,source_row,source_model,source_fingerprint,published_date FROM xuyi_review_publication_ledger_v2"))     return {results:[...db.ledger.values()]};
     if(sql.startsWith("SELECT DISTINCT model FROM xuyi_product_reviews"))
