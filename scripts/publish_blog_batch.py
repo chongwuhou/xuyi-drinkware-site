@@ -86,11 +86,17 @@ def resolve_media(media, batch_path):
     root = Path(batch_path).resolve().parent.parent
     for item in media:
         row = dict(item)
-        if not row.get("contentBase64") and row.get("sourcePath"):
+        candidate = None
+        if row.get("sourcePath"):
             candidate = Path(str(row["sourcePath"]))
             if not candidate.is_absolute():
                 candidate = root / candidate
-            row["contentBase64"] = base64.b64encode(candidate.read_bytes()).decode("ascii")
+            if not row.get("contentBase64"):
+                row["contentBase64"] = base64.b64encode(candidate.read_bytes()).decode("ascii")
+            if not row.get("contentType") and candidate.suffix.lower() == ".webp":
+                row["contentType"] = "image/webp"
+        if row.get("contentType") != "image/webp":
+            raise ValueError("reviewed Blog media must declare contentType=image/webp: " + str(row.get("path") or ""))
         row.pop("sourcePath", None)
         result.append(row)
     return result
