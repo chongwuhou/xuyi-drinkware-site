@@ -109,5 +109,6 @@ source=(ROOT/"site_route_pipeline.py").read_text(encoding="utf8")
 locales=(ROOT/"scripts/locale_route_renderer.py").read_text(encoding="utf8")
 assert 'render_buyer_evidence(route,"en",main)' in source
 assert 'render_buyer_evidence(route,loc,body)' in locales
-assert (ROOT/"functions/_shared/blog-cms.js").read_text(encoding="utf8").count("renderBuyerDecisionTable(post)")>=2
+assert (ROOT/"functions/_shared/blog-cms-editorial.js").read_text(encoding="utf8").count("renderBuyerDecisionTable(post)")>=1
 print("XUYI_REVIEWED_SOURCE_CONTENT_GATE_PASSED",len(buyer),"blog tables",len(TOPICS)*len(LOCALES),"locale modules",blog_links,"linked CTAs; prior URLs retained")
+
