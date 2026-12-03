@@ -205,13 +205,24 @@ def _source_products(series: dict) -> list[dict]:
     return [item[2] for item in rows]
 
 
+def _has_translated_route(route: str, locale: str, translated_routes: set[str]) -> bool:
+    """Return whether the card has a native detail page in this locale.
+
+    The release pipeline normally passes canonical product routes. Accept the
+    locale-prefixed form as well so a card cannot incorrectly fall back to the
+    English-specification label when a caller already has localized routes.
+    """
+    candidates = (route, f"/{locale}{route}" if locale != "en" else route)
+    return any(candidate in translated_routes for candidate in candidates)
+
+
 def _render_card(product: dict, locale: str, category_slug: str, translated_routes: set[str], photo) -> str:
     from scripts.catalog_capacity import catalog_volume_numbers, volume_terms
     from scripts.catalog_source_facts import verified_source_material
     labels = LABELS[locale]
     slug = str(product.get("slug") or product.get("model") or "").strip("/")
     route = f"/products/{slug}/"
-    has_translation = route in translated_routes
+    has_translation = _has_translated_route(route, locale, translated_routes)
     factory_model_value = product.get("factoryModel")
     factory_model = (factory_model_value.strip() if isinstance(factory_model_value, str) and factory_model_value.strip()
                      else str(product.get("model") or slug))
@@ -430,9 +441,19 @@ def catalog_cards(body: str, locale: str, route: str, translated_routes=None, se
             if is_new_product and "product-card__new" not in card:
                 badge = f'<span class="product-card__new">{_escape(LABELS[locale]["new"])}</span>'
                 card = card.replace('<div class="product-card__body">', '<div class="product-card__body">' + badge, 1)
-            default_link = "View Product ↗"
             label = LABELS[locale]["details"] if any(candidate in translated for candidate in candidate_hrefs) else LABELS[locale]["english"]
-            card = card.replace(default_link, _escape(label) + " ↗", 1)
+            link_text = _escape(label) + " ↗"
+            card, link_count = re.subn(
+                r'(<span\b[^>]*class=["\'][^"\']*\bproduct-card__link\b[^"\']*["\'][^>]*>).*?(</span>)',
+                lambda match: match.group(1) + link_text + match.group(2),
+                card,
+                count=1,
+                flags=re.I | re.S,
+            )
+            if link_count == 0:
+                # Keep compatibility with an older card fragment that used a
+                # plain text marker without the semantic span.
+                card = card.replace("View Product ↗", link_text, 1)
             from scripts.catalog_capacity import catalog_volume_numbers, volume_terms
             from scripts.catalog_source_facts import verified_source_material
             factory_model_value = product.get("factoryModel")

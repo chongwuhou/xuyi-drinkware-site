@@ -177,10 +177,10 @@ def main() -> None:
         assert len(priority_urls) == 16, (locale, "expected eight LO and eight gallery priority cards")
         assert card_urls[:16] == priority_urls, (locale, "LO and gallery priority groups must precede factory cards")
         assert all(f'href="/products/{model}/"' in localized for model in seen), (locale, "factory cards missing after priority groups")
-        render_source = (ROOT / "scripts/locale_route_renderer.py").read_text(encoding="utf-8")
-        gallery_at = render_source.index("body=gallery_catalog_cards(body,loc,route)")
-        lo_at = render_source.index("body=catalog_cards(body,loc,route)", gallery_at)
-        factory_at = render_source.index("body=factory_catalog_cards(body,loc,route,routes_by_locale[loc])")
+        render_source = (ROOT / "scripts/locale_route_body.py").read_text(encoding="utf-8")
+        gallery_at = render_source.index("body = gallery_catalog_cards(body, locale, route)")
+        lo_at = render_source.index("body = lo_catalog_cards(body, locale, route)", gallery_at)
+        factory_at = render_source.index("body = factory_catalog_cards(body, locale, route, routes_by_locale[locale])")
         assert gallery_at < lo_at < factory_at, "factory catalog must preserve the established LO priority pass"
         for model in seen:
             assert f'href="/products/{model}/"' in localized
@@ -283,6 +283,16 @@ def main() -> None:
             )
         existing_grid = '<div class="grid grid--4 product-grid">' + "".join(existing_cards) + "</div>"
         updated_grid = catalog_cards(existing_grid, locale, "/collections/two-way-drinking-cups/", translated_routes, series)
+        stale_label_grid = existing_grid.replace("View Product ↗", "View English specifications ↗")
+        stale_label_updated = catalog_cards(
+            stale_label_grid, locale, "/collections/two-way-drinking-cups/", translated_routes, series
+        )
+        assert "View English specifications ↗" not in stale_label_updated, (
+            locale, "stale English card label was not replaced"
+        )
+        assert LABELS[locale]["details"] + " ↗" in stale_label_updated, (
+            locale, "native detail label was not restored"
+        )
         updated_titles = []
         for row in two_way_rows:
             model = str(row["model"]).lower()
@@ -300,6 +310,21 @@ def main() -> None:
             assert 'class="product-card__capacity"' not in card.group(0)
             updated_titles.append(title)
         assert len(set(updated_titles)) == 20, (locale, "existing D1 card titles are not unique")
+
+    # A genuinely untranslated card must retain the locale's explicit
+    # English-specification fallback rather than claiming a native detail page.
+    fallback_row = two_way_rows[0]
+    fallback_slug = str(fallback_row["slug"])
+    fallback_card = (
+        f'<a class="product-card" data-product-card href="/products/{fallback_slug}/">'
+        f'<div class="product-card__body"><span class="product-card__small">MODEL {fallback_row["factoryModel"]}</span>'
+        f'<h3>Two-Way Drinking Cup</h3>'
+        f'<span class="product-card__link">View Product ↗</span></div></a>'
+    )
+    fallback_grid = '<div class="grid grid--4 product-grid">' + fallback_card + "</div>"
+    fallback_updated = catalog_cards(fallback_grid, "es", "/collections/two-way-drinking-cups/", set(), series)
+    assert LABELS["es"]["english"] + " ↗" in fallback_updated
+    assert LABELS["es"]["details"] + " ↗" not in fallback_updated
     # Non-two-way source cards are upgraded only while their heading is still
     # the generated default; an owner-authored heading remains untouched.
     non_two_way=next(row for row in series.values() if row.get("category")!="Two-Way Drinking Cups")
