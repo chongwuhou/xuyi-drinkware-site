@@ -53,7 +53,7 @@ Pages Functions
 - `sku_factual_sections.py`
 - `functions/_shared/publish-scheduler.js`
 
-新增功能必须导入上表中的 canonical owner。`python scripts/test_architecture_boundaries.py` 会阻止新的门面依赖和重新集中职责。
+新增功能必须导入上表中的 canonical owner。运行时代码和新的回归门禁也必须直接读取 canonical owner；兼容门面只服务旧调用，不能成为新断言的目标。迁移职责时必须在同一提交中同步更新实现、测试和文档。`python scripts/test_architecture_boundaries.py` 会阻止新的门面依赖和重新集中职责。
 
 ## 不能误判的剩余边界
 
