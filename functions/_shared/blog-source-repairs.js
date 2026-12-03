@@ -12,7 +12,12 @@ const TRANSLATION_TEXT_REPAIRS = {
  es: [["gorras deportivas", "botellas deportivas"]],
  pt: [["especificar it", "especificar o material"], ["depende depende", "depende do formato"]],
  ru: [["спортивных кепок", "спортивных крышек"], ["оба понятны, но не являются синонимами", "оба могут быть прозрачными, но это не синонимы"]],
- tr: [["anlaşılır olabilir", "şeffaf olabilir"]]
+ tr: [
+  ["Şeffaf şişeler, spor şapkalar ve uygun fiyatlı içecek takımları planlayan OEM alıcıları için dört plastiğin pratik bir karşılaştırması.", "Şeffaf su şişeleri, spor şişesi kapakları ve ekonomik plastik içecek ürünlerini değerlendiren OEM alıcıları için Tritan, PP, PETG ve PC karşılaştırması."],
+  ["anlaşılır olabilir", "şeffaf olabilir"],
+  ["spor şapkalar", "spor şişesi kapakları"],
+  ["spor şapka", "spor şişesi kapağı"]
+ ]
 };
 // Three D1-only buyer guides were published with a three-row decision matrix.
 // The shared CMS contract requires four or more rows. Extend only these
@@ -284,4 +289,5 @@ export async function repairReviewedBlogSource(db){
  await applyGuardedChanges(db,changes);
  return {success:true,sourceRepair:true,changed:changes.length,states};
 }
+
 

@@ -11,7 +11,7 @@ import sys
 
 ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT))
-from site_renderer import SERIES
+from catalog_view_model import SERIES
 from scripts.model_catalog_buyer_comparison import capacity_number,raw_value
 from cms_seo_curation_guard import may_curate
 from product_locale_seo import VARIANT_ROUTES,TRANSPARENT
@@ -127,3 +127,4 @@ def apply(dist):
 
 if __name__=="__main__":
     apply(ROOT/"dist")
+

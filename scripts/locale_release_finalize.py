@@ -61,7 +61,8 @@ def finalize_locale_release(dist, origin, ready, live, translated, created):
     if alternates and sitemap.is_file():
         xml = sitemap.read_text(encoding="utf-8")
         added = []
-        from site_renderer import BUILD_STATE, SERIES
+        from site_context import BUILD_STATE
+        from catalog_view_model import SERIES
 
         reviewed_date_changes = review_change_dates(SERIES, BUILD_STATE.get("productReviews", []))
         for route, aliases in sorted(alternates.items()):
@@ -112,3 +113,4 @@ def finalize_locale_release(dist, origin, ready, live, translated, created):
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     print("XUYI_REVIEWED_LOCALIZED_PAGES", created, "LANGUAGES", sorted(live), "ALTERNATE_SETS", len(alternates))
+

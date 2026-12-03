@@ -12,7 +12,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from site_renderer import SERIES
+from catalog_view_model import SERIES
 from product_content import capacity_en, material_en
 
 LOCALES = ("en", "es", "pt", "ru", "tr")
@@ -189,3 +189,4 @@ def render_for_product(row,lang):
     if len(nearby)!=3:
         return ""
     return html_for(row,nearby,lang)
+

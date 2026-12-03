@@ -21,7 +21,48 @@ def source(path: str) -> str:
     return (ROOT / path).read_text(encoding="utf-8")
 
 
+def assert_no_internal_renderer_imports() -> None:
+    """Keep the public facade from becoming a hidden dependency bus."""
+    forbidden = []
+    for path in ROOT.rglob("*.py"):
+        if ".git" in path.parts or ("data" in path.parts and "archive" in path.parts):
+            continue
+        if path.name.startswith("test_") or path.name in {"site_renderer.py", "site_page_pipeline.py"}:
+            continue
+        text = path.read_text(encoding="utf-8")
+        if "from site_renderer import" in text or '__import__("site_renderer")' in text:
+            forbidden.append(path.relative_to(ROOT).as_posix())
+    assert not forbidden, "production modules must import owner modules, not site_renderer facade: " + ", ".join(forbidden)
+
+
+def assert_no_legacy_owner_imports() -> None:
+    """Compatibility facades must not become new production dependencies."""
+    facades = {
+        "source_catalog_capacity_oz.py",
+        "sku_unique_openings.py",
+        "sku_unique_openings_phase2.py",
+        "sku_factual_sections.py",
+    }
+    forbidden = []
+    needles = (
+        "from scripts.source_catalog_capacity_oz import",
+        "from source_catalog_capacity_oz import",
+        "from sku_unique_openings import",
+        "from sku_unique_openings_phase2 import",
+        "from sku_factual_sections import",
+    )
+    for path in ROOT.rglob("*.py"):
+        if ".git" in path.parts or path.name.startswith("test_") or path.name in facades:
+            continue
+        text = path.read_text(encoding="utf-8")
+        if any(needle in text for needle in needles):
+            forbidden.append(path.relative_to(ROOT).as_posix())
+    assert not forbidden, "production modules must import canonical owners, not compatibility facades: " + ", ".join(forbidden)
+
+
 def main() -> None:
+    assert_no_internal_renderer_imports()
+    assert_no_legacy_owner_imports()
     build_tree = ast.parse(source("build.py"), filename="build.py")
     wildcard_imports = [
         node
@@ -82,6 +123,11 @@ def main() -> None:
     blog_cms = source("functions/_shared/blog-cms.js")
     assert "../../data/" not in blog_cms
     assert "SOURCE_BLOG_GUIDES" not in blog_cms
+    assert len(blog_cms) < 2000, "blog-cms.js must remain a compatibility facade"
+    assert "export function blogHtml" in source("functions/_shared/blog-cms-render.js")
+    assert "export async function ensureBlogSchema" in source("functions/_shared/blog-cms-records.js")
+    assert "export function sortLocalizedBlogIndexByD1Order" in source("functions/_shared/blog-cms-index.js")
+    assert "export function composePage" in source("functions/_shared/blog-cms-page.js")
 
     translation_queue = source("functions/_shared/translation.js")
     translation_provider = source("functions/_shared/translation-provider.js")
@@ -117,13 +163,16 @@ def main() -> None:
     for moved in ("def localize_structured_data", "def translate_chrome", "def ensure_blog_image_geometry"):
         assert moved not in locale_pipeline
 
-    english_build = source("build.py")
+    english_build = source("site_build_pipeline.py")
+    english_entrypoint = source("build.py")
     english_sitemap = source("scripts/english_sitemap.py")
     assert "from scripts.english_sitemap import write_english_sitemap" in english_build
     assert "write_english_sitemap(" in english_build
     assert "<urlset" not in english_build
     assert "def write_english_sitemap" in english_sitemap
     assert "def write_english_sitemap" not in english_build
+    assert "from site_build_pipeline import generate" in english_entrypoint
+    assert "def generate" not in english_entrypoint
     catalog_renderer = source("site_renderer.py")
     catalog_model = source("catalog_view_model.py")
     assert "from catalog_view_model import CAT, NEW_PRODUCT_COUNT, SERIES" in catalog_renderer
@@ -151,8 +200,17 @@ def main() -> None:
     assert 'shutil.copytree(ROOT/"assets",DIST/"assets",ignore=shutil.ignore_patterns("*.md"),dirs_exist_ok=True)' in release_builder
     assert 'shutil.copytree(ROOT/"admin",DIST/admin_slug,dirs_exist_ok=True)' in release_builder
 
+    scheduler_facade = source("functions/_shared/publish-scheduler.js")
+    assert "CREATE TABLE" not in scheduler_facade
+    assert "publish-scheduler-schema.js" in scheduler_facade
+    assert "publish-scheduler-tasks.js" in scheduler_facade
+    assert "publish-scheduler-blog.js" in scheduler_facade
+    assert "export async function ensurePublishScheduler" in source("functions/_shared/publish-scheduler-schema.js")
+    assert "export async function publishDueBlogPosts" in source("functions/_shared/publish-scheduler-blog.js")
+
     print("XUYI_ARCHITECTURE_BOUNDARIES_PASSED")
 
 
 if __name__ == "__main__":
     main()
+

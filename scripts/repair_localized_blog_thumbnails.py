@@ -6,6 +6,7 @@ image paths globally because other articles legitimately share those sources.
 """
 import re
 from pathlib import Path
+import json
 
 ROOT=Path(__file__).resolve().parent.parent
 import sys
@@ -79,3 +80,4 @@ def apply(dist):
 
 if __name__=="__main__":
     apply(ROOT/"dist")
+

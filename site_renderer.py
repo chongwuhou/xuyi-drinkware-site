@@ -1,8 +1,9 @@
-"""Stable public facade for the English page renderer.
+"""Stable public compatibility facade for the English page renderer.
 
 The route pipeline lives in site_page_pipeline.py. This module keeps the
 long-standing imports used by build.py and locale tooling stable while making
-the page transformation pipeline independently testable.
+the page transformation pipeline independently testable. New production code
+must import the owner modules directly; this file is not a dependency bus.
 """
 import json,html,re,collections,hashlib
 from home_banner_config import tag as banner_tag,for_locale as banner_slides
@@ -43,4 +44,5 @@ __all__ = [
     "SITE_CONFIG","SITE_ORIGIN","ASSET_VERSION","INDEXING_APPROVED","e","photo",
     "read_template","render_template","write"
 ]
+
 

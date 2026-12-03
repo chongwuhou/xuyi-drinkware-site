@@ -35,7 +35,10 @@ def _replace_card(markup: str, slug: str, post: dict) -> str:
     if not cover:
         return markup
     alt = str(post.get("coverAlt") or post.get("title") or slug)
-    pattern = r'(<article class="news-card"[^>]*>[\s\S]*?<a[^>]+href="(?:/[a-z]{2})?/blog/' + re.escape(slug) + r'/"[^>]*class="news-card__image"[^>]*>\s*<img\b[^>]*\bsrc=")[^"]*("[^>]*\balt=")[^"]*(")'
+    # Attribute order is not part of the CMS/HTML contract.  English cards
+    # historically used href-before-class while localized cards used
+    # class-before-href; both must resolve to the same D1-owned cover.
+    pattern = r'(<article class="(?:news-card|blog-related__item)"[^>]*>[\s\S]*?<a\b(?=[^>]*\bhref="(?:/[a-z]{2})?/blog/' + re.escape(slug) + r'/")[^>]*>\s*<img\b[^>]*\bsrc=")[^"]*("[^>]*\balt=")[^"]*(")'
     return re.sub(pattern, lambda match: match.group(1) + html.escape(cover, quote=True) + match.group(2) + html.escape(alt, quote=True) + match.group(3), markup, count=1, flags=re.I)
 
 
@@ -54,6 +57,12 @@ def blog_cover_from_cms_source(markup: str, route: str, locale: str, post: dict 
     cover = _safe_media(post.get("cover"))
     if cover:
         source = _replace_hero(source, cover, str(post.get("coverAlt") or post.get("title") or post.get("slug") or "Blog guide"))
+    # Related cards are part of the localized owner body, but their media is
+    # still the same published Blog row.  Reconcile every linked card here so
+    # listing, article hero, related cards and social metadata cannot diverge.
+    for linked_slug, item in (posts or {}).items():
+        if isinstance(item, dict):
+            source = _replace_card(source, str(linked_slug), item)
     return source
 
 
@@ -85,4 +94,5 @@ def article_social_image_from_cms_source(markup: str, route: str, post: dict | N
         return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c") + "</script>"
 
     return re.sub(r'<script type="application/ld\+json">(.*?)</script>', update_schema, output, flags=re.S)
+
 

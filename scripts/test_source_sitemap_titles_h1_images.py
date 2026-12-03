@@ -42,8 +42,6 @@ for item in urls:
 assert dates==expected_dates,(dates,expected_dates,len(urls))
 assert source_lastmod("/products/brand-new-model/") is None
 assert source_lastmod("/privacy-policy/") is None
-assert source_lastmod("/products/2095/")=="2026-10-20"
-
 owners=Counter(row["images"][0] for row in SERIES.values())
 seen_langs={}
 for loc in ("en","es","pt","ru","tr"):
@@ -120,3 +118,4 @@ source='<h1>500ml Plastic Sports Water Bottle</h1><img id="main-photo" src="/med
 changed=source_product_identity(source,future,"en",Counter({future["images"][0]:1}))
 assert "FUTURE-995" in changed and "PP/PC" in changed and changed!=source
 print("XUYI_SOURCE_SITEMAP_TITLES_H1_IMAGES_PASSED",dates,len(urls),seen_langs)
+

@@ -6,10 +6,20 @@ otherwise a later admin save could be silently masked by repository data.
 """
 import json
 import re
-from site_renderer import SITE_ORIGIN, e, photo, intro
+from site_render_context import SITE_ORIGIN
+from site_template_render import e, photo
+from site_page_shell import intro
 
 from blog_view_model import BLOG_POSTS as GUIDES
 from blog_content_normalization import dedupe_section_paragraphs
+
+# Historical deep-research files are migration/audit inputs only. Runtime
+# depth evidence must be present in the D1 row; keep an empty compatibility
+# mapping when the current snapshot contains no such reviewed field.
+BLOG_DEPTH = {
+    slug: post for slug, post in GUIDES.items()
+    if isinstance(post.get("depthEvidence"), dict)
+}
 
 CONTEXT_LINKS = {
     "wholesale-plastic-water-bottle-buying-guide": [("Browse all bottle models", "/products/"), ("OEM/ODM services", "/capabilities/oem-odm/")],
@@ -290,5 +300,6 @@ def enrich_article_html(document, slug):
     metadata+='<meta property="og:image" content="'+e(SITE_ORIGIN+cover_path(slug))+'">'
     metadata+='<script type="application/ld+json">'+json.dumps(graph,ensure_ascii=False,separators=(",",":")).replace("</","<\\/")+'</script>'
     return document.replace("</head>",metadata+"</head>",1)
+
 
 

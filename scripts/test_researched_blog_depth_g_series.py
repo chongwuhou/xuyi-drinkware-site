@@ -2,8 +2,9 @@
 """P0 authoritative 16-guide research and customizable G-series release gate."""
 from pathlib import Path
 from html import unescape
-import sys,re,json,hashlib
+import sys,re,json,hashlib,os
 ROOT=Path(__file__).resolve().parent.parent
+os.environ.setdefault("XUYI_BUILD_SNAPSHOT",str(ROOT/"_local_ops/build-snapshot.json"))
 sys.path.insert(0,str(ROOT))
 sys.path.insert(0,str(ROOT/"scripts"))
 from blog_editorial import GUIDES,BLOG_DEPTH,render_depth_evidence,owner_safe_depth
@@ -94,3 +95,4 @@ print("XUYI_P0_RESEARCH_GUIDES_G_SERIES_PASSED",json.dumps({
  "realSources":sum(len(json.loads((ROOT/f"data/blog-deep-research-part{i}.json").read_text(encoding="utf8"))["articles"][s]["sources"])
      for i in (1,2,3) for s in json.loads((ROOT/f"data/blog-deep-research-part{i}.json").read_text(encoding="utf8"))["articles"])
 },sort_keys=True))
+

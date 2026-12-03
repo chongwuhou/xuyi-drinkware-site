@@ -47,7 +47,8 @@ def product_card(item):
     else:
         title = public_display_name(item)
     model = model_label(item["model"])
-    from scripts.source_catalog_capacity_oz import catalog_volume_numbers, volume_terms, verified_source_material
+    from scripts.catalog_capacity import catalog_volume_numbers, volume_terms
+    from scripts.catalog_source_facts import verified_source_material
     numbers = catalog_volume_numbers(item)
     capacity = volume_terms(numbers, "en") if numbers else ""
     material = verified_source_material(item)
@@ -104,4 +105,5 @@ def faq_html(items=None):
     rows = "".join("<details><summary>" + e(question) + "</summary><p>" + e(answer) + "</p></details>"
                    for question, answer in (items or FAQS))
     return render_template("faq-list", CONTENT=rows)
+
 

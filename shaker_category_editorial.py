@@ -4,7 +4,7 @@ English collection source only; the shared collection layout remains unchanged.
 Any D1/CMS body override in site_renderer.build_url retains owner priority.
 Model links refer exclusively to real catalog product pages.
 """
-from site_renderer import e
+from site_template_render import e
 
 SECTIONS = [
     {
@@ -131,3 +131,4 @@ def render():
         )
     output.append('</div></div></section>')
     return ''.join(output)
+

@@ -41,18 +41,21 @@ python scripts/test_release.py
 - 任何新后处理器都必须先证明不能在源模板或数据层解决。
 - 绿色 CI 不等于线上发布完成，必须完成线上路由和媒体回读。
 
-## 继续整顿时的顺序
+## 当前整顿顺序
 
-1. 收敛 Blog 数据模型和渲染模型；动态兼容路由的装饰与列表视图已集中到
-   `functions/_shared/blog-route-view.js`，后续只在该模块增加展示兼容规则。
-2. 收敛后台写入权，继续禁止路由器直接写别的聚合；Blog/产品翻译服务已分域。
-3. `render_locales.py` 的内容、SEO/元数据和媒体阶段已拆到
-   `scripts/locale_content_stages.py`、`scripts/locale_metadata_stages.py`、
-   `scripts/locale_media_stages.py`；主文件只保留快照编排和写出流程。
-4. 隔离翻译供应商适配器、队列和 D1 写入。
-5. 最后归档历史批次数据和重复文档；归档前必须完成 D1/R2 回读和可回滚迁移。
+1. 修改前先读 `docs/MAINTAINER_MAP.md`，按字段所有者进入 canonical owner；
+   `site_renderer.py`、日期批次文件和 `dist/` 都不是新功能入口。
+2. Blog 和产品翻译继续分别由各自 service 写入 D1；路由器只认证、校验和转发。
+3. 多语言路由继续按阶段拆分：`locale_route_source.py` 负责来源字段预处理，
+   `locale_content_stages.py`、`locale_metadata_stages.py`、`locale_media_stages.py`
+   负责内容/SEO/媒体，`locale_route_renderer.py` 只做总编排。
+4. `assets/admin-content.js` 保持单一后台浏览器入口，不能机械拆成多个网络入口；Blog CMS
+   已拆为 D1 records、editorial、render、index 和 page 阶段，`functions/_shared/blog-cms.js`
+   只保留兼容导出。任何新增逻辑进入对应 owner，并继续通过 API 合同和后台回归。
+5. 任何剩余历史输入只能在满足 `docs/LEGACY_SOURCE_MAP.md` 的条件后归档；
+   统一 bundle、D1 和 R2 回读通过后才允许删除重复入口。
 
-## 当前完成边界（2026-12-02）
+## 当前完成边界（2026-12-03）
 
 已完成并经过线上发布门禁：
 
@@ -62,11 +65,18 @@ python scripts/test_release.py
 - 多语言快照/语言注册入口统一；
 - 架构边界、构建隔离、多语种列表、图片、后台权限和二次构建测试。
 
-本轮线上收口已推送并部署。此前线上 `build-meta.json` 已回读对应 source revision，主发布工作流的构建验证、部署验证、二次构建、D1 迁移与线上探针均通过；本次代码重构继续以新的 CI 运行和线上回读为完成条件：
+本轮代码整顿已完成本地双构建；生产发布仍以新的 CI 运行、Pages 部署和线上回读为最终条件：
 
 - `render_locales.py` 是快照入口，页面阶段由 `locale_release_pipeline.py` 和三个 stage 模块负责；
 - `site_renderer.py` 是稳定公共门面，实际页面流水线位于 `site_route_pipeline.py`；
-  `site_page_pipeline.py` 仅保留兼容导出和测试写入钩子；
+  `site_page_pipeline.py` 仅保留兼容导出和测试写入钩子；英文页面组件和构建编排
+  已分别移到 `site_page_builders.py` 与 `site_build_pipeline.py`，`build.py` 只保留稳定入口；
+- 产品容量/来源事实、SEO、正文增强已分别归位到 `scripts/catalog_capacity.py`、
+  `scripts/catalog_source_facts.py`、`scripts/catalog_seo.py`、`scripts/catalog_enrichment.py`；
+  原 `source_catalog_capacity_oz.py` 仅兼容转发；产品编辑引导和事实模块分别由
+  `product_editorial_openings.py`、`product_factual_sections.py` 统一聚合；
+- 定时发布已拆为 schema/policy、tasks、Blog 四个 owner 模块，旧
+  `publish-scheduler.js` 仅保留导出兼容；多语言路由已抽出 `locale_route_source.py`；
 - Blog 静态 View Model、英文静态渲染、动态 CMS 都以 D1 published 数据为唯一运行时输入；历史 Blog JSON 仅保留在一次性迁移/审计入口；
 - 发布工作流已拆成 `build-and-validate` 与 `deploy-and-verify` 两个 Job，中间通过短期制品传递；
 - 已登记的多语种 Blog 源修复由 `functions/_shared/blog-source-repairs.js` 扫描全部 Blog 详情翻译记录，按旧片段精确匹配后条件写回；首发新迁移入口时 phase2 仅可在显式 pending 标记下临时记录旧片段，部署后的二次构建必须严格清零；
@@ -78,8 +88,18 @@ python scripts/test_release.py
 - 产品 `phase/baseline/reviewed` 输入已合并为 `data/product-editorial-modules.json`，原始文件已移动到
   `data/archive/product-editorial-20261202/`，正式模块不再读取归档文件；
 - Blog 历史源已移动到 `data/archive/blog-migration-20261202/`，仅供迁移和离线审计；
-- `locale_route_renderer.py` 与 `site_route_pipeline.py` 已分别承接多语路由和英文路由职责，
-  两个兼容门面不再承载完整渲染逻辑。
+- `locale_route_renderer.py` 与 `site_route_pipeline.py` 已分别承接多语路由和英文路由职责；
+  多语言最终文档收口已移到 `scripts/locale_route_document.py`，两个兼容门面不再承载
+  完整渲染逻辑。
+
+仍明确保留的边界：
+
+- `locale_route_renderer.py` 仍是多语言单路由来源/正文总编排器，产品、Blog 和普通页面
+  的 source/body stage 仍按现有共享规则组合；最终 SEO/媒体文档边界已经独立，后续不再
+  把文档收口逻辑堆回 renderer；
+- `assets/admin-content.js` 是有意保留的单一浏览器内容控制器入口，保护现有 admin HTML
+  加载契约；Blog CMS 的混合职责已经拆开，旧入口只做兼容导出。
 
 归档输入不得重新成为正式构建入口；任何新增产品编辑规则只能写入统一 bundle 或 D1/CMS
 正式字段，并通过两次干净构建和线上 URL/内容/媒体回读。清单见 `docs/LEGACY_SOURCE_MAP.md`。
+

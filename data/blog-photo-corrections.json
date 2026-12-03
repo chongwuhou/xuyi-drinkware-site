@@ -108,5 +108,30 @@
     "scene": "Natural warehouse assortment and packing scene showing different bottle capacities; illustrative procurement context, not a documented customer order.",
     "runtime": true,
     "english": true
+  },
+  "custom-water-bottle-logo-printing-methods-bulk-order": {
+    "baseline": "/media/blog/custom-water-bottle-logo-printing-photo-20261111.webp",
+    "photo": "/media/blog/custom-water-bottle-logo-printing-methods-20261111.webp",
+    "alt": "Natural product photograph of logo printing samples and reusable bottles for a bulk branding review",
+    "scene": "Natural product and artwork comparison scene for a wholesale logo-printing decision; illustrative procurement context, not a documented customer order or endorsement.",
+    "runtime": true,
+    "english": true
+  },
+  "which-water-bottle-closure-type-best-wholesale-order": {
+    "baseline": "/media/blog/water-bottle-closure-parts-photo-20261111.webp",
+    "photo": "/media/blog/water-bottle-cap-types-wholesale-20261111.webp",
+    "alt": "Natural product photograph comparing reusable bottle closures, seals and drinking openings for wholesale sourcing",
+    "scene": "Natural closure comparison scene showing lid and seal options for a wholesale sourcing decision; illustrative procurement context, not a documented customer order or endorsement.",
+    "runtime": true,
+    "english": true
+  },
+  "corporate-wellness-water-bottle-capacity-bulk-order": {
+    "baseline": "/media/blog/corporate-wellness-capacity-photo-20261111.webp",
+    "photo": "/media/blog/corporate-wellness-water-bottle-capacity-20261111.webp",
+    "alt": "Natural product photograph comparing practical water bottle capacities for a corporate wellness bulk order",
+    "scene": "Natural capacity comparison scene for a corporate procurement decision; illustrative product planning context, not a documented customer program or performance claim.",
+    "runtime": true,
+    "english": true
   }
 }
+

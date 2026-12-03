@@ -84,7 +84,7 @@ def _one(row: dict, field: str) -> str:
     return " / ".join(_values(row, field, 3))
 
 def _capacity(row: dict, locale: str) -> str:
-    from scripts.source_catalog_capacity_oz import catalog_volume_numbers, volume_terms
+    from scripts.catalog_capacity import catalog_volume_numbers, volume_terms
     numbers = catalog_volume_numbers(row)
     return volume_terms(numbers, locale) if numbers else {"en":"Capacity to be confirmed","es":"Capacidad por confirmar","pt":"Capacidade a confirmar","ru":"Объём уточняется","tr":"Kapasite doğrulanacak"}[locale]
 
@@ -242,7 +242,7 @@ def _steps(row: dict, locale: str) -> list[tuple[str, str]]:
 def _faq(row: dict, locale: str) -> list[tuple[str, str]]:
     labels = LABEL[locale]
     model = _model(row)
-    from scripts.source_catalog_capacity_oz import catalog_volume_numbers, volume_terms
+    from scripts.catalog_capacity import catalog_volume_numbers, volume_terms
     numbers = catalog_volume_numbers(row)
     capacity = _capacity(row, locale)
     material = _material(row, locale)
@@ -290,8 +290,9 @@ def _spec_rows(row: dict, locale: str) -> list[tuple[str, str]]:
 def detail(row: dict, locale: str, series: dict | None = None) -> str:
     if locale not in LABEL:
         raise ValueError("Unsupported factory product locale: " + str(locale))
-    from site_renderer import CAT, photo, render_template
-    from scripts.source_catalog_capacity_oz import product_h1_text
+    from catalog_view_model import CAT
+    from site_template_render import photo, render_template
+    from scripts.catalog_seo import product_h1_text
 
     labels = LABEL[locale]
     model = _model(row)
@@ -384,7 +385,9 @@ def detail(row: dict, locale: str, series: dict | None = None) -> str:
     return body
 
 def translation_for(row: dict, locale: str, series: dict | None = None) -> dict:
-    from scripts.source_catalog_capacity_oz import catalog_volume_numbers, new_seo, new_seo_without_capacity
+    from scripts.catalog_capacity import catalog_volume_numbers
+    from scripts.catalog_seo import new_seo, new_seo_without_capacity
     numbers = catalog_volume_numbers(row)
     title,description = new_seo(locale,row,numbers) if numbers else new_seo_without_capacity(locale,row)
     return {"title":title,"description":description,"mainHtml":detail(row,locale,series)}
+

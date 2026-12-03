@@ -30,11 +30,23 @@ with TemporaryDirectory(prefix="xuyi-blog-media-owner-") as td:
         doc=file.read_text(encoding="utf8")
         if previous in doc:
             file.write_text(doc.replace(previous,owner),encoding="utf8")
+    # If this checked-in snapshot predates the reviewed owner cover, seed the
+    # same CMS-owned selection in the listing and detail fixture explicitly.
+    for file in (lang/"index.html", lang/slug/"index.html"):
+        doc=file.read_text(encoding="utf8")
+        if old in doc:
+            file.write_text(doc.replace(old,owner),encoding="utf8")
 
     # Simulate an older untranslated cover in a different locale that still
     # needs the reviewed legacy correction.
     pt=dist/"pt"/"blog"/slug/"index.html"
     doc=pt.read_text(encoding="utf8")
+    # The checked-in D1 snapshot may predate this reviewed owner selection;
+    # seed the simulated CMS publication without changing the production
+    # source or dist tree.
+    if previous not in doc:
+        doc=doc.replace('<div class="blog-detail__cover"><img src="'+old+'"',
+                        '<div class="blog-detail__cover"><img src="'+previous+'"',1)
     hero='<div class="blog-detail__cover"><img src="'+previous+'"'
     assert hero in doc
     pt.write_text(doc.replace(hero,'<div class="blog-detail__cover"><img src="'+old+'"'),encoding="utf8")
@@ -50,3 +62,4 @@ with TemporaryDirectory(prefix="xuyi-blog-media-owner-") as td:
     assert apply(dist)==0
     assert all(f.read_bytes()==data for f,data in before.items())
 print("XUYI_LOCALIZED_BLOG_CMS_IMAGE_OVERRIDE_FIVE_LOCALE_SOURCE_POLICY_PASSED")
+

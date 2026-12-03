@@ -1,5 +1,5 @@
 """Original XUYI homepage merchandising widgets; no external images or invented certifications."""
-from site_renderer import e
+from site_template_render import e
 
 def interactive_bottle_customization():
  return """<section class="custom-experience" id="custom-options">
@@ -57,7 +57,8 @@ def company_strength_section():
 
 def customer_logo_section():
  import json
- from site_renderer import ROOT, photo, e
+ from site_context import ROOT
+ from site_template_render import photo, e
  media = ROOT / "data/customer-logos.json"
  entries = json.loads(media.read_text(encoding="utf-8")).get("group_brand_marks", []) if media.exists() else []
  # Display the six user-selected marks consistently with the published
@@ -115,3 +116,4 @@ def target_production_capacity():
   </div>
   <p class="target-capacity__note">Manufacturing routes, equipment and available capacity are confirmed for each product and order.</p>
  </div></div></section>"""
+

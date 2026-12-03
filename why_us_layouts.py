@@ -4,7 +4,7 @@ Uses authorized group-reference photos in R2; group sites include some metal
 drinkware examples and must be labeled as cross-material examples, not evidence
 of plastic equipment or product capability. Keep XUYI catalog visuals separate.
 """
-from site_renderer import e,photo
+from site_template_render import e,photo
 from why_us_content import _table,_faqs,_paragraphs,_list_block
 ROOT_URLS=[
  ("OEM / ODM Support","/capabilities/oem-odm/"),
@@ -83,3 +83,4 @@ def render_shipping(d):
 def render(data):
  slug=data["slug"]
  return {"capabilities/oem-odm":render_oem,"manufacturing":render_factory,"quality-control":render_quality,"shipping-logistics":render_shipping}[slug](data)
+

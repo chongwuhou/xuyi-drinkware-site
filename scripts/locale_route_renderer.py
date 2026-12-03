@@ -73,6 +73,7 @@ from product_material_performance import inject as inject_materials
 from factory_catalog_locales import catalog_cards as factory_catalog_cards
 from lo_catalog import catalog_cards
 from gallery_catalog import catalog_cards as gallery_catalog_cards
+from scripts.locale_route_document import render_document
 
 
 def render_localized_routes(data, languages, ready, live, translated, blog_order,
@@ -81,59 +82,11 @@ def render_localized_routes(data, languages, ready, live, translated, blog_order
 
     for (route,loc),fields in translated.items():
 
-        original_owner_body=fields.get("mainHtml")
+        from scripts.locale_route_source import prepare_fields
 
-        # Apply known photo corrections before localized CMS HTML rendering.
-
-        # Only unchanged legacy covers are affected; admin edits take priority.
-
-        if route.startswith("/blog/"):
-
-            from blog_media_source import blog_cover_from_cms_source
-
-            slug=route.strip("/").split("/")[-1]
-            fields={**fields,"mainHtml":blog_cover_from_cms_source(fields["mainHtml"],route,loc,post=blog_sources.get(slug),posts=blog_sources)}
-
-        # Blog list: normalize only the reviewed legacy secondary title.
-
-        # This changes the source render, never dist or the CMS record.
-
-        if route=="/blog/":
-
-            from blog_listing_layout import single_blog_index_heading
-
-            fields={**fields,"mainHtml":single_blog_index_heading(fields["mainHtml"],loc)}
-            fallback_cards={
-                slug:_localized_blog_card(
-                    slug,loc,translated.get(("/blog/"+slug+"/",loc),{}),blog_sources.get(slug,{})
-                )
-                for slug in blog_order
-            }
-            fields={**fields,"mainHtml":sort_localized_blog_index(fields["mainHtml"],blog_order,fallback_cards)}
-
-        # Correct a reviewed Turkish bottle-cap false friend in D1 source
-
-        # fields *before* constructing HTML, SEO, OG and JSON-LD. Owner-edited
-
-        # D1 text takes precedence; do not patch rendered dist files.
-
-        from turkish_bottle_cap_source import reviewed_turkish_bottle_caps
-
-        fields=reviewed_turkish_bottle_caps(route,loc,fields)
-
-        from spanish_reviewed_copy import reviewed_spanish_copy
-
-        fields=reviewed_spanish_copy(route,loc,fields)
-
-        if route.startswith("/blog/"):
-
-            from blog_editorial_inline import reviewed_localized_article
-
-            slug=route.strip("/").split("/")[-1]
-            fields={**fields,"mainHtml":reviewed_localized_article(fields["mainHtml"],route,loc,source_original=original_owner_body,post=blog_sources.get(slug))}
-
-        from blog_meta_description_overrides import apply as apply_blog_meta_description_override
-        fields=apply_blog_meta_description_override(fields,route,loc,translated)
+        fields, original_owner_body = prepare_fields(
+            route, loc, fields, translated, blog_order, blog_sources
+        )
 
         original=(DIST/route.lstrip("/")/"index.html" if route!="/" else DIST/"index.html").read_text(encoding="utf-8")
 
@@ -203,9 +156,10 @@ def render_localized_routes(data, languages, ready, live, translated, blog_order
 
         if route.startswith("/products/") and route!="/products/":
 
-            from site_renderer import SERIES, PRODUCT_OVERRIDES
+            from catalog_view_model import SERIES
+            from site_context import PRODUCT_OVERRIDES
 
-            from sku_unique_openings import editor_intro
+            from product_editorial_openings import editor_intro
 
             current_product=next((v for v in SERIES.values() if v["slug"]==route.split("/")[2]),None)
 
@@ -213,7 +167,7 @@ def render_localized_routes(data, languages, ready, live, translated, blog_order
 
                 body=editor_intro(body,current_product,loc)
 
-                from sku_factual_sections import apply as verified_sku_sections
+                from product_factual_sections import apply as verified_sku_sections
 
                 body=verified_sku_sections(body,current_product,loc)
                 # A D1 owner-selected SKU main photo is global across locales.
@@ -294,7 +248,7 @@ def render_localized_routes(data, languages, ready, live, translated, blog_order
 
             # touching the existing translated descriptions or SKU data.
 
-            from site_renderer import SERIES
+            from catalog_view_model import SERIES
 
             model=route.removeprefix("/products/").strip("/")
 
@@ -303,7 +257,7 @@ def render_localized_routes(data, languages, ready, live, translated, blog_order
             if product is None:raise ValueError("Missing material source for "+route)
 
             body=inject_materials(body,product,loc,route,routes_by_locale[loc])
-            from scripts.source_catalog_capacity_oz import source_body_enrichment
+            from scripts.catalog_enrichment import source_body_enrichment
             body=source_body_enrichment(body,loc,product)
 
             from collections import Counter
@@ -376,139 +330,22 @@ def render_localized_routes(data, languages, ready, live, translated, blog_order
 
             body=source_image_geometry(body,route,loc)
 
-        text=translate_chrome(prefix,loc,ui)+'<main id="main-content">'+body+'</main>'+translate_chrome(suffix,loc,ui)
-
-        text=localize_verified_links(text,loc,live[loc].get("pathPrefix",loc),routes_by_locale[loc])
-        text=dedupe_catalog_cards(text)
-        from site_renderer import SERIES
-        from scripts.source_catalog_capacity_oz import enrich_catalog_body
-        text=enrich_catalog_body(text,loc,SERIES)
-
-        text=text.replace('<html lang="en">','<html lang="'+loc+'">',1)
-
-        text=re.sub(r'<title>[^<]*</title>','<title>'+html.escape(fields["title"])+'</title>',text,count=1)
-
-        text=swap_meta(text,"description",fields["description"])
-
-        for property_name,value in (("og:title",fields["title"]),("og:description",fields["description"])):
-
-            tag='<meta property="'+property_name+'" content="'+html.escape(value,quote=True)+'">'
-
-            current=r'<meta property="'+property_name+'" content="[^"]*">'
-
-            if re.search(current,text):text=re.sub(current,lambda _:tag,text,count=1)
-
-            else:text=text.replace("</head>",tag+"</head>",1)
-
-        localized="/"+live[loc]["pathPrefix"]+(route if route!="/" else "/")
-
-        localized=re.sub("/+","/",localized)
-
-        canonical=ORIGIN+localized
-
-        text=re.sub(r'<link rel="canonical" href="[^"]*">','<link rel="canonical" href="'+canonical+'">',text,count=1)
-
-        text=re.sub(r'<meta property="og:url" content="[^"]*">','<meta property="og:url" content="'+canonical+'">',text,count=1)
-
-        text=localize_structured_data(text,loc,route,localized,fields,routes_by_locale[loc],live[loc]["pathPrefix"])
-
-        # Reflect the final D1/CMS localized Blog cover into OG/BlogPosting
-
-        # at the source render boundary, never after dist is generated.
-
-        if route.startswith("/blog/") and route!="/blog/":
-
-            from blog_media_source import article_social_image_from_cms_source
-
-            text=article_social_image_from_cms_source(text,route,post=blog_sources.get(route.strip("/").split("/")[-1]))
-
-        text=polish_product_head(text,loc,route)
-
-        text=correct_reviewed_drinkware_terms(text,loc)
-
-        text=polish_image_alt(text,loc)
-
-        text=apply_media_alts(text,data,loc)
-
-        if route.startswith('/products/') and route!='/products/':
-
-            from source_catalog_capacity_oz import pre_render_verified_meta
-
-            from site_renderer import SERIES
-
-            model=route.removeprefix('/products/').strip('/')
-
-            source_row=next((v for v in SERIES.values() if v['slug']==model),None)
-
-            if source_row:text=pre_render_verified_meta(text,loc,source_row,data)
-
-        # Build visible FAQs and product card listings from the approved
-
-        # translated D1 body during rendering; never patch generated pages.
-
-        # Product/FAQ/WebPage and trust metadata are finalized after D1 SEO overrides.
-
-        from search_intent_roles import render_search_intent
-
-        text=render_search_intent(text,route,loc)
-
-        # Enhance the D1-approved HTML at the locale source-render stage.
-
-        from responsive_image_render import enhance_source_markup
-
-        text=enhance_source_markup(text)
-
-        # Source-render public, SKU-matched customer reviews from D1.
-
-        if route.startswith("/products/") and route!="/products/":
-
-            from site_renderer import SERIES
-
-            from product_reviews_source import at_product_source
-
-            sku=route.removeprefix("/products/").strip("/")
-
-            product=next((v for v in SERIES.values() if v["slug"]==sku),None)
-
-            if product:text=at_product_source(text,product["model"],loc,data)
-
-            # D1 product SEO outranks every older localized/static fallback.
-
-            if product:
-
-                from product_seo_d1_source import apply_d1_product_seo
-                text=apply_d1_product_seo(text,product["slug"],loc,data)
-        from scripts.reviewed_editorial_images import apply_to_document as apply_reviewed_editorial_images
-        text=apply_reviewed_editorial_images(text,localized,loc)
-        from scripts.reviewed_lowres_editorial_round2 import apply_to_document as apply_reviewed_lowres_images
-        text=apply_reviewed_lowres_images(text,localized,loc)
-        from scripts.repair_mismatched_sports_category import apply_to_document as repair_sports_category_image
-        text=repair_sports_category_image(text,localized,loc)
-        from scripts.repair_remaining_category_cards import apply_to_document as repair_remaining_category_images
-        text=repair_remaining_category_images(text,localized,loc)
-        from scripts.apply_gpt_reviewed_shaker_hd import apply_to_document as apply_approved_product_images
-        text=apply_approved_product_images(text,localized,loc)
-        from responsive_image_render import promote_primary_blog_image
-        if route.startswith('/blog/') and route!='/blog/':text=promote_primary_blog_image(text)
-        text=enhance_source_markup(text, include_legacy=True)
-        from scripts.polish_priority_seo import apply_to_document as apply_priority_seo
-        text=apply_priority_seo(text,localized,loc)
-        from scripts.curated_buyer_seo_round2 import apply_to_document as apply_curated_buyer_seo
-        text=apply_curated_buyer_seo(text,localized,loc)
-        from scripts.buyer_journey_internal_links import apply_to_document as apply_buyer_journey_links
-        text,_=apply_buyer_journey_links(text,localized,loc)
-        from seo_structured_components import add_at_render
-        text=add_at_render(text,localized,loc)
-        from scripts.contextual_share_metadata import apply_to_document as apply_contextual_share_preview
-        text,_=apply_contextual_share_preview(text,localized,loc)
-        from scripts.verified_trust_technical_seo import add_at_render as add_trust_technical_seo
-        text=add_trust_technical_seo(text,localized,loc)
-        from scripts.product_hreflang import apply_to_document as apply_product_hreflang
-        text=apply_product_hreflang(text,localized,loc,languages)
-        # Re-apply at the final document boundary so later SEO/enrichment
-        # helpers cannot reintroduce a different localized card sequence.
-        if route=="/blog/":
-            text=sort_localized_blog_index(text,blog_order)
+        localized=re.sub("/+","/","/"+live[loc]["pathPrefix"]+(route if route!="/" else "/"))
+        text=render_document(
+            prefix=prefix,
+            suffix=suffix,
+            body=body,
+            fields=fields,
+            route=route,
+            locale=loc,
+            languages=languages,
+            data=data,
+            live=live,
+            ui=ui,
+            routes_by_locale=routes_by_locale,
+            blog_sources=blog_sources,
+            blog_order=blog_order,
+        )
         dest=DIST/localized.lstrip("/")/"index.html";dest.parent.mkdir(parents=True,exist_ok=True)
         dest.write_text(text,encoding="utf-8")
 
@@ -518,3 +355,4 @@ def render_localized_routes(data, languages, ready, live, translated, blog_order
         created+=1
 
     return translated, created
+

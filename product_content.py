@@ -1,6 +1,9 @@
 """English structured XUYI product details built from catalog figures, not invented performance claims."""
 import re,json
-from site_renderer import CAT,SERIES,e,photo,product_grid,public_display_name,SITE_ORIGIN,render_template
+from catalog_view_model import CAT,SERIES
+from site_render_context import SITE_ORIGIN
+from site_template_render import e,photo,render_template
+from site_catalog_render import product_grid,public_display_name
 from html import escape
 PALETTE={
 "星夜黑":"Midnight Black","奇幻粉":"Fantasy Pink","极光紫":"Aurora Purple","月芽白":"Moonlight White",
@@ -202,7 +205,7 @@ def details(obj):
  h+='</div></div></section>'
  similar=[x for x in SERIES.values() if x["category"]==category and x["model"]!=obj['model']][:4]
  if similar:h+='<section class="section"><div class="shell"><div class="section__head"><div><span class="eyebrow">PRODUCT RANGE</span><h2 class="section__title">Related Drinkware Models</h2></div></div>'+product_grid(similar)+'</div></section>'
- from scripts.source_catalog_capacity_oz import source_body_enrichment
+ from scripts.catalog_enrichment import source_body_enrichment
  return source_body_enrichment(h,"en",obj)
 
 def add_schema(html,obj):
@@ -225,3 +228,4 @@ def add_schema(html,obj):
  graph={"@context":"https://schema.org","@graph":[product,breadcrumb]}
  fragment='<script type="application/ld+json">'+json.dumps(graph,ensure_ascii=False).replace("</","<\\/")+'</script>'
  return html.replace("</head>",fragment+"</head>",1)
+

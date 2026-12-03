@@ -115,7 +115,8 @@ def _raw_values(row,field):
     return values[:5]
 
 def _properties(row,locale):
-    from scripts.source_catalog_capacity_oz import catalog_volume_numbers,volume_terms,verified_source_material,format_ml
+    from scripts.catalog_capacity import catalog_volume_numbers,volume_terms,format_ml
+    from scripts.catalog_source_facts import verified_source_material
     labels=PROPERTY[locale]
     props=[]
     numbers=catalog_volume_numbers(row)
@@ -201,7 +202,7 @@ def _product_row(route,locale):
     base=_route_base(route,locale)
     match=re.fullmatch(r"/products/([a-z0-9_-]+)/",base,re.I)
     if not match:return None
-    from site_renderer import SERIES
+    from catalog_view_model import SERIES
     slug=match.group(1)
     return next((row for row in SERIES.values() if row.get("slug")==slug),None)
 
@@ -213,7 +214,7 @@ def _approved_image_url(url):
     return approved_image_url(value)
 
 def _product_nodes(page,route,locale,row):
-    from scripts.source_catalog_capacity_oz import _seo_kind
+    from scripts.catalog_seo import _seo_kind
     canonical=ORIGIN+route
     title,description=_head_meta(page)
     h1=re.search(r"<h1\b[^>]*>(.*?)</h1>",page,re.I|re.S)
@@ -405,4 +406,5 @@ def add_at_render(page,route,locale):
                        ensure_ascii=False,separators=(",",":")).replace("<",r"\u003c")
     tag='<script type="application/ld+json">'+payload+'</script>'
     return page.replace("</head>",tag+"</head>",1)
+
 

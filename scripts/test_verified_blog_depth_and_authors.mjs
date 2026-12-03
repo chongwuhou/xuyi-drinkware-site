@@ -5,7 +5,7 @@ const item=DEPTH.articles["tritan-vs-pp-petg-pc"];
 assert(item.sections.length===6);
 const words=item.sections.map(s=>s.paragraph.split(" ").length).reduce((a,b)=>a+b,0);
 assert(words>=850);
-assert(renderDepthEvidence({slug:"tritan-vs-pp-petg-pc",intro:item.baselineIntro}).includes("source-reviewed-deep-dive"));
+assert(renderDepthEvidence({slug:"tritan-vs-pp-petg-pc",intro:item.baselineIntro,depthEvidence:item}).includes("source-reviewed-deep-dive"));
 assert(!renderDepthEvidence({slug:"tritan-vs-pp-petg-pc",intro:"CMS edited version"}));
 const person={name:"Mock Editorial Person",jobTitle:"Product Manager",url:"https://xuyibottles.com/about/",verified:true};
 const raw={
@@ -29,3 +29,4 @@ const org=composePage(template,blogHtml({...saved,authorPerson:{...person,verifi
 const fallback=JSON.parse(Array.from(org.matchAll(/application\/ld\+json">([\s\S]*?)<\/script>/g))[0][1]);
 assert(fallback.author["@type"]==="Organization");
 console.log("XUYI_DEPTH_SIX_SECTIONS_VALID");
+

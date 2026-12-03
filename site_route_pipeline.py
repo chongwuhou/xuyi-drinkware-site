@@ -153,7 +153,7 @@ def build_url(path,title,content):
    # Per-model factual sections only replace exact untouched source modules;
    # an English D1/CMS body override is the authoritative editor version.
    if not BODY_OVERRIDES.get(route):
-    from sku_factual_sections import apply as verified_sku_sections
+    from product_factual_sections import apply as verified_sku_sections
     main=verified_sku_sections(main,product,"en")
    main=inject(main,product,"en",route)
    from product_source_identity import source_product_identity
@@ -161,7 +161,7 @@ def build_url(path,title,content):
    # previously generated product template.
    if not BODY_OVERRIDES.get(route):
     main=source_product_identity(main,product,"en",collections.Counter(x["images"][0] for x in SERIES.values()),allow_unbaselined=bool(product.get("sourceDocument") and product.get("manualNew")))
-   from sku_unique_openings import editor_intro
+   from product_editorial_openings import editor_intro
    main=editor_intro(main,product,"en")
    from g_series_material_options import render_g_material_options
    main+=render_g_material_options(route,'en',main)
@@ -193,7 +193,7 @@ def build_url(path,title,content):
    # article and could cut numeric context in the middle of a sentence.
   # Capacity, oz-class, material options and model-specific comparison content
   # are rendered into product detail bodies before the page is written.
-  from scripts.source_catalog_capacity_oz import enrich_catalog_body,source_body_enrichment
+  from scripts.catalog_enrichment import enrich_catalog_body,source_body_enrichment
   main=enrich_catalog_body(main,"en",SERIES)
   if route.startswith('/products/') and route!='/products/':
    product=next((obj for obj in SERIES.values() if obj.get('slug')==route.strip('/').split('/')[-1]),None)
@@ -254,7 +254,7 @@ def build_url(path,title,content):
  # Render source-verified component materials and retail capacity into
  # default SEO before writing the page. Owner D1 title edits win.
  if route.startswith('/products/') and route!='/products/':
-  from scripts.source_catalog_capacity_oz import pre_render_verified_meta
+  from scripts.catalog_seo import pre_render_verified_meta
   row=next((v for v in SERIES.values() if v['slug']==route.strip('/').split('/')[-1]),None)
   if row:content=pre_render_verified_meta(content,'en',row,BUILD_STATE)
   # Review content is a separate, explicitly published D1 field owner.
@@ -310,3 +310,4 @@ def build_url(path,title,content):
  content=apply_product_hreflang(content,route,'en',BUILD_LANGUAGES)
  URLS[path]=title
  write(path,content)
+

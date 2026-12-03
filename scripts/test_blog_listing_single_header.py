@@ -56,9 +56,10 @@ assert single_blog_index_heading(fixed,'en')==fixed
 renderer=(ROOT/'site_route_pipeline.py').read_text(encoding='utf8')
 assert 'main=single_blog_index_heading(main,"en")' in renderer
 
-source=(ROOT/'build.py').read_text(encoding='utf8')
+source=(ROOT/'site_page_builders.py').read_text(encoding='utf8')
 portion=source[source.index('def blog_index():'):source.index('\ndef blog_article(')]
 assert 'Sourcing Knowledge Center' not in portion
 runtime=(ROOT/'functions/blog/[[path]].js').read_text(encoding='utf8')
 assert '<h2 class="section__title">Sourcing Knowledge Center' not in runtime
 print('XUYI_BLOG_SINGLE_HEADER_FIVE_LOCALES_CMS_PRIORITY_PASSED')
+

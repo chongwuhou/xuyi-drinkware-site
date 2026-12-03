@@ -66,7 +66,7 @@ def detail(product,locale):
    esc(w[0])+'</summary><p>'+esc(w[2])+'</p></details></div></div></section>')
  return start+notes+g05_depth(product,locale)+photos+order+faq
 def catalog_cards(body,locale,route):
- from site_renderer import CAT
+ from catalog_view_model import CAT
  if route!="/products/" and not route.startswith("/collections/"):return body
  chosen=[p for p in GALLERY if route=="/products/" or route=="/collections/"+CAT[p["category"]][1]+"/"]
  if not chosen:return body
@@ -102,3 +102,4 @@ def catalog_cards(body,locale,route):
   card=card.replace('<div class="product-card__body">','<div class="product-card__body"><span class="product-card__reference">'+esc(LABELS[locale][10])+' · G</span>',1)
   out+=card
  return body[:begin]+out+remaining+body[close:]
+

@@ -207,7 +207,7 @@ def catalog_cards(body,locale,route):
     if locale not in COPY:raise ValueError("Unknown LO locale "+str(locale))
     if route!="/products/" and not route.startswith("/collections/"):
         return body
-    from site_renderer import CAT
+    from catalog_view_model import CAT
     selected=(LO_PRODUCTS if route=="/products/" else [
         p for p in LO_PRODUCTS if route=="/collections/"+CAT[p["category"]][1]+"/"])
     if not selected:return body
@@ -281,3 +281,4 @@ def catalog_cards(body,locale,route):
                 '<div class="product-card__body"><span class="product-card__new">'+esc(labels[locale])+'</span>',1)
         front.append(card)
     return body[:begin]+''.join(front)+remaining+body[close:]
+

@@ -177,7 +177,7 @@ def main() -> None:
         assert len(priority_urls) == 16, (locale, "expected eight LO and eight gallery priority cards")
         assert card_urls[:16] == priority_urls, (locale, "LO and gallery priority groups must precede factory cards")
         assert all(f'href="/products/{model}/"' in localized for model in seen), (locale, "factory cards missing after priority groups")
-        render_source = (ROOT / "scripts/locale_release_pipeline.py").read_text(encoding="utf-8")
+        render_source = (ROOT / "scripts/locale_route_renderer.py").read_text(encoding="utf-8")
         gallery_at = render_source.index("body=gallery_catalog_cards(body,loc,route)")
         lo_at = render_source.index("body=catalog_cards(body,loc,route)", gallery_at)
         factory_at = render_source.index("body=factory_catalog_cards(body,loc,route,routes_by_locale[loc])")
@@ -328,3 +328,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

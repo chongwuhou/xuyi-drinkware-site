@@ -134,10 +134,10 @@ TWO_WAY_BUYER = {
 def _card_title(product: dict, locale: str) -> str:
     """Create distinct, source-grounded B2B product titles for factory buyers."""
     if product.get("category") != "Two-Way Drinking Cups":
-        from scripts.source_catalog_capacity_oz import product_h1_text
+        from scripts.catalog_seo import product_h1_text
         return product_h1_text(locale, product)
 
-    from scripts.source_catalog_capacity_oz import catalog_volume_numbers, volume_terms
+    from scripts.catalog_capacity import catalog_volume_numbers, volume_terms
 
     numbers = catalog_volume_numbers(product)
     if not numbers:
@@ -206,7 +206,8 @@ def _source_products(series: dict) -> list[dict]:
 
 
 def _render_card(product: dict, locale: str, category_slug: str, translated_routes: set[str], photo) -> str:
-    from scripts.source_catalog_capacity_oz import catalog_volume_numbers, volume_terms, verified_source_material
+    from scripts.catalog_capacity import catalog_volume_numbers, volume_terms
+    from scripts.catalog_source_facts import verified_source_material
     labels = LABELS[locale]
     slug = str(product.get("slug") or product.get("model") or "").strip("/")
     route = f"/products/{slug}/"
@@ -252,7 +253,8 @@ def catalog_cards(body: str, locale: str, route: str, translated_routes=None, se
     if locale not in LABELS or (route != "/products/" and not route.startswith("/collections/")):
         return body
 
-    from site_renderer import CAT, SERIES, photo
+    from catalog_view_model import CAT, SERIES
+    from site_template_render import photo
 
     source = SERIES if series is None else series
     products = [
@@ -321,7 +323,8 @@ def catalog_cards(body: str, locale: str, route: str, translated_routes=None, se
             for candidate in candidates:
                 priority_products[candidate] = product
 
-        from scripts.source_catalog_capacity_oz import catalog_volume_numbers, volume_terms, verified_source_material
+        from scripts.catalog_capacity import catalog_volume_numbers, volume_terms
+        from scripts.catalog_source_facts import verified_source_material
         from factory_product_locales import localized_name
 
         def refresh_priority_card(card):
@@ -430,7 +433,8 @@ def catalog_cards(body: str, locale: str, route: str, translated_routes=None, se
             default_link = "View Product ↗"
             label = LABELS[locale]["details"] if any(candidate in translated for candidate in candidate_hrefs) else LABELS[locale]["english"]
             card = card.replace(default_link, _escape(label) + " ↗", 1)
-            from scripts.source_catalog_capacity_oz import catalog_volume_numbers, volume_terms, verified_source_material
+            from scripts.catalog_capacity import catalog_volume_numbers, volume_terms
+            from scripts.catalog_source_facts import verified_source_material
             factory_model_value = product.get("factoryModel")
             factory_model = (factory_model_value.strip() if isinstance(factory_model_value, str) and factory_model_value.strip()
                              else str(product.get("model") or slug))
@@ -494,3 +498,4 @@ def catalog_cards(body: str, locale: str, route: str, translated_routes=None, se
             cards.append(_render_card(product, locale, category_slug, translated, photo))
 
     return body[:content_start] + "".join(priority_cards + cards) + grid_content + body[content_end:]
+

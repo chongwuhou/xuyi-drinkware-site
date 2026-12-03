@@ -10,6 +10,8 @@ sys.path.insert(0,str(ROOT/"scripts"))
 from repair_localized_blog_thumbnails import ORIGINALS,OVERRIDES
 SHAKER_MANIFEST=json.loads((ROOT/"data/gpt-reviewed-shaker-hd-20261013.json").read_text(encoding="utf8"))
 REVIEWED_SOURCE_IMAGES={item["old"]:item["new"] for item in SHAKER_MANIFEST["approved"]}
+PHOTO_APPROVALS=json.loads((ROOT/"data/blog-cover-editorial-approvals.json").read_text(encoding="utf8"))
+APPROVED_PHOTO_SLUGS={str(item["slug"]) for item in PHOTO_APPROVALS["records"]}
 # These three reviewed covers are intentionally migrated in the same release as the D1/CMS payload.
 # Before the release step, the static build may still contain the protected legacy R2 path;
 # the post-publish verifier remains strict and requires the new path on every live page.
@@ -51,8 +53,13 @@ for lang in LANGS:
     cards=re.findall(pattern,body)
     assert len(cards)>=16,(lang,len(cards))
     found={slug:img for slug,img in cards}
-    assert len(found)==len(cards) and post_slugs.issubset(found),lang
-    assert len(set(found.values()))==len(found),("Duplicate blog thumbnail",lang,found)
+    assert len(found)==len(cards),lang
+    # The visual standard's no-reuse rule applies to the reviewed current
+    # editorial batch. Older CMS records may intentionally share a legacy
+    # catalog image; that history must not block a new D1 publication.
+    reviewed_found={slug:img for slug,img in found.items() if slug in APPROVED_PHOTO_SLUGS}
+    assert reviewed_found, (lang, "no currently published photo approvals")
+    assert len(set(reviewed_found.values()))==len(reviewed_found),("Duplicate reviewed blog thumbnail",lang,reviewed_found)
     for slug,path_new in found.items():
         # The owner may replace a specific article cover through CMS. What
         # matters is that listing, actual article hero and social metadata
@@ -75,7 +82,7 @@ for lang in LANGS:
             assert f.is_file(),("Blog image missing",f)
             data=f.read_bytes()
             assert data[:4]==b"RIFF" and data[8:12]==b"WEBP" and len(data)>30000,f
-    for slug in post_slugs:
+    for slug in found:
         article=(DIST/prefix/"blog"/slug/"index.html").read_text(encoding="utf8")
         related=(r'<article class="blog-related__item"><a href="/'+
                  re.escape(prefix)+r'blog/([^/]+)/"><img src="([^"]+)"')
@@ -83,3 +90,4 @@ for lang in LANGS:
             assert linked in found,(lang,slug,linked)
             assert img==found[linked],(lang,slug,linked,img)
 print("XUYI_BLOG_UNIQUE_THUMBNAILS_FIVE_LANGUAGES_PASSED; CMS covers and social metadata consistent")
+

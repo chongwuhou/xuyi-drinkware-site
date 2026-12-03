@@ -25,7 +25,7 @@ record={
 }
 data.setdefault("products",[]).append({"model":model,"content":record})
 locale="es"
-main='<section class="section"><div class="shell"><h1>Botella de prueba sintética</h1><p>Modelo usado solamente para una prueba local de componentes compartidos y traducciones revisadas. No existe como producto de venta y no debe publicarse.</p></div></section>'
+main='<section class="section"><div class="shell"><img id="main-photo" src="/media/ppt/slide-059.webp" alt="Synthetic test bottle"><h1>Botella de prueba sintética</h1><p>Modelo usado solamente para una prueba local de componentes compartidos y traducciones revisadas. No existe como producto de venta y no debe publicarse.</p></div></section><section class="section section--soft product-content"><div class="shell"><p>Product content fixture.</p></div></section>'
 assert len(main)>120
 data.setdefault("translations",[]).append({"locale":locale,"resourceId":"page:/products/"+model+"/","content":{
  "title":"Botella sintética de prueba | XUYI","description":"Esta página de prueba local verifica las traducciones de productos nuevos.","mainHtml":main
@@ -59,3 +59,4 @@ finally:
  build()
  assert not (ROOT/"dist/products"/model/"index.html").exists()
  print("XUYI_ORIGINAL_RELEASE_RESTORED")
+

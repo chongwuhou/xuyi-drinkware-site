@@ -11,6 +11,7 @@ import copy
 import hashlib
 import re
 from pathlib import Path
+import json
 from PIL import Image, ImageOps
 import sys
 
@@ -164,3 +165,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

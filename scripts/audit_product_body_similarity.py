@@ -11,9 +11,9 @@ from html.parser import HTMLParser
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT))
-from site_renderer import SERIES
-from sku_unique_openings import COPY
-from sku_unique_openings_phase2 import COPY as PHASE2_COPY
+from catalog_view_model import SERIES
+from product_editorial_openings import PILOT_COPY as COPY
+from product_editorial_openings import SECOND_WAVE_COPY as PHASE2_COPY
 LANGS=('en','es','pt','ru','tr')
 FIRST=re.compile(r'<h1\b[^>]*>.*?</h1>\s*<p\b[^>]*class="[^"]*copy-muted[^"]*"[^>]*>(.*?)</p>',re.S|re.I)
 MAIN=re.compile(r'<main\b[^>]*>(.*?)</main>',re.S|re.I)
@@ -77,3 +77,4 @@ if __name__=='__main__':
  print('PRODUCT_BODY_AUDIT',result['models'],result['pages'])
  for row in result['summary']:print(row)
  print('REPORT',dest)
+

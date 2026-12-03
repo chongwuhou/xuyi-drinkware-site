@@ -1,6 +1,6 @@
 # XUYI 网站架构与职责边界
 
-版本：2026-12-02
+版本：2026-12-03
 
 这份文档是代码层面的架构说明。日常操作顺序仍以
 `docs/XUYI_OPERATIONAL_RUNBOOK_ZH.md` 为准，业务规则以 `项目圣经/` 和
@@ -39,7 +39,9 @@ Pages Functions（默认不接管 Blog，只在显式 dynamic 模式启用）
 
 ```text
 scripts/build_release.py
-  ├─ build.py                  全站源页面编排
+  ├─ build.py                  稳定命令入口（只转发 generate）
+  ├─ site_page_builders.py     英文页面组件和页面组合
+  ├─ site_build_pipeline.py    英文构建顺序、robots、sitemap、manifest
   ├─ catalog_view_model.py     产品目录聚合与 D1 字段覆盖
   ├─ scripts/english_sitemap.py 英文发布清单与 sitemap
   ├─ scripts/locale_build_context.py 读取快照、语言注册和多语资源
@@ -53,8 +55,9 @@ scripts/build_release.py
 `site_context.py` 只负责加载并验证一次构建快照；它不渲染 HTML，也不写
 `dist/`。页面渲染职责按边界分布在 `site_template_render.py`（模板原语）、
 `site_page_shell.py`（页面外壳与导航）、`site_catalog_render.py`（产品目录）和
-`site_blog_view.py`（Blog 列表）；`site_renderer.py` 仅保留兼容编排与导出，不再
-作为新的通用功能堆放点。
+`site_blog_view.py`（Blog 列表）；英文页面组合在 `site_page_builders.py`，构建
+编排在 `site_build_pipeline.py`。`site_renderer.py` 仅保留兼容导出，不再作为
+新的通用功能堆放点。
 
 ### 3.2 后台写入入口
 
@@ -70,8 +73,9 @@ scripts/build_release.py
 `blog-translation-service.js` 和 `product-translation-service.js`。新代码不要再
 把跨领域写入塞回路由器；迁移时必须保留现有后台能力，并用条件写入保护人工值。
 
-`build.py` 只编排页面和发布清单，不再内嵌英文 sitemap 的日期、图片和 URL 逻辑；
-这些逻辑由 `scripts/english_sitemap.py` 统一负责。
+`site_build_pipeline.py` 只编排页面和发布清单，不再内嵌英文 sitemap 的日期、图片
+和 URL 逻辑；这些逻辑由 `scripts/english_sitemap.py` 统一负责。`build.py` 不再
+承载业务实现。
 
 产品目录聚合由 `catalog_view_model.py` 负责；`site_renderer.py` 仅兼容导出
 `CAT`、`SERIES` 和 `NEW_PRODUCT_COUNT`，不得重新放回产品数据读取、媒体聚合或
@@ -81,9 +85,25 @@ D1 产品字段覆盖逻辑。
 `locale-manifest.json` 由 `scripts/locale_release_finalize.py` 统一收尾。
 
 `render_locales.py` 只负责快照入口；`locale_release_pipeline.py` 负责 D1
-翻译记录收集与发布收尾，`locale_route_renderer.py` 负责单路由渲染；内容、元数据
-和媒体阶段分别由 `scripts/locale_content_stages.py`、
-`scripts/locale_metadata_stages.py`、`scripts/locale_media_stages.py` 负责。
+翻译记录收集与发布收尾，`locale_route_source.py` 负责单路由来源字段预处理，
+`locale_route_renderer.py` 负责单路由来源和正文编排；`locale_route_document.py`
+负责逐页最终文档收口（chrome、canonical/metadata、schema、SEO/media 和写前
+返回值）。内容、元数据和媒体的可复用阶段分别由
+`scripts/locale_content_stages.py`、`scripts/locale_metadata_stages.py`、
+`scripts/locale_media_stages.py` 负责。新规则先判断属于 source、body stage
+还是 document boundary，禁止重新塞回总循环。
+
+产品容量/来源事实、SEO 和正文增强分别由 `scripts/catalog_capacity.py`、
+`scripts/catalog_source_facts.py`、`scripts/catalog_seo.py`、
+`scripts/catalog_enrichment.py` 负责；`scripts/source_catalog_capacity_oz.py`
+只保留兼容导出。产品编辑引导和事实模块分别由
+`product_editorial_openings.py`、`product_factual_sections.py` 聚合统一 bundle，
+旧 `sku_*` 文件只保留兼容导出。
+
+定时发布的 schema/语言队列位于 `functions/_shared/publish-scheduler-schema.js`，
+时区与配额策略位于 `publish-scheduler-policy.js`，任务领取位于
+`publish-scheduler-tasks.js`，Blog 发布位于 `publish-scheduler-blog.js`；旧
+`publish-scheduler.js` 只做导出兼容。
 
 历史 `phase/baseline/reviewed` 输入已合并到 `data/product-editorial-modules.json`，
 原始文件已移动到 `data/archive/product-editorial-20261202/`，只用于回滚审计；正式
@@ -116,3 +136,4 @@ D1 产品字段覆盖逻辑。
 历史 `fix_*`、`repair_*`、`reviewed_*`、`curated_*`、`phase*` 文件不是新的
 业务入口。继续保留时必须注明：来源、适用范围、优先级、迁移目标和删除条件。
 任何兼容逻辑都不能覆盖 D1/CMS 已有人工值。
+

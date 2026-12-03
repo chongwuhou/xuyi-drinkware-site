@@ -15,7 +15,7 @@ import hashlib
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from site_renderer import SERIES
+from catalog_view_model import SERIES
 
 SOURCE_CAPACITY = {
     "2505":(800,False),"2513":(800,True),"2514":(1000,True),
@@ -77,7 +77,8 @@ def source_baseline(slug,ml):
 
 def seo_copy(slug,ml,gradient,row):
     """Legacy API: share the single authoritative overseas size-class lookup."""
-    from scripts.source_catalog_capacity_oz import new_seo,catalog_volume_numbers
+    from scripts.catalog_seo import new_seo
+    from scripts.catalog_capacity import catalog_volume_numbers
     return new_seo("en",row,catalog_volume_numbers(row))
 
 def replace_meta(markup,field,old,new):
@@ -93,7 +94,7 @@ def render_note(row,locale="en"):
     if not source:return ""
     ml,gradient=source
     if not gradient or slug not in GRADIENT_HINTS:return ""
-    from scripts.source_catalog_capacity_oz import catalog_volume_numbers
+    from scripts.catalog_capacity import catalog_volume_numbers
     numbers=catalog_volume_numbers(row)
     if not any(abs(float(value)-float(ml))<0.5 for value in numbers):return ""
     if not re.search(r"渐变|gradient",str(row.get("colors",""))+" "+str(row.get("name","")),re.I):
@@ -109,3 +110,4 @@ def render_note(row,locale="en"):
           "tr":"Fabrika kataloğu bu model için degrade renk seçeneklerini doğrular. Markalama veya toptan siparişi onaylamadan önce gerçek tonu ve yüzeyi numunede kontrol edin.",
         }[locale]
     return '<p class="product-gradient-finish" data-verified-gradient-model="'+escape(str(row.get("model","")),quote=True)+'">'+escape(text)+'</p>'
+

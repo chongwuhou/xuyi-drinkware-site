@@ -51,7 +51,7 @@ def main_image_alt(row,image,owners,locale,materials,numbers):
           "ru":f"Фото из каталога: {category}; точный вариант уточняется.",
           "tr":f"{category} katalog fotoğrafı; kesin varyant doğrulanmalıdır.",
         }[locale]
-    from scripts.source_catalog_capacity_oz import volume_terms
+    from scripts.catalog_capacity import volume_terms
     facts=[]
     if numbers:facts.append(volume_terms(numbers,locale))
     if materials:facts.append(materials)
@@ -61,7 +61,9 @@ def main_image_alt(row,image,owners,locale,materials,numbers):
     }[locale]
 
 def source_product_identity(body,row,locale,owners,allow_unbaselined=False):
-    from scripts.source_catalog_capacity_oz import product_h1_text,catalog_volume_numbers,verified_source_material
+    from scripts.catalog_seo import product_h1_text
+    from scripts.catalog_capacity import catalog_volume_numbers
+    from scripts.catalog_source_facts import verified_source_material
     model=str(row["model"])
     slug=str(row["slug"])
     numbers=catalog_volume_numbers(row)
@@ -113,3 +115,4 @@ def source_product_identity(body,row,locale,owners,allow_unbaselined=False):
         return re.sub(r'(<img\b[^>]*\balt=")[^"]*(")',lambda item:item.group(1)+item.group(2),tag,count=1)
     body=re.sub(r'<button\b(?=[^>]*class="product-detail__thumb")[^>]*>.*?</button>',decorative_thumbnail,body,flags=re.S|re.I)
     return body
+

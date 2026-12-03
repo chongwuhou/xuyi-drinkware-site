@@ -3,7 +3,8 @@
 Page content is editorial guidance. The site is not yet publicly indexed; factual
 claims about machinery, certification, quantity and lead time require approval.
 """
-from site_renderer import e,photo,FAQS
+from site_template_render import e,photo
+from site_catalog_render import FAQS
 import json
 
 BASE="https://xuyibottles.com"
@@ -55,3 +56,4 @@ def schema_enhance(html, data):
  script='<script type="application/ld+json">'+json.dumps(entity,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+'</script>'
  extras='<link rel="stylesheet" href="/assets/why-us-v2.css"><meta name="author" content="XUYI Bottles"><meta property="og:type" content="website"><meta property="og:title" content="'+e(data["seo_title"])+'"><meta property="og:description" content="'+e(data["description"])+'"><meta property="og:url" content="'+e(url)+'">'+script
  return html.replace('</head>',extras+'</head>',1)
+

@@ -39,7 +39,7 @@ test reproducing a realistic owner/CMS update before publishing.
 
 7. **永久规则 / Permanent rule:** 用户后续随时可能在后台改图片、SEO、语言、内链和文章，或增加新型号与语言。所有修复必须改正式源模板/数据/CMS 感知构建器，并随每次全站重建自动复现；严禁把改动 `dist/`、手工线上编辑或临时修补当成完成。发布前验证「后台修改优先、重复运行幂等、新增内容不被旧计数卡住」。必须把回归测试接入自动发布门禁。
 
-8. **海外零售容量规格永久规则（2026-10-14 修订）：**工厂准确毫升容量始终保留在参数表。海外营销 SEO、产品卡片采用 `data/retail-oz-size-classes.json` 的海外常用 oz 规格档位（例如 800ml→28 oz class、1000ml→32 oz class、1200ml→40 oz class、2000ml→64 oz class），**不得当作精确 US fl oz 等式**。必须明确标注 size class/approximate，实际容量按源数据 ml 为准。多容量逐一标注，异常 2506、未知 G 型号不猜测。Tritan / BPA Free 用于定制材料询盘，不冒充现有材质或认证；后台 SEO 修改优先保留。唯一构建入口 `scripts/source_catalog_capacity_oz.py` + 审核规格表 + 测试。
+8. **海外零售容量规格永久规则（2026-10-14 修订）：**工厂准确毫升容量始终保留在参数表。海外营销 SEO、产品卡片采用 `data/retail-oz-size-classes.json` 的海外常用 oz 规格档位（例如 800ml→28 oz class、1000ml→32 oz class、1200ml→40 oz class、2000ml→64 oz class），**不得当作精确 US fl oz 等式**。必须明确标注 size class/approximate，实际容量按源数据 ml 为准。多容量逐一标注，异常 2506、未知 G 型号不猜测。Tritan / BPA Free 用于定制材料询盘，不冒充现有材质或认证；后台 SEO 修改优先保留。容量/来源事实、SEO 和正文增强的正式入口分别是 `scripts/catalog_capacity.py`、`scripts/catalog_source_facts.py`、`scripts/catalog_seo.py`、`scripts/catalog_enrichment.py`；`scripts/source_catalog_capacity_oz.py` 仅兼容转发。
 
 
 ## 博客新文章编辑发布规则（2026-10-15，永久执行）
@@ -104,4 +104,5 @@ D1/CMS snapshot → 读取当前值和字段所有者 → 条件写入正式数�
 ## 近期问题的固定复盘入口
 
 遇到重复 Bug、返工、回滚、缓存错觉、构建失败或多次修改同一问题，必须按 [XUYI 网站统一执行手册](docs/XUYI_OPERATIONAL_RUNBOOK_ZH.md) 第 12 节的根因分类和门禁执行；不能只做局部补丁。
+
 

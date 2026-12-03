@@ -137,7 +137,7 @@ def render_locales(data):
 
     from lo_catalog import LO_PRODUCTS,detail as lo_detail
 
-    from site_renderer import SERIES
+    from catalog_view_model import SERIES
 
     for row in LO_PRODUCTS:
 
@@ -196,7 +196,7 @@ def render_locales(data):
     # New factory models have reviewed English source data but no D1 locale
     # entries yet. Generate model-specific native pages only where D1 is absent.
     from factory_product_locales import SOURCE_DOCUMENTS as FACTORY_SOURCE_DOCUMENTS, translation_for as factory_translation_for
-    from site_renderer import SERIES
+    from catalog_view_model import SERIES
     for product in SERIES.values():
         if product.get("manualNew") is not True or product.get("sourceDocument") not in FACTORY_SOURCE_DOCUMENTS:
             continue
@@ -236,6 +236,7 @@ def render_locales(data):
     )
 
     finalize_locale_release(DIST, ORIGIN, ready, live, translated, created)
+
 
 
 
