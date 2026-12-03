@@ -202,12 +202,12 @@ def _product_row(route,locale):
     base=_route_base(route,locale)
     match=re.fullmatch(r"/products/([a-z0-9_-]+)/",base,re.I)
     if not match:return None
-    from catalog_view_model import SERIES
+    from catalog_repository import SERIES
     slug=match.group(1)
     return next((row for row in SERIES.values() if row.get("slug")==slug),None)
 
 def _approved_image_url(url):
-    from scripts.apply_gpt_reviewed_shaker_hd import approved_image_url
+    from scripts.enrichment_shaker_hd import approved_image_url
     value=str(url or "")
     if value.startswith(ORIGIN+"/"):
         return ORIGIN+approved_image_url(value[len(ORIGIN):])
@@ -406,5 +406,4 @@ def add_at_render(page,route,locale):
                        ensure_ascii=False,separators=(",",":")).replace("<",r"\u003c")
     tag='<script type="application/ld+json">'+payload+'</script>'
     return page.replace("</head>",tag+"</head>",1)
-
 

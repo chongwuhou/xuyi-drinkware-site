@@ -126,4 +126,3 @@ def add_to_heading(heading,numbers,locale="en"):
     modified=re.sub(r"(?<!\d)(\d+(?:\.\d+)?)\s*(?:ml|мл)\b",add,body,flags=re.I)
     if found==set(numbers):return modified
     return modified+' <small class="volume-heading-extra">('+escape(volume_terms(numbers,locale))+')</small>'
-

@@ -115,4 +115,3 @@ def source_product_identity(body,row,locale,owners,allow_unbaselined=False):
         return re.sub(r'(<img\b[^>]*\balt=")[^"]*(")',lambda item:item.group(1)+item.group(2),tag,count=1)
     body=re.sub(r'<button\b(?=[^>]*class="product-detail__thumb")[^>]*>.*?</button>',decorative_thumbnail,body,flags=re.S|re.I)
     return body
-

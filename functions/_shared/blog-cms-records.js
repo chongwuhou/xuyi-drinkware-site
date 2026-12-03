@@ -109,4 +109,3 @@ export function vettedBlogPerson(post){
    return null;
  return {"@type":"Person",name,jobTitle,url};
 }
-

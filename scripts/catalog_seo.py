@@ -297,4 +297,3 @@ def product_h1_text(locale,row):
     else:
         lead="Toptan B2B "+(material+" " if material else "")+kind+" üreticisi — Model "+model
     return lead+(" | "+volume if volume else "")
-

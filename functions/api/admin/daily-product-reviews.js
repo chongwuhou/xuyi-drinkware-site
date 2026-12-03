@@ -1,8 +1,8 @@
 import {authorizedDailyProductReviewRequest} from "../../_shared/build-auth.js";
-import {MANAGED_MODELS} from "../../_shared/xuyi-routes.js";
+import {legacyCatalogModels, loadCatalogModels} from "../../_shared/catalog-registry.js";
 import {ensureProductReviews} from "../../_shared/product-reviews.js";
 import {bumpPublishRevision} from "../../_shared/site-settings.js";
-import {ensurePublishScheduler} from "../../_shared/publish-scheduler.js";
+import {ensurePublishScheduler} from "../../_shared/publish-scheduler-schema.js";
 
 const json=(body,status=200)=>Response.json(body,{status,headers:{"cache-control":"no-store","x-robots-tag":"noindex,nofollow,noarchive"}});
 const LEGACY_SQL=[
@@ -61,7 +61,7 @@ async function getExisting(db){
  const publishedFingerprints=await Promise.all((published.results||[]).map(fingerprint));
  return {ledger:ledger.results||[],models:new Set((reviews.results||[]).map(x=>x.model)),publishedFingerprints:[...new Set(publishedFingerprints)]};
 }
-export async function validateDailyInput(input,today=beijingDate()){
+export async function validateDailyInput(input,today=beijingDate(),catalogModels=legacyCatalogModels()){
  if(input?.date!==today||!dayOK(today))throw Error("发布日期必须是北京时间今天");
  if(input.confirmedAuthentic!==true)throw Error("只能上传已核实且获公开授权的真实客户评价");
  if(!Array.isArray(input.items)||input.items.length<1||input.items.length>20)throw Error("每批只允许 1–20 条客户评价"); const rows=new Set(),fingerprints=new Set();
@@ -72,7 +72,7 @@ export async function validateDailyInput(input,today=beijingDate()){
   const key=r.sourceFile+"\n"+r.sourceRow;
   if(rows.has(key))throw Error("同一源文件的行号不能重复");
   rows.add(key);
-  if(!MANAGED_MODELS.has(r.model))throw Error("产品型号不存在");
+  if(!catalogModels.has(r.model))throw Error("产品型号不存在");
   if((TRANSPARENT[r.sourceModel]||r.sourceModel)!==r.model)throw Error("源表产品型号不对应官网正式型号");
   if(!Number.isInteger(r.rating)||r.rating<1||r.rating>5)throw Error("星级无效");
   if(typeof r.author!=="string"||r.author.trim()!==r.author||r.author.length<2||r.author.length>99)throw Error("客户姓名无效");
@@ -92,7 +92,7 @@ export async function onRequestGet(c){
 export async function onRequestPost(c){
  const {db,error}=await requireDb(c);if(error)return error;
  let input;try{input=await c.request.json()}catch{return json({error:"Invalid JSON"},400)}
- let records;try{records=await validateDailyInput(input)}catch(e){return json({error:e.message},400)}
+ let records;try{records=await validateDailyInput(input,beijingDate(),await loadCatalogModels(db))}catch(e){return json({error:e.message},400)}
   const state=await getExisting(db),today=beijingDate();
   const tasks=(await db.prepare("SELECT daily_limit FROM xuyi_publish_tasks WHERE content_type='reviews' AND enabled=1").all()).results||[];
   const maxPerDay=tasks.reduce((sum,x)=>sum+Number(x.daily_limit||0),0);

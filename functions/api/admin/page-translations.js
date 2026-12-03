@@ -2,16 +2,16 @@
 // Blog and product writes live in domain services; this file only authenticates,
 // validates the shared envelope, and dispatches to the correct owner.
 import { bumpPublishRevision } from "../../_shared/site-settings.js";
-import { MANAGED_ROUTES } from "../../_shared/xuyi-routes.js";
+import { loadCatalogRoutes } from "../../_shared/catalog-registry.js";
 import { saveBlogTranslation, saveBlogTranslationBatch } from "../../_shared/blog-translation-service.js";
 import { assertPublishedProduct, productSeoStatement, productSlugFromRoute } from "../../_shared/product-translation-service.js";
-import { clean, configuredRoutes, loadConfiguredLanguages, requirePageTranslationAdmin, respond, validPageRoute, validateTranslatedContent } from "../../_shared/page-translation-common.js";
+import { clean, loadConfiguredLanguages, requirePageTranslationAdmin, respond, validPageRoute, validateTranslatedContent } from "../../_shared/page-translation-common.js";
 
 export async function onRequestGet(context) {
   const denied = await requirePageTranslationAdmin(context);
   if (denied) return denied;
   const rows = (await context.env.XUYI_DB.prepare(
-    "SELECT resource_id,locale,translated_json,reviewed_at FROM xuyi_translation_overrides WHERE resource_id LIKE 'page:%' ORDER BY locale,resource_id LIMIT 12000"
+    "SELECT resource_id,locale,translated_json,reviewed_at FROM xuyi_translation_overrides WHERE resource_id LIKE 'page:%' ORDER BY locale,resource_id"
   ).all()).results || [];
   return respond({ items: rows.map(row => ({
     route: row.resource_id.slice(5),
@@ -51,8 +51,7 @@ export async function onRequestPost(context) {
     try { await assertPublishedProduct(db, productSlug); }
     catch (error) { return respond({ error: String(error.message || error) }, 409); }
   } else {
-    const configured = new Set(await configuredRoutes(db));
-    if (!MANAGED_ROUTES.has(route) && !configured.has(route)) return respond({ error: "Unknown XUYI route" }, 400);
+    if (!(await loadCatalogRoutes(db)).has(route)) return respond({ error: "Unknown XUYI route" }, 400);
   }
 
   const statements = [db.prepare(`INSERT INTO xuyi_translation_overrides(resource_id,locale,translated_json,reviewed_at)

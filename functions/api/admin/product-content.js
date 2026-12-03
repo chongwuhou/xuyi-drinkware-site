@@ -1,11 +1,13 @@
 // XUYI product copy/SEO CMS. Do not mutate the source-import 151 draft rows.
 import { authorizedBuildRequest } from "../../_shared/build-auth.js";
 import { bumpPublishRevision,loadLanguageConfig } from "../../_shared/site-settings.js";
-import { MANAGED_MODELS } from "../../_shared/xuyi-routes.js";
+import { hasCatalogModel, legacyCatalogModels, loadCatalogModels } from "../../_shared/catalog-registry.js";
 import { authorizeAdminRequest } from "../../_shared/admin-security.js";
-import { normalizeNewProduct,CATEGORY_OPTIONS } from "../../_shared/new-product.js";
+import { normalizeNewProduct } from "../../_shared/new-product.js";
+import { loadProductAdminConfig } from "../../_shared/product-admin-config.js";
 import { imageKey } from "../../_shared/r2-usage.js";
 import {ensureProductSeo,canonicalProductSlug,normalizeProductSeo,upsertProductSeo} from "../../_shared/product-seo.js";
+import {seedNewProductCatalog} from "../../_shared/product-catalog.js";
 const respond=(body,status=200)=>Response.json(body,{status,headers:{"cache-control":"no-store","x-robots-tag":"noindex,nofollow,noarchive"}});
 const clean=(v,n=500)=>String(v??"").trim().slice(0,n);
 async function ensure(db){await db.prepare(`CREATE TABLE IF NOT EXISTS xuyi_product_content(
@@ -23,11 +25,12 @@ async function auth(c){
 export async function onRequestGet(context){
   const denied=await auth(context);if(denied)return denied;
   const db=context.env.XUYI_DB;await ensure(db);
-  const rows=(await db.prepare("SELECT model,content_json,publication_status,updated_at FROM xuyi_product_content ORDER BY model LIMIT 1000").all()).results||[];
-  // D1 stores content overrides, not the original 93 product records.
-  // Expose the allowlisted source models to the authenticated CMS picker,
-  // including all eight LO models without writing synthetic D1 rows.
-  return respond({categories:CATEGORY_OPTIONS,catalogModels:[...MANAGED_MODELS].sort(),
+  const rows=(await db.prepare("SELECT model,content_json,publication_status,updated_at FROM xuyi_product_content ORDER BY model").all()).results||[];
+  // D1 content is the editable overlay; complete catalog identity is owned by
+  // xuyi_product_catalog and is exposed through the same authenticated picker.
+  const catalogModels=await loadCatalogModels(db);
+  const productConfig=await loadProductAdminConfig(db);
+  return respond({categories:productConfig.config.categories,catalogModels:[...catalogModels].sort(),
     items:rows.map(r=>({model:r.model,content:JSON.parse(r.content_json),status:r.publication_status,updatedAt:r.updated_at}))});
 }
 export async function onRequestPost(context){
@@ -38,11 +41,16 @@ export async function onRequestPost(context){
     if(!(await authorizeAdminRequest(context.request,context.env)))return respond({error:"Admin authorization required"},401);
     const model=clean(p.model,80);
     const status=p.status==="published"?"published":"draft";
-    let content;
-    try{content=normalizeNewProduct(model,p.content,status)}
-    catch(error){return respond({error:String(error.message||error)},400)}
     const db=context.env.XUYI_DB;await ensure(db);
+    let content;
     const prior=await db.prepare("SELECT content_json FROM xuyi_product_content WHERE model=?").bind(model).first();
+    if(!prior&&await hasCatalogModel(db,model)){
+      const legacy=legacyCatalogModels().has(model);
+      return respond({error:legacy?"Model already owned by the legacy catalog":"Model already exists in the current XUYI catalog"},legacy?400:409);
+    }
+    const productConfig=await loadProductAdminConfig(db);
+    try{content=normalizeNewProduct(model,p.content,status,{categories:productConfig.config.categories})}
+    catch(error){return respond({error:String(error.message||error)},400)}
     if(prior){
       if(p.createOnly===true)return respond({error:"Model already exists; create-only import will not overwrite"},409);
       let previous;
@@ -70,6 +78,8 @@ export async function onRequestPost(context){
     // no-overwrite guard when two admins import the same model concurrently.
     if(p.createOnly===true&&Number(saved?.meta?.changes??0)!==1)
       return respond({error:"Model already exists; create-only import will not overwrite"},409);
+    try { await seedNewProductCatalog(db,model,content,status); }
+    catch (error) { return respond({error:"Product content saved but catalog projection failed: "+String(error.message||error)},503); }
     const revision=await bumpPublishRevision(db);
     return respond({saved:true,model,status,newProduct:true,route:"/products/"+model+"/",
        locales:"Source language only until each translation is reviewed",...revision});
@@ -77,7 +87,7 @@ export async function onRequestPost(context){
   if(p?.action!=="save_product")return respond({error:"Unknown action"},400);
   const model=clean(p.model,80),v=p.content||{},status=p.status==="published"?"published":"draft";
   if(!/^[a-zA-Z0-9_\-\u4e00-\u9fff]{1,80}$/.test(model))return respond({error:"Invalid model identifier"},400);
-  if(!MANAGED_MODELS.has(model))return respond({error:"Model not found in the current XUYI catalog"},400);
+  if(!await hasCatalogModel(context.env.XUYI_DB,model))return respond({error:"Model not found in the current XUYI catalog"},400);
   if(!v||typeof v!=="object"||Array.isArray(v))return respond({error:"Invalid product content"},400);
   const allowed=["name","description","capacity","material","colors","packing","dimensions","carton_quantity","carton_size","image","seoTitle","seoDescription"];
   const content={};

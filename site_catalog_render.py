@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from catalog_view_model import CAT, SERIES
-from site_context import BUILD_STATE
+from catalog_repository import CAT, SERIES
+from build_context import BUILD_STATE
 from site_template_render import e, photo, render_template
 
 
@@ -105,5 +105,4 @@ def faq_html(items=None):
     rows = "".join("<details><summary>" + e(question) + "</summary><p>" + e(answer) + "</p></details>"
                    for question, answer in (items or FAQS))
     return render_template("faq-list", CONTENT=rows)
-
 

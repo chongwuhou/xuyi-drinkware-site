@@ -1248,19 +1248,9 @@
       "buyerContext": "Wholesale buyers need an operational report linking the ordered SKU, sample, inspection method, exceptions and carton evidence before release.",
       "articleUse": "Shows a practical pre-shipment inspection workflow for identity, assembly, leak procedure, decoration, packing and corrective actions.",
       "sceneMatch": "The warehouse inspector, unbranded bottle samples, cartons, measurement tool and report directly match the article's pre-shipment inspection workflow; the image is a contextual illustration and makes no claim of a real XUYI order, customer, factory test or certification.",
-      "topicAnchors": [
-        "shipment",
-        "inspection",
-        "quality"
-      ],
+      "topicAnchors": ["shipment", "inspection", "quality"],
       "productVisibility": "clearly-visible",
-      "scores": {
-        "sector": 5,
-        "productUse": 5,
-        "commercialRealism": 5,
-        "truthfulness": 5,
-        "composition": 5
-      },
+      "scores": {"sector": 5, "productUse": 5, "commercialRealism": 5, "truthfulness": 5, "composition": 5},
       "articleTitle": "What Should Wholesale Water Bottle Buyers Check in a Pre-Shipment Inspection Report?",
       "cover": "/media/blog/wholesale-water-bottle-pre-shipment-inspection-report.webp",
       "source": "assets/blog/wholesale-water-bottle-pre-shipment-inspection-report.webp",
@@ -1276,19 +1266,9 @@
       "buyerContext": "B2B buyers need component-level material documents and a clear market scope before making plastic bottle or food-contact claims.",
       "articleUse": "Shows how a buyer maps body, lid, seal, decoration and custom resin options to declarations, reports, traceability and change control.",
       "sceneMatch": "The sourcing meeting, resin samples, bottle components and technical drawing directly match the article's material-document review; it is contextual and not evidence of a specific XUYI material, certification or laboratory result.",
-      "topicAnchors": [
-        "materials",
-        "documents",
-        "contact"
-      ],
+      "topicAnchors": ["materials", "documents", "contact"],
       "productVisibility": "clearly-visible",
-      "scores": {
-        "sector": 5,
-        "productUse": 5,
-        "commercialRealism": 5,
-        "truthfulness": 5,
-        "composition": 5
-      },
+      "scores": {"sector": 5, "productUse": 5, "commercialRealism": 5, "truthfulness": 5, "composition": 5},
       "articleTitle": "What Material Documents Should Buyers Request for Plastic Water Bottles?",
       "cover": "/media/blog/plastic-water-bottle-material-documents-buyer-guide.webp",
       "source": "assets/blog/plastic-water-bottle-material-documents-buyer-guide.webp",
@@ -1304,19 +1284,9 @@
       "buyerContext": "Distributors and 3PL teams need carton fields that identify SKU, variant, quantity and receiving actions without opening every carton.",
       "articleUse": "Shows the practical proofing and receiving workflow for carton labels, mixed variants, dimensions, identifiers and repeat-order control.",
       "sceneMatch": "The warehouse cartons, scanner, workstation and visible bottle variants directly match the article's retail and 3PL carton-label planning; the image is contextual and does not claim a real XUYI shipment or warehouse result.",
-      "topicAnchors": [
-        "carton",
-        "receiving",
-        "warehouse"
-      ],
+      "topicAnchors": ["carton", "receiving", "warehouse"],
       "productVisibility": "clearly-visible",
-      "scores": {
-        "sector": 5,
-        "productUse": 5,
-        "commercialRealism": 5,
-        "truthfulness": 5,
-        "composition": 5
-      },
+      "scores": {"sector": 5, "productUse": 5, "commercialRealism": 5, "truthfulness": 5, "composition": 5},
       "articleTitle": "How Should Distributors Plan Water Bottle Carton Labels for Retail and 3PL Receiving?",
       "cover": "/media/blog/wholesale-water-bottle-carton-label-3pl-receiving.webp",
       "source": "assets/blog/wholesale-water-bottle-carton-label-3pl-receiving.webp",

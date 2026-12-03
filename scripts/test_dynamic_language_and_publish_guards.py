@@ -43,4 +43,3 @@ assert 'models.includes("2292")' not in product_seo_admin
 print("XUYI_DYNAMIC_LANGUAGE_AND_SINGLE_BLOG_PUBLISH_GUARDS_PASS")
 
 
-

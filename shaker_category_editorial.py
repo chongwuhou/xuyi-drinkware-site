@@ -131,4 +131,3 @@ def render():
         )
     output.append('</div></div></section>')
     return ''.join(output)
-

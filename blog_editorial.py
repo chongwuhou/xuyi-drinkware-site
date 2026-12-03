@@ -302,4 +302,3 @@ def enrich_article_html(document, slug):
     return document.replace("</head>",metadata+"</head>",1)
 
 
-

@@ -2,7 +2,7 @@
 //
 // D1 remains the content owner. This module emits the optional dynamic route
 // shell only; it never derives Blog copy or media from repository JSON.
-import { blogCard } from "./blog-cms.js";
+import { blogCard } from "./blog-cms-index.js";
 
 // D1 text is authoritative. Only the original reviewed headline and
 // description acquire the approved informational search-intent wording.

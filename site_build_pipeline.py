@@ -6,8 +6,8 @@ manifest, robots and sitemap publication.
 import json
 
 from blog_view_model import ARTICLES
-from catalog_view_model import CAT, SERIES
-from site_context import BODY_OVERRIDES, BUILD_OUTPUT_DIR, BUILD_STATE, ROOT
+from catalog_repository import CAT, SERIES
+from build_context import BODY_OVERRIDES, BUILD_OUTPUT_DIR, BUILD_STATE, ROOT
 from site_render_context import INDEXING_APPROVED, SITE_ORIGIN
 from site_route_pipeline import URLS, build_url
 from site_template_render import e, write
@@ -41,7 +41,7 @@ def generate():
   seo_name=public_name if existing_model else public_name+' — Model '+model
   description_name=public_name if existing_model else public_name+' model '+model
   if product.get("loNew"):
-   from lo_catalog import LO_PRODUCTS
+   from catalog_repository import LO_PRODUCTS
    meta=next(row["locales"]["en"] for row in LO_PRODUCTS if row["model"]==model)
    seo_name,seo_desc=meta["seoTitle"],meta["seoDescription"]
   elif product.get("galleryReference"):
@@ -124,4 +124,3 @@ def generate():
 
 if __name__ == "__main__":
     generate()
-

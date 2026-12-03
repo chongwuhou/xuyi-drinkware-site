@@ -90,4 +90,3 @@ for lang in LANGS:
             assert linked in found,(lang,slug,linked)
             assert img==found[linked],(lang,slug,linked,img)
 print("XUYI_BLOG_UNIQUE_THUMBNAILS_FIVE_LANGUAGES_PASSED; CMS covers and social metadata consistent")
-

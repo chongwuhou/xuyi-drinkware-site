@@ -69,4 +69,3 @@ for language in ("en","es","pt","ru"):
         assert correct not in original.read_text(encoding="utf8"),(language,route)
 assert reviewed_turkish_bottle_caps("/blog/a-new-article/","tr",{"description":old})=={"description":old}
 print("XUYI_TURKISH_BOTTLE_CAP_TERMINOLOGY_PASSED",len(_RULES["originalFields"]),"routes",checked,"D1 fields","pending_routes",pending_routes)
-

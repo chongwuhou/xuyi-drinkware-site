@@ -10,7 +10,7 @@ import html
 import re
 
 from blog_view_model import BLOG_POSTS
-from site_context import BUILD_STATE
+from build_context import BUILD_STATE
 
 
 def _escape(value: object) -> str:

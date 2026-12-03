@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import re
 
-from site_context import BUILD_STATE
+from build_context import BUILD_STATE
 
 
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")

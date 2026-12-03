@@ -78,4 +78,3 @@ export function renderBuyerDecisionTable(post){
  return body+'</nav></section>';
 }
 
-

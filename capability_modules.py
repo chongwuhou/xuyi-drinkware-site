@@ -1,6 +1,6 @@
 """Six distinctly structured, service-specific continuation areas for XUYI."""
 from site_template_render import e,photo
-from catalog_view_model import SERIES
+from catalog_repository import SERIES
 
 def product_link(model,label,note):
     item=SERIES[model]
@@ -144,4 +144,3 @@ RENDERS={
 
 def render_distinct_sections(slug,data):
     return RENDERS[slug](data)
-

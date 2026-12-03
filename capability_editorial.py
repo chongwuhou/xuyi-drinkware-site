@@ -1,9 +1,9 @@
 """Source-controlled B2B service guides, grounded in XUYI's plastic bottle scope."""
 import json
-from site_context import ROOT
+from build_context import ROOT
 from site_render_context import SITE_ORIGIN
 from site_template_render import e,photo
-from catalog_view_model import SERIES
+from catalog_repository import SERIES
 from site_catalog_render import product_grid
 from capability_modules import render_distinct_sections
 
@@ -86,4 +86,3 @@ def enrich_capability(doc,slug):
  schema='<script type="application/ld+json">'+json.dumps(graph,ensure_ascii=False,separators=(",",":")).replace("</","<\\/")+'</script>'
  meta='<meta name="keywords" content="'+e(d["seo"])+'"><meta property="og:image" content="'+e(SITE_ORIGIN+d["hero"])+'">'
  return doc.replace('href="/assets/site.css"','href="/assets/site.css?v=cap-modules-20261009"',1).replace('</head>',meta+schema+'</head>',1)
-

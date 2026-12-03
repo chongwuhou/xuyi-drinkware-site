@@ -1,13 +1,14 @@
 import { authorizedBuildRequest, authorizedExplicitPublishRequest } from "../../_shared/build-auth.js";
-import { ensureBlogSchema, normalizeBlogPost, listBlogPosts, findEditableBlogPost } from "../../_shared/blog-cms.js";
-import {scheduleBlogPost,cancelBlogSchedule,ensurePublishScheduler} from "../../_shared/publish-scheduler.js";
-import {MANAGED_MODELS} from "../../_shared/xuyi-routes.js";
+import { ensureBlogSchema, normalizeBlogPost, listBlogPosts, findEditableBlogPost } from "../../_shared/blog-cms-records.js";
+import {scheduleBlogPost,cancelBlogSchedule} from "../../_shared/publish-scheduler-blog.js";
+import {ensurePublishScheduler} from "../../_shared/publish-scheduler-schema.js";
+import {loadCatalogModels} from "../../_shared/catalog-registry.js";
 import {canonicalProductSlug} from "../../_shared/product-seo.js";
 const clean=x=>String(x??'').trim();
 const reply=(x,status=200)=>Response.json(x,{status,headers:{"Cache-Control":"no-store","X-Robots-Tag":"noindex,nofollow"}});
 const productLinks=post=>[...new Set(post.sections.flatMap(section=>[...String(section.paragraph||"").matchAll(/\]\(\/products\/([A-Za-z0-9_-]+)\//g)].map(match=>String(match[1]).toLowerCase())))];
 async function publishedProductSlugs(db){
- const known=new Set([...MANAGED_MODELS].map(model=>canonicalProductSlug(model).toLowerCase()));
+ const known=new Set([...await loadCatalogModels(db)].map(model=>canonicalProductSlug(model).toLowerCase()));
  try{
   const rows=(await db.prepare("SELECT model,publication_status,content_json FROM xuyi_product_content WHERE publication_status='published'").all()).results||[];
   for(const row of rows){if(row.publication_status!=="published")continue;known.add(canonicalProductSlug(row.model).toLowerCase());try{const content=JSON.parse(row.content_json||"{}");if(content?.factoryModel)known.add(canonicalProductSlug(content.factoryModel).toLowerCase())}catch{}}

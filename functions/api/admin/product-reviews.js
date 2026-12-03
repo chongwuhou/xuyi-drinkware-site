@@ -1,6 +1,6 @@
 // D1 CRUD for authentic, SKU-associated testimonials. Existing admin login.
 import {authorizeAdminRequest} from "../../_shared/admin-security.js";
-import {MANAGED_MODELS} from "../../_shared/xuyi-routes.js";
+import {hasCatalogModel, loadCatalogModels} from "../../_shared/catalog-registry.js";
 import {bumpPublishRevision} from "../../_shared/site-settings.js";
 import {ensureProductReviews,normalizeProductReview} from "../../_shared/product-reviews.js";
 const json=(body,status=200)=>Response.json(body,{status,headers:{"cache-control":"no-store","x-robots-tag":"noindex,nofollow,noarchive"}});
@@ -11,7 +11,7 @@ async function authorized(c){
  return null;
 }
 async function knownModel(db,model){
- if(MANAGED_MODELS.has(model))return true;
+ if(await hasCatalogModel(db,model,{publishedOnly:true}))return true;
  try{
   const row=await db.prepare("SELECT publication_status,content_json FROM xuyi_product_content WHERE model=?").bind(model).first();
   return row?.publication_status==="published"&&JSON.parse(row.content_json)?.newProduct===true;
@@ -25,7 +25,8 @@ export async function onRequestGet(c){
   db.prepare("SELECT model,content_json,publication_status FROM xuyi_product_content WHERE publication_status='published' ORDER BY model").all()
  ]);
  const extra=(products.results||[]).filter(x=>{try{return JSON.parse(x.content_json)?.newProduct===true}catch{return false}}).map(x=>x.model);
- return json({models:[...new Set([...MANAGED_MODELS,...extra])].sort(),
+ const catalogModels=await loadCatalogModels(db);
+ return json({models:[...new Set([...catalogModels,...extra])].sort(),
   items:(rows.results||[]).map(r=>({id:r.id,model:r.model,rating:r.rating,author:r.author,reviewDate:r.review_date,content:r.content,status:r.status,updatedAt:r.updated_at}))});
 }
 export async function onRequestPost(c){

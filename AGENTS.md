@@ -105,4 +105,7 @@ D1/CMS snapshot → 读取当前值和字段所有者 → 条件写入正式数�
 
 遇到重复 Bug、返工、回滚、缓存错觉、构建失败或多次修改同一问题，必须按 [XUYI 网站统一执行手册](docs/XUYI_OPERATIONAL_RUNBOOK_ZH.md) 第 12 节的根因分类和门禁执行；不能只做局部补丁。
 
+## 产品目录全量 D1 规则（2026-12-03）
+
+产品目录必须最终由 D1 控制：`xuyi_product_catalog` 保存型号、slug、分类、变体、已审核图片和来源事实，`xuyi_product_content` 保存后台可编辑覆盖，`xuyi_catalog_categories` 保存分类目录。`catalog_view_model.py` 的旧 JSON/LO/G fallback 只允许在迁移完成前存在；不得把它当作新业务入口，也不得为了删除文件而手改 snapshot、dist 或线上页面。全目录迁移只能通过 `/api/admin/catalog-migration`，只新增、冲突即停、成功读回；新产品由统一产品 API 同步建立 D1 catalog projection。迁移后必须重新取鉴权 snapshot、两次干净构建、回读产品顺序/图片/分类/hreflang 和后台编辑优先，再归档旧源。
 

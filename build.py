@@ -16,4 +16,3 @@ from site_page_builders import (
 
 if __name__ == "__main__":
     generate()
-

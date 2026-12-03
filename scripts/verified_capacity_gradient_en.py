@@ -15,7 +15,7 @@ import hashlib
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from catalog_view_model import SERIES
+from catalog_repository import SERIES
 
 SOURCE_CAPACITY = {
     "2505":(800,False),"2513":(800,True),"2514":(1000,True),
@@ -110,4 +110,3 @@ def render_note(row,locale="en"):
           "tr":"Fabrika kataloğu bu model için degrade renk seçeneklerini doğrular. Markalama veya toptan siparişi onaylamadan önce gerçek tonu ve yüzeyi numunede kontrol edin.",
         }[locale]
     return '<p class="product-gradient-finish" data-verified-gradient-model="'+escape(str(row.get("model","")),quote=True)+'">'+escape(text)+'</p>'
-

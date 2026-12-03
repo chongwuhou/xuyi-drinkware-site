@@ -20,15 +20,17 @@ export async function onRequestGet(context){
   const db=context.env.XUYI_DB;
   if(!db)return json({error:"XUYI_DB binding missing"},503);
   try{
-    const [state,pages,navigation,redirects,products,translations,pageBodies,mediaAlts,productReviews,productSeo,blogPosts]=await Promise.all([
+    const [state,pages,navigation,redirects,products,catalogProducts,catalogCategories,translations,pageBodies,mediaAlts,productReviews,productSeo,blogPosts]=await Promise.all([
       list(db,"SELECT key,value FROM site_state WHERE key IN ('brand_config','contact_config','language_config','admin_security_config','publish_revision','home_banner_config')"),
       list(db,"SELECT route,label,seo_title,meta_description,robots,sitemap_enabled FROM site_pages ORDER BY route"),
       list(db,"SELECT id,parent_id,label,url,sort_order,new_window FROM site_navigation WHERE enabled=1 ORDER BY sort_order,id"),
       list(db,"SELECT source_path,target_path,status_code FROM site_redirects WHERE enabled=1 ORDER BY source_path"),
       list(db,"SELECT model,content_json,publication_status FROM xuyi_product_content WHERE publication_status='published' ORDER BY model"),
+      list(db,"SELECT model,catalog_json,publication_status,sort_order,updated_at FROM xuyi_product_catalog WHERE publication_status='published' ORDER BY sort_order,model"),
+      list(db,"SELECT category_key,label,slug,image,description,sort_order FROM xuyi_catalog_categories WHERE enabled=1 ORDER BY sort_order,category_key"),
       list(db,"SELECT resource_id,locale,translated_json FROM xuyi_translation_overrides ORDER BY locale,resource_id"),
       list(db,"SELECT route,main_html FROM xuyi_page_content WHERE publication_status='published' ORDER BY route"),
-      list(db,"SELECT path,alt_json FROM xuyi_media_alt ORDER BY path LIMIT 12000"),
+      list(db,"SELECT path,alt_json FROM xuyi_media_alt ORDER BY path"),
       list(db,"SELECT id,model,rating,author,review_date,content,status FROM xuyi_product_reviews WHERE status='published' ORDER BY model,review_date DESC,id"),
       list(db,"SELECT slug,locale,seo_title,meta_description,updated_at FROM xuyi_product_seo ORDER BY slug,locale"),
       // Keep the build snapshot in the same deterministic order as the live
@@ -66,6 +68,13 @@ export async function onRequestGet(context){
       pageBodies:pageBodies.filter(r=>typeof r.route==="string"&&typeof r.main_html==="string")
         .map(r=>({route:r.route,mainHtml:r.main_html})),
        products:onlyProducts.map(r=>({model:r.model,content:parseJson(r.content_json,{})})),
+      catalogProducts:catalogProducts
+        .filter(r=>/^[a-zA-Z0-9_\-\u4e00-\u9fff]{1,80}$/.test(r.model)&&typeof r.catalog_json==="string")
+        .map(r=>({model:r.model,catalog:parseJson(r.catalog_json,null),sortOrder:r.sort_order,updatedAt:r.updated_at||""}))
+        .filter(r=>r.catalog&&typeof r.catalog==="object"&&!Array.isArray(r.catalog)),
+      catalogCategories:catalogCategories
+        .filter(r=>typeof r.category_key==="string"&&typeof r.label==="string"&&typeof r.slug==="string")
+        .map(r=>({key:r.category_key,label:r.label,slug:r.slug,image:r.image||"",description:r.description||"",sortOrder:r.sort_order})),
       blogPosts:onlyBlogPosts,
        productSeo:productSeo.filter(r=>/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(r.slug)
          && publicLocaleCodes.has(r.locale)

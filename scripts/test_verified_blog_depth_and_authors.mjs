@@ -29,4 +29,3 @@ const org=composePage(template,blogHtml({...saved,authorPerson:{...person,verifi
 const fallback=JSON.parse(Array.from(org.matchAll(/application\/ld\+json">([\s\S]*?)<\/script>/g))[0][1]);
 assert(fallback.author["@type"]==="Organization");
 console.log("XUYI_DEPTH_SIX_SECTIONS_VALID");
-

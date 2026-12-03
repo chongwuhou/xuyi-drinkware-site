@@ -95,4 +95,3 @@ def article_social_image_from_cms_source(markup: str, route: str, post: dict | N
 
     return re.sub(r'<script type="application/ld\+json">(.*?)</script>', update_schema, output, flags=re.S)
 
-

@@ -115,4 +115,3 @@ D1/CMS snapshot → 读取当前值和字段所有者 → 条件写入正式数�
 - New batch input must provide `publishedAt` separately from editable `updated`. Content, translation, SEO, image and template reviews must not rewrite publication dates without explicit owner instruction.
 - Treat D1/CMS conflicts as a stop condition. Preserve owner values and use the formal API or shared source/template; never repair generated HTML or retry a non-idempotent write blindly.
 - The production workflow runs `scripts/test_publish_contract.py` before deployment and `scripts/verify_blog_batch_live.py` after deployment when a reviewed batch is present. These are required gates, not advisory reports.
-

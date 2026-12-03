@@ -251,11 +251,10 @@ export async function repairReviewedBlogSource(db){
  const resources=[
   {resource:"page:/blog/"+SLUG+"/",table:true},
   // A reviewed fragment may be copied into related cards, titles or
-  // descriptions on more than one Blog detail page. Scan the D1 source for
-  // every detail record so a later rebuild cannot reintroduce the defect.
+  // descriptions on more than one Blog detail page. Scan every D1 Blog
+  // translation, including the index record, so a later rebuild cannot
+  // reintroduce the defect into a list page.
   {resourcePrefix:"page:/blog/",text:true,localizedEditorial:true},
-  // The localized Blog index is also a D1 translation record. Scan it so
-  // repaired fragments cannot survive only in the list-card layer.
   {resource:"page:/blog/",text:true}
  ];
  for(const plan of resources){
@@ -292,5 +291,4 @@ export async function repairReviewedBlogSource(db){
  await applyGuardedChanges(db,changes);
  return {success:true,sourceRepair:true,changed:changes.length,states};
 }
-
 

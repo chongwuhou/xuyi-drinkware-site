@@ -3,9 +3,9 @@ Original writing adapted from source site topics; no external competitor wording
 """
 from pathlib import Path
 import json
-from site_context import ROOT
+from build_context import ROOT
 from site_template_render import e,photo
-from catalog_view_model import CAT
+from catalog_repository import CAT
 DATA=json.loads((ROOT/'data/faq-expanded.json').read_text(encoding='utf-8'))
 CATALOG=[
 ("Sports Water Bottles","/collections/sports-water-bottles/","/media/ppt/slide-049.webp"),
@@ -91,4 +91,3 @@ def capabilities_page():
  s+='<section class="rs-section rs-section--dark"><div class="shell">'+heading('DECISION FRAMEWORK','OEM Branding vs. New Product Development','A clear distinction between the two scopes prevents unexpected tooling costs and sample changes.')+'<div class="rs-cap__compare"><article><h3>Existing-model OEM</h3><ul><li>Choose a current plastic model, body and lid configuration</li><li>Discuss logo, color, graphics, box and quantity</li><li>Confirm feasibility on a decorated physical sample</li><li>Agree approved version and carton specification</li></ul></article><article><h3>New-design ODM</h3><ul><li>Provide drawings, reference dimensions and use case</li><li>Review body and component engineering constraints</li><li>Assess tooling, prototypes and intellectual-property terms</li><li>Test and approve the production-representative sample</li></ul></article></div></div></section>'
  s+='<section class="rs-section"><div class="shell">'+heading('BUYER HANDOFF','What to Include in an OEM / ODM RFQ')+'<div class="rs-cap__rfq"><div><h3>Product and design</h3><p>Model or sketches, volume, material and lid requirements, dimensions and target users.</p></div><div><h3>Artwork and variants</h3><p>Vector logo, color references, carton layout, quantities per variation and sample expectations.</p></div><div><h3>Compliance and delivery</h3><p>Destination market, documents, test scope, packing list, preferred shipping term and timeline.</p></div></div><div class="rs-cap__resources">'+grid_links(LINKS)+'</div></div></section>'
  return s+footer_cta('Turn Your Bottle Idea Into an Approved Brief','Send your existing model or technical requirements; decoration, tools, samples and production timing can then be evaluated.')
-
