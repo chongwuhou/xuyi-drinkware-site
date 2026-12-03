@@ -68,4 +68,3 @@ def verified_source_color_term(locale,row):
     else:
         key=found[0]
     return _COLOR_TERMS.get(locale,_COLOR_TERMS["en"]).get(key,"")
-

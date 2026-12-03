@@ -80,4 +80,3 @@ def apply(dist):
 
 if __name__=="__main__":
     apply(ROOT/"dist")
-

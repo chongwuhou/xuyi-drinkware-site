@@ -93,4 +93,3 @@ def prepare_fields(route, loc, fields, translated, blog_order, blog_sources):
             fields = {**fields, "title": previous["revised"]}
 
     return fields, original_owner_body
-

@@ -213,7 +213,7 @@ def _e(v):return escape(str(v),quote=True)
 
 def material_annotation(row,locale):
     if row.get("slug") not in PEERS:return ""
-    from catalog_view_model import SERIES
+    from catalog_repository import SERIES
     f=facts(row,locale,SERIES);words=T[locale]
     return ('<div class="material-brief__sku-evidence" data-sku-material="'+_e(row["slug"])+'">'
        '<p>'+_e(words["materialNote"].format(**f))+'</p>'
@@ -233,7 +233,7 @@ def _replacement(body,row,locale,kind):
     baseline=BASE.get(row["slug"],{}).get(locale,{}).get(kind)
     if baseline is None or sha256(current.encode("utf8")).hexdigest()[:16]!=baseline:
         return body   # Owner edited this exact section: never restore template.
-    from catalog_view_model import SERIES
+    from catalog_repository import SERIES
     f=facts(row,locale,SERIES)
     words=T[locale]
     if kind=="design":
@@ -265,4 +265,3 @@ def apply(body,row,locale):
     if locale not in T or row.get("slug") not in PEERS:return body
     for kind in ("design","faq"):body=_replacement(body,row,locale,kind)
     return body
-

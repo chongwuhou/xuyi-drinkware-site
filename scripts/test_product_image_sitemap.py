@@ -105,4 +105,3 @@ extra={**SERIES,"future-photo-model":future}
 assert image_for_product_route("/products/future-photo-model/",extra)=="/media/gallery/future-approved.webp"
 assert not (DIST/"sitemap-images.xml").exists(), "No separate sitemap was requested"
 print("XUYI_EXISTING_IMAGE_SITEMAP_SOURCE_PASSED",count,"images",english,"EN",localized,"localized",len(urls),"URLs")
-

@@ -1,15 +1,15 @@
 // XUYI product editor and create-only factory-catalog importer.
-import {MANAGED_MODELS} from "./xuyi-routes.js";
 import {imageKey} from "./r2-usage.js";
-export const CATEGORY_OPTIONS=[
- "Plastic Sports Water Bottles","Large Capacity Water Jugs",
- "Kids Plastic Water Bottles","Plastic Shaker Bottles",
- "Spray Water Bottles","Two-Way Drinking Cups","Titanium Vacuum Cups"
-];
+import {defaultProductAdminConfig} from "./product-admin-config.js";
+
+// Compatibility export for isolated validators. Authenticated admin requests
+// load the category list from D1 product_admin_config and pass it explicitly.
+export const CATEGORY_OPTIONS=Object.freeze(defaultProductAdminConfig().categories);
 export const NEW_MODEL=/^[a-z0-9][a-z0-9-]{1,63}$/;
 export function normalizeNewProduct(model,content,status="draft",options={}){
- if(!NEW_MODEL.test(model)||model.includes("..")||MANAGED_MODELS.has(model))
-  throw Error("New product model/slug is invalid or already exists");
+ const existingModels=options.existingModels instanceof Set ? options.existingModels : new Set();
+ if(!NEW_MODEL.test(model)||model.includes("..")||existingModels.has(model))
+  throw Error("New product model/slug is invalid");
  if(!content||typeof content!=="object"||Array.isArray(content))
   throw Error("Invalid product");
  const clean=(key,max=3000)=>{

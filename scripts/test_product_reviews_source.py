@@ -112,4 +112,3 @@ admin=(ROOT/"admin/index.html").read_text("utf8")
 assert 'data-admin-target="reviews"' in admin and 'id="review-admin-panel"' in admin
 assert '<script src="/assets/admin-reviews.js" defer></script>' in admin
 print("XUYI_AUTHENTIC_SKU_REVIEWS_SOURCE_5_LOCALES_CMS_OWNER_AND_SCHEMA_PASS")
-

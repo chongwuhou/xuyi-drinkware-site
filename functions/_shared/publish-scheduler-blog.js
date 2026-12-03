@@ -1,5 +1,5 @@
 import {bumpPublishRevision} from "./site-settings.js";
-import {ensureBlogSchema} from "./blog-cms.js";
+import {ensureBlogSchema} from "./blog-cms-records.js";
 import {ensurePublishScheduler,localizedBlogLocales} from "./publish-scheduler-schema.js";
 import {localClock,taskPublishedToday,dailyRemaining} from "./publish-scheduler-policy.js";
 
@@ -147,4 +147,3 @@ export async function cancelBlogSchedule(db,slug){
  await db.prepare("UPDATE xuyi_blog_locale_schedule SET status='cancelled',approved=0,updated_at=CURRENT_TIMESTAMP WHERE slug=? AND status='scheduled'").bind(slug).run();
  return {cancelled:Number(r.meta?.changes||0)===1};
 }
-

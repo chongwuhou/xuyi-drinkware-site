@@ -4,7 +4,7 @@ The original editable page remains authoritative. These distinct, verifiable
 buyer resources are source-controlled additions, never D1 replacements.
 """
 from site_template_render import e
-from catalog_view_model import SERIES
+from catalog_repository import SERIES
 
 def quality():
  return """<section class="section quality-buyer-evidence"><div class="shell"><div class="section__head"><div><span class="eyebrow">SOURCE-CHECKED QUALITY GUIDANCE</span><h2 class="section__title">Which Quality Documents Actually Matter for Your Bottle?</h2><p>Reference the intended destination and exact material assembly. A regulatory reference does not certify an XUYI model.</p></div></div><div class="quality-reference-cards">
@@ -38,4 +38,3 @@ def for_route(route,main):
  item=ROUTES.get(route)
  if not item or item[0] in main:return ""
  return item[1]()
-

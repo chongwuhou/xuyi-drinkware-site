@@ -144,4 +144,3 @@ def editor_intro(body, row, locale, owner_edited=False):
         raise ValueError("Reviewed product introduction missing source model: " + slug + "/" + locale)
     rendered = '<p class="copy-muted product-buyer-intro" data-pilot-intro="' + escape(slug) + '">' + escape(paragraph) + "</p>"
     return body[:h1.end()] + rendered + rest[original.end():]
-

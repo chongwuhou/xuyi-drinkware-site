@@ -5,4 +5,3 @@ legacy name remains only for existing audit scripts and tests.
 """
 
 from product_factual_sections import *
-

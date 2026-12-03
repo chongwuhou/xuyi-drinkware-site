@@ -22,7 +22,7 @@ export async function loadConfiguredLanguages(db) {
 
 export async function configuredRoutes(db) {
   try {
-    return ((await db.prepare("SELECT route FROM site_pages ORDER BY route LIMIT 500").all()).results || [])
+    return ((await db.prepare("SELECT route FROM site_pages ORDER BY route").all()).results || [])
       .map(row => String(row.route || "")).filter(Boolean);
   } catch {
     return [];

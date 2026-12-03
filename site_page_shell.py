@@ -7,8 +7,8 @@ import json
 import re
 
 from locale_registry import approved_locales
-from site_context import BRAND_CONFIG, BUILD_STATE, ROOT
-from catalog_view_model import CAT
+from build_context import BRAND_CONFIG, BUILD_STATE, ROOT
+from catalog_repository import CAT
 from site_render_context import ASSET_VERSION, INDEXING_APPROVED
 from site_template_render import e, photo, render_template
 

@@ -95,4 +95,3 @@ print("XUYI_P0_RESEARCH_GUIDES_G_SERIES_PASSED",json.dumps({
  "realSources":sum(len(json.loads((ROOT/f"data/blog-deep-research-part{i}.json").read_text(encoding="utf8"))["articles"][s]["sources"])
      for i in (1,2,3) for s in json.loads((ROOT/f"data/blog-deep-research-part{i}.json").read_text(encoding="utf8"))["articles"])
 },sort_keys=True))
-

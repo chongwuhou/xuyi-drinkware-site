@@ -33,4 +33,3 @@ updated = article_social_image_from_cms_source(page, "/blog/owner-guide/", post=
 assert updated.count("https://xuyibottles.com/media/blog/d1-cover.webp") == 3
 assert article_social_image_from_cms_source(updated, "/blog/owner-guide/", post=post) == updated
 print("XUYI_BLOG_MEDIA_D1_OWNER_PRIORITY_PASSED")
-

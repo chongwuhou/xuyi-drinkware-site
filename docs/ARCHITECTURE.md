@@ -25,7 +25,7 @@ Pages Functions（默认不接管 Blog，只在显式 dynamic 模式启用）
 
 | 领域 | 唯一正式所有者 | 允许的构建职责 | 禁止的职责 |
 | --- | --- | --- | --- |
-| 产品业务字段 | D1 product content / catalog source | 读取、组合、校验 | 在 HTML 或旧 JSON 中覆盖后台值 |
+| 产品业务字段 | D1 product content + D1 catalog projection | 读取、组合、校验 | 在 HTML 或旧 JSON 中覆盖后台值 |
 | 产品 SEO | D1 product SEO | 读取、字段级回退、输出 meta/schema | 用历史批次全量覆盖人工值 |
 | Blog 正文与状态 | D1 Blog | 读取 published snapshot、生成静态页 | 以旧 JSON 作为发布清单或回退 |
 | 多语言正文 | D1 translation overrides | 按 D1 language_config 输出 | 在模板中硬编码语言数量或译文 |
@@ -42,21 +42,29 @@ scripts/build_release.py
   ├─ build.py                  稳定命令入口（只转发 generate）
   ├─ site_page_builders.py     英文页面组件和页面组合
   ├─ site_build_pipeline.py    英文构建顺序、robots、sitemap、manifest
-  ├─ catalog_view_model.py     产品目录聚合与 D1 字段覆盖
+  ├─ catalog_d1_projection.py  D1 完整目录与可编辑字段合并
+  ├─ catalog_repository.py     产品目录唯一读取入口（D1 优先，迁移期隔离旧源）
   ├─ scripts/english_sitemap.py 英文发布清单与 sitemap
   ├─ scripts/locale_build_context.py 读取快照、语言注册和多语资源
   ├─ scripts/render_locales.py 快照入口；locale_release_pipeline.py 负责阶段编排
+  ├─ scripts/locale_translation_sources.py D1 译文与审核产品译文收集
   ├─ scripts/locale_release_finalize.py hreflang、locale sitemap、manifest 收尾
+  ├─ scripts/release_context.py  一次发布的项目身份与环境
+  ├─ scripts/release_stages.py   构建、静态资源、redirect、headers 和文件预算阶段
   ├─ functions/_shared/blog-route-view.js 动态 Blog 请求视图（只读 D1）
   ├─ shared renderers          SEO / schema / media / sitemap
   └─ scripts/test_*.py         发布门禁
 ```
 
-`site_context.py` 只负责加载并验证一次构建快照；它不渲染 HTML，也不写
-`dist/`。页面渲染职责按边界分布在 `site_template_render.py`（模板原语）、
+`build_context.py` 的 `BuildContext` 只负责加载并验证一次构建快照及其派生覆盖；
+`site_context.py` 仅为旧测试和脚本保留兼容导出；
+`scripts/release_context.py` 只负责一次发布的项目身份、输出目录和子进程环境。
+它们都不渲染 HTML，也不写 `dist/`。页面渲染职责按边界分布在 `site_template_render.py`（模板原语）、
 `site_page_shell.py`（页面外壳与导航）、`site_catalog_render.py`（产品目录）和
 `site_blog_view.py`（Blog 列表）；英文页面组合在 `site_page_builders.py`，构建
-编排在 `site_build_pipeline.py`。`site_renderer.py` 仅保留兼容导出，不再作为
+编排在 `site_build_pipeline.py`。英文单路由的 `<main>` 正文阶段由
+`site_route_body.py` 负责，`site_route_pipeline.py` 只保留路由、头部覆盖和阶段编排；
+`site_renderer.py` 仅保留兼容导出，不再作为
 新的通用功能堆放点。
 
 ### 3.2 后台写入入口
@@ -68,6 +76,7 @@ scripts/build_release.py
 | 普通页面多语 | `/api/admin/page-translations` |
 | 产品业务正文 | `/api/admin/product-content` |
 | 产品 SEO | `/api/admin/product-seo` |
+| 全量产品目录一次性迁移 | `/api/admin/catalog-migration`（幂等、只新增、冲突即停） |
 
 `page-translations.js` 现在只是兼容路由器；Blog 与产品分支分别位于
 `blog-translation-service.js` 和 `product-translation-service.js`。新代码不要再
@@ -77,16 +86,30 @@ scripts/build_release.py
 和 URL 逻辑；这些逻辑由 `scripts/english_sitemap.py` 统一负责。`build.py` 不再
 承载业务实现。
 
-产品目录聚合由 `catalog_view_model.py` 负责；`site_renderer.py` 仅兼容导出
+产品目录的正式目标投影由 `catalog_d1_projection.py` 负责；当鉴权 snapshot 已包含
+`catalogProducts` 和 `catalogCategories` 时，静态构建只读 D1。`catalog_repository.py`
+是产品目录唯一读取入口；`catalog_view_model.py`
+仅保留兼容导出
 `CAT`、`SERIES` 和 `NEW_PRODUCT_COUNT`，不得重新放回产品数据读取、媒体聚合或
 D1 产品字段覆盖逻辑。
+
+当前本地迁移前 snapshot 尚未包含完整 D1 目录投影，因此旧的
+`data/products.json`、`data/excel-images.json`、LO/G 系列模块仍被一个明确的
+迁移 fallback 使用；LO/G 的正式渲染引用统一经过 `catalog_legacy_compat.py`，它们不是新的业务入口。运行 `scripts/export_d1_catalog_migration.py`
+生成完整 payload，经管理员调用 `/api/admin/catalog-migration` 并完成 D1/R2 读回后，
+再重新取 snapshot、连续两次构建并删除该 fallback。未满足读回条件不得删除源文件。
 
 多语言主循环只负责从 D1 快照生成页面；hreflang、英文-only 兜底、多语 sitemap 和
 `locale-manifest.json` 由 `scripts/locale_release_finalize.py` 统一收尾。
 
+后台页面首装默认值位于 `functions/_shared/legacy-page-catalog.js`，只为历史空库
+提供兼容项。后台页面 API 通过 D1 `site_pages` 记录进行编辑和覆盖；不得把新增页面、
+产品、语言或 SEO 字段追加到该兼容目录。
+
 `render_locales.py` 只负责快照入口；`locale_release_pipeline.py` 负责 D1
 翻译记录收集与发布收尾，`locale_route_source.py` 负责单路由来源字段预处理，
-`locale_route_renderer.py` 负责单路由来源和正文编排；`locale_route_document.py`
+`locale_route_body.py` 负责产品、Blog、目录和首页正文规则，
+`locale_route_renderer.py` 只负责遍历、模板拆分和写入；`locale_route_document.py`
 负责逐页最终文档收口（chrome、canonical/metadata、schema、SEO/media 和写前
 返回值）。内容、元数据和媒体的可复用阶段分别由
 `scripts/locale_content_stages.py`、`scripts/locale_metadata_stages.py`、
@@ -127,7 +150,8 @@ D1 产品字段覆盖逻辑。
 
 1. 读取 `AGENTS.md`、`PROJECT_CHANGE_POLICY.md`、项目圣经和操作手册。
 2. 确认字段所有者和当前 D1 snapshot。
-3. 只改一个领域的正式入口。
+3. 只改一个领域的正式入口；构建配置和快照通过 `BuildContext`/`ReleaseContext` 传递，
+   不在业务模块中重新读取环境变量。
 4. 运行源码门禁和两次干净构建。
 5. 验证 D1 配置语言、canonical/hreflang、sitemap、列表、详情、媒体和后台值。
 
@@ -136,4 +160,3 @@ D1 产品字段覆盖逻辑。
 历史 `fix_*`、`repair_*`、`reviewed_*`、`curated_*`、`phase*` 文件不是新的
 业务入口。继续保留时必须注明：来源、适用范围、优先级、迁移目标和删除条件。
 任何兼容逻辑都不能覆盖 D1/CMS 已有人工值。
-

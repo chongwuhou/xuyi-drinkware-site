@@ -32,4 +32,3 @@ for(const [route,targets] of Object.entries(featurePaths)){
  }
 }
 console.log("XUYI_RUNTIME_BLOG_CURATED_PATHWAYS_PASSED 9 buyer guide targets + 6 source routes + 3 inbound buyer-guide links, static/D1 consistent");
-

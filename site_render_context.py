@@ -5,7 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 
-from site_context import ROOT
+from build_context import ROOT
 
 
 SITE_CONFIG = json.loads((ROOT / "deployment/site.config.json").read_text(encoding="utf-8"))

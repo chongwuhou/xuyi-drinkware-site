@@ -14,4 +14,3 @@ from scripts.catalog_source_facts import *
 from scripts.catalog_seo import *
 from scripts.catalog_seo import _seo_kind
 from scripts.catalog_enrichment import *
-

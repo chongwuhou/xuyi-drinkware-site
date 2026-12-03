@@ -26,7 +26,7 @@ These are the only sources for the shared structural shell. The production outpu
 
 The four-column nav defaults now live in `data/site-navigation-defaults.json` (shared by desktop and mobile), with live D1 navigation settings layered on top. Single new products use `catalog_extensions.py`, the existing product templates, and D1 status review. Do not copy a product HTML page to create a new SKU.
 
-The content/data variables live in `site_renderer.py`, `data/`, and D1 runtime settings. `{{NAV_DESKTOP}}`, `{{PRODUCT_LINKS}}`, and SVG placeholders are strictly replaced during build. Unknown/unfilled placeholders fail the build.
+The content/data variables live in the canonical owner modules (`catalog_repository.py`, `blog_view_model.py`, `build_context.py`) and D1 runtime settings. `catalog_view_model.py`, `site_context.py`, and `site_renderer.py` are compatibility facades only. `{{NAV_DESKTOP}}`, `{{PRODUCT_LINKS}}`, and SVG placeholders are strictly replaced during build. Unknown/unfilled placeholders fail the build.
 
 `python scripts/build_release.py` writes a clean `dist/` artifact. Do not deploy repository root. Do not manually edit generated `index.html` copies.
 

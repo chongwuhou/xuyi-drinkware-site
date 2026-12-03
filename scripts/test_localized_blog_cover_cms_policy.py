@@ -62,4 +62,3 @@ with TemporaryDirectory(prefix="xuyi-blog-media-owner-") as td:
     assert apply(dist)==0
     assert all(f.read_bytes()==data for f,data in before.items())
 print("XUYI_LOCALIZED_BLOG_CMS_IMAGE_OVERRIDE_FIVE_LOCALE_SOURCE_POLICY_PASSED")
-

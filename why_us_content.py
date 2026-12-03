@@ -56,4 +56,3 @@ def schema_enhance(html, data):
  script='<script type="application/ld+json">'+json.dumps(entity,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+'</script>'
  extras='<link rel="stylesheet" href="/assets/why-us-v2.css"><meta name="author" content="XUYI Bottles"><meta property="og:type" content="website"><meta property="og:title" content="'+e(data["seo_title"])+'"><meta property="og:description" content="'+e(data["description"])+'"><meta property="og:url" content="'+e(url)+'">'+script
  return html.replace('</head>',extras+'</head>',1)
-

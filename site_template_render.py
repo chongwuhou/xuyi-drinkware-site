@@ -5,7 +5,7 @@ from __future__ import annotations
 import html
 from functools import lru_cache
 
-from site_context import BUILD_OUTPUT_DIR, ROOT
+from build_context import BUILD_OUTPUT_DIR, ROOT
 
 
 TEMPLATE_NAMES = {

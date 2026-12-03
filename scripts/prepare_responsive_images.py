@@ -6,6 +6,7 @@ from urllib.request import Request, urlopen
 from PIL import Image, UnidentifiedImageError
 import hashlib
 import json
+import os
 import re
 import shutil
 import sys
@@ -14,6 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 STAGE = ROOT / "_local_ops" / "responsive-stage"
 MANIFEST = ROOT / "_local_ops" / "responsive-image-manifest.json"
 ORIGIN = "https://xuyibottles.com"
+REMOTE_FETCH = os.environ.get("XUYI_RESPONSIVE_REMOTE") == "1"
 MEDIA = re.compile(r"/media/(?:excel|ppt|gallery|product|page|shared|blog|group|capability)/[a-zA-Z0-9._-]+\.(?:webp|jpg|png)")
 
 
@@ -30,8 +32,24 @@ def candidates(snapshot):
         found.update(MEDIA.findall(p.read_text(encoding="utf8")))
     if snapshot.is_file():
         found.update(MEDIA.findall(snapshot.read_text(encoding="utf8")))
-    found.update(f"/media/excel/row-{n:03d}.webp" for n in range(3, 79))
-    found.update(f"/media/ppt/slide-{n:03d}.webp" for n in list(range(5, 78)) + list(range(91, 97)))
+    # Dynamic catalog cards still have concrete image paths in the canonical
+    # catalog repository.  Read those paths instead of probing broad legacy
+    # ranges (row-003..078 and slide-005..077); the old ranges caused hundreds
+    # of needless remote requests and made clean builds depend on unrelated
+    # historical 404s.
+    try:
+        if str(ROOT) not in sys.path:
+            sys.path.insert(0, str(ROOT))
+        from catalog_repository import SERIES
+        for product in SERIES.values():
+            for image in product.get("images", []):
+                if isinstance(image, str) and (MEDIA.fullmatch(image) or image.startswith("/assets/")):
+                    found.add(image)
+    except (ImportError, KeyError, TypeError, ValueError):
+        # Offline image preparation must still be able to inspect templates
+        # and the snapshot; the release build's own catalog gate remains the
+        # authority if the repository cannot be imported.
+        pass
     for p in (ROOT / "assets").rglob("*"):
         if p.is_file() and p.suffix.lower() in (".webp", ".png", ".jpg", ".jpeg"):
             found.add("/" + p.relative_to(ROOT).as_posix())
@@ -47,16 +65,25 @@ def source_bytes(src):
         return p.read_bytes() if p.is_file() and p.stat().st_size > 0 else None
     if not MEDIA.fullmatch(src):
         return None
-    try:
-        with urlopen(Request(ORIGIN + src, method="HEAD", headers={"User-Agent": "XUYI-Image-Build"}), timeout=12) as r:
-            size = int(r.headers.get("Content-Length") or 0)
-        if size <= 0 or size > 12 * 1024 * 1024:
-            return None
-        with urlopen(Request(ORIGIN + src, headers={"User-Agent": "XUYI-Image-Build"}), timeout=25) as r:
-            body = r.read(12 * 1024 * 1024 + 1)
-        return body if 0 < len(body) <= 12 * 1024 * 1024 else None
-    except (OSError, ValueError):
+    if not REMOTE_FETCH:
         return None
+    # Do not depend on a separate HEAD response.  Some CDN/R2 paths omit a
+    # useful Content-Length or answer HEAD differently from GET, which made
+    # identical builds produce different responsive-image manifests.  A
+    # bounded GET retry is deterministic in behavior and still fail-safe:
+    # an unavailable public source simply receives no derivative and the
+    # original D1/R2 path remains untouched.
+    request = Request(ORIGIN + src, headers={"User-Agent": "XUYI-Image-Build"})
+    for _attempt in range(2):
+        try:
+            with urlopen(request, timeout=8) as response:
+                body = response.read(12 * 1024 * 1024 + 1)
+            if 0 < len(body) <= 12 * 1024 * 1024:
+                return body
+            return None
+        except (OSError, ValueError):
+            continue
+    return None
 
 
 def prepare_one(src):

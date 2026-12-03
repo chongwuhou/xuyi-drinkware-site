@@ -72,128 +72,187 @@ TRAITS={
   "es":"PETG: copoliéster transparente; confirme límites térmicos del grado.",
   "pt":"PETG: copoliéster transparente; confirme os limites térmicos do grau.",
   "ru":"PETG: прозрачный сополиэфир; уточните температурный предел марки.",
-  "tr":"PETG: şeffaf kopolyester; reçine sınıfının sıcaklık sınırını doğrulayın."},
- "Tritan":{
-  "en":"Tritan: transparent copolyester; check the exact grade and supplier evidence.",
-  "es":"Tritan: copoliéster transparente; confirme el grado y los documentos.",
-  "pt":"Tritan: copoliéster transparente; confirme o grau e os documentos.",
-  "ru":"Tritan: прозрачный сополиэфир; уточните марку и документы.",
-  "tr":"Tritan: şeffaf kopolyester; reçine sınıfını ve belgeleri doğrulayın."}
-}
+  "tr":"PETG: şeffaf kopolyester; re…25965 tokens truncated… model {model}. Confirm titanium grade, lid, finish and thermal tests; ask about OEM branding.",
+          "es":f"Fabricante B2B mayorista de vasos de titanio. {volume}; modelo {model}. Confirme grado, tapa y pruebas térmicas; consulte marca OEM.",
+          "pt":f"Fabricante B2B de copos de titânio para atacado. {volume}; modelo {model}. Confirme grau, tampa e testes térmicos; consulte marca OEM.",
+          "ru":f"Производитель титановых термокружек для оптовых B2B-поставок. {volume}; модель {model}. Уточните марку, крышку и испытания; запросите OEM.",
+          "tr":f"B2B toptan titanyum bardak üreticisi. {volume}; model {model}. Titanyum kalitesini, kapağı ve testleri doğrulayın; OEM markalamayı sorun.",
+        }
+    elif category=="Two-Way Drinking Cups":
+        angle=_two_way_seo_kind(locale,row)
+        templates={
+          "en":f"Wholesale {angle.lower()} manufacturer for B2B buyers. {volume}; model {model}. Confirm body, lid and seal materials; ask about OEM logo and bulk packing.",
+          "es":f"Fabricante B2B mayorista de {angle.lower()}. {volume}; modelo {model}. Confirme cuerpo, tapa y junta; consulte logotipo OEM y embalaje.",
+          "pt":f"Fabricante B2B de {angle.lower()} para atacado. {volume}; modelo {model}. Confirme corpo, tampa e vedação; consulte logotipo OEM e embalagem.",
+          "ru":f"Оптовый B2B-производитель: {angle.lower()}. {volume}; модель {model}. Уточните материалы корпуса и крышки, уплотнение и OEM-логотип.",
+          "tr":f"B2B toptan {angle.lower()} üreticisi. {volume}; model {model}. Gövde, kapak ve conta malzemelerini doğrulayın; OEM logo ve koli seçeneklerini sorun.",
+        }
+    else:
+        templates={
+          "en":f"Wholesale {kind.lower()} manufacturer for B2B buyers. {volume}; model {model}. Ask about OEM logo, custom plastic materials, colors and bulk packing; confirm resin by SKU.",
+          "es":f"Fabricante de {kind.lower()} para mayoristas B2B. {volume}; modelo {model}. Consulte plástico a medida, logo OEM, colores y embalaje; confirme resina por SKU.",
+          "pt":f"Fabricante de {kind.lower()} para atacado B2B. {volume}; modelo {model}. Consulte plástico sob medida, logo OEM, cores e embalagem; confirme resina por SKU.",
+          "ru":f"Производитель {kind.lower()} для оптовых B2B-поставок. {volume}; модель {model}. Уточните полимеры, OEM-логотип, цвета и упаковку по SKU.",
+          "tr":f"B2B toptan {kind.lower()} üreticisi. {volume}; model {model}. Özel plastik, OEM logo, renk ve koli seçeneklerini sorun; reçineyi SKU bazında doğrulayın.",
+        }
+    result=templates[locale]
+    if material and category not in {"Titanium Vacuum Cups","Two-Way Drinking Cups"}:
+        # The exact component list remains visible on-page; metadata only adds
+        # the verified short resin codes when they fit naturally.
+        result=result.replace("Ask about OEM logo",f"Listed {material}; ask about OEM logo") if locale=="en" else result
+    if len(result)>180:
+        # Shorten only the buyer-language lead; preserve model and mL/oz facts.
+        buyer_kind=_two_way_seo_kind(locale,row) if category=="Two-Way Drinking Cups" else kind
+        result={
+          "en":f"B2B wholesale {buyer_kind.lower()} OEM factory. {volume}; model {model}. Ask about custom materials, logo and bulk packing; confirm components by SKU.",
+          "es":f"Fabricante B2B OEM de {buyer_kind.lower()}. {volume}; modelo {model}. Consulte material, logo y embalaje; confirme piezas por SKU.",
+          "pt":f"Fabricante B2B OEM de {buyer_kind.lower()} para atacado. {volume}; modelo {model}. Consulte materiais, logo e embalagem; confirme componentes por SKU.",
+          "ru":f"Оптовый B2B OEM-производитель: {buyer_kind.lower()}. {volume}; модель {model}. Уточните материалы, логотип и упаковку по SKU.",
+          "tr":f"B2B {buyer_kind.lower()} için OEM toptan üretici. {volume}; model {model}. Malzeme, logo ve koli seçeneklerini SKU bazında doğrulayın.",
+        }[locale]
+    assert len(result)<=180,(locale,row.get("slug"),len(result),result)
+    return result
 
-def material_codes(product):
-    variants=product.get("variants") or []
-    sources=list(dict.fromkeys(str(v.get("material","")).strip() for v in variants if isinstance(v,dict) and v.get("material")))
-    raw=" / ".join(sources)
-    codes=[]
-    for family in TRAITS:
-        if family=="silicone":
-            found="硅胶" in raw or bool(re.search(r"\bsilicone\b",raw,re.I))
+def new_seo(locale,row,numbers):
+    kind=_seo_kind(locale,row)
+    model=_short_model(row,locale)
+    volume=_title_volume(numbers[:1],locale)
+    material=title_material(locale,row)
+    base_kind=_two_way_seo_kind(locale,row) if row.get("category")=="Two-Way Drinking Cups" else TITLE_KIND[locale].get(row.get("category",""),kind)
+    color=verified_source_color_term(locale,row)
+    color_kind=base_kind
+    if color and color.casefold() not in base_kind.casefold():
+        color_kind=color+" "+base_kind
+    # Keep OEM in every candidate; use the source-confirmed color only when
+    # the 60-character title limit permits it. The H1 retains the full facts.
+    options=[
+        f"{volume} {material+' ' if material else ''}{color_kind} OEM {model} | XUYI",
+        f"{volume} {color_kind} OEM {model} | XUYI",
+        f"{volume} {material+' ' if material else ''}{base_kind} OEM {model} | XUYI",
+        f"{volume} {base_kind} OEM {model} | XUYI",
+        f"{volume} {model} OEM | XUYI",
+    ]
+    title=next((candidate for candidate in options if len(candidate)<=60),None)
+    if title is None:
+        first=seo_title_volume((numbers[0],),locale)
+        title=f"{first} {model} OEM | XUYI"
+    assert len(title)<=60,(locale,row.get("slug"),title)
+    return title,_description(locale,row,numbers)
+
+def new_seo_without_capacity(locale,row):
+    kind=_seo_kind(locale,row)
+    model=_short_model(row,locale)
+    material=title_material(locale,row)
+    base_kind=_two_way_seo_kind(locale,row) if row.get("category")=="Two-Way Drinking Cups" else TITLE_KIND[locale].get(row.get("category",""),kind)
+    color=verified_source_color_term(locale,row)
+    color_kind=base_kind
+    if color and color.casefold() not in base_kind.casefold():
+        color_kind=color+" "+base_kind
+    options=[
+        f"{material+' ' if material else ''}{color_kind} OEM {model} | XUYI",
+        f"{color_kind} OEM {model} | XUYI",
+        f"{material+' ' if material else ''}{base_kind} OEM {model} | XUYI",
+        f"{base_kind} OEM {model} | XUYI",
+        f"{model} OEM drinkware | XUYI",
+    ]
+    title=next((candidate for candidate in options if len(candidate)<=60),options[-1])
+    desc=_description(locale,row,())
+    assert len(title)<=60 and len(desc)<=180,(locale,row.get("slug"),title,desc)
+    return title,desc
+
+def social_meta(head,key,previous,replacement,kind="property"):
+    pattern=r'(<meta '+kind+'="'+re.escape(key)+r'" content=")([^"]*)(")'
+    def change(m):
+        val=unescape(m.group(2))
+        return m.group(1)+(escape(replacement,quote=True) if val==previous else m.group(2))+m.group(3)
+    return re.sub(pattern,change,head,count=1)
+
+def seo_head(head,locale,row,numbers,owner_override=None):
+    allow_title=source_field_allowed(locale,row,"title",owner_override)
+    allow_desc=source_field_allowed(locale,row,"description",owner_override)
+    if not (allow_title or allow_desc):return head,False
+    old=re.search(r"<title>([^<]*)</title>",head,re.S)
+    desc=re.search(r'<meta name="description" content="([^"]*)"',head)
+    if not old or not desc:return head,False
+    current_title=unescape(old.group(1));current_desc=unescape(desc.group(1))
+    suggested_title,suggested_desc=new_seo(locale,row,numbers)
+    changed=False
+    if allow_title:
+        head=social_meta(head,"og:title",current_title,suggested_title)
+        head=head[:old.start(1)]+escape(suggested_title)+head[old.end(1):]
+        changed=changed or current_title!=suggested_title
+    if allow_desc:
+        head=social_meta(head,"og:description",current_desc,suggested_desc)
+        desc=re.search(r'<meta name="description" content="([^"]*)"',head)
+        head=head[:desc.start(1)]+escape(suggested_desc,quote=True)+head[desc.end(1):]
+        changed=changed or current_desc!=suggested_desc
+    return head,changed
+
+def seo_head_without_capacity(head,locale,row,owner_override=None):
+    allow_title=source_field_allowed(locale,row,"title",owner_override)
+    allow_desc=source_field_allowed(locale,row,"description",owner_override)
+    if not (allow_title or allow_desc):return head,False
+    old=re.search(r"<title>([^<]*)</title>",head,re.S)
+    desc=re.search(r'<meta name="description" content="([^"]*)"',head)
+    if not old or not desc:return head,False
+    current_title=unescape(old.group(1));current_desc=unescape(desc.group(1))
+    suggested_title,suggested_desc=new_seo_without_capacity(locale,row)
+    changed=False
+    if allow_title:
+        head=social_meta(head,"og:title",current_title,suggested_title)
+        head=head[:old.start(1)]+escape(suggested_title)+head[old.end(1):]
+        changed=changed or current_title!=suggested_title
+    if allow_desc:
+        head=social_meta(head,"og:description",current_desc,suggested_desc)
+        desc=re.search(r'<meta name="description" content="([^"]*)"',head)
+        head=head[:desc.start(1)]+escape(suggested_desc,quote=True)+head[desc.end(1):]
+        changed=changed or current_desc!=suggested_desc
+    return head,changed
+
+def product_h1_text(locale,row):
+    category=row.get("category","")
+    kind=_seo_kind(locale,row)
+    color=verified_source_color_term(locale,row)
+    if color and color.casefold() not in kind.casefold():
+        kind=color+" "+kind
+    model=slug_label(row,locale)
+    material=verified_source_material(row)
+    if not material and category in PLASTIC_CATEGORIES:material=CUSTOM_PLASTIC_H1[locale]
+    if category=="Titanium Vacuum Cups":material=""
+    numbers=catalog_volume_numbers(row)
+    volume=volume_terms(numbers,locale) if numbers else ""
+    if category=="Two-Way Drinking Cups":
+        # Reuse the exact per-SKU feature/size angle shown on the category card.
+        # This keeps the H1 distinct without inventing colors or materials.
+        from factory_catalog_locales import _card_title
+        card_title=_card_title(row,locale)
+        variant,buyer=card_title.split(" | ",1)
+        if volume and variant.startswith(volume+" "):
+            variant=variant[len(volume)+1:]
+        if color and color.casefold() not in variant.casefold():
+            variant=color+" "+variant
+        if locale=="en":
+            lead="Wholesale B2B "+(material+" " if material else "")+variant+" Manufacturer — Model "+model
+        elif locale=="es":
+            lead="Fabricante B2B mayorista de "+(material+" " if material else "")+variant+" — Modelo "+model
+        elif locale=="pt":
+            lead="Fabricante B2B de "+(material+" " if material else "")+variant+" para atacado — Modelo "+model
+        elif locale=="ru":
+            lead="Оптовый B2B-производитель "+(material+" " if material else "")+variant+" — модель "+model
         else:
-            found=bool(re.search(r"(?<![A-Za-z])"+re.escape(family)+r"(?![A-Za-z])",raw,re.I))
-        if found:codes.append(family)
-    return sources,codes
-
-FACT_LABELS={
- "en":("Source catalog: model-specific buying facts","Capacity listed","Carton pack listed","Carton size listed","Figures are catalog references; confirm the exact variant, sample and final packing before ordering."),
- "es":("Datos de compra del modelo según catálogo","Capacidad indicada","Unidades por caja","Medidas de caja","Datos del catálogo; confirme la variante, la muestra y el embalaje final antes del pedido."),
- "pt":("Dados de compra por modelo no catálogo","Capacidade indicada","Unidades por caixa","Dimensões da caixa","Dados do catálogo; confirme a variante, a amostra e a embalagem final antes de encomendar."),
- "ru":("Данные по конкретной модели из каталога","Объём по каталогу","Штук в коробке","Размер коробки","Данные каталога: перед заказом уточните вариант, образец и конечную упаковку."),
- "tr":("Katalogda modele özel satın alma bilgileri","Katalog kapasitesi","Koli adedi","Koli ölçüleri","Katalog verileridir; siparişten önce seçeneği, numuneyi ve ambalajı doğrulayın.")
-}
-
-def catalog_purchase_facts(product, locale):
-    """Distinct real catalog values, never performance claims or invented specs."""
-    if product.get("galleryReference"):
-        return ""
-    variants=product.get("variants") or []
-    labels=FACT_LABELS[locale]
-    def values(field, pattern):
-        found=[]
-        for item in variants:
-            raw=str(item.get(field) or "").strip()
-            value=re.fullmatch(pattern,raw,re.I)
-            if value and raw not in found:found.append(raw)
-        return found[:3]
-    # Shaker slides combine a capacity and Chinese product-size annotation
-    # in one source field. Only take the part BEFORE 产品尺寸; keep 2506's
-    # documented anomalous capacity entirely out of the new prose.
-    capacities=[]
-    if str(product.get("model"))!="2506":
-        for item in variants:
-            head=str(item.get("capacity") or "").split("产品尺寸",1)[0]
-            for value in re.findall(r"\d+(?:\.\d+)?\s*ml\b",head,re.I):
-                normalized=re.sub(r"\s+","",value)
-                if normalized not in capacities:capacities.append(normalized)
-        capacities=capacities[:3]
-    quantities=values("carton_quantity",r"\d{1,4}")
-    cartons=values("carton_size",r"\d+(?:\.\d+)?\s*[*×x]\s*\d+(?:\.\d+)?\s*[*×x]\s*\d+(?:\.\d+)?")
-    facts=[(labels[1]," / ".join(capacities)),
-           (labels[2]," / ".join(x+" pcs" for x in quantities)),
-           (labels[3]," / ".join(x+" cm" for x in cartons))]
-    facts=[(k,v) for k,v in facts if v]
-    if not facts:return ""
-    esc=lambda s:html.escape(str(s),quote=True)
-    model=esc(product.get("model",""))
-    rows="".join('<li><strong>'+esc(k)+':</strong> '+esc(v)+'</li>' for k,v in facts)
-    return ('<div class="material-brief__catalog-facts"><h3>'+esc(labels[0])+' · '+model+
-            '</h3><ul>'+rows+'</ul><p class="material-brief__note">'+esc(labels[4])+
-            '</p></div>')
-
-def render(product,locale,route,approved_routes=None):
-    if locale not in TEXT:raise ValueError("Missing reviewed material copy for "+locale)
-    words=TEXT[locale]
-    escape=lambda s:html.escape(str(s),quote=True)
-    sources,codes=material_codes(product)
-    raw=" / ".join(sources[:4]) if sources else "—"
-    overview="<ul class=\"material-brief__traits\">"+"".join(
-        "<li>"+escape(TRAITS[key][locale])+"</li>" for key in codes)+"</ul>" if codes else ""
-    prefix="" if locale=="en" else "/"+locale
-    guide=GUIDE if locale!="en" and approved_routes is not None and GUIDE not in approved_routes else prefix+GUIDE
-    contact=prefix+"/contact/?model="+quote(str(product["model"]),safe="")+"#inquiry"
-    def item(heading,content):
-        return '<div class="material-brief__item"><h3>'+escape(heading)+'</h3>'+content+'</div>'
-    # Curated SKU material briefs replace generic resin-family boilerplate
-    # with verified model facts. The combined material field NEVER assigns
-    # body/lid/seal chemistry, nor establishes certification or test results.
-    if product.get("slug") in PEERS:
-        from catalog_view_model import SERIES
-        specific=sku_facts(product,locale,SERIES)
-        source_variation=MATERIAL_VARIATION[locale].format(**specific)
-        model_focus=FOCUS[product["slug"]][locale].split(". ",1)[0].rstrip(".")+"."
-        evidence=material_annotation(product,locale)
-        return (
-         '<section class="section material-brief" id="material-performance" aria-labelledby="material-performance-title">'
-         '<div class="shell"><div class="section__head"><div>'
-         '<span class="eyebrow">'+escape(words[0])+'</span>'
-         '<h2 class="section__title" id="material-performance-title">'+escape(words[1])+'</h2>'
-         '</div></div><div class="material-brief__grid">'
-         +item(words[2]+' · '+str(product["model"]),'<strong class="material-brief__source">'+escape(raw.replace("硅胶","silicone"))+'</strong><p>'+escape(source_variation)+'</p>')
-         +item(words[4]+' · '+str(product["model"]),'<p>'+escape(model_focus)+'</p><p>'+escape(words[3])+'</p>')
-         +'</div>'+evidence
-         +'<div class="material-brief__bottom"><div><h3>'+escape(words[6])+'</h3><p>'+escape(words[7])+'</p></div>'
-         '<div class="material-brief__links"><a href="'+escape(guide)+'">'+escape(words[9])+' →</a>'
-         '<a class="button" href="'+escape(contact)+'">'+escape(words[8])+' →</a></div>'
-         '</div></div></section>')
-    return (
-        '<section class="section material-brief" id="material-performance" aria-labelledby="material-performance-title">'
-        '<div class="shell"><div class="section__head"><div>'
-        '<span class="eyebrow">'+escape(words[0])+'</span>'
-        '<h2 class="section__title" id="material-performance-title">'+escape(words[1])+'</h2>'
-        '</div></div><div class="material-brief__grid">'
-        +item(words[2],'<strong class="material-brief__source">'+escape(raw.replace("硅胶","silicone"))+'</strong><p>'+escape(words[3])+'</p>')
-        +item(words[4],overview+'<p class="material-brief__note">'+escape(words[5])+'</p>')
-        +'</div>'+catalog_purchase_facts(product,locale)
-        +material_annotation(product,locale)
-         +'<div class="material-brief__bottom"><div><h3>'+escape(words[6])+'</h3><p>'+escape(words[7])+'</p></div>'
-        '<div class="material-brief__links"><a href="'+escape(guide)+'">'+escape(words[9])+' →</a>'
-        '<a class="button" href="'+escape(contact)+'">'+escape(words[8])+' →</a></div>'
-        '</div></div></section>')
-
-def inject(body,product,locale,route,approved_routes=None):
-    if 'id="material-performance"' in body:return body
-    anchor='</section><section class="section section--soft product-content">'
-    if body.count(anchor)!=1:raise ValueError("Missing unique product-section insertion marker: "+route)
-    return body.replace(anchor,'</section>'+render(product,locale,route,approved_routes)+
-                        '<section class="section section--soft product-content">',1)
-
+            lead="Toptan B2B "+(material+" " if material else "")+variant+" üreticisi — Model "+model
+        suffix={"en":" · custom material options","es":" · materiales a medida",
+                "pt":" · materiais sob medida","ru":" · материалы на заказ",
+                "tr":" · özel malzeme seçenekleri"}[locale]
+        return lead+(" | "+volume if volume else "")+suffix+" | "+buyer
+    if locale=="en":
+        lead="Wholesale B2B "+(material+" " if material else "")+kind+" Manufacturer — Model "+model
+    elif locale=="es":
+        lead="Fabricante B2B mayorista de "+(material+" " if material else "")+kind+" — Modelo "+model
+    elif locale=="pt":
+        lead="Fabricante B2B de "+(material+" " if material else "")+kind+" para atacado — Modelo "+model
+    elif locale=="ru":
+        lead="Оптовый B2B-производитель "+(material+" " if material else "")+kind+" — модель "+model
+    else:
+        lead="Toptan B2B "+(material+" " if material else "")+kind+" üreticisi — Model "+model
+    return lead+(" | "+volume if volume else "")

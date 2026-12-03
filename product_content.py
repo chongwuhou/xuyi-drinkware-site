@@ -1,6 +1,6 @@
 """English structured XUYI product details built from catalog figures, not invented performance claims."""
 import re,json
-from catalog_view_model import CAT,SERIES
+from catalog_repository import CAT,SERIES
 from site_render_context import SITE_ORIGIN
 from site_template_render import e,photo,render_template
 from site_catalog_render import product_grid,public_display_name
@@ -228,4 +228,3 @@ def add_schema(html,obj):
  graph={"@context":"https://schema.org","@graph":[product,breadcrumb]}
  fragment='<script type="application/ld+json">'+json.dumps(graph,ensure_ascii=False).replace("</","<\\/")+'</script>'
  return html.replace("</head>",fragment+"</head>",1)
-

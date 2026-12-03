@@ -23,4 +23,3 @@ checks={
 for name,ok in checks.items():print(("PASS" if ok else "FAIL"),name)
 if not all(checks.values()):sys.exit("XUYI_PREFLIGHT_FAILED")
 print("XUYI_PREFLIGHT_PASSED",len(checks),"checks")
-

@@ -1,5 +1,7 @@
 import { bumpPublishRevision } from "./site-settings.js";
-import { blogCard, esc, listBlogPosts, sortLocalizedBlogIndexByD1Order } from "./blog-cms.js";
+import { esc } from "./blog-cms-escape.js";
+import { listBlogPosts } from "./blog-cms-records.js";
+import { blogCard, sortLocalizedBlogIndexByD1Order } from "./blog-cms-index.js";
 import { clean, respond, validateTranslatedContent } from "./page-translation-common.js";
 
 function blogRoute(route) {
@@ -38,7 +40,7 @@ export async function saveBlogTranslationBatch(context, items, languageConfig) {
   const allowedLocales = new Set(languageConfig.languages.filter(lang => lang.code !== languageConfig.sourceLocale).map(lang => lang.code));
   let rows;
   try {
-    rows = (await db.prepare("SELECT slug FROM xuyi_blog_posts WHERE status='published' LIMIT 5000").all()).results || [];
+    rows = (await db.prepare("SELECT slug FROM xuyi_blog_posts WHERE status='published'").all()).results || [];
   } catch {
     return respond({ error: "Unable to read published D1 Blog source" }, 503);
   }

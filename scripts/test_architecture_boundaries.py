@@ -35,6 +35,20 @@ def assert_no_internal_renderer_imports() -> None:
     assert not forbidden, "production modules must import owner modules, not site_renderer facade: " + ", ".join(forbidden)
 
 
+def assert_build_context_owner() -> None:
+    """The mutable site_context name is a facade, not a production dependency."""
+    forbidden = []
+    for path in ROOT.rglob("*.py"):
+        if ".git" in path.parts or path.name.startswith("test_"):
+            continue
+        if path.name in {"site_context.py", "site_renderer.py", "site_page_pipeline.py"}:
+            continue
+        text = path.read_text(encoding="utf-8")
+        if "from site_context import" in text or "import site_context" in text:
+            forbidden.append(path.relative_to(ROOT).as_posix())
+    assert not forbidden, "production code must import canonical build_context, not site_context facade: " + ", ".join(forbidden)
+
+
 def assert_no_legacy_owner_imports() -> None:
     """Compatibility facades must not become new production dependencies."""
     facades = {
@@ -50,19 +64,108 @@ def assert_no_legacy_owner_imports() -> None:
         "from sku_unique_openings import",
         "from sku_unique_openings_phase2 import",
         "from sku_factual_sections import",
+        "from lo_catalog import",
+        "from gallery_catalog import",
     )
     for path in ROOT.rglob("*.py"):
-        if ".git" in path.parts or path.name.startswith("test_") or path.name in facades:
+        if ".git" in path.parts or path.name.startswith("test_") or path.name in facades or path.name == "catalog_legacy_compat.py":
             continue
         text = path.read_text(encoding="utf-8")
         if any(needle in text for needle in needles):
             forbidden.append(path.relative_to(ROOT).as_posix())
     assert not forbidden, "production modules must import canonical owners, not compatibility facades: " + ", ".join(forbidden)
+    adapter = source("catalog_legacy_compat.py")
+    assert "from lo_catalog import" in adapter
+    assert "from gallery_catalog import" in adapter
+    for path in ROOT.rglob("*.py"):
+        if ".git" in path.parts or path.name.startswith("test_") or path.name in {"catalog_legacy_compat.py", "catalog_repository.py"}:
+            continue
+        text = path.read_text(encoding="utf-8")
+        assert "from catalog_legacy_compat import" not in text, (
+            "production modules must use catalog_repository for legacy catalog access: "
+            + path.relative_to(ROOT).as_posix()
+        )
+
+    repository = source("catalog_repository.py")
+    assert "load_d1_catalog(BUILD_STATE)" in repository
+    assert "data/products.json" in repository
+    assert "migration fallback" in repository
+    view_model = source("catalog_view_model.py")
+    assert "from catalog_repository import" in view_model
+    assert "data/products.json" not in view_model
+
+
+def assert_no_runtime_js_compat_imports() -> None:
+    """Keep Cloudflare runtime code on canonical Blog/scheduler owners."""
+    facades = {
+        "blog-cms.js",
+        "publish-scheduler.js",
+        "legacy-catalog-compat.js",
+    }
+    forbidden = []
+    for path in (ROOT / "functions").rglob("*.js"):
+        if path.name in facades or path.name == "catalog-registry.js":
+            continue
+        text = path.read_text(encoding="utf-8")
+        if ('blog-cms.js"' in text or "blog-cms.js'" in text or
+            'publish-scheduler.js"' in text or "publish-scheduler.js'" in text or
+            'legacy-catalog-compat.js"' in text or "legacy-catalog-compat.js'" in text):
+            forbidden.append(path.relative_to(ROOT).as_posix())
+    assert not forbidden, "runtime JS must import canonical owners, not compatibility facades: " + ", ".join(forbidden)
+
+
+def assert_legacy_catalogs_are_isolated() -> None:
+    """Keep first-install defaults out of the admin API implementation."""
+    pages_api = source("functions/api/admin/pages.js")
+    legacy_pages = source("functions/_shared/legacy-page-catalog.js")
+    assert "const DEFAULT_PAGES =" not in pages_api
+    assert "export const DEFAULT_PAGES =" in legacy_pages
+    assert "legacy-page-catalog.js" in pages_api
+    assert "legacy-catalog-compat.js" in source("functions/_shared/catalog-registry.js")
+
+
+def assert_editorial_rules_use_canonical_names() -> None:
+    """Historical filenames may remain as wrappers, never as runtime owners."""
+    runtime = source("site_route_enrichment.py") + source("scripts/locale_route_document.py")
+    for legacy_name in (
+        "scripts.reviewed_editorial_images",
+        "scripts.reviewed_lowres_editorial_round2",
+        "scripts.repair_mismatched_sports_category",
+        "scripts.repair_remaining_category_cards",
+        "scripts.apply_gpt_reviewed_shaker_hd",
+        "scripts.curated_buyer_seo_round2",
+        "scripts.reviewed_media_slot_guard",
+    ):
+        assert legacy_name not in runtime, f"runtime still imports historical enrichment name: {legacy_name}"
+    assert "scripts.enrichment_editorial_images" in runtime
+    assert "scripts.enrichment_buyer_seo" in runtime
+
+
+def assert_documentation_contract() -> None:
+    """Keep the handoff docs describing the same boundaries as the code."""
+    current = source("docs/CURRENT_STATE.md")
+    test_suites = source("docs/TEST_SUITES.md")
+    bible_index = source("项目圣经/目录.md")
+    assert "TEST_SUITES.md" in current
+    assert "catalog_repository.py" in current
+    assert "唯一发布基线" in current
+    assert "TEST_SUITES.md" in bible_index
+    assert "XUYI_RESPONSIVE_REMOTE=1" in source("项目圣经/系统架构与数据真源.md")
+    assert "python scripts/build_release.py" in test_suites
+    assert "data/reviewed-blog-batch.json" not in test_suites
+    handoff = source("docs/HANDOFF.md")
+    assert "不能把本地构建或旧日志称作线上完成" in handoff
+    assert "本次线上运行已从 D1 读取最新数据" not in handoff
 
 
 def main() -> None:
     assert_no_internal_renderer_imports()
+    assert_build_context_owner()
     assert_no_legacy_owner_imports()
+    assert_no_runtime_js_compat_imports()
+    assert_legacy_catalogs_are_isolated()
+    assert_editorial_rules_use_canonical_names()
+    assert_documentation_contract()
     build_tree = ast.parse(source("build.py"), filename="build.py")
     wildcard_imports = [
         node
@@ -73,13 +176,19 @@ def main() -> None:
     assert not wildcard_imports, "build.py must use explicit imports"
 
     renderer = source("site_renderer.py")
-    context_import = "from site_context import ("
-    assert context_import in renderer, "site_renderer.py must consume site_context"
+    context_import = "from build_context import ("
+    assert context_import in renderer, "site_renderer.py must consume canonical build_context"
     assert "XUYI_BUILD_SNAPSHOT" not in renderer, (
         "snapshot loading belongs to site_context.py, not the HTML renderer"
     )
     page_pipeline = source("site_route_pipeline.py")
     assert "def build_url" in page_pipeline
+    assert "from site_route_finalize import finalize_route" in page_pipeline
+    assert "def finalize_route" in source("site_route_finalize.py")
+    enrichment = source("site_route_enrichment.py")
+    assert "def apply_route_enrichments" in enrichment
+    assert "ordered_rules" in enrichment
+    assert "site_route_enrichment" in source("site_route_finalize.py")
     assert "from site_page_pipeline import URLS, build_url, dedupe_catalog_cards" in renderer
     assert "import site_route_pipeline as _route" in source("site_page_pipeline.py")
     assert "def build_url" not in renderer, "site_renderer.py must remain a public facade, not the route pipeline"
@@ -125,6 +234,8 @@ def main() -> None:
     assert "SOURCE_BLOG_GUIDES" not in blog_cms
     assert len(blog_cms) < 2000, "blog-cms.js must remain a compatibility facade"
     assert "export function blogHtml" in source("functions/_shared/blog-cms-render.js")
+    assert "export function sortLocalizedBlogIndexByD1Order" not in source("functions/_shared/blog-cms-render.js")
+    assert "export function composePage" not in source("functions/_shared/blog-cms-index.js")
     assert "export async function ensureBlogSchema" in source("functions/_shared/blog-cms-records.js")
     assert "export function sortLocalizedBlogIndexByD1Order" in source("functions/_shared/blog-cms-index.js")
     assert "export function composePage" in source("functions/_shared/blog-cms-page.js")
@@ -147,16 +258,26 @@ def main() -> None:
     locale_renderer = source("scripts/render_locales.py")
     locale_pipeline = source("scripts/locale_release_pipeline.py")
     locale_routes = source("scripts/locale_route_renderer.py")
+    locale_body = source("scripts/locale_route_body.py")
     locale_context = source("scripts/locale_build_context.py")
     assert "from locale_build_context import load_reviewed_snapshot" in locale_renderer
     assert "from locale_release_pipeline import (" in locale_renderer
     assert "def render_locales(data)" in locale_pipeline
     assert "from locale_route_renderer import render_localized_routes" in locale_pipeline
+    assert "from locale_translation_sources import (" in locale_pipeline
+    assert "def collect_d1_page_translations" in source("scripts/locale_translation_sources.py")
+    assert "def add_generated_product_translations" in source("scripts/locale_translation_sources.py")
     assert "def render_localized_routes" in locale_routes
+    assert "from locale_route_body import prepare_localized_route" in locale_routes
+    assert "def prepare_localized_route" in locale_body
+    assert len(locale_routes.splitlines()) < 140, "locale_route_renderer must remain an orchestration boundary"
     assert "from locale_build_context import (" in locale_pipeline
     assert "SNAPSHOT=ROOT" not in locale_renderer
     assert "def load_reviewed_snapshot" in locale_context
     assert "def live_locales" in locale_context
+    assert "class LocaleRenderContext" in locale_context
+    assert "LocaleRenderContext.from_snapshot(data)" in locale_pipeline
+    assert "context: LocaleRenderContext" in source("scripts/locale_route_document.py")
     assert "from locale_content_stages import (" in locale_pipeline
     assert "from locale_metadata_stages import (" in locale_pipeline
     assert "from locale_media_stages import ensure_blog_image_geometry" in locale_pipeline
@@ -174,8 +295,9 @@ def main() -> None:
     assert "from site_build_pipeline import generate" in english_entrypoint
     assert "def generate" not in english_entrypoint
     catalog_renderer = source("site_renderer.py")
-    catalog_model = source("catalog_view_model.py")
-    assert "from catalog_view_model import CAT, NEW_PRODUCT_COUNT, SERIES" in catalog_renderer
+    catalog_model = source("catalog_repository.py")
+    catalog_projection = source("catalog_d1_projection.py")
+    assert "from catalog_repository import CAT, NEW_PRODUCT_COUNT, SERIES" in catalog_renderer
     assert "data/products.json" not in catalog_renderer
     assert "data/excel-images.json" not in catalog_renderer
     assert "def append_new_products" not in catalog_renderer
@@ -187,7 +309,20 @@ def main() -> None:
     assert "from site_page_shell import" in catalog_renderer
     assert "from site_catalog_render import" in catalog_renderer
     assert "from site_renderer" not in catalog_model
-    assert "D1 product-field overrides" in catalog_model
+    assert "D1" in catalog_model and "migration fallback" in catalog_model
+    assert "load_d1_catalog(BUILD_STATE)" in catalog_model
+    assert "from catalog_d1_projection import load_d1_catalog" in catalog_model
+    assert "data/products.json" in catalog_model, "legacy catalog must remain visible only as a named migration fallback"
+    assert "xuyi_product_catalog" in source("functions/api/build-snapshot.js")
+    assert "xuyi_catalog_categories" in source("functions/api/build-snapshot.js")
+    assert "ORDER BY sort_order,model" in source("functions/api/build-snapshot.js")
+    assert "LIMIT 12000" not in source("functions/api/build-snapshot.js")
+    assert "catalogProducts" in catalog_projection or "D1-owned product catalog" in catalog_projection
+    migration = source("functions/api/admin/catalog-migration.js")
+    assert "INSERT OR IGNORE INTO xuyi_product_catalog" in migration
+    assert "no overwrite attempted" in migration
+    assert "UPDATE xuyi_product_catalog" not in migration
+    assert "api/admin/catalog-migration" in source("scripts/export_d1_catalog_migration.py") or "catalog migration payload" in source("scripts/export_d1_catalog_migration.py")
     locale_finalize = source("scripts/locale_release_finalize.py")
     assert "def finalize_locale_release" in locale_finalize
     assert "finalize_locale_release(DIST, ORIGIN, ready, live, translated, created)" in locale_pipeline
@@ -195,10 +330,54 @@ def main() -> None:
     legacy_map = source("docs/LEGACY_SOURCE_MAP.md")
     assert "Cloudflare D1/CMS" in legacy_map
     assert "禁止创建新的日期批次文件" in legacy_map
+    current_state = source("docs/CURRENT_STATE.md")
+    assert "catalog_repository.py" in current_state
+    assert "唯一发布基线" in current_state
+    assert "data/reviewed-blog-batch.json" not in current_state
 
     release_builder = source("scripts/build_release.py")
-    assert 'shutil.copytree(ROOT/"assets",DIST/"assets",ignore=shutil.ignore_patterns("*.md"),dirs_exist_ok=True)' in release_builder
-    assert 'shutil.copytree(ROOT/"admin",DIST/admin_slug,dirs_exist_ok=True)' in release_builder
+    release_context = source("scripts/release_context.py")
+    release_stages = source("scripts/release_stages.py")
+    assert "from release_context import ReleaseContext" in release_builder
+    assert "from release_stages import" in release_builder
+    assert "release.validate_identity()" in release_builder
+    assert "def build_environment" in release_context
+    assert "class ReleaseContext" in release_context
+    assert "Refusing release without an authenticated D1 snapshot" in release_context
+    assert "def prepare_static_tree" in release_stages
+    assert "def write_redirects_and_assets" in release_stages
+    assert "def write_homepage_headers" in release_stages
+    assert "shutil.copytree(" in release_stages
+
+    # Release builds must fail closed instead of silently switching to local
+    # JSON/source fallbacks when the D1 snapshot fetch was skipped.
+    release_builder_text = source("scripts/build_release.py")
+    assert '"cloudflare-d1:xuyi_blog_posts"' in release_builder_text
+    assert "catalog-migration-pending" in release_builder_text
+    assert "source-fallback:" not in release_builder_text
+
+    # CMS list endpoints must return the complete D1-owned set. Fixed caps on
+    # these editor/catalog reads silently recreate the old 100/101/254 bugs.
+    for path, forbidden in {
+        "functions/api/admin/page-content.js": ("LIMIT 200",),
+        "functions/api/admin/page-translations.js": ("LIMIT 12000",),
+        "functions/api/admin/product-content.js": ("LIMIT 1000",),
+        "functions/api/admin/product-seo.js": ("LIMIT 2000",),
+        "functions/_shared/blog-translation-service.js": ("LIMIT 5000",),
+        "functions/_shared/page-translation-common.js": ("LIMIT 500",),
+        "functions/_shared/catalog-registry.js": ("LIMIT 500",),
+    }.items():
+        current = source(path)
+        for needle in forbidden:
+            assert needle not in current, f"{path} must not truncate D1 editor data: {needle}"
+    product_api = source("functions/api/admin/product-content.js")
+    assert "loadProductAdminConfig" in product_api
+    assert "categories:productConfig.config.categories" in product_api
+
+    catalog_registry = source("functions/_shared/catalog-registry.js")
+    assert "export async function loadCatalogModels" in catalog_registry
+    assert "export async function loadCatalogRoutes" in catalog_registry
+    assert 'from "./legacy-catalog-compat.js"' in catalog_registry
 
     scheduler_facade = source("functions/_shared/publish-scheduler.js")
     assert "CREATE TABLE" not in scheduler_facade
@@ -213,4 +392,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

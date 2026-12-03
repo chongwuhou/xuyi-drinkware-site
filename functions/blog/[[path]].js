@@ -1,4 +1,6 @@
-import { ensureBlogSchema, listBlogPosts, findBlogPost, blogHtml, composePage } from "../_shared/blog-cms.js";
+import { ensureBlogSchema, listBlogPosts, findBlogPost } from "../_shared/blog-cms-records.js";
+import { blogHtml } from "../_shared/blog-cms-render.js";
+import { composePage } from "../_shared/blog-cms-page.js";
 import {englishAltFor} from "../_shared/media-alt.js";
 import { prepareBlogPost, renderBlogListing, reviewedCoverAlt, withInformationalIntent, withReviewedCover } from "../_shared/blog-route-view.js";
 

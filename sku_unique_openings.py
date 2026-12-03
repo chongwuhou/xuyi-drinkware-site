@@ -12,4 +12,3 @@ EN = PILOT["en"]
 LOCALES = PILOT["locales"]
 OWNER = PILOT["owner"]
 ADDENDA = PILOT["addenda"]
-

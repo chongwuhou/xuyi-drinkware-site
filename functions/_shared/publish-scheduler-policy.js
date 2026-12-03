@@ -17,4 +17,3 @@ export function nextRunLabel(task,now,runs){
   return next+" "+task.schedule_time+" ("+task.timezone+")"+(task.enabled?"":" · 已暂停");
  }catch{return "时区无效"}
 }
-

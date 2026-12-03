@@ -16,4 +16,3 @@ EN = SECOND_WAVE["en"]
 LOCALES = SECOND_WAVE["locales"]
 OWNER = SECOND_WAVE["owner"]
 ADDENDA = SECOND_WAVE["addenda"]
-

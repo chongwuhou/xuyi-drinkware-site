@@ -2,7 +2,7 @@
 """Target reviewed plastic sports photos to only matching generic page slots."""
 import re
 from pathlib import Path
-from reviewed_media_slot_guard import replace_if_original
+from media_slot_guard import replace_if_original
 
 ROOT=Path(__file__).resolve().parent.parent
 LOCALES=("en","es","pt","ru","tr")

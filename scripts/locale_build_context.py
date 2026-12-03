@@ -8,6 +8,7 @@ validated snapshot and performs those stages explicitly.
 from __future__ import annotations
 
 import json
+from dataclasses import dataclass
 from pathlib import Path
 
 from locale_registry import approved_locales
@@ -27,6 +28,31 @@ GALLERY_FALLBACK_TITLES = {
     locale: entry["title"]
     for locale, entry in json.loads((ROOT / "data/gallery-short-titles.json").read_text(encoding="utf-8")).items()
 }
+
+
+@dataclass(frozen=True)
+class LocaleRenderContext:
+    """Explicit immutable inputs shared by one localized release."""
+
+    root: Path
+    dist: Path
+    origin: str
+    ui_translations: dict
+    runtime_ui_translations: dict
+    localized_date_labels: dict
+    gallery_fallback_titles: dict
+
+    @classmethod
+    def from_snapshot(cls, _snapshot):
+        return cls(
+            root=ROOT,
+            dist=DIST,
+            origin=ORIGIN,
+            ui_translations=UI_TRANSLATIONS,
+            runtime_ui_translations=RUNTIME_UI_TRANSLATIONS,
+            localized_date_labels=LOCALIZED_DATE_LABELS,
+            gallery_fallback_titles=GALLERY_FALLBACK_TITLES,
+        )
 
 
 def load_reviewed_snapshot():

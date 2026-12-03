@@ -59,4 +59,3 @@ finally:
  build()
  assert not (ROOT/"dist/products"/model/"index.html").exists()
  print("XUYI_ORIGINAL_RELEASE_RESTORED")
-

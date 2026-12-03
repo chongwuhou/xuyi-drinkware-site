@@ -36,4 +36,3 @@ for prefix, label in locale_roots:
         canonical_prefix=re.escape(prefix+"/" if prefix else "")
         assert re.search(r'<link rel="canonical" href="https://xuyibottles.com/'+canonical_prefix+r'blog/">',page)
 print('XUYI_BLOG_LOCALE_SOURCE_PAGER_AND_CMS_GROWTH_PASSED')
-

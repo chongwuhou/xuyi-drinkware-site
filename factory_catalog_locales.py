@@ -253,7 +253,7 @@ def catalog_cards(body: str, locale: str, route: str, translated_routes=None, se
     if locale not in LABELS or (route != "/products/" and not route.startswith("/collections/")):
         return body
 
-    from catalog_view_model import CAT, SERIES
+    from catalog_repository import CAT, SERIES
     from site_template_render import photo
 
     source = SERIES if series is None else series
@@ -498,4 +498,3 @@ def catalog_cards(body: str, locale: str, route: str, translated_routes=None, se
             cards.append(_render_card(product, locale, category_slug, translated, photo))
 
     return body[:content_start] + "".join(priority_cards + cards) + grid_content + body[content_end:]
-

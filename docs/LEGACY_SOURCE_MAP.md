@@ -25,6 +25,18 @@
 - `data/blog-cover-overrides.json`、`data/blog-photo-corrections.json`、`data/gpt-reviewed-shaker-hd-20261013.json`、`data/search-intent-three-landing-roles.json`：一次性媒体/标题迁移输入；运行时使用 D1 的 `cover`、`coverAlt`、`title`、`description`。
 - `data/product-editorial-modules.json`：当前唯一的产品编辑模块源，包含已审核的买家引导、事实模块和条件基线；由 `product_editorial_source.py` 统一读取。原始 `phase/baseline/reviewed` 文件已移动到 `data/archive/product-editorial-20261202/`，只用于回滚审计，不参与正式构建。
 - `data/factory-catalog-manifest-2026-11-03.json` 与对应 `scripts/fixtures/`：当前工厂目录导入和图片契约的固定输入；替换前必须完成 D1/R2 对照迁移。
+- `data/products.json`、`data/excel-images.json`、`data/lo-products.json`、`data/gallery-reference-products.json`：完整 D1 目录投影迁移前的兼容输入。它们只能由 `catalog_repository.py` 的显式迁移 fallback 和 `scripts/export_d1_catalog_migration.py` 读取，不能作为新产品、后台目录或正式发布的第二真源；`catalog_view_model.py` 只做兼容导出。
+
+## 产品全目录 D1 迁移门槛（2026-12-03）
+
+当前 D1 snapshot 已有 238 条产品内容记录，但完整静态目录为 254 个型号；其中 16 个 LO/G 型号以及原 85 个目录型号的变体、图片和分类仍需写入新的 `xuyi_product_catalog` / `xuyi_catalog_categories` 投影表。代码已提供：
+
+1. `scripts/export_d1_catalog_migration.py`：从当前受审目录生成一次性 payload，不是构建输入；
+2. `/api/admin/catalog-migration`：管理员认证、只新增、已有记录逐项稳定比较、冲突即停、分批写入和 D1 读回；
+3. `functions/api/build-snapshot.js`：完整读取上述两张 D1 表，不再对媒体 ALT 列表使用固定上限；
+4. `catalog_d1_projection.py`：snapshot 包含完整投影时，构建只从 D1 合并产品编辑字段。
+
+只有在迁移接口返回完整产品/分类数量、重新获取鉴权 snapshot、两次干净构建的 URL/图片/hreflang 一致，并通过线上回读后，才允许删除上述四个兼容输入。此门槛未通过时，保留 fallback 是防止页面和产品丢失的安全措施，不是把旧文件继续当业务真源。
 - `data/archive/product-editorial-20261202/*baseline*.json`、`*hashes*.json`：历史防覆盖证据的可回滚归档；当前构建只读取统一 bundle，不得把归档文件当作新的业务字段写回线上。
 
 ## 只能在迁移完成后处理的项目

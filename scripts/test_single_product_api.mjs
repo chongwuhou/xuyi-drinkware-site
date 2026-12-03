@@ -3,9 +3,11 @@ import {readFileSync} from "node:fs";
 const source=path=>readFileSync(new URL("../"+path,import.meta.url),"utf8");
 const url=contents=>"data:text/javascript;base64,"+Buffer.from(contents).toString("base64");
 const usage=source("functions/_shared/r2-usage.js");
-const productSource=source("functions/_shared/new-product.js")
- .replace('import {MANAGED_MODELS} from "./xuyi-routes.js";','const MANAGED_MODELS=new Set(["2095"]);')
+let productSource=source("functions/_shared/new-product.js")
  .replace('import {imageKey} from "./r2-usage.js";','import {imageKey} from "'+url(usage)+'";');
+productSource=productSource
+ .replace('import {defaultProductAdminConfig} from "./product-admin-config.js";',
+  'const defaultProductAdminConfig=()=>({categories:["Plastic Sports Water Bottles","Large Capacity Water Jugs","Kids Plastic Water Bottles","Plastic Shaker Bottles","Spray Water Bottles","Two-Way Drinking Cups","Titanium Vacuum Cups"]});');
 const norm=await import(url(productSource));
 const img="/media/product/"+"a".repeat(32)+".webp";
 const good={category:"Plastic Sports Water Bottles",name:"QA Bottle",material:"PP",capacity:"750ml",
@@ -13,7 +15,7 @@ const good={category:"Plastic Sports Water Bottles",name:"QA Bottle",material:"P
  sourceDocument:"puyunsm(1).pdf",sourcePage:"2",sourceSha256:"a".repeat(64),sourceImageSha256:"b".repeat(64),
  imageReviewStatus:"visually_reviewed_source_crop"};
 assert.equal(norm.normalizeNewProduct("bottle-qa-9001",good,"published").newProduct,true);
-assert.throws(()=>norm.normalizeNewProduct("2095",good),"must not override existing original model");
+assert.throws(()=>norm.normalizeNewProduct("2095",good,"draft",{existingModels:new Set(["2095"])}),"must not override existing original model");
 assert.throws(()=>norm.normalizeNewProduct("other/route",good));
 assert.throws(()=>norm.normalizeNewProduct("bottle-q",{}, "published"));
 assert.throws(()=>norm.normalizeNewProduct("bottle-q",{...good,image:"https://example.org/a.jpg"},"published"));
@@ -26,16 +28,20 @@ assert.equal(editable.sourceImageSha256,"","Admin image replacement can clear th
 assert.throws(()=>norm.normalizeNewProduct("bottle-q",{...good,imageReviewStatus:"pending_manual_review"},"published"),
  "Replacement images must be reviewed before publication");
 let dbRows=new Map(),revision=5,assetFound=false;
+globalThis.__dbRows=dbRows;
 globalThis.__allowed={value:false};
 globalThis.__rev={value:revision};
 globalThis.__raceInsert={value:false};
 const apiText=source("functions/api/admin/product-content.js")
  .replace('import { authorizedBuildRequest } from "../../_shared/build-auth.js";','const authorizedBuildRequest=async()=>true;')
  .replace('import { bumpPublishRevision,loadLanguageConfig } from "../../_shared/site-settings.js";','const bumpPublishRevision=async()=>({revision:++globalThis.__rev.value});const loadLanguageConfig=async()=>({sourceLocale:"en",languages:[]});')
- .replace('import { MANAGED_MODELS } from "../../_shared/xuyi-routes.js";','const MANAGED_MODELS=new Set(["2095","LO-008"]);')
+ .replace('import { hasCatalogModel, legacyCatalogModels, loadCatalogModels } from "../../_shared/catalog-registry.js";',
+  'const legacyCatalogModels=()=>new Set(["2095","LO-008"]);const hasCatalogModel=async(db,model)=>model==="2095"||model==="LO-008"||Boolean(await db.prepare("SELECT model FROM xuyi_product_content WHERE model=?").bind(model).first());const loadCatalogModels=async(db)=>new Set(["2095","LO-008",...[...globalThis.__dbRows.keys()]]);')
  .replace('import { authorizeAdminRequest } from "../../_shared/admin-security.js";','const authorizeAdminRequest=async()=>globalThis.__allowed.value;')
- .replace('import { normalizeNewProduct,CATEGORY_OPTIONS } from "../../_shared/new-product.js";','import {normalizeNewProduct,CATEGORY_OPTIONS} from "'+url(productSource)+'";')
+ .replace('import { normalizeNewProduct } from "../../_shared/new-product.js";','import {normalizeNewProduct,CATEGORY_OPTIONS} from "'+url(productSource)+'";')
+ .replace('import { loadProductAdminConfig } from "../../_shared/product-admin-config.js";','const loadProductAdminConfig=async()=>({config:{categories:["Plastic Sports Water Bottles","Large Capacity Water Jugs","Kids Plastic Water Bottles","Plastic Shaker Bottles","Spray Water Bottles","Two-Way Drinking Cups","Titanium Vacuum Cups"]}});')
  .replace('import { imageKey } from "../../_shared/r2-usage.js";','import {imageKey} from "'+url(usage)+'";')
+ .replace('import {seedNewProductCatalog} from "../../_shared/product-catalog.js";','const seedNewProductCatalog=async()=>{};')
  .replace('import {ensureProductSeo,canonicalProductSlug,normalizeProductSeo,upsertProductSeo} from "../../_shared/product-seo.js";',
   'const ensureProductSeo=async()=>{};const canonicalProductSlug=s=>s.toLowerCase();const normalizeProductSeo=s=>s;const upsertProductSeo=async()=>{};');
 const api=await import(url(apiText));
@@ -108,6 +114,6 @@ const list=await (await api.onRequestGet({request:new Request("https://xuyibottl
 assert.equal(list.items.length,2);
 assert.equal(list.categories.length,7);
 assert.equal(list.items[0].content.newProduct,true);
-assert.deepEqual(list.catalogModels,["2095","LO-008"],"All source catalog models remain searchable without synthetic D1 rows");
+assert.deepEqual(list.catalogModels,["2095","LO-008","bottle-qa-9001","bottle-qa-race"],"Source and D1-owned catalog models remain searchable");
 console.log("XUYI_SINGLE_PRODUCT_CMS_API_TESTS_PASSED; isolated mock only; no remote D1 writes");
 

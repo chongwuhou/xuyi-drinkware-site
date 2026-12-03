@@ -83,4 +83,3 @@ def render_shipping(d):
 def render(data):
  slug=data["slug"]
  return {"capabilities/oem-odm":render_oem,"manufacturing":render_factory,"quality-control":render_quality,"shipping-logistics":render_shipping}[slug](data)
-

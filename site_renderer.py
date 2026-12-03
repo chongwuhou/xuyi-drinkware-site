@@ -8,7 +8,7 @@ must import the owner modules directly; this file is not a dependency bus.
 import json,html,re,collections,hashlib
 from home_banner_config import tag as banner_tag,for_locale as banner_slides
 from locale_registry import approved_locales
-from site_context import (
+from build_context import (
     BODY_OVERRIDES,
     BRAND_CONFIG,
     BUILD_LANGUAGES,
@@ -18,7 +18,7 @@ from site_context import (
     PRODUCT_OVERRIDES,
     ROOT,
 )
-from catalog_view_model import CAT, NEW_PRODUCT_COUNT, SERIES
+from catalog_repository import CAT, NEW_PRODUCT_COUNT, SERIES
 from blog_view_model import ARTICLES, BLOG_POSTS
 from site_blog_view import render_d1_blog_index, sort_d1_blog_index
 from site_template_render import e, photo, read_template, render_template, write
@@ -44,5 +44,4 @@ __all__ = [
     "SITE_CONFIG","SITE_ORIGIN","ASSET_VERSION","INDEXING_APPROVED","e","photo",
     "read_template","render_template","write"
 ]
-
 

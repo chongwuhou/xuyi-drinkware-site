@@ -1,5 +1,5 @@
 import {ensurePublishScheduler} from "./publish-scheduler-schema.js";
-import {ensureBlogSchema} from "./blog-cms.js";
+import {ensureBlogSchema} from "./blog-cms-records.js";
 import {localClock,taskPublishedToday,nextRunLabel} from "./publish-scheduler-policy.js";
 
 export async function getPublishTasks(db){
@@ -73,4 +73,3 @@ export async function claimDuePublishTasks(db,now=new Date()){
  const reviewTasks=tasks.filter(t=>t.content_type==="reviews");
  return {claimed,globalReviewLimit:reviewTasks.reduce((sum,t)=>sum+Number(t.daily_limit||0),0)};
 }
-
