@@ -56,22 +56,22 @@
         "Keep the report, corrective sample and repeat-order reference linked."
       ],
       "faqs": [
-        [
-          "What is the most important field in a pre-shipment report?",
-          "The exact identity of the inspected item comes first: purchase order, model, variant, sample source and date. Without that link, a pass result may belong to a nearby bottle or different cap assembly."
-        ],
-        [
-          "Should a report use AQL numbers?",
-          "Only when the buyer and supplier have agreed the inspection plan and sampling basis. If no approved plan exists, record the observed sample and method instead of inserting an invented threshold."
-        ],
-        [
-          "Does a passed leak check prove every bottle is leakproof?",
-          "No. It proves only that the identified samples passed the recorded procedure in the tested configuration. Define the assembly, handling and acceptance rule for the order."
-        ],
-        [
-          "Can a catalogue photo replace the inspection report?",
-          "No. A catalogue photo helps identify a product family, but release evidence must identify the actual variant, sample, method, packing and exceptions."
-        ]
+        {
+          "question": "What is the most important field in a pre-shipment report?",
+          "answer": "The exact identity of the inspected item comes first: purchase order, model, variant, sample source and date. Without that link, a pass result may belong to a nearby bottle or different cap assembly."
+        },
+        {
+          "question": "Should a report use AQL numbers?",
+          "answer": "Only when the buyer and supplier have agreed the inspection plan and sampling basis. If no approved plan exists, record the observed sample and method instead of inserting an invented threshold."
+        },
+        {
+          "question": "Does a passed leak check prove every bottle is leakproof?",
+          "answer": "No. It proves only that the identified samples passed the recorded procedure in the tested configuration. Define the assembly, handling and acceptance rule for the order."
+        },
+        {
+          "question": "Can a catalogue photo replace the inspection report?",
+          "answer": "No. A catalogue photo helps identify a product family, but release evidence must identify the actual variant, sample, method, packing and exceptions."
+        }
       ],
       "kind": "inspection",
       "related": [
@@ -886,22 +886,22 @@
         "Link the approved sample, document index and repeat-order review."
       ],
       "faqs": [
-        [
-          "Is a resin certificate enough for a complete bottle?",
-          "Usually not. It may describe one raw material while the finished bottle includes lid, seal, colourant, decoration or adhesive. Ask for the scope of each relevant component and the finished assembly when the claim requires it."
-        ],
-        [
-          "What belongs in a material-document request?",
-          "State model, variant, component, destination market, intended use and the claim to support. Ask for issuer, revision, sample or batch identity, limitations and change-control contact."
-        ],
-        [
-          "Can “food grade” be used for every market?",
-          "No. It is a broad commercial phrase, not a universal substitute for market-specific requirements. Use destination and intended conditions to define the evidence request."
-        ],
-        [
-          "Should custom plastic options use standard model documents?",
-          "Only after confirming that the custom material and assembled parts are covered. A different resin, colour system, seal or coating can change the review scope."
-        ]
+        {
+          "question": "Is a resin certificate enough for a complete bottle?",
+          "answer": "Usually not. It may describe one raw material while the finished bottle includes lid, seal, colourant, decoration or adhesive. Ask for the scope of each relevant component and the finished assembly when the claim requires it."
+        },
+        {
+          "question": "What belongs in a material-document request?",
+          "answer": "State model, variant, component, destination market, intended use and the claim to support. Ask for issuer, revision, sample or batch identity, limitations and change-control contact."
+        },
+        {
+          "question": "Can “food grade” be used for every market?",
+          "answer": "No. It is a broad commercial phrase, not a universal substitute for market-specific requirements. Use destination and intended conditions to define the evidence request."
+        },
+        {
+          "question": "Should custom plastic options use standard model documents?",
+          "answer": "Only after confirming that the custom material and assembled parts are covered. A different resin, colour system, seal or coating can change the review scope."
+        }
       ],
       "kind": "materials",
       "related": [
@@ -1721,22 +1721,22 @@
         "Trigger label review whenever SKU, variant, packing or carton data changes."
       ],
       "faqs": [
-        [
-          "What is the minimum useful carton-label information?",
-          "The receiver needs a reliable link to the purchase order, exact SKU or model, variant and quantity. Add unit of measure and carton sequence when the warehouse uses them; final fields depend on the buyer workflow."
-        ],
-        [
-          "Should every carton have a barcode?",
-          "Only when the buyer’s receiving process uses one and the identifier is assigned and tested. A barcode should not replace human-readable information, and a mixed carton needs a clear variant rule."
-        ],
-        [
-          "Can catalogue carton quantity be printed directly?",
-          "No. Catalogue data is a starting reference. Confirm final inner pack, master carton, protection and variant split for the actual order before printing."
-        ],
-        [
-          "Who approves a 3PL carton label?",
-          "The brand or purchasing owner approves the data contract, the supplier confirms physical packing, and the 3PL or receiver tests whether it supports real receiving."
-        ]
+        {
+          "question": "What is the minimum useful carton-label information?",
+          "answer": "The receiver needs a reliable link to the purchase order, exact SKU or model, variant and quantity. Add unit of measure and carton sequence when the warehouse uses them; final fields depend on the buyer workflow."
+        },
+        {
+          "question": "Should every carton have a barcode?",
+          "answer": "Only when the buyer’s receiving process uses one and the identifier is assigned and tested. A barcode should not replace human-readable information, and a mixed carton needs a clear variant rule."
+        },
+        {
+          "question": "Can catalogue carton quantity be printed directly?",
+          "answer": "No. Catalogue data is a starting reference. Confirm final inner pack, master carton, protection and variant split for the actual order before printing."
+        },
+        {
+          "question": "Who approves a 3PL carton label?",
+          "answer": "The brand or purchasing owner approves the data contract, the supplier confirms physical packing, and the 3PL or receiver tests whether it supports real receiving."
+        }
       ],
       "kind": "labels",
       "related": [
