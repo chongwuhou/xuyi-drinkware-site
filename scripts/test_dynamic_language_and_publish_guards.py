@@ -11,7 +11,7 @@ settings = read("functions/_shared/site-settings.js")
 scheduler = read("functions/_shared/publish-scheduler.js")
 batch = read("functions/api/admin/blog-batch.js")
 auth = read("functions/_shared/build-auth.js")
-cms = read("functions/_shared/blog-cms.js")
+cms = read("functions/_shared/blog-cms-records.js")
 snapshot = read("functions/api/build-snapshot.js")
 admin = read("admin/index.html")
 content_admin = read("assets/admin-content.js")
@@ -41,5 +41,6 @@ assert "已配置语种的图片 ALT" in content_admin
 assert 'models.includes("2292")' not in product_seo_admin
 
 print("XUYI_DYNAMIC_LANGUAGE_AND_SINGLE_BLOG_PUBLISH_GUARDS_PASS")
+
 
 
