@@ -2,15 +2,18 @@
   "media": [
     {
       "path": "/media/blog/wholesale-water-bottle-pre-shipment-inspection-report.webp",
-      "sourcePath": "assets/blog/wholesale-water-bottle-pre-shipment-inspection-report.webp"
+      "sourcePath": "assets/blog/wholesale-water-bottle-pre-shipment-inspection-report.webp",
+      "contentType": "image/webp"
     },
     {
       "path": "/media/blog/plastic-water-bottle-material-documents-buyer-guide.webp",
-      "sourcePath": "assets/blog/plastic-water-bottle-material-documents-buyer-guide.webp"
+      "sourcePath": "assets/blog/plastic-water-bottle-material-documents-buyer-guide.webp",
+      "contentType": "image/webp"
     },
     {
       "path": "/media/blog/wholesale-water-bottle-carton-label-3pl-receiving.webp",
-      "sourcePath": "assets/blog/wholesale-water-bottle-carton-label-3pl-receiving.webp"
+      "sourcePath": "assets/blog/wholesale-water-bottle-carton-label-3pl-receiving.webp",
+      "contentType": "image/webp"
     }
   ],
   "posts": [
@@ -2511,3 +2514,4 @@
     }
   ]
 }
+
