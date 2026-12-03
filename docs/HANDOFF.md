@@ -81,10 +81,10 @@ python scripts/test_release.py
 代码边界已完成本地门禁；线上完成必须以当前 CI、Pages build-meta、D1 publish revision、R2
 引用和线上回读为准，不能把本地构建或旧日志称作线上完成：
 
-本次核验的线上版本不是当前本地架构提交：线上 `sourceRevision=5afe90c`，远程
-`origin/main=2219e7d`，本地整合提交为 `d174354`（其源码父提交为 `62f029c`）。具体证据见
-[`ONLINE_BASELINE.md`](ONLINE_BASELINE.md)。未完成 GitHub/Pages 发布前，下面的代码边界
-只能表述为“本地已验证”，不能表述为“线上已发布”。
+本次核验的线上版本已经与远程 `main` 对齐：线上 `sourceRevision=bd4c54f`，远程
+`origin/main=bd4c54f`；本地工作区仍保留既有生成文件改动，不作为生产基线。具体证据见
+[`ONLINE_BASELINE.md`](ONLINE_BASELINE.md)。后续仍必须以 GitHub/Pages CI、线上 `build-meta`
+和 URL 回读作为发布证据，不能只凭本地构建日志宣称完成。
 
 - D1/CMS、R2、GitHub、Pages 的数据所有权和静态默认关系；
 - `build.py` 显式导入、共享构建上下文、英文 sitemap 独立阶段；

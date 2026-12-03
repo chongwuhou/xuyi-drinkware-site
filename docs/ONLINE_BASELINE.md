@@ -9,9 +9,9 @@
 | 项目 | 实际值 |
 | --- | --- |
 | Pages 项目 | `xuyi-drinkware-site` |
-| `sourceRevision` | `5afe90c316cea2ec2ac7cce6d4f3c62429f83499` |
+| `sourceRevision` | `bd4c54fd262ede8d69aff798c4e35246a478a169` |
 | `publishRevision` | `1063` |
-| `generatedAt` | `2026-12-03T10:59:54.535129+00:00` |
+| `generatedAt` | `2026-12-03T23:01:16.661407+08:00` |
 | 发布语言 | `en, es, pt, ru, tr` |
 | 产品页存储 | `static` |
 | 线上静态产品页 | `254` |
@@ -19,11 +19,11 @@
 
 ## 本地与远程基线
 
-- 远程 `origin/main`：`2219e7deb8ad9b5e58486b6065face2b83631d3e`。
+- 远程 `origin/main`：`bd4c54fd262ede8d69aff798c4e35246a478a169`，与本次线上 `sourceRevision` 一致。
 - 本地架构收口提交：`62f029c3dddc468fe62cb1bb55322c3bb66185f5`。
 - 本次本地整合提交：`d174354a1e318a181d619812a855296e4a8fe4ab`，同时保留本地架构提交和远程 `main` 为两个父提交；本地 `main` 已指向该整合提交。
 - 本次整合前两条历史分叉；整合使用了保留本地已验证源码树的 merge，禁止 force-push 和 `reset --hard`。
-- 在 Pages 重新部署并且线上 `sourceRevision` 指向新的发布提交之前，本地门禁通过不等于线上完成。
+- 本次 GitHub `main`、两条 CI Job、Pages 部署、线上 `build-meta` 和代表性 URL 回读均已通过；本地工作区仍保留既有生成文件改动，不能把它们当作生产基线。
 
 ## 验收规则
 
