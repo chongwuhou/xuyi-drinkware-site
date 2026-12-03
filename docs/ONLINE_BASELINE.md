@@ -9,9 +9,9 @@
 | 项目 | 实际值 |
 | --- | --- |
 | Pages 项目 | `xuyi-drinkware-site` |
-| `sourceRevision` | `bd4c54fd262ede8d69aff798c4e35246a478a169` |
+| `sourceRevision` | `e9abfdd4ec514ced2692f8584785da527fa55464` |
 | `publishRevision` | `1063` |
-| `generatedAt` | `2026-12-03T23:01:16.661407+08:00` |
+| `generatedAt` | `2026-12-03T23:11:07.144821+08:00` |
 | 发布语言 | `en, es, pt, ru, tr` |
 | 产品页存储 | `static` |
 | 线上静态产品页 | `254` |
@@ -19,7 +19,7 @@
 
 ## 本地与远程基线
 
-- 远程 `origin/main`：`bd4c54fd262ede8d69aff798c4e35246a478a169`，与本次线上 `sourceRevision` 一致。
+- 远程 `origin/main`：`e9abfdd4ec514ced2692f8584785da527fa55464`，与本次线上 `sourceRevision` 一致。
 - 本地架构收口提交：`62f029c3dddc468fe62cb1bb55322c3bb66185f5`。
 - 本次本地整合提交：`d174354a1e318a181d619812a855296e4a8fe4ab`，同时保留本地架构提交和远程 `main` 为两个父提交；本地 `main` 已指向该整合提交。
 - 本次整合前两条历史分叉；整合使用了保留本地已验证源码树的 merge，禁止 force-push 和 `reset --hard`。
