@@ -22,6 +22,7 @@ def main() -> None:
     assert "resourcePrefix:\"page:/blog/\"" in source
     assert "resource_id,locale,translated_json" in source
     assert "resource_id LIKE 'page:/blog/%/'" in source
+    assert 'resource:"page:/blog/",text:true' in source
     assert "TRANSLATION_TEXT_SLUG" not in source, "translation repairs must not be limited to one Blog slug"
     assert set(LOCALIZED_BICYCLE_TABLES) == {"es", "pt", "ru", "tr"}
     post = {"buyerDecisionTable": {"rows": deepcopy(__import__("blog_source_migrations").ENGLISH_BICYCLE_TABLE_OLD)}}
