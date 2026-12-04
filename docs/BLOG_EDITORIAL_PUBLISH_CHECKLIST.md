@@ -30,6 +30,8 @@
 1. 从 D1/CMS 读取当前文章、语言、产品、链接、发布状态和 revision，做主题去重与事实核对。
 2. 保存英文草稿和完整多语 payload，逐语种检查章节、长度、FAQ、内链、相关阅读、标题和 Meta。
 3. 记录并审核三张独立封面，压缩后上传 R2，按 SHA 和 URL 验证；媒体清单必须包含 `path`、`contentType: image/webp` 以及 `sourcePath` 或 `contentBase64`，发布脚本会在本地先校验并为 WebP `sourcePath` 补齐 MIME，不能把契约错误留到线上接口。
+   - 批次正文必须使用 D1 对象结构：源文 7 个 `{heading, paragraph}`（每段至少 650 字符）和 4 个 `{question, answer}` FAQ；每个配置语种也必须提供完整对象结构。脚本会在任何 R2 上传前拦截旧式数组、缺字段、短段落和不完整翻译。
+   - `sourcePath` 由脚本统一处理 Windows/Linux 分隔符；不要手工修改成日期专用路径，也不要把临时媒体目录提交进仓库。
 4. 使用 /api/admin/blog-batch 写入 D1；人工走正式后台，AI/脚本走 HTTPS API。AI 不操作浏览器、不使用日期专用脚本、不重复 POST。
 5. 读取 D1 回执，确认文章数、翻译数、列表卡片数、发布状态和 revision。
 6. 通过标准构建与 CI，至少两次干净构建；部署后核验所有配置语种详情页、列表分页、图片、内链、相关阅读、canonical/hreflang、sitemap 和 build-meta.json/D1 revision 一致。
@@ -44,3 +46,4 @@
 ## 主题防重复登记
 
 新文章发布前至少记录 slug、intent、audience、funnelStage、primaryKeyword、coveredQuestions、evidenceSources、supportingLinks、canonicalRole 和 lastReviewed。已有文章只做审核，不自动删除、合并、改 URL、canonical 或发布日期；需要整合必须另行取得明确授权并准备可回滚方案。
+
