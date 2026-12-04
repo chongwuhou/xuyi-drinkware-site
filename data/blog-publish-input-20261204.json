@@ -60,22 +60,22 @@
         "Write scale, revise or stop decision with the next sample or reorder condition."
       ],
       "faqs": [
-        [
-          "Is a pilot order the same as a sample order?",
-          "No. A sample checks a physical article; a pilot tests the approved article in a defined sales or distribution channel. Keep the two decisions separate."
-        ],
-        [
-          "Can a supplier quote one pilot MOQ for every bottle?",
-          "Do not assume that. Quantity can change with the model, colour, decoration, packaging and whether the item uses existing or new tooling. Ask for the exact scope."
-        ],
-        [
-          "Should a pilot include several capacities?",
-          "Only when the buyer can compare them separately. Use a controlled matrix with one clear purpose per variant; too many sizes can make the result unreadable."
-        ],
-        [
-          "What should trigger a larger reorder?",
-          "Use the agreed evidence: variant-level sell-through, stock cover, returns, complaints, approved documents and the supplier’s confirmed production scope. A total sales number alone is not enough."
-        ]
+        {
+          "question": "Is a pilot order the same as a sample order?",
+          "answer": "No. A sample checks a physical article; a pilot tests the approved article in a defined sales or distribution channel. Keep the two decisions separate."
+        },
+        {
+          "question": "Can a supplier quote one pilot MOQ for every bottle?",
+          "answer": "Do not assume that. Quantity can change with the model, colour, decoration, packaging and whether the item uses existing or new tooling. Ask for the exact scope."
+        },
+        {
+          "question": "Should a pilot include several capacities?",
+          "answer": "Only when the buyer can compare them separately. Use a controlled matrix with one clear purpose per variant; too many sizes can make the result unreadable."
+        },
+        {
+          "question": "What should trigger a larger reorder?",
+          "answer": "Use the agreed evidence: variant-level sell-through, stock cover, returns, complaints, approved documents and the supplier’s confirmed production scope. A total sales number alone is not enough."
+        }
       ],
       "related": [
         "water-bottle-sample-approval-checklist",
@@ -1203,22 +1203,22 @@
         "Log every post-approval change with affected cartons, owner and new revision."
       ],
       "faqs": [
-        [
-          "Can one purchase order serve several delivery addresses?",
-          "It can, but the buyer must confirm the commercial and logistics scope with the supplier and carrier. Keep each destination’s product and receiving allocation explicit."
-        ],
-        [
-          "Should spare lids be included in the bottle quantity?",
-          "No. Record spare lids and other parts separately, with the compatible model and destination. A complete bottle already includes its approved closure set."
-        ],
-        [
-          "Is a pallet photo enough to approve packing?",
-          "No. A photo can support evidence, but approval needs a controlled allocation, carton identifiers and a packing list that the receiving team can count against."
-        ],
-        [
-          "What happens if one site changes its quantity after approval?",
-          "Issue a new revision showing the affected site, cartons, quantity, cost or delivery impact and approver. Keep the superseded revision for traceability."
-        ]
+        {
+          "question": "Can one purchase order serve several delivery addresses?",
+          "answer": "It can, but the buyer must confirm the commercial and logistics scope with the supplier and carrier. Keep each destination’s product and receiving allocation explicit."
+        },
+        {
+          "question": "Should spare lids be included in the bottle quantity?",
+          "answer": "No. Record spare lids and other parts separately, with the compatible model and destination. A complete bottle already includes its approved closure set."
+        },
+        {
+          "question": "Is a pallet photo enough to approve packing?",
+          "answer": "No. A photo can support evidence, but approval needs a controlled allocation, carton identifiers and a packing list that the receiving team can count against."
+        },
+        {
+          "question": "What happens if one site changes its quantity after approval?",
+          "answer": "Issue a new revision showing the affected site, cartons, quantity, cost or delivery impact and approver. Keep the superseded revision for traceability."
+        }
       ],
       "related": [
         "wholesale-water-bottle-carton-label-3pl-retail-checklist",
@@ -2346,22 +2346,22 @@
         "Write reorder, revise, hold or stop decision with owner and next review date."
       ],
       "faqs": [
-        [
-          "Is sell-in the same as sell-through?",
-          "No. Sell-in is a shipment or sale into a distributor or account; sell-through is downstream movement to the next buyer or user. Keep the two measures separate."
-        ],
-        [
-          "How long should a bottle pilot be measured?",
-          "Choose a window that matches the channel and the buyer’s decision, then keep it consistent. A short launch period should not be compared directly with a mature seasonal period."
-        ],
-        [
-          "Should a stockout count as poor demand?",
-          "No. Record it as unavailable time. A product cannot generate normal sell-through while the relevant variant is missing or unlisted."
-        ],
-        [
-          "What is a safe reorder point?",
-          "There is no universal number. Combine variant-level demand, current stock, confirmed replenishment timing, buyer-owned safety stock and known events, then confirm the supplier scope."
-        ]
+        {
+          "question": "Is sell-in the same as sell-through?",
+          "answer": "No. Sell-in is a shipment or sale into a distributor or account; sell-through is downstream movement to the next buyer or user. Keep the two measures separate."
+        },
+        {
+          "question": "How long should a bottle pilot be measured?",
+          "answer": "Choose a window that matches the channel and the buyer’s decision, then keep it consistent. A short launch period should not be compared directly with a mature seasonal period."
+        },
+        {
+          "question": "Should a stockout count as poor demand?",
+          "answer": "No. Record it as unavailable time. A product cannot generate normal sell-through while the relevant variant is missing or unlisted."
+        },
+        {
+          "question": "What is a safe reorder point?",
+          "answer": "There is no universal number. Combine variant-level demand, current stock, confirmed replenishment timing, buyer-owned safety stock and known events, then confirm the supplier scope."
+        }
       ],
       "related": [
         "wholesale-water-bottle-distributor-assortment-planning",
@@ -3433,22 +3433,21 @@
   "media": [
     {
       "path": "/media/blog/wholesale-water-bottle-pilot-order-retail-test.webp",
-      "sourcePath": "data/blog-source-images-20261204/wholesale-water-bottle-pilot-order-retail-test.webp",
+      "sourcePath": "data\\blog-source-images-20261204\\wholesale-water-bottle-pilot-order-retail-test.webp",
       "contentType": "image/webp",
       "sha256": "3b4df5ba6e11f31183818ab544d9eb541fa0815a7d61a5208451945c445783d8"
     },
     {
       "path": "/media/blog/multi-destination-water-bottle-order-allocation.webp",
-      "sourcePath": "data/blog-source-images-20261204/multi-destination-water-bottle-order-allocation.webp",
+      "sourcePath": "data\\blog-source-images-20261204\\multi-destination-water-bottle-order-allocation.webp",
       "contentType": "image/webp",
       "sha256": "9b025683ace658dc8b3190e421baee152d60cfa028268c0c37427a2a6a283a12"
     },
     {
       "path": "/media/blog/water-bottle-supplier-change-control-reorder.webp",
-      "sourcePath": "data/blog-source-images-20261204/water-bottle-supplier-change-control-reorder.webp",
+      "sourcePath": "data\\blog-source-images-20261204\\water-bottle-supplier-change-control-reorder.webp",
       "contentType": "image/webp",
       "sha256": "f188d25f3a325bde5405af18887ab011062d9dca01986678ffc20dcad6cb7a98"
     }
   ]
 }
-
