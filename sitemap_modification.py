@@ -1,7 +1,8 @@
-"""Source-backed sitemap dates: changed primary content, never build timestamps.
+"""Stable sitemap dates from history first, then a deterministic queue.
 
-Historical verified 2026-10-14 route reviews are version-controlled. Unknown
-future CMS routes stay undated until an actual editor modification date exists.
+Historical and D1-backed dates always win. If a valid sitemap route has no
+recoverable source date, the explicit project policy assigns a stable date
+from the fixed three-per-day queue instead of emitting a blank lastmod.
 """
 import json
 import re
@@ -136,16 +137,14 @@ def source_lastmod(route,locale="en",revision=None,review_dates=None):
 
 
 def fallback_lastmods(routes):
-    """Assign deterministic dates to remaining product/collection routes.
+    """Assign deterministic dates to every remaining sitemap route.
 
     Historical dates always win. Only routes with no source-backed date enter
     this queue. Three routes share one day, and the queue moves backward from
     the fixed release anchor so a rebuild cannot turn into a new timestamp.
     """
     canonical=sorted({re.sub(r"^/(?:es|pt|ru|tr)(?=/)","",str(route)) for route in routes})
-    missing=[route for route in canonical
-             if route.startswith(("/products/","/collections/"))
-             and source_lastmod(route) is None]
+    missing=[route for route in canonical if source_lastmod(route) is None]
     if not missing:return {}
     try:anchor=date.fromisoformat(str(FALLBACK_POLICY.get("anchorDate")))
     except ValueError:anchor=date(2026,12,4)
