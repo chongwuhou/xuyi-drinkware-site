@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 
 from product_image_sitemap import xml_image_for_product
-from sitemap_modification import review_change_dates, source_lastmod
+from sitemap_modification import fallback_lastmods, review_change_dates, source_lastmod
 
 
 def finalize_locale_release(dist, origin, ready, live, translated, created):
@@ -40,6 +40,7 @@ def finalize_locale_release(dist, origin, ready, live, translated, created):
         route for route in re.findall(r"<loc>" + re.escape(origin) + r"(/[^<]*)</loc>", english_xml)
         if not any(route.startswith(prefix) for prefix in published_prefixes)
     ]
+    fallback = fallback_lastmods(english_urls + list(alternates))
     for route in english_urls:
         if route in alternates:
             continue
@@ -76,6 +77,7 @@ def finalize_locale_release(dist, origin, ready, live, translated, created):
                     translated.get((route, locale), {}),
                     review_dates=reviewed_date_changes,
                 )
+                modified = modified or fallback.get(re.sub(r"^/(?:es|pt|ru|tr)(?=/)","",url))
                 owner_body = translated.get((route, locale), {}).get("mainHtml")
                 image_xml = xml_image_for_product(route, SERIES, owner_body, origin)
                 added.append(
@@ -113,3 +115,4 @@ def finalize_locale_release(dist, origin, ready, live, translated, created):
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     print("XUYI_REVIEWED_LOCALIZED_PAGES", created, "LANGUAGES", sorted(live), "ALTERNATE_SETS", len(alternates))
+
