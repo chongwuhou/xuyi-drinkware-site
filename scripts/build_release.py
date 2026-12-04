@@ -42,6 +42,10 @@ def main():
     config=release.config
     dist=release.dist
     state=release.state
+    # A production release must never silently fall back to checked-in catalog
+    # files after D1 has become the catalog source of truth. Offline tests and
+    # migration tools can still use the explicit compatibility path.
+    os.environ["XUYI_REQUIRE_D1_CATALOG"] = "1"
     env,image_manifest,_image_stage,admin_slug=prepare_static_tree(release)
     # Product SEO metadata, hreflang, structured data, editorial imagery,
     # contextual links and social previews are source-rendered before each page write.
@@ -128,3 +132,4 @@ def main():
 
 if __name__=="__main__":
     main()
+

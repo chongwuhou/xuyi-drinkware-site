@@ -312,6 +312,9 @@ def main() -> None:
     assert "D1" in catalog_model and "migration fallback" in catalog_model
     assert "load_d1_catalog(BUILD_STATE)" in catalog_model
     assert "from catalog_d1_projection import load_d1_catalog" in catalog_model
+    assert "XUYI_REQUIRE_D1_CATALOG" in catalog_model
+    release_builder = source("scripts/build_release.py")
+    assert 'os.environ["XUYI_REQUIRE_D1_CATALOG"] = "1"' in release_builder
     assert "data/products.json" in catalog_model, "legacy catalog must remain visible only as a named migration fallback"
     assert "xuyi_product_catalog" in source("functions/api/build-snapshot.js")
     assert "xuyi_catalog_categories" in source("functions/api/build-snapshot.js")

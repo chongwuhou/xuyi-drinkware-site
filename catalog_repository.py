@@ -8,6 +8,7 @@ must not read product JSON, LO or gallery manifests directly.
 
 import collections
 import json
+import os
 
 from build_context import BUILD_STATE, ROOT
 from catalog_d1_projection import load_d1_catalog
@@ -18,8 +19,14 @@ if _D1_CATALOG is not None:
     CAT, SERIES = _D1_CATALOG
     NEW_PRODUCT_COUNT = sum(1 for item in SERIES.values() if item.get("manualNew"))
 else:
+    if os.environ.get("XUYI_REQUIRE_D1_CATALOG") == "1":
+        raise RuntimeError(
+            "Production release requires the complete D1 catalog projection; "
+            "refresh the authenticated snapshot instead of using legacy catalog files"
+        )
     # Explicit migration fallback.  It is intentionally isolated here;
-    # no renderer may import these source files directly.
+    # it is available only to migration/inspection and offline compatibility
+    # tests. Production release sets XUYI_REQUIRE_D1_CATALOG=1.
     RAW = json.loads((ROOT / "data/products.json").read_text(encoding="utf-8"))
     IMAGES = json.loads((ROOT / "data/excel-images.json").read_text(encoding="utf-8"))
     CAT = {
@@ -107,3 +114,4 @@ __all__ = [
     "add_gallery_references", "add_lo_products", "gallery_catalog_cards",
     "gallery_detail", "gallery_labels", "lo_catalog_cards", "lo_detail",
 ]
+
