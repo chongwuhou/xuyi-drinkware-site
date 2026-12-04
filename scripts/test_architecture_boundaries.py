@@ -322,6 +322,7 @@ def main() -> None:
     assert "INSERT OR IGNORE INTO xuyi_product_catalog" in migration
     assert "no overwrite attempted" in migration
     assert "UPDATE xuyi_product_catalog" not in migration
+    assert "/assets/lo" in migration, "catalog migration must accept the reviewed LO asset namespace"
     assert "api/admin/catalog-migration" in source("scripts/export_d1_catalog_migration.py") or "catalog migration payload" in source("scripts/export_d1_catalog_migration.py")
     locale_finalize = source("scripts/locale_release_finalize.py")
     assert "def finalize_locale_release" in locale_finalize
@@ -392,3 +393,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

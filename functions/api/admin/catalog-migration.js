@@ -14,7 +14,10 @@ const json = (body, status = 200) => Response.json(body, {
 });
 const MODEL = /^[a-zA-Z0-9_\-\u4e00-\u9fff]{1,80}$/;
 const SLUG = /^[a-z0-9][a-z0-9-]{1,120}$/;
-const MEDIA = /^\/media\/[a-z]+\/[a-zA-Z0-9._-]{3,180}\.(?:webp|jpg|png)$/;
+// Existing reviewed LO catalog images are deployed under /assets/lo/ while
+// R2-backed media uses /media/<kind>/.  Both are approved catalog image
+// namespaces; arbitrary asset paths must still fail closed.
+const MEDIA = /^(?:\/media\/[a-z]+|\/assets\/lo)\/[a-zA-Z0-9._-]{3,180}\.(?:webp|jpg|png)$/;
 
 function stable(value) {
   if (Array.isArray(value)) return "[" + value.map(stable).join(",") + "]";
