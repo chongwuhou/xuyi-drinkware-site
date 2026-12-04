@@ -36,9 +36,8 @@ for item in urls:
     assert (date.text if date is not None else None)==expected,(path,expected)
     if expected is not None:expected_dates+=1
     if date is not None:dates+=1
-# Some valid routes (privacy/legal pages and source-new catalog pages) have no
-# authoritative source date. Require exact source-backed coverage, not an
-# arbitrary near-100% threshold that rejects legitimate undated routes.
+# Every emitted sitemap URL now has a deterministic date: source-backed when
+# available, otherwise the fixed three-per-day history fallback.
 assert dates==expected_dates,(dates,expected_dates,len(urls))
 assert source_lastmod("/products/brand-new-model/") is None
 assert source_lastmod("/privacy-policy/") is None
@@ -118,3 +117,4 @@ source='<h1>500ml Plastic Sports Water Bottle</h1><img id="main-photo" src="/med
 changed=source_product_identity(source,future,"en",Counter({future["images"][0]:1}))
 assert "FUTURE-995" in changed and "PP/PC" in changed and changed!=source
 print("XUYI_SOURCE_SITEMAP_TITLES_H1_IMAGES_PASSED",dates,len(urls),seen_langs)
+
