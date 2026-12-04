@@ -24,7 +24,8 @@
 
 - 本次 Pages 发布使用的 GitHub `main` 提交：`def58a92844a6f1aad7c525bef0bea70a6c0ebeb`；它与线上 `sourceRevision` 一致。
 - GitHub Actions：构建与发布运行 [#1136](https://github.com/chongwuhou/xuyi-drinkware-site/actions/runs/47241424821)，两个 Job 均成功；前置产品回归运行 [#418](https://github.com/chongwuhou/xuyi-drinkware-site/actions/runs/47236732955) 也成功。
-- 上一版线上基线文档同步提交 `92b803f9` 已被本次生产提交包含；本次最终基线文档会在发布提交之后以 docs-only 提交同步，不改变 Pages 的生产 `sourceRevision`。
+- 上一版线上基线文档同步提交 `92b803f9` 已被本次生产提交包含；最终基线文档已由
+  `9a56df783cf461035aa2660987bafe46dbce155e` 以 docs-only 提交同步，不改变 Pages 的生产 `sourceRevision`。
 - 本次 D1 目录投影读回：`xuyi_product_catalog` 为 `254` 个 `published` 型号，`xuyi_catalog_categories` 为 `7` 个分类；D1 `publishRevision=1064`。
 - 线上回读：`/blog/`、`/es/blog/`、`/pt/blog/`、`/ru/blog/`、`/tr/blog/` 均返回 `200`，各有 `136` 个文章卡片；英文与四个小语种列表首批顺序一致。产品详情、四语产品详情和双饮杯集合页均返回 `200`。
 - 本地工作区仍保留既有生成文件改动，不能把它们当作生产基线。
