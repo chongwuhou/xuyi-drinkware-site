@@ -33,21 +33,22 @@ python scripts/test_release.py
 | 构建后语言不一致 | `language_config`、locale renderer | 写死语言数组 |
 | 线上和本地不同 | build revision、Pages 部署、线上回读 | 盲目重发 D1 |
 
-## 产品目录全量 D1 化的当前状态
+## 产品目录全量 D1 化的当前状态（已完成投影）
 
 产品编辑字段已经由 `xuyi_product_content` 管理；完整目录身份（型号、slug、分类、
-变体、已审核图片和来源事实）正在迁移到 `xuyi_product_catalog`，分类目录正在迁移到
-`xuyi_catalog_categories`。这两张表的迁移入口是 `/api/admin/catalog-migration`，
+变体、已审核图片和来源事实）已投影到 `xuyi_product_catalog`，分类目录已写入
+`xuyi_catalog_categories`。两张表的迁移入口是 `/api/admin/catalog-migration`，
 只允许后台认证，采用只新增和稳定值比较，发现冲突直接停止，不会覆盖人工修改。
 
-迁移前不能删除 `data/products.json` 等旧源，因为当前受审 snapshot 还没有完整 D1
-目录投影；`catalog_repository.py` 只在这一阶段走显式 fallback，`catalog_view_model.py` 仅为旧调用保留兼容导出。迁移完成后的固定操作顺序：
+本次读回结果为 `254` 个已发布型号和 `7` 个分类。生产构建已从完整 D1 目录投影读取；
+`catalog_repository.py` 的旧源 fallback 与 `catalog_legacy_compat.py` 仍被保留为显式迁移/离线审计边界，
+不能重新成为业务数据入口，也不能在没有单独回归前直接删除。后续固定操作顺序：
 
 1. 先获取鉴权 D1 snapshot，再设置 `XUYI_BUILD_SNAPSHOT` 运行 `python scripts/export_d1_catalog_migration.py`，把 stdout 作为接口 payload；没有 snapshot 时脚本会拒绝导出不完整目录；
 2. 后台调用 `/api/admin/catalog-migration`，确认完整产品和分类读回；
 3. 重新获取鉴权 D1 snapshot；
 4. 连续运行两次 `python scripts/build_release.py`，再跑 release、多语言和架构门禁；
-5. 线上按产品总数、分类、图片、hreflang 和后台编辑回读；全部一致后才归档旧源。
+5. 线上按产品总数、分类、图片、hreflang 和后台编辑回读；本次已完成，证据写入 [`ONLINE_BASELINE.md`](ONLINE_BASELINE.md)。
 
 任何人不得为了“看起来全 D1”手改 `_local_ops/build-snapshot.json`、`dist/` 或线上 HTML。
 
@@ -81,8 +82,8 @@ python scripts/test_release.py
 代码边界已完成本地门禁；线上完成必须以当前 CI、Pages build-meta、D1 publish revision、R2
 引用和线上回读为准，不能把本地构建或旧日志称作线上完成：
 
-本次核验的线上版本已经与远程 `main` 对齐：线上 `sourceRevision=e9abfdd`，远程
-`origin/main=e9abfdd`；本地工作区仍保留既有生成文件改动，不作为生产基线。具体证据见
+本次核验的线上版本已经与发布提交对齐：线上 `sourceRevision=7e2e0a2d`，完整提交为
+`7e2e0a2d787804d5636ca78092fdcec2d7d8d0d8`；本地工作区仍保留既有生成文件改动，不作为生产基线。具体证据见
 [`ONLINE_BASELINE.md`](ONLINE_BASELINE.md)。后续仍必须以 GitHub/Pages CI、线上 `build-meta`
 和 URL 回读作为发布证据，不能只凭本地构建日志宣称完成。
 
@@ -115,7 +116,7 @@ python scripts/test_release.py
   `legacy-catalog-compat.js`，页面首装默认项已隔离为 `legacy-page-catalog.js`，两者都不是新增业务数据入口；
 - 发布工作流已拆成 `build-and-validate` 与 `deploy-and-verify` 两个 Job，中间通过短期制品传递；
 - 已登记的多语种 Blog 源修复由 `functions/_shared/blog-source-repairs.js` 扫描全部 Blog 详情和 `page:/blog/` 列表翻译记录，按旧片段精确匹配后条件写回；首发新迁移入口时 phase2 仅可在显式 pending 标记下临时记录旧片段，部署后的二次构建必须严格清零；
-- 本地 `_local_ops/build-snapshot.json` 仍可能是迁移前快照，不能用它反推线上 D1；后续本地复现必须重新获取 D1 snapshot，再判断门禁结果；
+- 本地 `_local_ops/build-snapshot.json` 仍可能是旧快照，不能用它反推线上 D1；后续本地复现必须重新获取 D1 snapshot，再判断门禁结果；
 - 构建门禁、两次构建和线上校验仍保持在发布边界内。
 - 当前本地 `_local_ops/build-snapshot.json` 仍含已登记的旧多语翻译片段，因此本地
   `test_phase2_blog_seo.py` 会按设计失败；这不是允许放宽门禁或修改静态产物的理由。
@@ -144,3 +145,4 @@ python scripts/test_release.py
 
 归档输入不得重新成为正式构建入口；任何新增产品编辑规则只能写入统一 bundle 或 D1/CMS
 正式字段，并通过两次干净构建和线上 URL/内容/媒体回读。清单见 `docs/LEGACY_SOURCE_MAP.md`。
+
