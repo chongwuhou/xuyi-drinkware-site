@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "sourceDatesByDocument": {
+    "puyunsm(1).pdf": "2026-11-03",
+    "水杯最新产品.pptx": "2026-11-04"
+  },
+  "sourceDatesBySha256": {
+    "1ca7baefce3805beff3207a09e85909715a6349bc674b22b9cedb485bd803622": "2026-11-03",
+    "4dd8048cff19bc17c58bee6209c5ee80eba556303b5105ecff7fee52f22bd707": "2026-11-04"
+  },
+  "routeDates": {
+    "/collections/spray-water-bottles/": "2026-11-05",
+    "/collections/titanium-vacuum-cups/": "2026-11-05",
+    "/collections/two-way-drinking-cups/": "2026-11-05"
+  },
+  "fallback": {
+    "dailyCapacity": 3,
+    "anchorDate": "2026-12-04"
+  }
+}
+
