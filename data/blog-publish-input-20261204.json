@@ -3433,19 +3433,19 @@
   "media": [
     {
       "path": "/media/blog/wholesale-water-bottle-pilot-order-retail-test.webp",
-      "sourcePath": "data\\blog-source-images-20261204\\wholesale-water-bottle-pilot-order-retail-test.webp",
+      "sourcePath": "data/blog-source-images-20261204/wholesale-water-bottle-pilot-order-retail-test.webp",
       "contentType": "image/webp",
       "sha256": "3b4df5ba6e11f31183818ab544d9eb541fa0815a7d61a5208451945c445783d8"
     },
     {
       "path": "/media/blog/multi-destination-water-bottle-order-allocation.webp",
-      "sourcePath": "data\\blog-source-images-20261204\\multi-destination-water-bottle-order-allocation.webp",
+      "sourcePath": "data/blog-source-images-20261204/multi-destination-water-bottle-order-allocation.webp",
       "contentType": "image/webp",
       "sha256": "9b025683ace658dc8b3190e421baee152d60cfa028268c0c37427a2a6a283a12"
     },
     {
       "path": "/media/blog/water-bottle-supplier-change-control-reorder.webp",
-      "sourcePath": "data\\blog-source-images-20261204\\water-bottle-supplier-change-control-reorder.webp",
+      "sourcePath": "data/blog-source-images-20261204/water-bottle-supplier-change-control-reorder.webp",
       "contentType": "image/webp",
       "sha256": "f188d25f3a325bde5405af18887ab011062d9dca01986678ffc20dcad6cb7a98"
     }
