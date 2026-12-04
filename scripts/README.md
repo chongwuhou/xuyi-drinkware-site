@@ -58,6 +58,10 @@ python scripts/export_d1_catalog_migration.py  # stdout 作为 API 请求体，�
 
 `test_repository_hygiene.py` 会阻止已清理的一次性发布入口和日期批次脚本重新进入仓库。若确实需要新能力，先扩展通用入口、字段所有权、幂等条件、回滚方式和回归测试，再接入 workflow。
 
+2026-12-04 已完成首次完整目录投影：`xuyi_product_catalog` 读回 254 个已发布型号，
+`xuyi_catalog_categories` 读回 7 个分类。后续构建以这两张 D1 表为目录真源；旧 JSON/LO/G
+文件只允许迁移和审计读取，不得恢复为正式运行时目录。
+
 ## 测试顺序与隔离
 
 完整分层、每层目的和失败处理见 [`docs/TEST_SUITES.md`](../docs/TEST_SUITES.md)。
@@ -66,3 +70,4 @@ python scripts/export_d1_catalog_migration.py  # stdout 作为 API 请求体，�
 - 先运行源代码门禁，再运行一次 `build_release.py`，然后运行 `test_release.py` 及依赖 `dist/` 的回归。会修改快照或产物的合成 E2E 测试必须单独运行，结束后确认快照恢复并重新构建。
 - `build_release.py` 没有 D1 snapshot 会直接失败；生产发布前先运行 `fetch_build_snapshot.py`。需要无数据库的单元测试时运行 `build.py` 或相应 fixture 测试，不得把它当生产发布。
 - 看到大量“缺少 dist 文件”时，先检查前一个测试是否清理了产物；不能把级联缺失当成全站数据丢失，也不能用修改 D1/静态页面的方式绕过测试。
+
