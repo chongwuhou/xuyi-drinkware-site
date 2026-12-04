@@ -88,7 +88,11 @@ def resolve_media(media, batch_path):
         row = dict(item)
         candidate = None
         if row.get("sourcePath"):
-            candidate = Path(str(row["sourcePath"]))
+            # Batch files may be authored on Windows and executed by the
+            # Linux GitHub runner.  Normalize before Path() so a backslash is
+            # never treated as part of a filename on the runner.
+            source_path = str(row["sourcePath"]).replace("\\", "/")
+            candidate = Path(source_path)
             if not candidate.is_absolute():
                 candidate = root / candidate
             if not row.get("contentBase64"):
@@ -110,6 +114,110 @@ def publish_media(token, media):
         raise SystemExit("R2 media upload was not confirmed")
     print("XUYI_BLOG_MEDIA_UPLOADED", json.dumps(result, ensure_ascii=False, sort_keys=True))
     return result
+
+
+def _nonempty(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def validate_source_post(post, targets):
+    """Validate the exact object shapes accepted by the D1 batch endpoint.
+
+    This is deliberately stricter than the renderer's compatibility helpers.
+    A reviewed batch must fail locally before any R2 upload when an authoring
+    tool emits tuple/list FAQs or sections instead of the D1 object shape.
+    """
+    slug = str(post.get("slug") or "")
+    required = ("slug", "title", "description", "intro", "cover", "updated", "publishedAt",
+                "sections", "checklist", "faqs", "related", "product_notes",
+                "buyerDecisionTable", "evidence")
+    missing = [key for key in required if key not in post]
+    if missing:
+        raise ValueError(slug + " missing " + ", ".join(missing))
+    if not slug or not all(_nonempty(post.get(key)) for key in ("title", "description", "intro", "cover", "updated", "publishedAt")):
+        raise ValueError(slug + " has incomplete required text fields")
+
+    sections = post.get("sections")
+    if not isinstance(sections, list) or len(sections) != 7:
+        raise ValueError(slug + " must have exactly 7 source sections")
+    for index, section in enumerate(sections, 1):
+        if not isinstance(section, dict) or not _nonempty(section.get("heading")) or not _nonempty(section.get("paragraph")):
+            raise ValueError(f"{slug} section {index} must be an object with heading and paragraph")
+        if len(section["paragraph"].strip()) < 650:
+            raise ValueError(f"{slug} section {index} paragraph must be at least 650 characters")
+
+    checklist = post.get("checklist")
+    if not isinstance(checklist, list) or len(checklist) != 10 or not all(_nonempty(item) for item in checklist):
+        raise ValueError(slug + " must have exactly 10 non-empty checklist items")
+
+    faqs = post.get("faqs")
+    if not isinstance(faqs, list) or len(faqs) != 4 or any(
+        not isinstance(item, dict) or not _nonempty(item.get("question")) or not _nonempty(item.get("answer"))
+        for item in faqs
+    ):
+        raise ValueError(slug + " FAQs must be 4 objects with question and answer")
+
+    related = post.get("related")
+    if not isinstance(related, list) or len(related) != 3 or len(set(related)) != 3 or not all(_nonempty(item) for item in related):
+        raise ValueError(slug + " must have 3 unique related slugs")
+
+    notes = post.get("product_notes")
+    if not isinstance(notes, list) or len(notes) != 3:
+        raise ValueError(slug + " must have exactly 3 product notes")
+    for note in notes:
+        if not isinstance(note, dict) or not _nonempty(str(note.get("sku") or "")):
+            raise ValueError(slug + " product notes must identify a SKU")
+        labels, texts = note.get("label") or {}, note.get("text") or {}
+        for locale in ["en", *targets]:
+            if not _nonempty(labels.get(locale)) or str(texts.get(locale) or "").count("{product}") != 1:
+                raise ValueError(slug + " product note is incomplete for " + locale)
+
+    table = post.get("buyerDecisionTable")
+    if not isinstance(table, dict) or not _nonempty(table.get("title")) or not _nonempty(table.get("intro")):
+        raise ValueError(slug + " buyerDecisionTable is incomplete")
+    if not isinstance(table.get("head"), list) or len(table["head"]) != 3 or not isinstance(table.get("rows"), list) or len(table["rows"]) < 4:
+        raise ValueError(slug + " buyerDecisionTable must have 3 headings and 4+ rows")
+    if any(not isinstance(row, list) or len(row) != 3 or not all(_nonempty(str(cell)) for cell in row) for row in table["rows"]):
+        raise ValueError(slug + " buyerDecisionTable rows must have 3 non-empty cells")
+
+    evidence = post.get("evidence")
+    if not isinstance(evidence, dict) or not _nonempty(evidence.get("insight")) or not _nonempty(evidence.get("next_step")) or not isinstance(evidence.get("sources"), list) or len(evidence["sources"]) < 3:
+        raise ValueError(slug + " evidence must contain an insight, next step and 3 sources")
+    if any(not isinstance(source, dict) or not _nonempty(source.get("label")) or not _nonempty(source.get("url")) for source in evidence["sources"]):
+        raise ValueError(slug + " evidence sources must contain labels and URLs")
+    if len(json.dumps(post, ensure_ascii=False)) > 100000:
+        raise ValueError(slug + " source content exceeds the D1 batch limit")
+
+
+def validate_translation(data, slug, locale):
+    required = ("title", "description", "intro", "category", "sections", "checklist", "faqs", "matrix", "evidence", "sourceLabels")
+    missing = [key for key in required if key not in data]
+    if missing:
+        raise ValueError(slug + " " + locale + " missing " + ", ".join(missing))
+    if not all(_nonempty(data.get(key)) for key in ("title", "description", "intro", "category")):
+        raise ValueError(slug + " " + locale + " has incomplete translated header")
+    sections = data.get("sections")
+    if not isinstance(sections, list) or len(sections) != 7 or any(
+        not isinstance(section, dict) or not _nonempty(section.get("heading")) or len(str(section.get("paragraph") or "").strip()) < 120
+        for section in sections
+    ):
+        raise ValueError(slug + " " + locale + " sections must be 7 translated objects")
+    checklist, faqs = data.get("checklist"), data.get("faqs")
+    if not isinstance(checklist, list) or len(checklist) != 10 or not all(_nonempty(item) for item in checklist):
+        raise ValueError(slug + " " + locale + " must have exactly 10 checklist items")
+    if not isinstance(faqs, list) or len(faqs) != 4 or any(
+        not isinstance(item, dict) or not _nonempty(item.get("question")) or not _nonempty(item.get("answer"))
+        for item in faqs
+    ):
+        raise ValueError(slug + " " + locale + " FAQs must be 4 translated objects")
+    matrix = data.get("matrix")
+    if not isinstance(matrix, dict) or not _nonempty(matrix.get("title")) or not _nonempty(matrix.get("intro")) or not isinstance(matrix.get("head"), list) or len(matrix["head"]) != 3 or not isinstance(matrix.get("rows"), list) or len(matrix["rows"]) < 4:
+        raise ValueError(slug + " " + locale + " decision matrix is incomplete")
+    evidence = data.get("evidence")
+    if not isinstance(evidence, dict) or not _nonempty(evidence.get("insight")) or not _nonempty(evidence.get("next_step")) or not isinstance(evidence.get("sources"), list) or len(evidence["sources"]) < 3:
+        raise ValueError(slug + " " + locale + " evidence is incomplete")
+    if not isinstance(data.get("sourceLabels"), list) or len(data["sourceLabels"]) < 3 or not all(_nonempty(item) for item in data["sourceLabels"]):
+        raise ValueError(slug + " " + locale + " source labels are incomplete")
 
 
 def localized_product_note(post, locale, prefixes, section_index):
@@ -167,7 +275,7 @@ def main_html(post, locale, data, prefixes, source_locale):
         body += '<tr><th scope="row">' + esc(row[0]) + '</th><td>' + esc(row[1]) + '</td><td>' + esc(row[2]) + '</td></tr>'
     body += '</tbody></table></div><p class="blog-buyer-matrix__note">' + esc(ui(data, "matrixNote", "Buyer decision criteria, not XUYI certification, published MOQ or guaranteed delivery times. Verify the exact model and market requirements.")) + '</p></section>'
     body += '<section class="blog-checklist"><h2>' + esc(ui(data, "buyerChecklist", "Buyer checklist")) + '</h2><ul>' + ''.join("<li>" + esc(x) + "</li>" for x in data["checklist"]) + '</ul></section>'
-    faqs=[(str(q).strip(),str(a).strip()) for q,a in data.get("faqs",[]) if str(q).strip() and str(a).strip()]
+    faqs=[(str(item["question"]).strip(), str(item["answer"]).strip()) for item in data.get("faqs", [])]
     if len(faqs) != 4:
         raise ValueError(slug + " must have exactly 4 complete FAQ answers")
     body += '<section class="blog-faq"><h2>' + esc(ui(data, "faqHeading", "Frequently asked questions")) + '</h2>' + ''.join('<details><summary>' + esc(q) + '</summary><p>' + esc(a) + '</p></details>' for q, a in faqs) + '</section>'
@@ -197,14 +305,10 @@ def main():
     if not isinstance(rows, list) or not rows:
         raise SystemExit("source must contain a non-empty posts list")
     source_locale, prefixes, targets = public_locale_config()
-    publish_media(token, resolve_media(media, batch_path))
     posts, translations, cards = [], [], []
     for source in rows:
+        validate_source_post(source, targets)
         content = {k: v for k, v in source.items() if k not in {"locales", "localized_related"}}
-        required = ("slug", "title", "description", "intro", "cover", "updated", "publishedAt", "sections", "checklist", "faqs", "related", "product_notes", "buyerDecisionTable", "evidence")
-        for key in required:
-            if key not in content:
-                raise ValueError(source.get("slug", "") + " missing " + key)
         posts.append({"slug": source["slug"], "publishedAt": source["publishedAt"], "post": content})
         locales = source.get("locales") or {}
         if set(locales) != set(targets):
@@ -212,6 +316,7 @@ def main():
         related_map = source.get("localized_related") or {}
         for locale in targets:
             data = dict(locales[locale])
+            validate_translation(data, source["slug"], locale)
             data["related"] = []
             for related_slug in source["related"]:
                 item = (related_map.get(locale) or {}).get(related_slug)
@@ -223,12 +328,16 @@ def main():
                 raise ValueError(source["slug"] + " " + locale + " HTML contract failed")
             translations.append({"route": "/blog/" + source["slug"] + "/", "locale": locale, "title": data["title"], "description": data["description"], "mainHtml": main})
             cards.append({"slug": source["slug"], "locale": locale, "html": card_html(source, data, prefixes.get(locale, "/" + locale))})
+    # No R2 write is allowed until every source, translation, rendered HTML
+    # and card has passed the same contracts that D1 will enforce.
+    publish_media(token, resolve_media(media, batch_path))
     result = request_json("/api/admin/blog-batch", token, {"posts": posts, "translations": translations, "indexCards": cards})
     print("XUYI_BLOG_BATCH_PUBLISHED", json.dumps(result, ensure_ascii=False, sort_keys=True))
 
 
 if __name__ == "__main__":
     main()
+
 
 
 

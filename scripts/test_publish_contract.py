@@ -15,7 +15,14 @@ assert "BLOG_FILENAME_RE.test(filename)" in route and "BLOG_FILENAME_RE.test(fil
 assert '"publishedAt"' in publisher
 assert 'required = ("slug", "title", "description", "intro", "cover", "updated", "publishedAt"' in publisher
 assert 'source["publishedAt"]' in publisher
+assert 'source_path = str(row["sourcePath"]).replace("\\\\", "/")' in publisher
+assert "def validate_source_post(post, targets):" in publisher
+assert 'FAQs must be 4 objects with question and answer' in publisher
+assert 'section {index} paragraph must be at least 650 characters' in publisher
+assert publisher.index('publish_media(token, resolve_media(media, batch_path))') > publisher.index('for source in rows:')
+assert publisher.index('publish_media(token, resolve_media(media, batch_path))') > publisher.index('validate_translation(data, source["slug"], locale)')
 assert "python scripts/test_publish_contract.py" in workflow and "scripts/verify_blog_batch_live.py" in workflow
 assert "reviewed-blog-batch.json" not in workflow
 assert "hashFiles('data/" not in workflow
 print("XUYI_PUBLISH_CONTRACT_PASS")
+
