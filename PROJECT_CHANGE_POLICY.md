@@ -115,3 +115,9 @@ D1/CMS snapshot → 读取当前值和字段所有者 → 条件写入正式数�
 - New batch input must provide `publishedAt` separately from editable `updated`. Content, translation, SEO, image and template reviews must not rewrite publication dates without explicit owner instruction.
 - Treat D1/CMS conflicts as a stop condition. Preserve owner values and use the formal API or shared source/template; never repair generated HTML or retry a non-idempotent write blindly.
 - The production workflow runs `scripts/test_publish_contract.py` before deployment and `scripts/verify_blog_batch_live.py` after deployment when a reviewed batch is present. These are required gates, not advisory reports.
+
+## 2026-12-04 产品目录 D1 投影已收口
+
+- `xuyi_product_catalog` 已读回 254 个 `published` 产品，`xuyi_catalog_categories` 已读回 7 个分类；后续静态构建必须优先读取这两张 D1 表并叠加 `xuyi_product_content` 的人工字段。
+- 旧目录文件只保留迁移/审计兼容用途；任何新增或修改必须走后台 D1/CMS 正式入口，不得恢复第二套目录源。
+
