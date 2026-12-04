@@ -218,6 +218,7 @@ jobs:
         if: github.event_name != 'schedule' || steps.revision.outputs.needed == 'true'
         run: |
           python scripts/test_release.py
+          python scripts/test_sitemap_lastmod_coverage.py
           python scripts/test_shared_templates.py
           python scripts/test_responsive_images.py
           python scripts/test_faq_access.py
@@ -270,6 +271,7 @@ jobs:
           python scripts/fetch_build_snapshot.py
           python scripts/build_release.py
           python scripts/test_release.py
+          python scripts/test_sitemap_lastmod_coverage.py
           python scripts/test_shared_templates.py
           python scripts/test_source_of_truth_policy.py
           python scripts/test_blog_source_migrations.py
@@ -417,5 +419,6 @@ jobs:
             exit 0
           fi
           python scripts/search_submission.py --submit
+
 
 
