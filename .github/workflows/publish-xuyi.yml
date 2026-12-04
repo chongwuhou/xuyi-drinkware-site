@@ -24,6 +24,7 @@ on:
       - "product_content.py"
       - "factory_catalog_locales.py"
       - "factory_product_locales.py"
+      - "catalog_*.py"
       - "catalog_extensions.py"
       - "product_source_identity.py"
       - "editorial_support.py"
@@ -416,4 +417,5 @@ jobs:
             exit 0
           fi
           python scripts/search_submission.py --submit
+
 
