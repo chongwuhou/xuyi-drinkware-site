@@ -120,4 +120,5 @@ D1/CMS snapshot → 读取当前值和字段所有者 → 条件写入正式数�
 
 - `xuyi_product_catalog` 已读回 254 个 `published` 产品，`xuyi_catalog_categories` 已读回 7 个分类；后续静态构建必须优先读取这两张 D1 表并叠加 `xuyi_product_content` 的人工字段。
 - 旧目录文件只保留迁移/审计兼容用途；任何新增或修改必须走后台 D1/CMS 正式入口，不得恢复第二套目录源。
+- 生产 `scripts/build_release.py` 必须设置 `XUYI_REQUIRE_D1_CATALOG=1`；缺少完整鉴权 D1 目录快照时直接失败，禁止静默回退 `data/products.json`、LO 或 Gallery 文件。离线测试和迁移工具如需旧源，必须显式使用兼容路径，并不得作为生产发布证据。
 
