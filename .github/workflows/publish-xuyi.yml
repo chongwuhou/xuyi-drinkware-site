@@ -117,9 +117,9 @@ jobs:
             echo "::warning::XUYI Pages publication requires its independent Cloudflare GitHub Actions secrets."
           fi
       - name: Publish reviewed Blog batch to D1 and R2
-        if: steps.credential.outputs.ready == 'true' && ((github.event_name == 'workflow_dispatch' && inputs.blog_batch_path != '') || (github.event_name == 'push' && contains(github.event.head_commit.message, 'Publish batch data to D1/R2 now')))
+        if: steps.credential.outputs.ready == 'true' && github.event_name == 'workflow_dispatch' && inputs.blog_batch_path != ''
         run: |
-          if [ "$GITHUB_EVENT_NAME" = "push" ]; then batch_path="data/blog-publish-input-20261204.json"; else batch_path="${{ inputs.blog_batch_path }}"; fi
+          batch_path="${{ inputs.blog_batch_path }}"
           if [ -z "$batch_path" ]; then echo "A reviewed batch path is required for manual Blog publishing" >&2; exit 2; fi
           python scripts/publish_blog_batch.py "$batch_path"
       - name: Prepare stable IndexNow ownership key
@@ -354,13 +354,13 @@ jobs:
           echo "::error::XUYI production build-meta did not update"
           exit 1
       - name: Verify reviewed Blog batch through live locale and media routes
-        if: (github.event_name == 'workflow_dispatch' && inputs.blog_batch_path != '') || (github.event_name == 'push' && contains(github.event.head_commit.message, 'Publish batch data to D1/R2 now'))
+        if: github.event_name == 'workflow_dispatch' && inputs.blog_batch_path != ''
         env:
           XUYI_BATCH_PATH: ${{ inputs.blog_batch_path }}
         shell: bash
         run: |
           set -euo pipefail
-          if [ "$GITHUB_EVENT_NAME" = "push" ]; then batch_path="data/blog-publish-input-20261204.json"; else batch_path="${XUYI_BATCH_PATH}"; fi
+          batch_path="${XUYI_BATCH_PATH}"
           for n in 1 2 3 4 5 6; do
             if python scripts/verify_blog_batch_live.py "$batch_path"; then
               echo "XUYI_BLOG_BATCH_LIVE_VERIFIED"
