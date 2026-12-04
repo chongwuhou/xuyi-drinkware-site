@@ -117,7 +117,7 @@ jobs:
             echo "::warning::XUYI Pages publication requires its independent Cloudflare GitHub Actions secrets."
           fi
       - name: Publish reviewed Blog batch to D1 and R2
-        if: steps.credential.outputs.ready == 'true' && ((github.event_name == 'workflow_dispatch' && inputs.blog_batch_path != '') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[xuyi-blog-batch]')))
+        if: steps.credential.outputs.ready == 'true' && ((github.event_name == 'workflow_dispatch' && inputs.blog_batch_path != '') || (github.event_name == 'push' && contains(github.event.head_commit.message, 'Publish reviewed B2B Blog batch')))
         run: |
           if [ "$GITHUB_EVENT_NAME" = "push" ]; then batch_path="data/blog-publish-input-20261204.json"; else batch_path="${{ inputs.blog_batch_path }}"; fi
           if [ -z "$batch_path" ]; then echo "A reviewed batch path is required for manual Blog publishing" >&2; exit 2; fi
@@ -354,7 +354,7 @@ jobs:
           echo "::error::XUYI production build-meta did not update"
           exit 1
       - name: Verify reviewed Blog batch through live locale and media routes
-        if: (github.event_name == 'workflow_dispatch' && inputs.blog_batch_path != '') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[xuyi-blog-batch]'))
+        if: (github.event_name == 'workflow_dispatch' && inputs.blog_batch_path != '') || (github.event_name == 'push' && contains(github.event.head_commit.message, 'Publish reviewed B2B Blog batch'))
         env:
           XUYI_BATCH_PATH: ${{ inputs.blog_batch_path }}
         shell: bash
