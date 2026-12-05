@@ -14,10 +14,10 @@
 | 项目 | 当前值 | 证据 |
 | --- | --- | --- |
 | GitHub `main` | 当前分支 tip | GitHub main；以分支实时回读为准，文档不固定自引用 SHA |
-| Pages `sourceRevision` | `519244fd502162e618456f89988b5d329e135cd2` | `https://xuyibottles.com/build-meta.json` |
+| Pages `sourceRevision` | `036687d67502a0c6e7f65063e9ab4096add93713` | `https://xuyibottles.com/build-meta.json` |
 | Pages `publishRevision` | `1071` | `https://xuyibottles.com/build-meta.json` |
-| 最后验证时间 | `2026-12-06 01:45:04 +08:00` | Pages `generatedAt` |
-| 发布状态 | `deployed` | 生产代码来自 main 的 `519244f`；run #1178 的构建、部署和线上回读均成功 |
+| 最后验证时间 | `2026-12-06 02:01:13 +08:00` | Pages `generatedAt` |
+| 发布状态 | `deployed` | 生产代码来自 main 的 `036687d`；run #1181 的构建、部署和线上回读均成功 |
 
 - 生产发布只能来自干净的 GitHub `main` 工作流，并以 Pages `build-meta.json`、D1
   `publish_revision`、R2 引用和线上 URL 回读共同确认。
