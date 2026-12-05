@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {scheduleBlogLocalePost} from "../functions/_shared/publish-scheduler.js";
+import {scheduleBlogLocalePost} from "../functions/_shared/publish-scheduler-blog.js";
 
 class MockD1 {
   constructor(){this.localeRows=new Map();}
@@ -62,3 +62,4 @@ await assert.rejects(
   /explicit owner authorization/
 );
 console.log("XUYI_LOCALE_SCHEDULE_HASH_LOCK_IDEMPOTENCY_AND_APPROVAL_PASS");
+

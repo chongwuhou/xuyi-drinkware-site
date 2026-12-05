@@ -4,7 +4,11 @@ import {reviewedEditorialPatch} from "../functions/_shared/blog-migration-data.j
 import PART1 from "../data/blog-deep-research-part1.json" with {type:"json"};
 import PART2 from "../data/blog-deep-research-part2.json" with {type:"json"};
 import PART3 from "../data/blog-deep-research-part3.json" with {type:"json"};
-import {esc,blogHtml,renderDepthEvidence,composePage,normalizeBlogPost} from "../functions/_shared/blog-cms.js";
+import {esc} from "../functions/_shared/blog-cms-escape.js";
+import {blogHtml} from "../functions/_shared/blog-cms-render.js";
+import {renderDepthEvidence} from "../functions/_shared/blog-cms-editorial.js";
+import {composePage} from "../functions/_shared/blog-cms-page.js";
+import {normalizeBlogPost} from "../functions/_shared/blog-cms-records.js";
 const BLOGS=SOURCE_BLOGS.map(post=>({...post,...reviewedEditorialPatch(post)}));
 const parts=[PART1,PART2,PART3];
 const all={...PART1.articles,...PART2.articles,...PART3.articles};
@@ -41,3 +45,4 @@ assert(!blogHtml({...a,depthEvidence:false}).includes('id="source-reviewed-deep-
 const updated=normalizeBlogPost({...a,cover:"/media/ppt/"+a.cover,depthEvidence:false});
 assert.equal(updated.depthEvidence,false);
 console.log("XUYI_D1_RESEARCHED_16_BLOGS_EDITOR_OVERRIDES_PASSED",count);
+

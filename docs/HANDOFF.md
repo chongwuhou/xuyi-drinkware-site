@@ -37,7 +37,7 @@ python scripts/test_release.py
 
 生产 D1 目录投影已完成并通过线上验收：xuyi_product_catalog 有 254 个已发布型号，xuyi_catalog_categories 有 7 个分类；其中 LO/G 的 16 个身份记录、图片引用、分类和产品字段已经在 D1。xuyi_product_content 继续承载 238 条可编辑产品正文，产品 SEO、四语页面和发布修订由 D1/CMS 提供。
 
-Actions run `47571272887` 正式发布使用生产代码提交 `82aaef09f88923ef4d4d48b62e1f3c2f273015bc`，build-and-validate（含主门禁和二次干净构建）与 deploy-and-verify 均成功；线上 build-meta.json 回读 publishRevision=1072，生产产品来源为 cloudflare-d1:xuyi_product_catalog+xuyi_product_content，产品编辑 bundle 已由 D1 `product_editorial_modules` 提供。G-03 的 Factory Model 标识、LO-002 的 800ml (28 oz class) H1 已在线回读通过。
+Actions run `47574790489` 正式发布使用生产代码提交 `0a2d7967845e91e75e8bc398cf1db2a92c305e8b`，build-and-validate（含主门禁和二次干净构建）与 deploy-and-verify 均成功；线上 build-meta.json 回读 publishRevision=1074，生产产品来源为 cloudflare-d1:xuyi_product_catalog+xuyi_product_content，产品编辑 bundle 已由 D1 `site_state.product_editorial_modules` 提供。G-03 的 Factory Model 标识、LO-002 的 800ml (28 oz class) H1 已在线回读通过。
 
 从现在起，生产构建只接受完整鉴权 D1 snapshot；snapshot 存在但目录投影不完整时直接失败，不再静默拼接旧 JSON/LO/G。旧目录适配器和历史输入仍保留给无 snapshot 的离线单元测试、迁移和审计，不是生产运行时入口。
 
@@ -69,7 +69,7 @@ Actions run `47571272887` 正式发布使用生产代码提交 `82aaef09f88923ef
 5. 任何剩余历史输入只能在满足 `docs/LEGACY_SOURCE_MAP.md` 的条件后归档；
    统一 bundle、D1 和 R2 回读通过后才允许删除重复入口。
 
-## 当前完成边界（2026-12-05）
+## 当前完成边界（2026-12-06）
 
 接手前先阅读 [`CURRENT_STATE.md`](CURRENT_STATE.md)。它规定唯一发布基线和字段 owner；本文件
 记录的迁移过程不能被理解为另一套运行时入口。
@@ -77,8 +77,8 @@ Actions run `47571272887` 正式发布使用生产代码提交 `82aaef09f88923ef
 代码边界已完成本地门禁；线上完成必须以当前 CI、Pages build-meta、D1 publish revision、R2
 引用和线上回读为准，不能把本地构建或旧日志称作线上完成：
 
-本次核验的生产代码版本为 `sourceRevision=82aaef0`，完整提交为
-`82aaef09f88923ef4d4d48b62e1f3c2f273015bc`，`publishRevision=1072`；GitHub `main` 当前分支 tip 以实时回读为准，主线这类基线文档同步不改变 Pages 产物。本地工作区仍不作为生产基线。具体证据见
+本次核验的生产代码版本为 `sourceRevision=0a2d796`，完整提交为
+`0a2d7967845e91e75e8bc398cf1db2a92c305e8b`，`publishRevision=1074`；GitHub Actions run `47574790489` 的构建、部署和线上回读均成功。GitHub `main` 当前分支 tip 以实时回读为准，主线这类基线文档同步不改变 Pages 产物。本地工作区仍不作为生产基线。具体证据见
 [`ONLINE_BASELINE.md`](ONLINE_BASELINE.md)。后续仍必须以 GitHub/Pages CI、线上 `build-meta`
 和 URL 回读作为发布证据，不能只凭本地构建日志宣称完成。
 
@@ -143,6 +143,7 @@ Actions run `47571272887` 正式发布使用生产代码提交 `82aaef09f88923ef
 
 归档输入不得重新成为正式构建入口；任何新增产品编辑规则只能写入统一 bundle 或 D1/CMS
 正式字段，并通过两次干净构建和线上 URL/内容/媒体回读。清单见 `docs/LEGACY_SOURCE_MAP.md`。
+
 
 
 

@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import {BLOG_GUIDES as GUIDES} from "../functions/_shared/blog-migration-archive.js";
 import P1 from "../data/blog-inline-edits-reviewed-part1.json" with {type:"json"};
 import P2 from "../data/blog-inline-edits-reviewed-part2.json" with {type:"json"};
-import {blogHtml,renderEditableParagraph} from "../functions/_shared/blog-cms.js";
+import {blogHtml} from "../functions/_shared/blog-cms-render.js";
+import {renderEditableParagraph} from "../functions/_shared/blog-cms-escape.js";
 const reviewed={...P1,...P2};
 assert.equal(Object.keys(reviewed).length,16);
 for(const post of GUIDES.filter(p=>reviewed[p.slug])){
@@ -31,3 +32,4 @@ assert(!renderEditableParagraph("[img](/media/image.webp)").includes("<a "));
 assert(!renderEditableParagraph("[bad](/products/../../)").includes("<a "));
 assert(renderEditableParagraph("[Model 2095](/products/2095/)").includes('href="/products/2095/"'));
 console.log("XUYI_D1_EDITORIAL_MARKDOWN_16_POSTS_RENDER_AS_SAFE_NATURAL_INLINE_LINKS_PASSED");
+

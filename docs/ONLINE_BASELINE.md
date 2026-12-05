@@ -1,6 +1,6 @@
 # XUYI 线上基线记录
 
-更新时间：2026-12-06（以 Actions run 47571272887 正式发布后的线上回读为准）
+更新时间：2026-12-06（以 Actions run 47574790489 正式发布后的线上回读为准）
 
 这份文件只记录线上实际版本。任何本地构建、旧 snapshot 或未部署提交都不能替代这里的线上证据。
 
@@ -9,9 +9,9 @@
 | 项目 | 实际值 |
 | --- | --- |
 | Pages 项目 | xuyi-drinkware-site |
-| sourceRevision | 82aaef09f88923ef4d4d48b62e1f3c2f273015bc |
-| publishRevision | 1072 |
-| generatedAt | 2026-12-06T05:32:33.300043+08:00 |
+| sourceRevision | 0a2d7967845e91e75e8bc398cf1db2a92c305e8b |
+| publishRevision | 1074 |
+| generatedAt | 2026-12-06T06:10:01.547383+08:00 |
 | 发布语言 | en, es, pt, ru, tr |
 | 产品页存储 | static |
 | 线上静态产品页 | 254 |
@@ -21,7 +21,7 @@
 
 ## 发布与回读证据
 
-- GitHub Actions run `47571272887` 的 build-and-validate 与 deploy-and-verify 均成功；产品编辑 bundle 已由 `product_editorial_modules` 条件迁移到 D1，最终构建从 `productEditorial` snapshot 读取。
+- GitHub Actions run `47574790489` 的 build-and-validate 与 deploy-and-verify 均成功；产品编辑 bundle 已由 `site_state.product_editorial_modules` 条件迁移到 D1，最终构建从 `productEditorial` snapshot 读取。
 - 主门禁、二次干净构建、Pages 部署和线上验证均通过；生产发布没有绕过门禁。
 - 生产 D1 目录投影已包含 254 个已发布型号、7 个分类以及 16 个 LO/G 身份记录。
 - /products/g-03/、/products/lo-002/、/es/products/lo-002/ 和 /sitemap.xml 均返回 HTTP 200。
@@ -43,6 +43,7 @@
 - 不直接改线上 HTML、静态产物、Cloudflare 缓存或本地旧 snapshot。
 - 不用 force-push，不把旧分支或历史审计文件当新的业务入口。
 - 新产品、翻译、SEO、Blog 和导航更新必须先写正式 D1/R2 源，再走标准构建与线上回读。
+
 
 
 
