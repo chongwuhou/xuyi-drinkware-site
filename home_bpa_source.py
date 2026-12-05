@@ -14,6 +14,24 @@ _SOURCE={
 "ru":("Тайчжоу, Китай · Пластиковая посуда для питья · Запросы OEM/ODM","БЕЗ BPA?","Запросите документы на материал и испытания для модели"),
 "tr":("Taizhou, Çin · Plastik içecek ürünleri · OEM/ODM talepleri","BPA İÇERMEZ Mİ?","Modele özel malzeme ve test doğrulaması isteyin")
 }
+_MARKER_RE = re.compile(r'<div class="home-bpa-verification">[\\s\\S]*?</div>')
+
+
+def dedupe_home_bpa_note(body):
+    """Keep the first reviewed homepage verification note only.
+
+    This is used by the guarded source migration and its one bootstrap build.
+    It never rewrites a homepage without at least two exact verification
+    blocks, so an owner-authored single block remains untouched.
+    """
+    matches = list(_MARKER_RE.finditer(body))
+    if len(matches) <= 1:
+        return body
+    first_end = matches[0].end()
+    tail = _MARKER_RE.sub("", body[first_end:])
+    return body[:first_end] + tail
+
+
 def add_home_bpa_note(body,locale):
     if locale not in _SOURCE or 'class="home-bpa-verification"' in body:return body
     note,label,description=_SOURCE[locale]

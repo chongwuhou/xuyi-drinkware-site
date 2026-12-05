@@ -54,6 +54,7 @@ repaired = apply_route_editorial_rules(
 assert repaired["mainHtml"].count('id="xuyi-about-company"') == 1
 
 from blog_locale_meta import REFERENCE_ROUTE, OVERRIDES, apply as apply_blog_meta
+from home_bpa_source import dedupe_home_bpa_note
 
 duplicate = "same bicycle guide description"
 for (route, locale), reviewed in OVERRIDES.items():
@@ -67,6 +68,11 @@ for (route, locale), reviewed in OVERRIDES.items():
     assert fixed["title"] == source_fields["title"]
     owner_edit = {**source_fields, "description": "owner-edited unique description"}
     assert apply_blog_meta(owner_edit, route, locale, translations) is owner_edit
+
+marker = '<div class="home-bpa-verification"><span>one</span></div>'
+homepage = "<p>before</p>" + marker + "<p>middle</p>" + marker + "<p>after</p>"
+assert dedupe_home_bpa_note(homepage).count('class="home-bpa-verification"') == 1
+assert dedupe_home_bpa_note("<p>owner</p>" + marker).count('class="home-bpa-verification"') == 1
 
 print("XUYI_LOCALIZED_SOURCE_MIGRATION_CONTRACT_PASSED")
 
