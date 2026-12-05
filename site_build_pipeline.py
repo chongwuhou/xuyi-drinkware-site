@@ -5,7 +5,6 @@ manifest, robots and sitemap publication.
 """
 import json
 
-from blog_view_model import ARTICLES
 from catalog_repository import CAT, SERIES
 from build_context import BODY_OVERRIDES, BUILD_OUTPUT_DIR, BUILD_STATE, ROOT
 from site_render_context import INDEXING_APPROVED, SITE_ORIGIN
@@ -15,7 +14,7 @@ from site_page_shell import intro, page
 from site_catalog_render import public_display_name
 from scripts.english_sitemap import write_english_sitemap
 from product_content import factory_catalog_seo_title, add_schema as product_schema
-from blog_editorial import enrich_article_html
+from blog_editorial_render import enrich_article_html
 from capability_editorial import CAPABILITY_DATA, enrich_capability
 from resource_pages import DATA as RESOURCE_DATA, schema_add as resources_schema
 from why_us_content import schema_enhance
@@ -124,3 +123,4 @@ def generate():
 
 if __name__ == "__main__":
     generate()
+
