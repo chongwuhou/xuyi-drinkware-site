@@ -14,7 +14,7 @@ _SOURCE={
 "ru":("Тайчжоу, Китай · Пластиковая посуда для питья · Запросы OEM/ODM","БЕЗ BPA?","Запросите документы на материал и испытания для модели"),
 "tr":("Taizhou, Çin · Plastik içecek ürünleri · OEM/ODM talepleri","BPA İÇERMEZ Mİ?","Modele özel malzeme ve test doğrulaması isteyin")
 }
-_MARKER_RE = re.compile(r'<div class="home-bpa-verification">[\\s\\S]*?</div>')
+_MARKER_RE = re.compile(r'<div class="home-bpa-verification">[\s\S]*?</div>')
 
 
 def dedupe_home_bpa_note(body):
