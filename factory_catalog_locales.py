@@ -295,11 +295,34 @@ def catalog_cards(body: str, locale: str, route: str, translated_routes=None, se
         card_pattern = re.compile(r'<a\b[^>]*\bdata-product-card\b[^>]*>.*?</a>', re.I | re.S)
         lo_matches = []
         gallery_matches = []
+        def product_for_href(href):
+            normalized = str(href or "").split("?", 1)[0].rstrip("/") + "/"
+            for product in products:
+                slug = str(product.get("slug") or product.get("model") or "").strip("/")
+                paths = [f"/products/{slug}/"]
+                if locale != "en":
+                    paths.append(f"/{locale}/products/{slug}/")
+                if normalized in paths:
+                    return product
+            return None
         for match in card_pattern.finditer(grid_content):
             card = match.group(0)
             opening = card.split(">", 1)[0]
             href_match = re.search(r'\bhref=["\']([^"\']+)["\']', opening, re.I)
             href = href_match.group(1) if href_match else ""
+            product = product_for_href(href)
+            # Older localized D1 bodies may predate the canonical marker
+            # attributes. Add only the marker derived from the D1 product row;
+            # the card copy and link remain untouched.
+            if product is not None:
+                marker = None
+                if product.get("loNew") is True and 'data-lo-reference="true"' not in opening:
+                    marker = ' data-lo-reference="true"'
+                elif product.get("galleryReference") is True and 'data-gallery-reference="true"' not in opening:
+                    marker = ' data-gallery-reference="true"'
+                if marker:
+                    card = card.replace("data-product-card", "data-product-card" + marker, 1)
+                    opening = card.split(">", 1)[0]
             item = (match.start(), match.end(), card, href)
             if "/products/lo-" in href or 'data-lo-reference="true"' in opening:
                 lo_matches.append(item)
