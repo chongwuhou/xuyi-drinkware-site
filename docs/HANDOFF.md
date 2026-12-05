@@ -77,8 +77,8 @@ Actions run `47574790489` 正式发布使用生产代码提交 `0a2d7967845e91e7
 代码边界已完成本地门禁；线上完成必须以当前 CI、Pages build-meta、D1 publish revision、R2
 引用和线上回读为准，不能把本地构建或旧日志称作线上完成：
 
-本次核验的生产代码版本为 `sourceRevision=0a2d796`，完整提交为
-`0a2d7967845e91e75e8bc398cf1db2a92c305e8b`，`publishRevision=1074`；GitHub Actions run `47574790489` 的构建、部署和线上回读均成功。GitHub `main` 当前分支 tip 以实时回读为准，主线这类基线文档同步不改变 Pages 产物。本地工作区仍不作为生产基线。具体证据见
+本次核验的线上回读为 `sourceRevision=d7eb50d`，完整提交为
+`d7eb50d56320f6ee4b390d29fb21faf5708a6d74`，`publishRevision=1074`；GitHub Actions run `47576212118` 的构建、部署和线上回读均成功。该 SHA 只记录本次验收时刻；本文件后续提交会产生新的 sourceRevision，当前线上始终以实时 `build-meta.json` 回读为准。GitHub `main` 当前分支 tip 以实时回读为准，本地工作区仍不作为生产基线。具体证据见
 [`ONLINE_BASELINE.md`](ONLINE_BASELINE.md)。后续仍必须以 GitHub/Pages CI、线上 `build-meta`
 和 URL 回读作为发布证据，不能只凭本地构建日志宣称完成。
 

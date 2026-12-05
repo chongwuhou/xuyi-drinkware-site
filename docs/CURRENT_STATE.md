@@ -1,6 +1,6 @@
 # XUYI 当前接手状态
 
-版本：2026-12-06（生产回读 06:10）
+版本：2026-12-06（本次验收回读 06:21；当前值以线上 build-meta 实时读取）
 
 这是一页式“现在是什么状态”说明。目标架构、历史复盘和一次性迁移记录分别放在
 `docs/ARCHITECTURE.md`、`docs/HANDOFF.md` 和 `docs/LEGACY_SOURCE_MAP.md`，不能互相替代。
@@ -14,18 +14,17 @@
 | 项目 | 当前值 | 证据 |
 | --- | --- | --- |
 | GitHub `main` | 当前分支 tip | GitHub main；以分支实时回读为准，文档不固定自引用 SHA |
-| Pages `sourceRevision` | `0a2d7967845e91e75e8bc398cf1db2a92c305e8b` | `https://xuyibottles.com/build-meta.json` |
+| Pages `sourceRevision` | 本次验收回读为 `d7eb50d56320f6ee4b390d29fb21faf5708a6d74`；后续以实时 build-meta 为准 | `https://xuyibottles.com/build-meta.json` |
 | Pages `publishRevision` | `1074` | `https://xuyibottles.com/build-meta.json` |
-| 最后验证时间 | `2026-12-06 06:10:01 +08:00` | Pages `generatedAt` |
-| 发布状态 | `deployed` | 生产代码来自 main 的 `0a2d796`；Actions run `47574790489` 的构建、部署和线上回读均成功 |
+| 最后验证时间 | `2026-12-06 06:21:46 +08:00` | Pages `generatedAt` |
+| 发布状态 | `deployed` | Actions run `47576212118` 的构建、部署和线上回读均成功；文档后续提交可能产生新的 sourceRevision |
 
 - 生产发布只能来自干净的 GitHub `main` 工作流，并以 Pages `build-meta.json`、D1
   `publish_revision`、R2 引用和线上 URL 回读共同确认。
 - 本地维护分支、`dist/`、`_local_ops/build-snapshot.json` 和旧审计目录都不是生产基线。
 - 本地分支若与 `origin/main` 分叉，必须先完成受审合并并通过两次干净构建；禁止直接
   force-push、手改 Pages 成品或从分叉工作区宣称线上完成。
-- 当前线上仍以 `ONLINE_BASELINE.md` 和上表的 Pages 回读为准；主线后续文档提交不能
-  被误写成新的 Pages 代码版本。
+- 当前线上仍以 Pages `build-meta.json` 实时回读为准；本页的 sourceRevision 只是本次验收记录，主线后续文档提交不能被误写成新的 Pages 代码版本。
 
 ## 正式数据 owner
 
