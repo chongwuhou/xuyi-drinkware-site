@@ -11,10 +11,10 @@ from __future__ import annotations
 import json
 
 from locale_build_context import ROOT
-from turkish_bottle_cap_source import reviewed_turkish_bottle_caps
-from spanish_reviewed_copy import reviewed_spanish_copy
-from blog_editorial_inline import reviewed_localized_article
-from blog_meta_description_overrides import apply as apply_blog_meta_description_override
+from locale_rules_turkish import reviewed_turkish_bottle_caps
+from locale_rules_spanish import reviewed_spanish_copy
+from blog_locale_inline import reviewed_localized_article
+from blog_locale_meta import apply as apply_blog_meta_description_override
 from about_company_page import source as about_source, apply_body, metadata_unchanged, baseline_body
 
 
