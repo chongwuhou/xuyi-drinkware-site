@@ -13,11 +13,13 @@ export async function onRequestGet(context) {
   const rows = (await context.env.XUYI_DB.prepare(
     "SELECT resource_id,locale,translated_json,reviewed_at FROM xuyi_translation_overrides WHERE resource_id LIKE 'page:%' ORDER BY locale,resource_id"
   ).all()).results || [];
+  const includeRaw = new URL(context.request.url).searchParams.get("raw") === "1";
   return respond({ items: rows.map(row => ({
     route: row.resource_id.slice(5),
     locale: row.locale,
     content: JSON.parse(row.translated_json),
-    reviewedAt: row.reviewed_at
+    reviewedAt: row.reviewed_at,
+    ...(includeRaw ? { rawJson: row.translated_json } : {})
   })) });
 }
 
@@ -30,6 +32,31 @@ export async function onRequestPost(context) {
   const db = context.env.XUYI_DB;
   const languageConfig = await loadConfiguredLanguages(db);
   if (payload?.action === "bulk-update") return saveBlogTranslationBatch(context, payload.items, languageConfig);
+  if (payload?.action === "conditional-source-migration") {
+    const changes = Array.isArray(payload.changes) ? payload.changes : [];
+    if (!changes.length || changes.length > 500) return respond({ error: "A bounded non-empty migration change set is required" }, 400);
+    const prepared = [];
+    for (const item of changes) {
+      const route = clean(item?.route, 250);
+      const locale = clean(item?.locale, 12).toLowerCase();
+      const expectedRaw = typeof item?.expectedRaw === "string" ? item.expectedRaw : "";
+      const next = item?.next && typeof item.next === "object" ? item.next : null;
+      if (!validPageRoute(route) || locale === languageConfig.sourceLocale || !languageConfig.languages.some(lang => lang.code === locale) || !expectedRaw || !next) {
+        return respond({ error: "Invalid localized source migration entry" }, 400);
+      }
+      const row = await db.prepare("SELECT translated_json FROM xuyi_translation_overrides WHERE resource_id=? AND locale=?").bind("page:" + route, locale).first();
+      if (!row) return respond({ error: "Localized source migration row missing: " + route + "|" + locale }, 409);
+      if (row.translated_json === JSON.stringify(next)) continue;
+      if (row.translated_json !== expectedRaw) return respond({ error: "Localized source changed by an owner; migration refused: " + route + "|" + locale }, 409);
+      prepared.push({ route, locale, expectedRaw, next });
+    }
+    if (!prepared.length) return respond({ success: true, changed: 0, alreadyCorrect: changes.length });
+    const statements = prepared.map(item => db.prepare("UPDATE xuyi_translation_overrides SET translated_json=?,reviewed_at=CURRENT_TIMESTAMP WHERE resource_id=? AND locale=? AND translated_json=?").bind(JSON.stringify(item.next), "page:" + item.route, item.locale, item.expectedRaw));
+    const results = await db.batch(statements);
+    if (results.some(result => Number(result?.meta?.changes || 0) !== 1)) return respond({ error: "Localized source changed during conditional migration; no complete write was confirmed" }, 409);
+    const revision = await bumpPublishRevision(db);
+    return respond({ success: true, changed: prepared.length, alreadyCorrect: changes.length - prepared.length, ...revision });
+  }
 
   const route = clean(payload.route, 250);
   const locale = clean(payload.locale, 12).toLowerCase();

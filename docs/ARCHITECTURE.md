@@ -101,8 +101,9 @@ D1 产品字段覆盖逻辑。
 
 生产 D1 snapshot 已包含 LO/G 的完整身份投影，目录投影为 254 个已发布型号和 7 个分类，并已通过第 1181 次双构建、Pages 部署和线上回读。生产构建只读完整 D1；snapshot 存在但投影不完整时由 catalog_repository.py 直接失败。旧的 catalog_legacy_adapter.py 及其 JSON/LO/G 输入只保留给迁移、离线审计和无 snapshot 单元测试，不能作为生产补充来源。
 
-多语言主循环只负责从 D1 快照生成页面；语言/slug 专项的审核规则集中在
-`scripts/locale_editorial_rules.py`，不得重新散落进路由循环。hreflang、英文-only 兜底、多语 sitemap 和
+多语言主循环只负责从 D1 快照生成页面；语言/slug 专项规则由
+`scripts/repair_localized_source.py` 通过条件 D1 迁移执行一次，`scripts/locale_route_source.py`
+不得在每次构建时重新应用旧值替换。hreflang、英文-only 兜底、多语 sitemap 和
 `locale-manifest.json` 由 `scripts/locale_release_finalize.py` 统一收尾。
 
 后台页面首装默认值位于 `functions/_shared/legacy-page-catalog.js`，只为历史空库

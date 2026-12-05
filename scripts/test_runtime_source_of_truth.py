@@ -40,7 +40,7 @@ CHECKS = {
         ("[a-z]{2}", "translation route locale regex"),
         ("entry?.newProduct!==true", "legacy new-product-only translation gate"),
     ],
-    "functions/_shared/translation.js": [
+    "functions/_shared/translation-approval.js": [
         ("[a-z]{2}", "translation approval locale regex"),
     ],
     "functions/_shared/product-seo.js": [
