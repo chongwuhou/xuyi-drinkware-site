@@ -37,7 +37,7 @@ python scripts/test_release.py
 
 生产 D1 目录投影已完成并通过线上验收：xuyi_product_catalog 有 254 个已发布型号，xuyi_catalog_categories 有 7 个分类；其中 LO/G 的 16 个身份记录、图片引用、分类和产品字段已经在 D1。xuyi_product_content 继续承载 238 条可编辑产品正文，产品 SEO、四语页面和发布修订由 D1/CMS 提供。
 
-第 1175 次正式发布使用主线提交 eda27b218bcc050d038da3c3688950b2c31f8ae6，build-and-validate（含主门禁和二次干净构建）与 deploy-and-verify 均成功；线上 build-meta.json 回读 publishRevision=1071，生产产品来源为 cloudflare-d1:xuyi_product_catalog+xuyi_product_content。G-03 的 Factory Model 标识、LO-002 的 800ml (28 oz class) H1 已在线回读通过。
+第 1175 次正式发布使用主线提交 4a0ca0b64eb16195ff0fa9ec3b7e982713eb8d4b，build-and-validate（含主门禁和二次干净构建）与 deploy-and-verify 均成功；线上 build-meta.json 回读 publishRevision=1071，生产产品来源为 cloudflare-d1:xuyi_product_catalog+xuyi_product_content。G-03 的 Factory Model 标识、LO-002 的 800ml (28 oz class) H1 已在线回读通过。
 
 从现在起，生产构建只接受完整鉴权 D1 snapshot；snapshot 存在但目录投影不完整时直接失败，不再静默拼接旧 JSON/LO/G。旧目录适配器和历史输入仍保留给无 snapshot 的离线单元测试、迁移和审计，不是生产运行时入口。
 
