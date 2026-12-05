@@ -52,7 +52,7 @@ async function verifyCloudflareProjectToken(token, env) {
 const BUILD_READ_PATHS = new Set([
   "/api/build-snapshot", "/api/publish-state",
   "/api/admin/brand-config", "/api/admin/home-banners", "/api/admin/site-config",
-  "/api/admin/pages", "/api/admin/product-content",
+  "/api/admin/pages", "/api/admin/product-content", "/api/admin/blog",
   "/api/admin/page-content", "/api/admin/page-translations"
 ]);
 

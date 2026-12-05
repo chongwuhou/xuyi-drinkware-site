@@ -17,6 +17,7 @@ source = read("scripts/locale_route_source.py")
 rules = read("scripts/locale_editorial_rules.py")
 runner = read("scripts/repair_localized_source.py")
 endpoint = read("functions/api/admin/page-translations.js")
+auth = read("functions/_shared/build-auth.js")
 
 assert "locale_editorial_rules" not in source
 assert "apply_route_editorial_rules" in runner
@@ -27,5 +28,6 @@ assert "changed by an owner" in endpoint
 assert "bumpPublishRevision" in endpoint
 assert "if (row.translated_json !== expectedRaw)" in endpoint
 assert "The locale route source stage does not import this module" in rules
+assert '"/api/admin/blog"' in auth
 
 print("XUYI_LOCALIZED_SOURCE_MIGRATION_CONTRACT_PASSED")
