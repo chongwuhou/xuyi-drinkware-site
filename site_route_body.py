@@ -8,7 +8,6 @@ import collections
 import re
 
 from site_template_render import render_template
-from site_blog_view import render_d1_blog_index, sort_d1_blog_index
 
 
 def dedupe_catalog_cards(body):
@@ -43,6 +42,7 @@ def render_route_body(*, content, route, body_overrides, page_overrides, series)
   # Normalize the exact legacy English CMS Blog list section at the shared
   # render entry point. Never touch generated HTML or owner-rewritten titles.
   if route=="/blog/":
+   from site_blog_view import render_d1_blog_index, sort_d1_blog_index
    from blog_listing_layout import single_blog_index_heading
    main=single_blog_index_heading(main,"en")
    main=sort_d1_blog_index(main)
@@ -149,5 +149,6 @@ def render_route_body(*, content, route, body_overrides, page_overrides, series)
   content=start+marker+render_template(family,CONTENT=main)+"</main>"+end
 
  return content
+
 
 

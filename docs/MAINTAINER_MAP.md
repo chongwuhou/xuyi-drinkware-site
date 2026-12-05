@@ -72,6 +72,18 @@ Pages Functions
 
 新增功能必须导入上表中的 canonical owner。运行时代码和新的回归门禁也必须直接读取 canonical owner；兼容门面只服务旧调用，不能成为新断言的目标。`legacy-catalog-compat.js` 和 `legacy-page-catalog.js` 不是新增产品、路由或语言的正式入口；历史命名的 `reviewed_*`、`repair_*` 等文件只保留兼容导出，正式渲染必须使用 `enrichment_*` owner。迁移职责时必须在同一提交中同步更新实现、测试和文档。`python scripts/test_architecture_boundaries.py` 会阻止新的门面依赖和重新集中职责。
 
+## 兼容层弃用台账
+
+| 兼容入口 | 唯一正式 owner | 当前允许调用者 | 删除条件 |
+| --- | --- | --- | --- |
+| `site_renderer.py`、`site_page_pipeline.py` | `site_route_pipeline.py`、`site_build_pipeline.py` | 旧测试、旧脚本 | 全部旧测试迁移到 owner，且 CI 无兼容导入 |
+| `functions/_shared/blog-cms.js` | `blog-cms-records.js`、`blog-cms-editorial.js`、`blog-cms-render.js`、`blog-cms-index.js`、`blog-cms-page.js` | 旧 Functions/旧测试 | 旧入口调用清零并通过 API 合同回归 |
+| `functions/_shared/publish-scheduler.js`、`functions/_shared/translation.js` | 各自 schema/policy/tasks/domain/provider owner | 旧脚本、旧测试 | 旧入口调用清零并保留迁移日志 |
+| `catalog_legacy_adapter.py`、`legacy-catalog-compat.js` | D1 catalog projection / `catalog_repository.py` | 显式迁移、离线审计 | D1/R2 依赖审计、回滚评估和历史路由验收完成 |
+| `reviewed_*`、`repair_*`、`phase*`、`round2*` | D1 条件迁移或 `enrichment_*` owner | 一次性迁移、审计 | 无生产调用、归档证据完整、删除前可恢复 |
+
+此表是弃用边界，不是删除授权。删除前必须满足对应条件、保留本地可恢复备份，并重新跑源码门禁、双构建和线上回读。
+
 ## 不能误判的剩余边界
 
 - `scripts/locale_route_renderer.py` 已抽出 D1 字段预处理、正文和最终文档收口；后续新增规则应放入 `locale_route_source.py`、`locale_route_body.py` 或对应 stage，不能再向路由循环堆分支。

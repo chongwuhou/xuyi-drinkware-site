@@ -29,6 +29,19 @@ def node(path: str) -> tuple[str, ...]:
 PENDING = {"XUYI_ALLOW_REVIEWED_MIGRATION_PENDING": "1"}
 
 
+POST_MIGRATION_CORE: tuple[tuple[tuple[str, ...], dict[str, str]], ...] = (
+    (py("scripts/test_release.py"), {}),
+    (py("scripts/test_shared_templates.py"), {}),
+    (py("scripts/test_source_of_truth_policy.py"), {}),
+    (py("scripts/test_blog_source_migrations.py"), {}),
+    (py("scripts/test_d1_blog_field_authority.py"), {}),
+    (py("scripts/test_blog_d1_route_boundary.py"), {}),
+    (py("scripts/test_blog_d1_related_fallback.py"), {}),
+    (py("scripts/test_localized_blog_related_routes.py"), {}),
+    (py("scripts/test_phase2_blog_seo.py"), {}),
+)
+
+
 SUITES: dict[str, tuple[tuple[tuple[str, ...], dict[str, str]], ...]] = {
     "primary": (
         (py("scripts/test_release.py"), {}),
@@ -81,15 +94,11 @@ SUITES: dict[str, tuple[tuple[tuple[str, ...], dict[str, str]], ...]] = {
         (py("scripts/test_build_context_lifecycle.py"), {}),
     ),
     "rebuild": (
-        (py("scripts/test_release.py"), {}),
+        POST_MIGRATION_CORE[0],
         (py("scripts/test_sitemap_lastmod_coverage.py"), {}),
-        (py("scripts/test_shared_templates.py"), {}),
-        (py("scripts/test_source_of_truth_policy.py"), {}),
-        (py("scripts/test_blog_source_migrations.py"), {}),
+        *POST_MIGRATION_CORE[1:4],
         (py("scripts/test_d1_blog_field_authority.py"), PENDING),
-        (py("scripts/test_blog_d1_route_boundary.py"), {}),
-        (py("scripts/test_blog_d1_related_fallback.py"), {}),
-        (py("scripts/test_localized_blog_related_routes.py"), {}),
+        *POST_MIGRATION_CORE[5:8],
         (py("scripts/test_phase2_blog_seo.py"), PENDING),
         (py("scripts/test_cms_seo_rebuild_policy.py"), {}),
         (py("scripts/test_seo_multilingual_launch.py"), {}),
@@ -98,18 +107,22 @@ SUITES: dict[str, tuple[tuple[tuple[str, ...], dict[str, str]], ...]] = {
         (py("scripts/test_blog_card_contract.py"), {}),
         (node("scripts/test_blog_pagination_runtime.mjs"), {}),
     ),
-    "post-migration": (
-        (py("scripts/test_release.py"), {}),
-        (py("scripts/test_shared_templates.py"), {}),
-        (py("scripts/test_source_of_truth_policy.py"), {}),
-        (py("scripts/test_blog_source_migrations.py"), {}),
-        (py("scripts/test_d1_blog_field_authority.py"), {}),
-        (py("scripts/test_blog_d1_route_boundary.py"), {}),
-        (py("scripts/test_blog_d1_related_fallback.py"), {}),
-        (py("scripts/test_localized_blog_related_routes.py"), {}),
-        (py("scripts/test_phase2_blog_seo.py"), {}),
-    ),
+    "post-migration": POST_MIGRATION_CORE,
 }
+
+
+def assert_unique_suite(suite: str) -> None:
+    """Fail before execution if a gate was copied into one suite twice."""
+
+    seen: set[tuple[tuple[str, ...], tuple[tuple[str, str], ...]]] = set()
+    duplicates = []
+    for command, overrides in SUITES[suite]:
+        key = (command, tuple(sorted(overrides.items())))
+        if key in seen:
+            duplicates.append(" ".join(command))
+        seen.add(key)
+    if duplicates:
+        raise RuntimeError(f"duplicate release gates in {suite}: {duplicates}")
 
 
 def main() -> int:
@@ -117,6 +130,7 @@ def main() -> int:
         print("usage: run_release_gate.py " + "|".join(SUITES), file=sys.stderr)
         return 2
     suite = sys.argv[1]
+    assert_unique_suite(suite)
     for index, (command, overrides) in enumerate(SUITES[suite], 1):
         environment = os.environ.copy()
         environment.update(overrides)
@@ -131,4 +145,5 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
 
