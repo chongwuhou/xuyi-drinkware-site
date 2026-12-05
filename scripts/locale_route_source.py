@@ -13,10 +13,18 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 try:
     from locale_build_context import ROOT
-    from locale_content_stages import _localized_blog_card, sort_localized_blog_index
+    from locale_content_stages import (
+        _localized_blog_card,
+        repair_blog_related_routes,
+        sort_localized_blog_index,
+    )
 except ModuleNotFoundError:  # Direct package import from repository tooling/tests.
     from scripts.locale_build_context import ROOT
-    from scripts.locale_content_stages import _localized_blog_card, sort_localized_blog_index
+    from scripts.locale_content_stages import (
+        _localized_blog_card,
+        repair_blog_related_routes,
+        sort_localized_blog_index,
+    )
 
 
 def prepare_fields(route, loc, fields, translated, blog_order, blog_sources):
@@ -69,6 +77,18 @@ def prepare_fields(route, loc, fields, translated, blog_order, blog_sources):
                 post=blog_sources.get(slug),
             ),
         }
+        if route != "/blog/":
+            fields = {
+                **fields,
+                "mainHtml": repair_blog_related_routes(
+                    fields["mainHtml"],
+                    loc,
+                    route,
+                    blog_order,
+                    blog_sources,
+                    translated,
+                ),
+            }
 
     from blog_meta_description_overrides import apply as apply_blog_meta_description_override
 
@@ -93,3 +113,4 @@ def prepare_fields(route, loc, fields, translated, blog_order, blog_sources):
             fields = {**fields, "title": previous["revised"]}
 
     return fields, original_owner_body
+
