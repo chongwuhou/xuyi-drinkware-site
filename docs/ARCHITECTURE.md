@@ -134,9 +134,11 @@ D1 产品字段覆盖逻辑。
 `publish-scheduler-tasks.js`，Blog 发布位于 `publish-scheduler-blog.js`；旧
 `publish-scheduler.js` 只做导出兼容。
 
-历史 `phase/baseline/reviewed` 输入已合并到 `data/product-editorial-modules.json`，
-原始文件已移动到 `data/archive/product-editorial-20261202/`，只用于回滚审计；正式
-构建不再读取归档文件。正式构建读取关系见 [`LEGACY_SOURCE_MAP.md`](LEGACY_SOURCE_MAP.md)。
+历史 `phase/baseline/reviewed` 输入已合并并通过一次性条件迁移写入 D1
+`site_state.product_editorial_modules`；`data/product-editorial-modules.json` 仅是 bootstrap
+payload。认证 snapshot 存在时，正式构建缺少 `productEditorial` 必须失败。原始文件已移动到
+`data/archive/product-editorial-20261202/`，只用于回滚审计；正式构建不再读取归档文件。正式
+构建读取关系见 [`LEGACY_SOURCE_MAP.md`](LEGACY_SOURCE_MAP.md)。
 
 ## 4. Blog 的静态与动态关系
 
@@ -166,5 +168,6 @@ D1 产品字段覆盖逻辑。
 历史 `fix_*`、`repair_*`、`reviewed_*`、`curated_*`、`phase*` 文件不是新的
 业务入口。继续保留时必须注明：来源、适用范围、优先级、迁移目标和删除条件。
 任何兼容逻辑都不能覆盖 D1/CMS 已有人工值。
+
 
 

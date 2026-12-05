@@ -21,7 +21,7 @@ export async function onRequestGet(context){
   if(!db)return json({error:"XUYI_DB binding missing"},503);
   try{
     const [state,pages,navigation,redirects,products,catalogProducts,catalogCategories,translations,pageBodies,mediaAlts,productReviews,productSeo,blogPosts]=await Promise.all([
-      list(db,"SELECT key,value FROM site_state WHERE key IN ('brand_config','contact_config','language_config','admin_security_config','publish_revision','home_banner_config')"),
+      list(db,"SELECT key,value FROM site_state WHERE key IN ('brand_config','contact_config','language_config','admin_security_config','publish_revision','home_banner_config','product_editorial_modules')"),
       list(db,"SELECT route,label,seo_title,meta_description,robots,sitemap_enabled FROM site_pages ORDER BY route"),
       list(db,"SELECT id,parent_id,label,url,sort_order,new_window FROM site_navigation WHERE enabled=1 ORDER BY sort_order,id"),
       list(db,"SELECT source_path,target_path,status_code FROM site_redirects WHERE enabled=1 ORDER BY source_path"),
@@ -63,6 +63,7 @@ export async function onRequestGet(context){
        brand:parseJson(config.brand_config,null),
        contacts:parseJson(config.contact_config,null),
        languages:languageConfig,
+       productEditorial:parseJson(config.product_editorial_modules,null),
       pages:onlyRoutes,navigation,redirects,
        banners:parseJson(config.home_banner_config,null),
       pageBodies:pageBodies.filter(r=>typeof r.route==="string"&&typeof r.main_html==="string")
@@ -96,4 +97,5 @@ export async function onRequestGet(context){
     });
   }catch(error){return json({error:"XUYI build snapshot unavailable"},503)}
 }
+
 

@@ -67,6 +67,7 @@ jobs:
       publish_revision: ${{ steps.release-meta.outputs.revision }}
       migration_pending: ${{ steps.source-migration-before.outputs.pending }}
       localized_migration_pending: ${{ steps.localized-source-migration-before.outputs.pending }}
+      product_editorial_migration_pending: ${{ steps.product-editorial-source-migration-before.outputs.pending }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -93,6 +94,8 @@ jobs:
         run: python scripts/test_repository_hygiene.py
       - name: Source / Verify consolidated product editorial source
         run: python scripts/test_product_editorial_source.py
+      - name: Source / Verify product editorial D1 authority and bootstrap boundary
+        run: python scripts/test_product_editorial_d1_authority.py
       - name: Source / Verify architecture boundaries
         run: python scripts/test_architecture_boundaries.py
       - name: Source / Verify conditional localized source migration
@@ -179,6 +182,24 @@ jobs:
             echo "XUYI_LOCALIZED_SOURCE_MIGRATION_PENDING=true" >> "$GITHUB_ENV"
             echo "pending=true" >> "$GITHUB_OUTPUT"
             echo "Localized D1 migration endpoint will be activated by the bootstrap deployment."
+          elif [ "$code" -ne 0 ]; then
+            exit "$code"
+          else
+            echo "pending=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Source / Apply guarded product editorial source migration before build
+        id: product-editorial-source-migration-before
+        if: steps.credential.outputs.ready == 'true'
+        shell: bash
+        run: |
+          set +e
+          python scripts/migrate_product_editorial_source.py --allow-bootstrap
+          code=$?
+          set -e
+          if [ "$code" -eq 2 ]; then
+            echo "XUYI_PRODUCT_EDITORIAL_MIGRATION_PENDING=true" >> "$GITHUB_ENV"
+            echo "pending=true" >> "$GITHUB_OUTPUT"
+            echo "Product editorial D1 migration endpoint will be activated by the bootstrap deployment."
           elif [ "$code" -ne 0 ]; then
             exit "$code"
           else
@@ -342,6 +363,9 @@ jobs:
       - name: Online / Apply guarded localized source migration after Pages deployment
         id: localized-source-migration-after
         run: python scripts/repair_localized_source.py
+      - name: Online / Apply guarded product editorial source migration after Pages deployment
+        id: product-editorial-source-migration-after
+        run: python scripts/migrate_product_editorial_source.py
       - name: Online / Require bootstrap Blog migration to change D1
         if: needs.build-and-validate.outputs.migration_pending == 'true' && steps.source-migration-after.outputs.changed == '0'
         run: |
@@ -352,8 +376,13 @@ jobs:
         run: |
           echo "::error::The bootstrap localized migration was pending but changed no D1 rows; refusing to publish the known stale localized copy."
           exit 1
+      - name: Online / Require bootstrap product editorial migration to change D1
+        if: needs.build-and-validate.outputs.product_editorial_migration_pending == 'true' && steps.product-editorial-source-migration-after.outputs.changed == '0'
+        run: |
+          echo "::error::The bootstrap product editorial migration was pending but changed no D1 rows; refusing to publish the JSON bootstrap as the final source."
+          exit 1
       - name: Online / Rebuild and republish after source migration
-        if: steps.source-migration-after.outputs.changed != '0' || steps.localized-source-migration-after.outputs.localized_changed != '0'
+        if: steps.source-migration-after.outputs.changed != '0' || steps.localized-source-migration-after.outputs.localized_changed != '0' || steps.product-editorial-source-migration-after.outputs.changed != '0'
         shell: bash
         run: |
           set -euo pipefail
@@ -364,7 +393,7 @@ jobs:
           python scripts/run_release_gate.py post-migration
           npx --yes wrangler@4.148.0 pages deploy dist --project-name xuyi-drinkware-site --branch main
       - name: Online / Verify final XUYI deployment after source migration
-        if: steps.source-migration-after.outputs.changed != '0' || steps.localized-source-migration-after.outputs.localized_changed != '0'
+        if: steps.source-migration-after.outputs.changed != '0' || steps.localized-source-migration-after.outputs.localized_changed != '0' || steps.product-editorial-source-migration-after.outputs.changed != '0'
         shell: bash
         run: |
           set -euo pipefail
@@ -387,6 +416,7 @@ jobs:
             exit 0
           fi
           python scripts/search_submission.py --submit
+
 
 
 

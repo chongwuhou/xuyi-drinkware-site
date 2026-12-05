@@ -1,6 +1,6 @@
 # XUYI 当前接手状态
 
-版本：2026-12-06
+版本：2026-12-06（生产回读 05:32）
 
 这是一页式“现在是什么状态”说明。目标架构、历史复盘和一次性迁移记录分别放在
 `docs/ARCHITECTURE.md`、`docs/HANDOFF.md` 和 `docs/LEGACY_SOURCE_MAP.md`，不能互相替代。
@@ -14,10 +14,10 @@
 | 项目 | 当前值 | 证据 |
 | --- | --- | --- |
 | GitHub `main` | 当前分支 tip | GitHub main；以分支实时回读为准，文档不固定自引用 SHA |
-| Pages `sourceRevision` | `036687d67502a0c6e7f65063e9ab4096add93713` | `https://xuyibottles.com/build-meta.json` |
-| Pages `publishRevision` | `1071` | `https://xuyibottles.com/build-meta.json` |
-| 最后验证时间 | `2026-12-06 02:01:13 +08:00` | Pages `generatedAt` |
-| 发布状态 | `deployed` | 生产代码来自 main 的 `036687d`；run #1181 的构建、部署和线上回读均成功 |
+| Pages `sourceRevision` | `82aaef09f88923ef4d4d48b62e1f3c2f273015bc` | `https://xuyibottles.com/build-meta.json` |
+| Pages `publishRevision` | `1072` | `https://xuyibottles.com/build-meta.json` |
+| 最后验证时间 | `2026-12-06 05:32:33 +08:00` | Pages `generatedAt` |
+| 发布状态 | `deployed` | 生产代码来自 main 的 `82aaef0`；Actions run `47571272887` 的构建、部署和线上回读均成功 |
 
 - 生产发布只能来自干净的 GitHub `main` 工作流，并以 Pages `build-meta.json`、D1
   `publish_revision`、R2 引用和线上 URL 回读共同确认。
@@ -33,6 +33,7 @@
 | --- | --- | --- |
 | 产品目录身份、分类、变体、已审图片 | D1 `xuyi_product_catalog` / `xuyi_catalog_categories` | `catalog_repository.py` → `catalog_d1_projection.py` |
 | 产品可编辑正文和 SEO | D1 `xuyi_product_content` / `xuyi_product_seo` | `product_content.py`、`product_seo_d1_source.py` |
+| 产品审核编辑模块 | D1 `site_state.product_editorial_modules` | `product_editorial_source.py`；`/api/admin/product-editorial-source` 仅用于一次性条件迁移 |
 | Blog、排序和发布状态 | D1 Blog 表 | `blog_view_model.py`、`functions/_shared/blog-cms-records.js` |
 | 多语言正文和列表卡片 | D1 translation overrides | `scripts/locale_translation_sources.py`、`functions/_shared/blog-cms-index.js` |
 | 图片对象 | R2 | `blog-media-contract.js`、共享媒体渲染器 |
@@ -61,7 +62,8 @@
   旧 JSON/LO/G fallback 已集中到 `catalog_legacy_adapter.py`，只在产品目录 D1 迁移门槛完成前存在。
   迁移完成必须重新取鉴权 snapshot、连续两次构建、线上回读后才可删除旧源。
 - `data/archive/`、`phase*`、`reviewed*`、`repair*`、`round2*` 只用于迁移或审计，不能成为
-  新的运行时入口。
+  新的运行时入口。`data/product-editorial-modules.json` 也只允许作为一次性 D1 bootstrap
+  payload；认证 snapshot 存在时，正式构建缺少 `productEditorial` 必须失败。
 - Blog 批量发布不再依赖仓库内日期批次 JSON；只能通过显式传入的审核 payload 调用通用
   D1/R2 入口。
 
@@ -71,5 +73,6 @@
 2. 确认当前 Git commit、D1 revision、Pages build-meta 和 R2 引用一致。
 3. 只进入上表的 owner 文件；先跑架构、真源、发布契约门禁，再改业务内容。
 4. 任何 D1/R2 缺失、分支分叉、快照过期或线上回读不一致都停止，不用静态补丁绕过。
+
 
 

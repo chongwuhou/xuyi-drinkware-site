@@ -1,6 +1,6 @@
 # XUYI 线上基线记录
 
-更新时间：2026-12-06（以第 1181 次正式发布后的线上回读为准）
+更新时间：2026-12-06（以 Actions run 47571272887 正式发布后的线上回读为准）
 
 这份文件只记录线上实际版本。任何本地构建、旧 snapshot 或未部署提交都不能替代这里的线上证据。
 
@@ -9,9 +9,9 @@
 | 项目 | 实际值 |
 | --- | --- |
 | Pages 项目 | xuyi-drinkware-site |
-| sourceRevision | 036687d67502a0c6e7f65063e9ab4096add93713 |
-| publishRevision | 1071 |
-| generatedAt | 2026-12-06T02:01:13+08:00 |
+| sourceRevision | 82aaef09f88923ef4d4d48b62e1f3c2f273015bc |
+| publishRevision | 1072 |
+| generatedAt | 2026-12-06T05:32:33.300043+08:00 |
 | 发布语言 | en, es, pt, ru, tr |
 | 产品页存储 | static |
 | 线上静态产品页 | 254 |
@@ -21,7 +21,7 @@
 
 ## 发布与回读证据
 
-- GitHub Actions run #1181 的 build-and-validate 与 deploy-and-verify 均成功。
+- GitHub Actions run `47571272887` 的 build-and-validate 与 deploy-and-verify 均成功；产品编辑 bundle 已由 `product_editorial_modules` 条件迁移到 D1，最终构建从 `productEditorial` snapshot 读取。
 - 主门禁、二次干净构建、Pages 部署和线上验证均通过；生产发布没有绕过门禁。
 - 生产 D1 目录投影已包含 254 个已发布型号、7 个分类以及 16 个 LO/G 身份记录。
 - /products/g-03/、/products/lo-002/、/es/products/lo-002/ 和 /sitemap.xml 均返回 HTTP 200。
@@ -32,6 +32,7 @@
 - D1/CMS 是产品、Blog、SEO、语言和发布状态真源；R2 是媒体对象真源；GitHub 只保存模板、规则、测试和工作流。
 - 生产构建只接受完整鉴权 D1 snapshot。snapshot 存在但产品投影不完整时直接失败。
 - 旧 JSON、LO/G 目录适配器仅保留给一次性迁移、离线审计和无 snapshot 单元测试，不能补充或覆盖生产 D1。
+- `data/product-editorial-modules.json` 仅保留为一次性 bootstrap payload；认证 snapshot 下缺少 `productEditorial` 会直接失败。
 
 ## 验收规则
 
@@ -42,5 +43,6 @@
 - 不直接改线上 HTML、静态产物、Cloudflare 缓存或本地旧 snapshot。
 - 不用 force-push，不把旧分支或历史审计文件当新的业务入口。
 - 新产品、翻译、SEO、Blog 和导航更新必须先写正式 D1/R2 源，再走标准构建与线上回读。
+
 
 
