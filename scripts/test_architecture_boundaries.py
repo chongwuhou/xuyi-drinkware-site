@@ -36,6 +36,28 @@ def py_imports(path: str) -> set[str]:
     return found
 
 
+def py_imported_names(path: str, module: str) -> set[str]:
+    """Return symbols imported from one module without matching source text."""
+
+    names: set[str] = set()
+    for node in ast.walk(tree(path)):
+        if isinstance(node, ast.ImportFrom) and node.module == module:
+            names.update(alias.name for alias in node.names)
+    return names
+
+
+def top_level_py_imports(path: str) -> set[str]:
+    """Return only modules imported at module scope."""
+
+    found: set[str] = set()
+    for node in tree(path).body:
+        if isinstance(node, ast.Import):
+            found.update(alias.name for alias in node.names)
+        elif isinstance(node, ast.ImportFrom) and node.module:
+            found.add("." * node.level + node.module)
+    return found
+
+
 def py_functions(path: str) -> set[str]:
     return {
         node.name
@@ -95,6 +117,9 @@ def assert_python_boundaries() -> None:
     assert "build_context" in py_imports("site_renderer.py")
     assert "build_url" not in py_functions("site_renderer.py")
     assert "build_url" in py_functions("site_route_pipeline.py")
+    assert "get_build_context" in py_imported_names("site_route_pipeline.py", "build_context")
+    assert "catalog_repository" not in top_level_py_imports("site_route_pipeline.py")
+    assert "catalog_repository" not in top_level_py_imports("site_build_pipeline.py")
     assert "finalize_route" in py_functions("site_route_finalize.py")
     assert "generate" in py_functions("site_build_pipeline.py")
     assert "generate" not in py_functions("build.py")
@@ -225,6 +250,7 @@ def assert_release_and_docs() -> None:
     assert "prepare_static_tree" in py_functions("scripts/release_stages.py")
     assert "write_redirects_and_assets" in py_functions("scripts/release_stages.py")
     assert "write_homepage_headers" in py_functions("scripts/release_stages.py")
+    assert "assert_unique_suite" in py_functions("scripts/run_release_gate.py")
     assert "Refusing release without an authenticated D1 snapshot" in context
     assert 'os.environ["XUYI_REQUIRE_D1_CATALOG"] = "1"' in release
     assert "source-fallback:" not in release
@@ -232,6 +258,7 @@ def assert_release_and_docs() -> None:
     assert "唯一发布基线" in source("docs/CURRENT_STATE.md")
     assert "build-meta.json" in online_baseline and "实时" in online_baseline
     assert "不能替代实时" in online_baseline
+    assert "兼容层弃用台账" in source("docs/MAINTAINER_MAP.md")
     assert "TEST_SUITES.md" in source("项目圣经/目录.md")
 
     workflow = source(".github/workflows/publish-xuyi.yml")

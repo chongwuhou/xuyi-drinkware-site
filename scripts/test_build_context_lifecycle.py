@@ -12,7 +12,11 @@ environment = dict(os.environ)
 environment["XUYI_BUILD_SNAPSHOT"] = os.path.join(ROOT, "_missing_snapshot_for_import_test.json")
 
 import_only = subprocess.run(
-    [sys.executable, "-c", "import build_context; print(build_context.BUILD_OUTPUT_DIR)"],
+    [
+        sys.executable,
+        "-c",
+        "import build_context, site_route_pipeline, site_build_pipeline; print(build_context.BUILD_OUTPUT_DIR)",
+    ],
     cwd=ROOT,
     env=environment,
     capture_output=True,
@@ -30,3 +34,4 @@ explicit_load = subprocess.run(
 assert explicit_load.returncode != 0, "explicit context loading must validate the snapshot"
 
 print("XUYI_BUILD_CONTEXT_LIFECYCLE_PASSED")
+
