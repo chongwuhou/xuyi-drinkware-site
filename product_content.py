@@ -5,6 +5,7 @@ from site_render_context import SITE_ORIGIN
 from site_template_render import e,photo,render_template
 from site_catalog_render import product_grid,public_display_name
 from html import escape
+from scripts.catalog_capacity import format_oz
 PALETTE={
 "星夜黑":"Midnight Black","奇幻粉":"Fantasy Pink","极光紫":"Aurora Purple","月芽白":"Moonlight White",
 "嫩芽绿":"Sprout Green","罗兰紫":"Violet","海军蓝":"Navy Blue","藏青蓝":"Navy Blue",
@@ -64,6 +65,21 @@ def join_unique(items,field,fn=lambda x:x):
    v=fn(val)
    if v not in result:result.append(v)
  return " / ".join(result[:4]) if result else "Confirm with sales"
+
+def capacity_display(items, manual_new):
+ """Show the verified retail size class beside numeric D1 mL values."""
+ values=[]
+ for item in items:
+  raw=str(item.get("capacity") or "").strip()
+  match=re.fullmatch(r"(\d+(?:\.\d+)?)\s*ml",raw,re.I)
+  if not match:
+   continue
+  ml=float(match.group(1))
+  ml_label=(str(int(ml)) if ml.is_integer() else f"{ml:g}")+"ml"
+  label=f"{ml_label} ({format_oz(ml)})" if manual_new else ml_label
+  if label not in values:
+   values.append(label)
+ return " / ".join(values) if values else ("Confirm with sales" if manual_new else "Pending confirmation")
 _FACTORY_SEO_TYPES = {
  "Plastic Shaker Bottles":"Sports Shaker Bottle",
  "Plastic Sports Water Bottles":"Sports Water Bottle",
@@ -115,7 +131,7 @@ def details(obj):
  if manual_new:name=name+" — Model "+model
  variants=obj['variants']
  if str(obj['model'])=='2506':name="Plastic Sports Water Bottle — Model 2506"
- capacity=join_unique(variants,'capacity',lambda x:str(x) if manual_new else capacity_en(x,obj['model']))
+ capacity=capacity_display(variants,manual_new)
  materials=join_unique(variants,'material',material_en)
  if obj.get('manualNew') and re.fullmatch(r'G-\d+',str(obj['model']),re.I):
   materials='Customizable plastic materials including PP, PC, PETG, Tritan, PE and ABS; request and approve component-specific specification (not stock material confirmation)'
