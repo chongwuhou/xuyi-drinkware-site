@@ -132,7 +132,7 @@ def main() -> None:
     for start in range(0, len(changes), PAGE_SIZE):
         result = request(
             "/api/admin/page-translations",
-            {"action": "conditional-source-migration", "changes": changes[start:start + 400]},
+            {"action": "conditional-source-migration", "changes": changes[start:start + PAGE_SIZE]},
         )
         changed += int(result.get("changed") or 0)
         already += int(result.get("alreadyCorrect") or 0)
@@ -142,3 +142,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

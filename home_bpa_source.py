@@ -16,14 +16,19 @@ _SOURCE={
 }
 
 _MARKER_RE = re.compile(
-    r'<(?P<tag>[a-z][\w:-]*)\b(?=[^>]*\bclass="[^"]*\bhome-bpa-verification\b[^"]*")[^>]*>[\s\S]*?</(?P=tag)>',
+    r'''<(?P<tag>[a-z][\w:-]*)\b(?=[^>]*\bclass\s*=\s*["'][^"']*\bhome-bpa-verification\b[^"']*["'])[^>]*>[\s\S]*?</(?P=tag)>''',
+    re.IGNORECASE,
+)
+
+_HERO_NOTE_RE = re.compile(
+    r'''<p\b(?=[^>]*\bclass\s*=\s*["'][^"']*\bhero__note\b[^"']*["'])[^>]*>[\s\S]*?</p>''',
     re.IGNORECASE,
 )
 
 
 def _canonicalize_marker(body, match):
     block = re.sub(
-        r'\bclass="[^"]*\bhome-bpa-verification\b[^"]*"',
+        r'''\bclass\s*=\s*["'][^"']*\bhome-bpa-verification\b[^"']*["']''',
         'class="home-bpa-verification"',
         match.group(0),
         count=1,
@@ -52,10 +57,12 @@ def dedupe_home_bpa_note(body):
 def add_home_bpa_note(body,locale):
     if locale not in _SOURCE:return body
     if _MARKER_RE.search(body):return dedupe_home_bpa_note(body)
-    note,label,description=_SOURCE[locale]
-    anchor='<p class="hero__note">'+escape(note,quote=True)+'</p>'
-    if body.count(anchor)!=1:return body  # changed CMS hero or unsupported new locale
+    _note,label,description=_SOURCE[locale]
+    hero_notes=list(_HERO_NOTE_RE.finditer(body))
+    if len(hero_notes)!=1:return body  # changed CMS hero or unsupported new layout
     marker=('<div class="home-bpa-verification">'
             '<span class="home-bpa-verification__icon" aria-hidden="true">?</span>'
             '<span><strong>'+escape(label)+'</strong><small>'+escape(description)+'</small></span></div>')
-    return body.replace(anchor,anchor+marker,1)
+    anchor=hero_notes[0]
+    return body[:anchor.end()]+marker+body[anchor.end():]
+
