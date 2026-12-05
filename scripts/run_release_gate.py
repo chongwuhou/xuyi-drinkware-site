@@ -78,6 +78,7 @@ SUITES: dict[str, tuple[tuple[tuple[str, ...], dict[str, str]], ...]] = {
         (py("scripts/test_source_modules_survive_owner_rebuild.py"), {}),
         (py("scripts/test_verified_capacity_gradient.py"), {}),
         (py("scripts/test_operating_runbook.py"), {}),
+        (py("scripts/test_build_context_lifecycle.py"), {}),
     ),
     "rebuild": (
         (py("scripts/test_release.py"), {}),
