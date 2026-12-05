@@ -9,9 +9,9 @@
 | 项目 | 实际值 |
 | --- | --- |
 | Pages 项目 | xuyi-drinkware-site |
-| sourceRevision | `9f772afd3cf46a226f2779256614c1ad574b280a`（本次验收回读；文档后续提交不会改变该 Pages 代码产物） |
+| sourceRevision | `19ed27860f8634bd013c961dfc50df8b80b3b3f0`（本次验收回读；文档后续提交不会改变该 Pages 代码产物） |
 | publishRevision | 1074 |
-| generatedAt | 2026-12-06T06:31:53+08:00 |
+| generatedAt | 2026-12-06T06:48:20+08:00 |
 | 发布语言 | en, es, pt, ru, tr |
 | 产品页存储 | static |
 | 线上静态产品页 | 254 |
@@ -21,7 +21,7 @@
 
 ## 发布与回读证据
 
-- GitHub Actions run `47577139164` 的 build-and-validate 与 deploy-and-verify 均成功；产品编辑 bundle 已由 `site_state.product_editorial_modules` 条件迁移到 D1，最终构建从 `productEditorial` snapshot 读取。该 run 的线上回读 sourceRevision 为 `9f772afd3cf46a226f2779256614c1ad574b280a`。
+- GitHub Actions run `47578682007` 的 build-and-validate 与 deploy-and-verify 均成功；产品编辑 bundle 已由 `site_state.product_editorial_modules` 条件迁移到 D1，最终构建从 `productEditorial` snapshot 读取。该 run 的线上回读 sourceRevision 为 `19ed27860f8634bd013c961dfc50df8b80b3b3f0`。
 - 主门禁、二次干净构建、Pages 部署和线上验证均通过；生产发布没有绕过门禁。
 - 生产 D1 目录投影已包含 254 个已发布型号、7 个分类以及 16 个 LO/G 身份记录。
 - /products/g-03/、/products/lo-002/、/es/products/lo-002/ 和 /sitemap.xml 均返回 HTTP 200。
