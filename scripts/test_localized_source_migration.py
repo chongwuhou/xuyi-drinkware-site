@@ -18,6 +18,7 @@ source = read("scripts/locale_route_source.py")
 rules = read("scripts/locale_editorial_rules.py")
 runner = read("scripts/repair_localized_source.py")
 endpoint = read("functions/api/admin/page-translations.js")
+translation_common = read("functions/_shared/page-translation-common.js")
 auth = read("functions/_shared/build-auth.js")
 
 assert "locale_editorial_rules" not in source
@@ -36,6 +37,9 @@ assert "legacy response" in runner
 assert "limit={PAGE_SIZE}" in runner
 assert "LIMIT ? OFFSET ?" in endpoint
 assert "Invalid page translation pagination" in endpoint
+assert "allowExplicitMigration" in translation_common
+assert "conditional-source-migration" in endpoint
+assert "authorizedExplicitPublishRequest" in translation_common
 special = read("scripts/locale_route_special.py")
 source_stage = read("scripts/locale_route_source.py")
 workflow = read(".github/workflows/publish-xuyi.yml")
@@ -83,5 +87,10 @@ span_marker = '<span class="home-bpa-verification"><strong>one</strong></span>'
 assert add_home_bpa_note(span_marker, "es") == '<span class="home-bpa-verification"><strong>one</strong></span>'
 uppercase_marker = '<DIV class="home-bpa-verification"><SPAN>one</SPAN></DIV>'
 assert add_home_bpa_note(uppercase_marker, "es") == uppercase_marker
+hero_note = '<section><p class="hero__note">Owner-edited localized note</p></section>'
+assert 'class="home-bpa-verification"' in add_home_bpa_note(hero_note, "es")
+single_quote_hero = "<section><p class='hero__note'>Owner-edited localized note</p></section>"
+assert 'class="home-bpa-verification"' in add_home_bpa_note(single_quote_hero, "pt")
 
 print("XUYI_LOCALIZED_SOURCE_MIGRATION_CONTRACT_PASSED")
+

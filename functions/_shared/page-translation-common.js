@@ -1,4 +1,4 @@
-import { authorizedBuildRequest } from "./build-auth.js";
+import { authorizedBuildRequest, authorizedExplicitPublishRequest } from "./build-auth.js";
 import { defaultLanguageConfig, loadSiteSetting, normalizeLanguageConfig } from "./site-settings.js";
 
 export const respond = (body, status = 200) => Response.json(body, {
@@ -8,9 +8,11 @@ export const respond = (body, status = 200) => Response.json(body, {
 
 export const clean = (value, max) => String(value ?? "").trim().slice(0, max);
 
-export async function requirePageTranslationAdmin(context) {
+export async function requirePageTranslationAdmin(context, { allowExplicitMigration = false } = {}) {
   if (!context.env.ADMIN_TOKEN) return respond({ error: "Admin not configured" }, 503);
-  if (!(await authorizedBuildRequest(context.request, context.env))) return respond({ error: "Unauthorized" }, 401);
+  const authorized = await authorizedBuildRequest(context.request, context.env)
+    || (allowExplicitMigration && await authorizedExplicitPublishRequest(context.request, context.env));
+  if (!authorized) return respond({ error: "Unauthorized" }, 401);
   if (!context.env.XUYI_DB) return respond({ error: "XUYI_DB missing" }, 503);
   return null;
 }
@@ -42,4 +44,5 @@ export function validateTranslatedContent(title, description, html) {
 export function validPageRoute(route) {
   return route === "/" || /^\/(?:[a-z0-9_-]+\/)+$/.test(route);
 }
+
 

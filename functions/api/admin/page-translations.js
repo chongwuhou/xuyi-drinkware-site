@@ -38,11 +38,13 @@ export async function onRequestGet(context) {
 }
 
 export async function onRequestPost(context) {
-  const denied = await requirePageTranslationAdmin(context);
-  if (denied) return denied;
   let payload;
   try { payload = await context.request.json(); }
   catch { return respond({ error: "Invalid JSON" }, 400); }
+  const denied = await requirePageTranslationAdmin(context, {
+    allowExplicitMigration: payload?.action === "conditional-source-migration",
+  });
+  if (denied) return denied;
   const db = context.env.XUYI_DB;
   const languageConfig = await loadConfiguredLanguages(db);
   if (payload?.action === "bulk-update") return saveBlogTranslationBatch(context, payload.items, languageConfig);
@@ -107,4 +109,5 @@ export async function onRequestPost(context) {
   const revision = await bumpPublishRevision(db);
   return respond({ saved: true, reviewed: true, route, locale, ...revision });
 }
+
 
