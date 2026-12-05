@@ -50,6 +50,8 @@ assert "XUYI_LOCALIZED_SOURCE_MIGRATION_PENDING" in special
 assert "XUYI_LOCALIZED_SOURCE_MIGRATION_PENDING" in source_stage
 assert "blog_locale_meta" in source_stage
 assert 'echo "XUYI_LOCALIZED_SOURCE_MIGRATION_PENDING=true"' in workflow
+assert "translation_index" in runner
+assert "translated=translation_index" in runner
 
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -96,4 +98,5 @@ single_quote_hero = "<section><p class='hero__note'>Owner-edited localized note<
 assert 'class="home-bpa-verification"' in add_home_bpa_note(single_quote_hero, "pt")
 
 print("XUYI_LOCALIZED_SOURCE_MIGRATION_CONTRACT_PASSED")
+
 
