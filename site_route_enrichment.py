@@ -52,6 +52,7 @@ def apply_route_enrichments(content, route, *, build_state, build_languages):
     from scripts.verified_trust_technical_seo import add_at_render as trust_technical_seo
 
     content = trust_technical_seo(content, route, "en")
-    from scripts.product_hreflang import apply_to_document as product_hreflang
-
-    return product_hreflang(content, route, "en", build_languages)
+    # Product hreflang is finalized only after the locale renderer has proved
+    # which reviewed product routes were actually written. The source build
+    # must not claim every configured language for an English-only product.
+    return content

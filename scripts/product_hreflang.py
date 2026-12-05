@@ -6,10 +6,21 @@ ORIGIN="https://xuyibottles.com"
 PRODUCT_ROUTE=re.compile(r"/products/([a-z0-9_-]+)/",re.I)
 ALT=re.compile(r'<link\s+rel="alternate"\s+hreflang="[^"]+"\s+href="[^"]*"\s*/?>',re.I)
 
-def apply_to_document(markup,route,locale,languages):
-    """Write reciprocal product alternates from the D1 language registry."""
+def apply_to_document(markup,route,locale,languages,available_locales=None):
+    """Write reciprocal product alternates for actually rendered locales.
+
+    The language registry describes what the site supports; it does not prove
+    that a particular product has a reviewed page in every language. Callers
+    that have the rendered route set pass available_locales so an English-only
+    product cannot publish stale hreflang links to pages that do not exist.
+    Leaving it unset keeps the standalone helper backwards compatible for
+    migration/tests that explicitly model a complete family.
+    """
     configured=[item for item in (languages or []) if item.get("code") and item.get("pathPrefix") is not None]
     configured=[{"code":str(item["code"]).strip().lower(),"pathPrefix":str(item.get("pathPrefix") or "").strip("/")} for item in configured]
+    if available_locales is not None:
+        allowed={str(code).strip().lower() for code in available_locales}
+        configured=[item for item in configured if item["code"] in allowed]
     codes=[item["code"] for item in configured]
     if locale not in codes:return markup
     source=next((item for item in configured if not item["pathPrefix"]),configured[0] if configured else None)
