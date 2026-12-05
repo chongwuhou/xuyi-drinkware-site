@@ -27,16 +27,14 @@
 - `data/factory-catalog-manifest-2026-11-03.json` 与对应 `scripts/fixtures/`：当前工厂目录导入和图片契约的固定输入；替换前必须完成 D1/R2 对照迁移。
 - `data/products.json`、`data/excel-images.json`、`data/lo-products.json`、`data/gallery-reference-products.json`：完整 D1 目录投影迁移前的兼容输入。它们只能由 `catalog_legacy_adapter.py` 的显式迁移 fallback 和 `scripts/export_d1_catalog_migration.py` 读取，不能作为新产品、后台目录或正式发布的第二真源；`catalog_repository.py` 只选择 D1 或该适配器，`catalog_view_model.py` 只做兼容导出。
 
-## 产品全目录 D1 迁移门槛（2026-12-03）
+## 产品全目录 D1 迁移结果（2026-12-05）
 
-当前 D1 snapshot 已有 238 条产品内容记录，但完整静态目录为 254 个型号；其中 16 个 LO/G 型号以及原 85 个目录型号的变体、图片和分类仍需写入新的 `xuyi_product_catalog` / `xuyi_catalog_categories` 投影表。代码已提供：
+生产 D1 目录投影已完成并通过线上验收：xuyi_product_catalog 为 254 个已发布型号，xuyi_catalog_categories 为 7 个分类；16 个 LO/G 身份、图片引用、分类和产品字段均已写入 D1。xuyi_product_content 仍保存 238 条可编辑产品正文，产品 SEO 与多语译文由 D1/CMS 提供。
 
-1. `scripts/export_d1_catalog_migration.py`：从当前受审目录生成一次性 payload，不是构建输入；
-2. `/api/admin/catalog-migration`：管理员认证、只新增、已有记录逐项稳定比较、冲突即停、分批写入和 D1 读回；
-3. `functions/api/build-snapshot.js`：完整读取上述两张 D1 表，不再对媒体 ALT 列表使用固定上限；
-4. `catalog_d1_projection.py`：snapshot 包含完整投影时，构建只从 D1 合并产品编辑字段。
+正式发布 #1175 使用 main 提交 eda27b218bcc050d038da3c3688950b2c31f8ae6，两次干净构建、47 项主门禁、Pages 部署和线上回读均通过；publishRevision=1071，产品来源为 cloudflare-d1:xuyi_product_catalog+xuyi_product_content。因此生产构建已不再需要旧目录作为补充来源。
 
-只有在迁移接口返回完整产品/分类数量、重新获取鉴权 snapshot、两次干净构建的 URL/图片/hreflang 一致，并通过线上回读后，才允许删除上述四个兼容输入。此门槛未通过时，保留 fallback 是防止页面和产品丢失的安全措施，不是把旧文件继续当业务真源。
+data/products.json、data/excel-images.json、data/lo-products.json、data/gallery-reference-products.json、catalog_legacy_adapter.py 继续保留，但职责已收窄为一次性迁移、离线审计和无 snapshot 的单元测试。只要构建 snapshot 存在，目录投影不完整就直接失败，不允许回退或拼接旧目录。未来若要删除这些文件，仍需独立的依赖审计和回归，不在本次顺手删除。
+
 - `data/archive/product-editorial-20261202/*baseline*.json`、`*hashes*.json`：历史防覆盖证据的可回滚归档；当前构建只读取统一 bundle，不得把归档文件当作新的业务字段写回线上。
 
 ## 只能在迁移完成后处理的项目
