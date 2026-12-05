@@ -32,10 +32,27 @@ def apply(fields, route, locale, translations):
     replacement = OVERRIDES.get((route, locale))
     if replacement is None or not isinstance(fields, dict):
         return fields
-    reference = translations.get((REFERENCE_ROUTE, locale)) or {}
+    canonical_reference = REFERENCE_ROUTE.rstrip("/") + "/"
+    reference = translations.get((REFERENCE_ROUTE, locale))
+    if reference is None:
+        # D1 imports from older resource IDs may omit the terminal slash. The
+        # route is the same record; normalize only this lookup so the guarded
+        # old-value comparison cannot be skipped by an ID formatting variant.
+        reference = next(
+            (
+                value
+                for (candidate_route, candidate_locale), value in translations.items()
+                if candidate_locale == locale
+                and isinstance(candidate_route, str)
+                and candidate_route.rstrip("/") + "/" == canonical_reference
+            ),
+            None,
+        )
+    reference = reference or {}
     current_description = _normalize(fields.get("description"))
     reference_description = _normalize(reference.get("description"))
     if not current_description or current_description != reference_description:
         return fields
     return {**fields, "description": replacement}
+
 
