@@ -19,6 +19,17 @@ _MARKER_RE = re.compile(
 )
 
 
+def _canonicalize_marker(body, match):
+    block = re.sub(
+        r'\bclass="[^"]*\bhome-bpa-verification\b[^"]*"',
+        'class="home-bpa-verification"',
+        match.group(0),
+        count=1,
+    )
+    return body[: match.start()] + block + body[match.end() :]
+
+
+
 def dedupe_home_bpa_note(body):
     """Keep the first reviewed homepage verification note only.
 
@@ -35,7 +46,8 @@ def dedupe_home_bpa_note(body):
 
 
 def add_home_bpa_note(body,locale):
-    if locale not in _SOURCE or _MARKER_RE.search(body):return body
+    if locale not in _SOURCE:return body
+    if _MARKER_RE.search(body):return dedupe_home_bpa_note(body)
     note,label,description=_SOURCE[locale]
     anchor='<p class="hero__note">'+escape(note,quote=True)+'</p>'
     if body.count(anchor)!=1:return body  # changed CMS hero or unsupported new locale

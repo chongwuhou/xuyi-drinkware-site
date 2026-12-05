@@ -75,7 +75,7 @@ assert dedupe_home_bpa_note(homepage).count('class="home-bpa-verification"') == 
 assert dedupe_home_bpa_note("<p>owner</p>" + marker).count('class="home-bpa-verification"') == 1
 with_attributes = '<div data-source="cms" class="home-bpa-verification reviewed"><span>one</span></div>'
 assert dedupe_home_bpa_note(with_attributes + with_attributes).count("home-bpa-verification") == 1
-assert add_home_bpa_note(with_attributes, "es") == with_attributes
+assert add_home_bpa_note(with_attributes, "es") == '<div data-source="cms" class="home-bpa-verification"><span>one</span></div>'
 
 print("XUYI_LOCALIZED_SOURCE_MIGRATION_CONTRACT_PASSED")
 
