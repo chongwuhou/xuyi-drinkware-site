@@ -13,19 +13,19 @@
 
 | 项目 | 当前值 | 证据 |
 | --- | --- | --- |
-| GitHub `main` | `8e2080adde99b8f85cc30c520f1757fc39e78994` | GitHub main |
-| Pages `sourceRevision` | `8e2080adde99b8f85cc30c520f1757fc39e78994` | `https://xuyibottles.com/build-meta.json` |
-| Pages `publishRevision` | `1070` | `https://xuyibottles.com/build-meta.json` |
-| 最后验证时间 | `2026-12-05 17:00:25 +08:00` | Pages `generatedAt` |
-| 发布状态 | `deployed` | sourceRevision 与 main 一致 |
+| GitHub `main` | `890b9bf23ef85c60deadb61e3e0ebab0d68f61ae` | GitHub main；包含生产代码提交后的文档同步提交 |
+| Pages `sourceRevision` | `4a0ca0b64eb16195ff0fa9ec3b7e982713eb8d4b` | `https://xuyibottles.com/build-meta.json` |
+| Pages `publishRevision` | `1071` | `https://xuyibottles.com/build-meta.json` |
+| 最后验证时间 | `2026-12-05 23:38:55 +08:00` | Pages `generatedAt` |
+| 发布状态 | `deployed` | 生产代码来自 main 的 `4a0ca0b`；之后仅有文档提交，未改变 Pages 产物 |
 
 - 生产发布只能来自干净的 GitHub `main` 工作流，并以 Pages `build-meta.json`、D1
   `publish_revision`、R2 引用和线上 URL 回读共同确认。
 - 本地维护分支、`dist/`、`_local_ops/build-snapshot.json` 和旧审计目录都不是生产基线。
 - 本地分支若与 `origin/main` 分叉，必须先完成受审合并并通过两次干净构建；禁止直接
   force-push、手改 Pages 成品或从分叉工作区宣称线上完成。
-- 当前线上仍以 `ONLINE_BASELINE.md` 和上表的 Pages 回读为准；本地架构收口提交在
-  Pages `build-meta.json` 更新前，不得写成线上版本。
+- 当前线上仍以 `ONLINE_BASELINE.md` 和上表的 Pages 回读为准；主线后续文档提交不能
+  被误写成新的 Pages 代码版本。
 
 ## 正式数据 owner
 
