@@ -12,26 +12,50 @@ from build_context import BUILD_STATE, ROOT
 from catalog_d1_projection import load_d1_catalog
 _D1_CATALOG = load_d1_catalog(BUILD_STATE)
 if _D1_CATALOG is not None:
-    CATALOG_SOURCE = "d1"
     CAT, SERIES = _D1_CATALOG
-    NEW_PRODUCT_COUNT = sum(1 for item in SERIES.values() if item.get("manualNew"))
-    # The complete D1 projection is self-contained. Do not import the old
-    # JSON/LO/G adapters on the production path; their names remain only as
-    # explicit migration errors for older callers.
-    GALLERY = {}
-    LO_MODELS = frozenset()
-    LO_PRODUCTS = []
 
-    def _legacy_catalog_disabled(*_args, **_kwargs):
-        raise RuntimeError("Legacy catalog adapter is unavailable in D1 mode")
+    # D1 is the primary owner, but the current production snapshot is still
+    # missing the reviewed LO/G identity rows.  Keep that gap explicit and
+    # observable instead of silently falling back to the old catalog.  The
+    # adapter may only add models absent from D1; it can never replace an
+    # existing D1 row or overwrite a D1 category.
+    _has_lo_identity = any(item.get("loNew") is True for item in SERIES.values())
+    _has_gallery_identity = any(item.get("galleryReference") is True for item in SERIES.values())
+    if _has_lo_identity and _has_gallery_identity:
+        CATALOG_SOURCE = "d1"
+        NEW_PRODUCT_COUNT = sum(1 for item in SERIES.values() if item.get("manualNew"))
+        GALLERY = {}
+        LO_MODELS = frozenset()
+        LO_PRODUCTS = []
 
-    add_gallery_references = _legacy_catalog_disabled
-    add_lo_products = _legacy_catalog_disabled
-    gallery_catalog_cards = _legacy_catalog_disabled
-    gallery_detail = _legacy_catalog_disabled
-    gallery_labels = {}
-    lo_catalog_cards = _legacy_catalog_disabled
-    lo_detail = _legacy_catalog_disabled
+        def _legacy_catalog_disabled(*_args, **_kwargs):
+            raise RuntimeError("Legacy catalog adapter is unavailable in complete D1 mode")
+
+        add_gallery_references = _legacy_catalog_disabled
+        add_lo_products = _legacy_catalog_disabled
+        gallery_catalog_cards = _legacy_catalog_disabled
+        gallery_detail = _legacy_catalog_disabled
+        gallery_labels = {}
+        lo_catalog_cards = _legacy_catalog_disabled
+        lo_detail = _legacy_catalog_disabled
+    else:
+        # This is a migration bridge, not a second source of truth.  It is
+        # intentionally visible in build metadata and is removed only after
+        # the catalog-migration endpoint has supplied the missing D1 rows.
+        from catalog_legacy_adapter import (
+            GALLERY, LO_MODELS, LO_PRODUCTS, add_gallery_references,
+            add_lo_products, gallery_catalog_cards, gallery_detail,
+            gallery_labels, lo_catalog_cards, lo_detail, load_legacy_catalog,
+        )
+
+        legacy_cat, legacy_series, _legacy_new_count = load_legacy_catalog(ROOT, BUILD_STATE)
+        for model, item in legacy_series.items():
+            if model not in SERIES:
+                SERIES[model] = item
+        for key, value in legacy_cat.items():
+            CAT.setdefault(key, value)
+        CATALOG_SOURCE = "d1-migration-bridge"
+        NEW_PRODUCT_COUNT = sum(1 for item in SERIES.values() if item.get("manualNew"))
 else:
     CATALOG_SOURCE = "legacy-migration"
     if os.environ.get("XUYI_REQUIRE_D1_CATALOG") == "1":

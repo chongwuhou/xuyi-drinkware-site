@@ -331,6 +331,9 @@ def main() -> None:
     assert "from site_catalog_render import" in catalog_renderer
     assert "from site_renderer" not in catalog_model
     assert "D1" in catalog_model and "legacy-migration" in catalog_model
+    assert "d1-migration-bridge" in catalog_model
+    assert "_has_lo_identity" in catalog_model and "_has_gallery_identity" in catalog_model
+    assert "if model not in SERIES" in catalog_model
     assert "load_d1_catalog(BUILD_STATE)" in catalog_model
     assert "from catalog_d1_projection import load_d1_catalog" in catalog_model
     assert "XUYI_REQUIRE_D1_CATALOG" in catalog_model
@@ -379,7 +382,7 @@ def main() -> None:
     # JSON/source fallbacks when the D1 snapshot fetch was skipped.
     release_builder_text = source("scripts/build_release.py")
     assert '"cloudflare-d1:xuyi_blog_posts"' in release_builder_text
-    assert "catalog-migration-pending" in release_builder_text
+    assert "explicit-catalog-migration-bridge" in release_builder_text
     assert "source-fallback:" not in release_builder_text
 
     # CMS list endpoints must return the complete D1-owned set. Fixed caps on
