@@ -62,6 +62,7 @@ if re.search(r"默认\s*(en/es/pt/ru/tr)|五语页面|五语言核验", quicksta
     fail("quickstart still contains a fixed locale-count instruction")
 
 workflow = (ROOT / ".github" / "workflows" / "publish-xuyi.yml").read_text(encoding="utf-8")
+release_gate = (ROOT / "scripts" / "run_release_gate.py").read_text(encoding="utf-8")
 if "schedule_blog_20261103" in workflow:
     fail("historical date-specific workflow input remains")
 if re.search(r"^\s*- name: (?:Prepare|Publish|Upload|Repair|Schedule|Rebuild|Double).*20\d{2}", workflow, re.MULTILINE):
@@ -84,13 +85,14 @@ if "cancel-in-progress: true" not in workflow:
     fail("superseded production runs are not cancelled")
 if "scripts/test_pages_functions_syntax.py" not in workflow:
     fail("Pages Function syntax gate is missing")
-if "scripts/test_blog_card_contract.py" not in workflow:
+if "scripts/test_blog_card_contract.py" not in release_gate:
     fail("Blog card compatibility gate is missing")
-if "scripts/repair_blog_source.py" not in workflow or "scripts/test_blog_source_migrations.py" not in workflow:
+if "scripts/repair_blog_source.py" not in workflow or "scripts/test_blog_source_migrations.py" not in release_gate:
     fail("guarded Blog D1 source migration gate is missing")
 
-if "scripts/test_repository_hygiene.py" not in workflow:
+if "scripts/test_repository_hygiene.py" not in workflow and "scripts/test_repository_hygiene.py" not in release_gate:
     fail("repository hygiene gate is missing")
 
 print("Operating runbook guard passed: one source of truth, human/API modes, authorization boundary, D1-driven locales, one generic publisher, and generic regression tests are documented.")
+
 

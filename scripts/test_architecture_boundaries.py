@@ -131,7 +131,11 @@ def assert_legacy_catalogs_are_isolated() -> None:
 
 def assert_editorial_rules_use_canonical_names() -> None:
     """Historical filenames may remain as wrappers, never as runtime owners."""
-    runtime = source("site_route_enrichment.py") + source("scripts/locale_route_document.py")
+    runtime = (
+        source("site_route_enrichment.py")
+        + source("scripts/locale_route_document.py")
+        + source("scripts/locale_editorial_rules.py")
+    )
     for legacy_name in (
         "scripts.reviewed_editorial_images",
         "scripts.reviewed_lowres_editorial_round2",
@@ -144,6 +148,17 @@ def assert_editorial_rules_use_canonical_names() -> None:
         assert legacy_name not in runtime, f"runtime still imports historical enrichment name: {legacy_name}"
     assert "scripts.enrichment_editorial_images" in runtime
     assert "scripts.enrichment_buyer_seo" in runtime
+    for legacy_name in (
+        "turkish_bottle_cap_source",
+        "spanish_reviewed_copy",
+        "blog_editorial_inline",
+        "blog_meta_description_overrides",
+    ):
+        assert legacy_name not in runtime, f"runtime still imports historical locale rule: {legacy_name}"
+    assert "locale_rules_turkish" in runtime
+    assert "locale_rules_spanish" in runtime
+    assert "blog_locale_inline" in runtime
+    assert "blog_locale_meta" in runtime
 
 
 def assert_documentation_contract() -> None:
@@ -421,5 +436,6 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
 
 

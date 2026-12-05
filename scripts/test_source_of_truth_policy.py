@@ -34,13 +34,18 @@ assert "禁止脚本、插件、自动化或 AI 直接写" in standard
 assert "两次干净构建" in standard
 assert "翻译审计门禁" in standard
 assert "dist/" in ignore or "/dist/" in ignore
+# The workflow invokes one versioned gate runner so the primary, clean-rebuild
+# and post-migration inventories cannot drift through copy/paste.  Keep the
+# individual tests in that runner; the workflow itself only owns orchestration.
+assert "python scripts/run_release_gate.py primary" in workflow, "Missing primary release gate runner"
+gate_runner = (ROOT / "scripts/run_release_gate.py").read_text(encoding="utf8")
 for expected in (
-    "python scripts/test_source_of_truth_policy.py",
-    "python scripts/test_cms_seo_rebuild_policy.py",
-    "python scripts/test_source_modules_survive_owner_rebuild.py",
-    "python scripts/test_verified_trust_technical_seo.py",
+    "scripts/test_source_of_truth_policy.py",
+    "scripts/test_cms_seo_rebuild_policy.py",
+    "scripts/test_source_modules_survive_owner_rebuild.py",
+    "scripts/test_verified_trust_technical_seo.py",
 ):
-    assert expected in workflow,("Missing required release gate",expected)
+    assert expected in gate_runner, ("Missing required release gate", expected)
 
 if not (ROOT/".git").exists():
     # Exported WebCodex workspaces may intentionally omit .git; GitHub CI
@@ -52,4 +57,5 @@ else:
     tracked=[item.decode("utf8","replace") for item in result.stdout.split(b"\0") if item]
     assert not tracked,("Generated dist content must not be tracked",tracked[:10])
 print("XUYI_P0_TEMPLATE_CMS_OWNER_POLICY_GATE_PASSED")
+
 
