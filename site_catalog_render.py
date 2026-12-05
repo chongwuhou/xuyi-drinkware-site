@@ -56,6 +56,11 @@ def product_card(item):
     searchable = (title + " " + model + " " + str(item.get("capacity", "")) + " "
                   + capacity + " " + material + " " + procurement).lower()
     capacity_html = '<span class="product-card__capacity">' + e(capacity) + '</span>' if capacity and not two_way else ""
+    markers = ""
+    if item.get("loNew") is True:
+        markers += ' data-lo-reference="true"'
+    if item.get("galleryReference") is True:
+        markers += ' data-gallery-reference="true"'
     return render_template(
         "product-card",
         CATEGORY=e(CAT[item["category"]][1]),
@@ -65,6 +70,7 @@ def product_card(item):
         MODEL=e(model),
         TITLE=e(title),
         CAPACITY=capacity_html,
+        MARKERS=markers,
     )
 
 

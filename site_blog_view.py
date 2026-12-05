@@ -67,7 +67,7 @@ def render_d1_blog_index(body: str) -> str:
         description = str(post.get("description") or "").strip()
         cover = str(post.get("cover") or "").strip()
         try:
-            from blog_editorial import cover_path
+            from blog_editorial_relations import cover_path
             if slug in BLOG_POSTS:
                 baseline = str(BLOG_POSTS[slug].get("cover") or "")
                 if baseline and not baseline.startswith("/"):

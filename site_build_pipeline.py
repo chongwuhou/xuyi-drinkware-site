@@ -5,7 +5,6 @@ manifest, robots and sitemap publication.
 """
 import json
 
-from blog_view_model import ARTICLES
 from catalog_repository import CAT, SERIES
 from build_context import BODY_OVERRIDES, BUILD_OUTPUT_DIR, BUILD_STATE, ROOT
 from site_render_context import INDEXING_APPROVED, SITE_ORIGIN
@@ -15,7 +14,7 @@ from site_page_shell import intro, page
 from site_catalog_render import public_display_name
 from scripts.english_sitemap import write_english_sitemap
 from product_content import factory_catalog_seo_title, add_schema as product_schema
-from blog_editorial import enrich_article_html
+from blog_editorial_render import enrich_article_html
 from capability_editorial import CAPABILITY_DATA, enrich_capability
 from resource_pages import DATA as RESOURCE_DATA, schema_add as resources_schema
 from why_us_content import schema_enhance
@@ -41,9 +40,12 @@ def generate():
   seo_name=public_name if existing_model else public_name+' — Model '+model
   description_name=public_name if existing_model else public_name+' model '+model
   if product.get("loNew"):
-   from catalog_repository import LO_PRODUCTS
-   meta=next(row["locales"]["en"] for row in LO_PRODUCTS if row["model"]==model)
-   seo_name,seo_desc=meta["seoTitle"],meta["seoDescription"]
+   # Pure D1 mode cannot depend on the legacy LO source module.  The catalog
+   # row may carry reviewed SEO fields; otherwise use a conservative
+   # model-specific fallback and let the D1 product SEO owner override it in
+   # build_url().
+   seo_name=product.get("seoTitle") or (public_name+" | "+model+" | XUYI")
+   seo_desc=product.get("seoDescription") or (description_name+": confirm capacity, material, components and packing for the exact model before placing a wholesale order.")
   elif product.get("galleryReference"):
    # Factory G-series identifier is a concise differentiator; a long
    # generic prefix adds no buyer value and gets truncated in search.

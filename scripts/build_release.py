@@ -83,15 +83,16 @@ def main():
         "brand":"cloudflare-d1:site_state.brand_config",
         "navigation":"cloudflare-d1:site_navigation",
         "pageSeo":"cloudflare-d1:site_pages",
-        "products":(
-            "cloudflare-d1:xuyi_product_catalog+xuyi_product_content"
-            if state.get("catalogProducts") and state.get("catalogCategories")
-            else "cloudflare-d1:xuyi_product_content+catalog-migration-pending"
-        ),
+        "products": "cloudflare-d1:xuyi_product_catalog+xuyi_product_content",
         "pageBodies":"cloudflare-d1:xuyi_page_content",
         "blogPosts":"cloudflare-d1:xuyi_blog_posts",
         "locales":"cloudflare-d1:reviewed-translations"
     }
+    from catalog_repository import CATALOG_SOURCE
+    if CATALOG_SOURCE == "d1-migration-bridge":
+        sources["products"] += "+explicit-catalog-migration-bridge"
+    elif CATALOG_SOURCE != "d1":
+        sources["products"] = "cloudflare-d1:xuyi_product_content+catalog-migration-pending"
     metadata={
         "version":"XUYI source-templated static build v1",
         "localizationFrameworkVersion":config["localizationFrameworkVersion"],

@@ -216,79 +216,13 @@ jobs:
           python scripts/build_release.py
       - name: Validate release artifact and inquiry readiness
         if: github.event_name != 'schedule' || steps.revision.outputs.needed == 'true'
-        run: |
-          python scripts/test_release.py
-          python scripts/test_sitemap_lastmod_coverage.py
-          python scripts/test_shared_templates.py
-          python scripts/test_responsive_images.py
-          python scripts/test_faq_access.py
-          python scripts/test_shaker_wholesale_faq_source.py
-          python scripts/test_home_banners.py
-          python scripts/test_home_brand_logos.py
-          node scripts/test_home_banners_api.mjs
-          python scripts/test_single_product_module.py
-          node scripts/test_single_product_api.mjs
-          python scripts/test_product_reviews_source.py
-          node scripts/test_product_reviews_api.mjs
-          python scripts/test_daily_product_reviews.py
-          python scripts/test_product_components.py
-          python scripts/test_buyer_content.py
-          python scripts/test_model_catalog_buyer_comparison.py
-          python scripts/test_curated_application_feature_answers.py
-          python scripts/test_source_buyer_decision_content.py
-          XUYI_ALLOW_REVIEWED_MIGRATION_PENDING=1 python scripts/test_d1_blog_field_authority.py
-          python scripts/test_blog_d1_route_boundary.py
-          python scripts/test_blog_d1_related_fallback.py
-          python scripts/test_localized_blog_related_routes.py
-          python scripts/test_about_company_source.py
-          python scripts/test_visible_catalog_schemas.py
-          python scripts/test_editorial_evidence.py
-          python scripts/test_editorial_d1_overrides.py
-          python scripts/test_blog_source_migrations.py
-          python scripts/test_blog_catalog_growth.py
-          node scripts/test_blog_dynamic_evidence.mjs
-          node scripts/test_blog16_live_d1_render.mjs
-          python scripts/test_blog_listing_single_header.py
-          python scripts/test_blog_pagination_source.py
-          python scripts/test_blog_card_contract.py
-          python scripts/test_blog_d1_route_boundary.py
-          python scripts/test_blog_catalog_growth.py
-          node scripts/test_blog_pagination_runtime.mjs
-          node scripts/test_blog_route_view.mjs
-          python scripts/test_seo_multilingual_launch.py
-          XUYI_ALLOW_REVIEWED_MIGRATION_PENDING=1 python scripts/test_phase2_blog_seo.py
-          XUYI_ALLOW_REVIEWED_MIGRATION_PENDING=1 python scripts/test_d1_blog_field_authority.py
-          python scripts/test_priority_seo.py
-          python scripts/test_cms_seo_rebuild_policy.py
-          python scripts/test_source_of_truth_policy.py
-          python scripts/test_verified_trust_technical_seo.py
-          python scripts/test_contextual_share_metadata.py
-          python scripts/test_owner_contextual_links_survive_rebuild.py
-          python scripts/test_source_modules_survive_owner_rebuild.py
-          python scripts/test_verified_capacity_gradient.py
-          python scripts/test_operating_runbook.py
+        run: python scripts/run_release_gate.py primary
       - name: Verify second clean source rebuild and CMS-owner priority
         if: github.event_name != 'schedule' || steps.revision.outputs.needed == 'true'
         run: |
           python scripts/fetch_build_snapshot.py
           python scripts/build_release.py
-          python scripts/test_release.py
-          python scripts/test_sitemap_lastmod_coverage.py
-          python scripts/test_shared_templates.py
-          python scripts/test_source_of_truth_policy.py
-          python scripts/test_blog_source_migrations.py
-          XUYI_ALLOW_REVIEWED_MIGRATION_PENDING=1 python scripts/test_d1_blog_field_authority.py
-          python scripts/test_blog_d1_route_boundary.py
-          python scripts/test_blog_d1_related_fallback.py
-          python scripts/test_localized_blog_related_routes.py
-          XUYI_ALLOW_REVIEWED_MIGRATION_PENDING=1 python scripts/test_phase2_blog_seo.py
-          python scripts/test_cms_seo_rebuild_policy.py
-          python scripts/test_seo_multilingual_launch.py
-          XUYI_ALLOW_REVIEWED_MIGRATION_PENDING=1 python scripts/test_phase2_blog_seo.py
-          python scripts/test_blog_listing_single_header.py
-          python scripts/test_blog_pagination_source.py
-          python scripts/test_blog_card_contract.py
-          node scripts/test_blog_pagination_runtime.mjs
+          python scripts/run_release_gate.py rebuild
           echo "XUYI_SECOND_CLEAN_GENERIC_REBUILD_PASSED"
       - name: Expose validated publish revision
         id: release-meta
@@ -391,15 +325,7 @@ jobs:
           echo "XUYI_PUBLISH_REVISION=$current" >> "$GITHUB_ENV"
           python scripts/fetch_build_snapshot.py
           python scripts/build_release.py
-          python scripts/test_release.py
-          python scripts/test_shared_templates.py
-          python scripts/test_source_of_truth_policy.py
-          python scripts/test_blog_source_migrations.py
-          python scripts/test_d1_blog_field_authority.py
-          python scripts/test_blog_d1_route_boundary.py
-          python scripts/test_blog_d1_related_fallback.py
-          python scripts/test_localized_blog_related_routes.py
-          python scripts/test_phase2_blog_seo.py
+          python scripts/run_release_gate.py post-migration
           npx --yes wrangler@4.148.0 pages deploy dist --project-name xuyi-drinkware-site --branch main
       - name: Verify final XUYI deployment after source migration
         if: steps.source-migration-after.outputs.changed != '0'

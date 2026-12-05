@@ -21,7 +21,7 @@ Pages Functions
 
 | 任务 | 正式 owner | 维护规则 |
 | --- | --- | --- |
-| 产品目录和 D1 覆盖 | `catalog_repository.py` | 产品事实从 snapshot/CMS 读取；不要在渲染器复制产品源表；`catalog_view_model.py` 仅兼容导出 |
+| 产品目录和 D1 覆盖 | `catalog_repository.py` → `catalog_d1_projection.py` | 生产 `CATALOG_SOURCE` 必须为 `d1`；D1 模式不加载旧 JSON/LO/G 适配器；旧源只经 `catalog_legacy_adapter.py` 进入迁移/离线边界；不要在渲染器复制产品源表 |
 | 后台产品/页面身份注册 | `functions/_shared/catalog-registry.js` | 先读 D1 产品/页面记录；旧 `legacy-catalog-compat.js` 只能作为集中隔离的迁移兜底 |
 | 产品容量、单位和来源事实 | `scripts/catalog_capacity.py`、`scripts/catalog_source_facts.py` | mL 是事实，oz 只按审核 size class/approximate 输出 |
 | 产品 SEO、H1、meta | `scripts/catalog_seo.py` | D1 人工值优先；旧入口只兼容，不再接新调用 |
@@ -39,7 +39,8 @@ Pages Functions
 | 稳定命令入口 | `build.py` | 只转发 `generate()`，不要再放业务逻辑 |
 | 多语言快照/资源 | `scripts/locale_build_context.py`、`scripts/locale_release_pipeline.py` | 语种从 D1/config 读取，不写死数量；一次发布显式创建 `LocaleRenderContext` |
 | 多语言翻译源收集 | `scripts/locale_translation_sources.py` | 只收集 D1 译文和已审核产品原生译文到内存；已有翻译优先，不写 D1/dist |
-| 多语言单路由来源预处理 | `scripts/locale_route_source.py` | 只改内存 fields，不能写 D1 或 dist |
+| 多语言单路由来源预处理 | `scripts/locale_route_source.py` | 只处理通用 D1 字段和列表来源；不能写 D1 或 dist |
+| 多语言审核专项规则 | `scripts/locale_editorial_rules.py` → `locale_rules_*` / `blog_locale_*` | 入口只登记规则；具体规则按领域命名，条件只改内存，不承担通用路由循环；旧日期/历史名称仅保留兼容包装 |
 | 多语言路由正文阶段 | `scripts/locale_route_body.py` | 只负责逐路由正文规则；不写 D1/dist，不负责最终 metadata |
 | 多语言路由循环与写入 | `scripts/locale_route_renderer.py` | 只负责逐路由取源、调用正文/文档阶段和写入 |
 | 多语言文档最终收口 | `scripts/locale_route_document.py` | 只负责 chrome、canonical/metadata、schema、SEO/media 收口和返回 HTML；不依赖隐式资源全局 |

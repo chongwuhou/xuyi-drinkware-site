@@ -130,12 +130,14 @@ def prepare_localized_route(
             body = ensure_blog_image_geometry(body)
 
     if route == "/products/" or route.startswith("/collections/"):
-        from catalog_repository import gallery_catalog_cards, lo_catalog_cards
         from factory_catalog_locales import catalog_cards as factory_catalog_cards
+        from catalog_repository import CATALOG_SOURCE
 
         body = dedupe_catalog_cards(body)
-        body = gallery_catalog_cards(body, locale, route)
-        body = lo_catalog_cards(body, locale, route)
+        if CATALOG_SOURCE != "d1":
+            from catalog_repository import gallery_catalog_cards, lo_catalog_cards
+            body = gallery_catalog_cards(body, locale, route)
+            body = lo_catalog_cards(body, locale, route)
         body = factory_catalog_cards(body, locale, route, routes_by_locale[locale])
         body = dedupe_catalog_cards(body)
 

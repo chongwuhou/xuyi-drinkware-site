@@ -88,18 +88,24 @@ scripts/build_release.py
 
 产品目录的正式目标投影由 `catalog_d1_projection.py` 负责；当鉴权 snapshot 已包含
 `catalogProducts` 和 `catalogCategories` 时，静态构建只读 D1。`catalog_repository.py`
-是产品目录唯一读取入口；`catalog_view_model.py`
-仅保留兼容导出
+是产品目录唯一读取入口，并通过 `CATALOG_SOURCE=d1|d1-migration-bridge|legacy-migration` 明确当前模式；
+`catalog_legacy_adapter.py` 集中承接旧 JSON/LO/G 兼容输入，`catalog_view_model.py`
+仅保留兼容导出。
+
+当 `CATALOG_SOURCE=d1` 时，正式构建不会导入旧 JSON、LO 或 G Gallery 适配器；
+产品详情、列表和多语目录都直接使用 D1 投影。旧适配器只在明确的迁移/离线模式
+加载，不能作为生产渲染器的隐式补充来源。
 `CAT`、`SERIES` 和 `NEW_PRODUCT_COUNT`，不得重新放回产品数据读取、媒体聚合或
 D1 产品字段覆盖逻辑。
 
-当前本地迁移前 snapshot 尚未包含完整 D1 目录投影，因此旧的
+当前生产 snapshot 的 D1 目录尚未包含 LO/G 的完整身份投影，因此旧的
 `data/products.json`、`data/excel-images.json`、LO/G 系列模块仍被一个明确的
-迁移 fallback 使用；LO/G 的正式渲染引用统一经过 `catalog_legacy_compat.py`，它们不是新的业务入口。运行 `scripts/export_d1_catalog_migration.py`
+`d1-migration-bridge` 使用；它只补充 D1 缺失的型号，绝不覆盖已有 D1 记录，LO/G 的正式渲染引用统一经过 `catalog_legacy_compat.py`，它们不是新的业务入口。运行 `scripts/export_d1_catalog_migration.py`
 生成完整 payload，经管理员调用 `/api/admin/catalog-migration` 并完成 D1/R2 读回后，
 再重新取 snapshot、连续两次构建并删除该 fallback。未满足读回条件不得删除源文件。
 
-多语言主循环只负责从 D1 快照生成页面；hreflang、英文-only 兜底、多语 sitemap 和
+多语言主循环只负责从 D1 快照生成页面；语言/slug 专项的审核规则集中在
+`scripts/locale_editorial_rules.py`，不得重新散落进路由循环。hreflang、英文-only 兜底、多语 sitemap 和
 `locale-manifest.json` 由 `scripts/locale_release_finalize.py` 统一收尾。
 
 后台页面首装默认值位于 `functions/_shared/legacy-page-catalog.js`，只为历史空库

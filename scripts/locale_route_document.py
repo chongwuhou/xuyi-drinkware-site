@@ -132,7 +132,14 @@ def render_document(
     text = add_at_render(text, localized, locale)
     text, _ = apply_contextual_share_preview(text, localized, locale)
     text = add_trust_technical_seo(text, localized, locale)
-    text = apply_product_hreflang(text, localized, locale, languages)
+    available_product_locales = None
+    if route.startswith("/products/"):
+        available_product_locales = {
+            code for code, routes in routes_by_locale.items() if route in routes
+        } | {"en"}
+    text = apply_product_hreflang(
+        text, localized, locale, languages, available_product_locales
+    )
     if route == "/blog/":
         text = sort_localized_blog_index(text, blog_order)
     return text
