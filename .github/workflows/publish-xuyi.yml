@@ -29,6 +29,7 @@ on:
       - "product_source_identity.py"
       - "editorial_support.py"
       - "home_enhancements.py"
+      - "home_bpa_source.py"
       - "resource_pages.py"
       - "why_us_*.py"
       - "data/**"
