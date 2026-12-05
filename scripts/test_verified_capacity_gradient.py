@@ -59,11 +59,8 @@ assert "body:has(#xuyi-home-banners)" in css
 for loc,(hero_note,headline,detail) in HOME_VERIFICATION_SOURCE.items():
     f=DIST/("index.html" if loc=="en" else loc+"/index.html")
     body=f.read_text(encoding="utf8")
-    marker_count=body.count('class="home-bpa-verification"')
-    if marker_count != 1 and loc == "es":
-        markers=[body[max(0,m.start()-180):m.start()+520] for m in re.finditer(r'class="home-bpa-verification"',body)]
-        print("XUYI_HOME_BPA_MARKERS",loc,marker_count,markers)
-    assert marker_count==1,(loc,"duplicate home prompt")
+    marker_count=len(re.findall(r'''\bclass\s*=\s*["'][^"']*\bhome-bpa-verification\b[^"']*["']''',body,re.I))
+    assert marker_count==1,(loc,"homepage verification prompt")
     assert headline in body and detail in body,(loc,"missing conditional material verification")
     assert not re.search(r'(?i)\bcertified BPA.free\b',body),loc
     assert 'id="xuyi-home-banners"' in body,loc
