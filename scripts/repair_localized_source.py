@@ -66,7 +66,16 @@ def request(path: str, payload: dict | None = None):
 
 
 def migration_changes():
-    pages = request("/api/admin/page-translations?raw=1").get("items") or []
+    page_response = request("/api/admin/page-translations?raw=1")
+    pages = page_response.get("items") or []
+    # The first rollout may still be served by the previous Pages revision.
+    # A legacy response can look valid but omit the raw fingerprint required
+    # for an owner-safe conditional write. Treat that as bootstrap-pending;
+    # never silently report zero changes and build stale localized content.
+    if pages and any("rawJson" not in item for item in pages if isinstance(item, dict)):
+        if ALLOW_BOOTSTRAP:
+            raise SystemExit(2)
+        raise RuntimeError("/api/admin/page-translations does not expose raw migration fingerprints")
     # Blog source content must come from the same authenticated D1 snapshot
     # used by the renderer.  Do not widen the admin Blog endpoint just for a
     # migration: the browser/admin route has a different authorization
