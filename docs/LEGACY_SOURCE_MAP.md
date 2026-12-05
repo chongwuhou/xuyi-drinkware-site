@@ -31,7 +31,7 @@
 
 生产 D1 目录投影已完成并通过线上验收：xuyi_product_catalog 为 254 个已发布型号，xuyi_catalog_categories 为 7 个分类；16 个 LO/G 身份、图片引用、分类和产品字段均已写入 D1。xuyi_product_content 仍保存 238 条可编辑产品正文，产品 SEO 与多语译文由 D1/CMS 提供。
 
-正式发布 #1176 使用 main 提交 4a0ca0b64eb16195ff0fa9ec3b7e982713eb8d4b，两次干净构建、47 项主门禁、Pages 部署和线上回读均通过；publishRevision=1071，产品来源为 cloudflare-d1:xuyi_product_catalog+xuyi_product_content。因此生产构建已不再需要旧目录作为补充来源。
+正式发布 #1176 使用生产代码提交 4a0ca0b64eb16195ff0fa9ec3b7e982713eb8d4b，两次干净构建、47 项主门禁、Pages 部署和线上回读均通过；publishRevision=1071，产品来源为 cloudflare-d1:xuyi_product_catalog+xuyi_product_content。因此生产构建已不再需要旧目录作为补充来源。GitHub main 后续的 `890b9bf` 仅同步最终文档，不改变该 Pages 代码产物。
 
 data/products.json、data/excel-images.json、data/lo-products.json、data/gallery-reference-products.json、catalog_legacy_adapter.py 继续保留，但职责已收窄为一次性迁移、离线审计和无 snapshot 的单元测试。只要构建 snapshot 存在，目录投影不完整就直接失败，不允许回退或拼接旧目录。未来若要删除这些文件，仍需独立的依赖审计和回归，不在本次顺手删除。
 
@@ -48,4 +48,5 @@ data/products.json、data/excel-images.json、data/lo-products.json、data/galle
 5. 项目圣经和本清单同步更新。
 
 在这些条件完成前，保留文件比“看起来干净”更安全。禁止创建新的日期批次文件；新内容必须进入 D1/CMS，新的模板规则进入共享源模块和测试。
+
 
