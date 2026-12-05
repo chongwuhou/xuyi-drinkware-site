@@ -20,6 +20,20 @@ def prepare_fields(route, loc, fields, translated, blog_order, blog_sources):
     fields = prepare_blog_source_fields(
         route, loc, fields, translated, blog_order, blog_sources
     )
+    # Bootstrap only: the first build after the guarded migration endpoint is
+    # introduced must render the exact D1 defect that the endpoint is about to
+    # repair. Reuse the same conditional rule here so the SEO gate can pass;
+    # normal builds never import this migration owner and therefore remain
+    # pure D1/config reads.
+    if (
+        route.startswith("/blog/")
+        and route != "/blog/"
+        and loc != "en"
+        and os.environ.get("XUYI_LOCALIZED_SOURCE_MIGRATION_PENDING") == "true"
+    ):
+        from blog_locale_meta import apply as apply_blog_meta_description_override
+
+        fields = apply_blog_meta_description_override(fields, route, loc, translated)
     if (
         route == "/about/"
         and loc != "en"
