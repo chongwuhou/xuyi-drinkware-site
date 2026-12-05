@@ -108,6 +108,12 @@ assert "improve_application_feature_answers(DIST)" not in release
 source=(ROOT/"site_route_body.py").read_text(encoding="utf8")
 assert 'render_buyer_evidence(route,"en",main)' in source
 locale_body=(ROOT/"scripts/locale_route_body.py").read_text(encoding="utf8")
-assert 'render_buyer_evidence(route, locale, body)' in locale_body
+locale_special=(ROOT/"scripts/locale_route_special.py").read_text(encoding="utf8")
+# The localized route body is an orchestrator.  The page-family owner must
+# retain the actual buyer-evidence call; do not couple this gate to an old
+# implementation detail in the orchestrator itself.
+assert "prepare_special_route_body(" in locale_body
+assert "render_buyer_evidence(route, locale, body)" in locale_special
 assert (ROOT/"functions/_shared/blog-cms-editorial.js").read_text(encoding="utf8").count("renderBuyerDecisionTable(post)")>=1
 print("XUYI_REVIEWED_SOURCE_CONTENT_GATE_PASSED",len(buyer),"blog tables",len(TOPICS)*len(LOCALES),"locale modules",blog_links,"linked CTAs; prior URLs retained")
+
