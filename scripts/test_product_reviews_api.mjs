@@ -10,7 +10,7 @@ class MemoryD1{
  constructor(){this.rows=new Map();this.revision=13}
  prepare(sql){const db=this;return {params:[],bind(...v){this.params=v;return this},
   async first(){if(sql.startsWith("SELECT value FROM site_state"))return {value:String(db.revision)};if(sql.startsWith("SELECT id FROM xuyi_product_reviews"))return db.rows.has(this.params[0])?{id:this.params[0]}:null;if(sql.startsWith("SELECT publication_status"))return null;return null;},
-   async all(){if(sql.startsWith("SELECT model,catalog_json,publication_status,sort_order FROM xuyi_product_catalog"))throw Error("no such table: xuyi_product_catalog");if(sql.includes("FROM xuyi_product_reviews"))return {results:[...db.rows.values()].map(x=>({...x,review_date:x.reviewDate,updated_at:"now"}))};return {results:[]};},
+   async all(){if(sql.startsWith("SELECT model,catalog_json,publication_status,sort_order FROM xuyi_product_catalog"))return {results:[{model:"2305",catalog_json:JSON.stringify({model:"2305"}),publication_status:"published",sort_order:1}]};if(sql.includes("FROM xuyi_product_reviews"))return {results:[...db.rows.values()].map(x=>({...x,review_date:x.reviewDate,updated_at:"now"}))};return {results:[]};},
   async run(){if(sql.startsWith("CREATE TABLE"))return {meta:{changes:0}};if(sql.startsWith("DELETE FROM xuyi_product_reviews")){const ok=db.rows.delete(this.params[0]);return {meta:{changes:ok?1:0}};}if(sql.startsWith("INSERT INTO xuyi_product_reviews")){const [id,model,rating,author,reviewDate,content,status]=this.params;db.rows.set(id,{id,model,rating,author,reviewDate,content,status});return {meta:{changes:1}};}if(sql.startsWith("INSERT INTO site_state")){if(this.params[0].match(/^\d+$/))db.revision=Number(this.params[0]);return {meta:{changes:1}};}throw Error("Unexpected SQL "+sql);}
  };}
  async batch(stmts){return Promise.all(stmts.map(x=>x.run()));}
@@ -30,3 +30,4 @@ r=await onRequestPost(ctx({action:"save",id,...sample,status:"draft",confirmedAu
 r=await onRequestPost(ctx({action:"delete",id}));assert.equal(r.status,200);assert.equal(db.rows.size,1);assert(db.rows.has(secondId));
 assert.equal((await onRequestPost(ctx({action:"delete",id}))).status,404);
 assert(db.revision>=18);console.log("XUYI_D1_PRODUCT_REVIEW_ADMIN_MULTI_REVIEW_AUTH_VALIDATION_CRUD_AND_REVISION_PASS");
+
