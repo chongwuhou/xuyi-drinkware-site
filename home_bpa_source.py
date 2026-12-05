@@ -38,11 +38,14 @@ def dedupe_home_bpa_note(body):
     blocks, so an owner-authored single block remains untouched.
     """
     matches = list(_MARKER_RE.finditer(body))
-    if len(matches) <= 1:
+    if not matches:
         return body
+    if len(matches) == 1:
+        return _canonicalize_marker(body, matches[0])
     first_end = matches[0].end()
     tail = _MARKER_RE.sub("", body[first_end:])
-    return body[:first_end] + tail
+    updated = body[:first_end] + tail
+    return _canonicalize_marker(updated, _MARKER_RE.search(updated))
 
 
 def add_home_bpa_note(body,locale):
