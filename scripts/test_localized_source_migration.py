@@ -5,6 +5,7 @@ belong to the migration endpoint and its CI runner, with an owner fingerprint
 guard so a later human edit is never silently replaced.
 """
 from pathlib import Path
+import sys
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -30,6 +31,18 @@ assert "if (row.translated_json !== expectedRaw)" in endpoint
 assert "The locale route source stage does not import this module" in rules
 assert '"/api/build-snapshot"' in runner
 assert '"/api/admin/blog"' not in auth
+
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
+from locale_editorial_rules import apply_route_editorial_rules
+from about_company_page import render as render_about
+
+duplicated = {"title": "About", "description": "Description", "mainHtml": render_about("es") * 2}
+repaired = apply_route_editorial_rules(
+    route="/about/", locale="es", fields=duplicated,
+    original_owner_body=duplicated["mainHtml"], blog_sources={}, translated=duplicated,
+)
+assert repaired["mainHtml"].count('id="xuyi-about-company"') == 1
 
 print("XUYI_LOCALIZED_SOURCE_MIGRATION_CONTRACT_PASSED")
 
