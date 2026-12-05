@@ -40,9 +40,12 @@ def generate():
   seo_name=public_name if existing_model else public_name+' — Model '+model
   description_name=public_name if existing_model else public_name+' model '+model
   if product.get("loNew"):
-   from catalog_repository import LO_PRODUCTS
-   meta=next(row["locales"]["en"] for row in LO_PRODUCTS if row["model"]==model)
-   seo_name,seo_desc=meta["seoTitle"],meta["seoDescription"]
+   # Pure D1 mode cannot depend on the legacy LO source module.  The catalog
+   # row may carry reviewed SEO fields; otherwise use a conservative
+   # model-specific fallback and let the D1 product SEO owner override it in
+   # build_url().
+   seo_name=product.get("seoTitle") or (public_name+" | "+model+" | XUYI")
+   seo_desc=product.get("seoDescription") or (description_name+": confirm capacity, material, components and packing for the exact model before placing a wholesale order.")
   elif product.get("galleryReference"):
    # Factory G-series identifier is a concise differentiator; a long
    # generic prefix adds no buyer value and gets truncated in search.
