@@ -31,6 +31,8 @@ assert "if (row.translated_json !== expectedRaw)" in endpoint
 assert "The locale route source stage does not import this module" in rules
 assert '"/api/build-snapshot"' in runner
 assert '"/api/admin/blog"' not in auth
+assert "rawJson" in runner
+assert "legacy response" in runner
 
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
