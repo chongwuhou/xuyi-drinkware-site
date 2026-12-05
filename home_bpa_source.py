@@ -35,7 +35,7 @@ def dedupe_home_bpa_note(body):
 
 
 def add_home_bpa_note(body,locale):
-    if locale not in _SOURCE or 'class="home-bpa-verification"' in body:return body
+    if locale not in _SOURCE or _MARKER_RE.search(body):return body
     note,label,description=_SOURCE[locale]
     anchor='<p class="hero__note">'+escape(note,quote=True)+'</p>'
     if body.count(anchor)!=1:return body  # changed CMS hero or unsupported new locale
