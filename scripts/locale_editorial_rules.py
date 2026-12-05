@@ -15,7 +15,21 @@ from locale_rules_turkish import reviewed_turkish_bottle_caps
 from locale_rules_spanish import reviewed_spanish_copy
 from blog_locale_inline import reviewed_localized_article
 from blog_locale_meta import apply as apply_blog_meta_description_override
-from about_company_page import source as about_source, apply_body, metadata_unchanged, baseline_body
+from about_company_page import source as about_source, render as render_about, apply_body, metadata_unchanged, baseline_body
+
+
+def repair_about_structure(fields: dict, locale: str) -> dict:
+    """Repair only the known invalid duplicate About wrapper in D1.
+
+    A translated About body containing the reviewed wrapper more than once is
+    structurally invalid and cannot be an intentional editor override. Replace
+    that exact corruption with the reviewed locale source; all other bodies
+    remain owner-controlled and are handled by ``apply_body`` below.
+    """
+    body = str(fields.get("mainHtml") or "")
+    if body.count('id="xuyi-about-company"') > 1:
+        return {**fields, "mainHtml": render_about(locale)}
+    return fields
 
 
 def apply_route_editorial_rules(
@@ -28,6 +42,9 @@ def apply_route_editorial_rules(
     translated: dict,
 ):
     """Apply only registered reviewed exceptions to one in-memory route."""
+
+    if route == "/about/" and locale != "en":
+        fields = repair_about_structure(fields, locale)
 
     fields = reviewed_turkish_bottle_caps(route, locale, fields)
     fields = reviewed_spanish_copy(route, locale, fields)
@@ -68,4 +85,5 @@ def apply_route_editorial_rules(
 # apply_route_editorial_rules so the owner is expressed as a current rule
 # registry rather than a historical batch.
 apply_reviewed_editorial_rules = apply_route_editorial_rules
+
 
