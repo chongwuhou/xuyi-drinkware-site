@@ -105,6 +105,11 @@ def migration_changes():
     # boundary and is not a build input.
     blog_rows = request("/api/build-snapshot").get("blogPosts") or []
     blog_sources = {str(row.get("slug")): row for row in blog_rows if row.get("slug")}
+    translation_index = {
+        (str(item.get("route") or ""), str(item.get("locale") or "")): item.get("content")
+        for item in pages
+        if item.get("route") and item.get("locale") and isinstance(item.get("content"), dict)
+    }
     changes = []
     for item in pages:
         route = str(item.get("route") or "")
@@ -118,7 +123,7 @@ def migration_changes():
             fields=current,
             original_owner_body=current.get("mainHtml", ""),
             blog_sources=blog_sources,
-            translated=current,
+            translated=translation_index,
         )
         if next_fields != current:
             changes.append({
@@ -147,4 +152,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
 
