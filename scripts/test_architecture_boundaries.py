@@ -141,6 +141,17 @@ def assert_catalog_and_blog_source() -> None:
     assert "data/products.json" in source("catalog_legacy_adapter.py")
     assert "xuyi_product_catalog" in source("functions/api/build-snapshot.js")
     assert "xuyi_catalog_categories" in source("functions/api/build-snapshot.js")
+    snapshot_api = source("functions/api/build-snapshot.js")
+    assert "product_editorial_modules" in snapshot_api
+    assert "productEditorial:parseJson(config.product_editorial_modules,null)" in snapshot_api
+    editorial_source = source("product_editorial_source.py")
+    assert "XUYI_BUILD_SNAPSHOT" in editorial_source
+    assert "snapshot.get(\"productEditorial\")" in editorial_source
+    assert "XUYI_PRODUCT_EDITORIAL_MIGRATION_PENDING" in editorial_source
+    migration = source("functions/api/admin/product-editorial-source.js")
+    assert "authorizedExplicitPublishRequest" in migration
+    assert "INSERT OR IGNORE" in migration and "product_editorial_modules" in migration
+    assert "no overwrite attempted" in migration
     assert "LIMIT 12000" not in source("functions/api/build-snapshot.js")
 
     model = source("blog_view_model.py")
@@ -218,6 +229,7 @@ def assert_release_and_docs() -> None:
         assert stage in workflow
     assert "build-and-validate:" in workflow and "deploy-and-verify:" in workflow
     assert "repair_localized_source.py" in workflow
+    assert "migrate_product_editorial_source.py" in workflow
 
 
 def main() -> None:
@@ -230,3 +242,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

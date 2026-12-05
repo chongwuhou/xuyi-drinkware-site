@@ -37,7 +37,7 @@ python scripts/test_release.py
 
 生产 D1 目录投影已完成并通过线上验收：xuyi_product_catalog 有 254 个已发布型号，xuyi_catalog_categories 有 7 个分类；其中 LO/G 的 16 个身份记录、图片引用、分类和产品字段已经在 D1。xuyi_product_content 继续承载 238 条可编辑产品正文，产品 SEO、四语页面和发布修订由 D1/CMS 提供。
 
-第 1181 次正式发布使用生产代码提交 036687d67502a0c6e7f65063e9ab4096add93713，build-and-validate（含主门禁和二次干净构建）与 deploy-and-verify 均成功；线上 build-meta.json 回读 publishRevision=1071，生产产品来源为 cloudflare-d1:xuyi_product_catalog+xuyi_product_content。G-03 的 Factory Model 标识、LO-002 的 800ml (28 oz class) H1 已在线回读通过。
+Actions run `47571272887` 正式发布使用生产代码提交 `82aaef09f88923ef4d4d48b62e1f3c2f273015bc`，build-and-validate（含主门禁和二次干净构建）与 deploy-and-verify 均成功；线上 build-meta.json 回读 publishRevision=1072，生产产品来源为 cloudflare-d1:xuyi_product_catalog+xuyi_product_content，产品编辑 bundle 已由 D1 `product_editorial_modules` 提供。G-03 的 Factory Model 标识、LO-002 的 800ml (28 oz class) H1 已在线回读通过。
 
 从现在起，生产构建只接受完整鉴权 D1 snapshot；snapshot 存在但目录投影不完整时直接失败，不再静默拼接旧 JSON/LO/G。旧目录适配器和历史输入仍保留给无 snapshot 的离线单元测试、迁移和审计，不是生产运行时入口。
 
@@ -77,8 +77,8 @@ python scripts/test_release.py
 代码边界已完成本地门禁；线上完成必须以当前 CI、Pages build-meta、D1 publish revision、R2
 引用和线上回读为准，不能把本地构建或旧日志称作线上完成：
 
-本次核验的生产代码版本为 `sourceRevision=036687d`，完整提交为
-`036687d67502a0c6e7f65063e9ab4096add93713`，`publishRevision=1071`；GitHub `main` 当前分支 tip 以实时回读为准，主线这类基线文档同步不改变 Pages 产物。本地工作区仍不作为生产基线。具体证据见
+本次核验的生产代码版本为 `sourceRevision=82aaef0`，完整提交为
+`82aaef09f88923ef4d4d48b62e1f3c2f273015bc`，`publishRevision=1072`；GitHub `main` 当前分支 tip 以实时回读为准，主线这类基线文档同步不改变 Pages 产物。本地工作区仍不作为生产基线。具体证据见
 [`ONLINE_BASELINE.md`](ONLINE_BASELINE.md)。后续仍必须以 GitHub/Pages CI、线上 `build-meta`
 和 URL 回读作为发布证据，不能只凭本地构建日志宣称完成。
 
@@ -125,8 +125,9 @@ python scripts/test_release.py
 
 已完成的重构边界：
 
-- 产品 `phase/baseline/reviewed` 输入已合并为 `data/product-editorial-modules.json`，原始文件已移动到
-  `data/archive/product-editorial-20261202/`，正式模块不再读取归档文件；
+- 产品 `phase/baseline/reviewed` 输入已合并并迁移到 D1 `site_state.product_editorial_modules`；仓库
+  `data/product-editorial-modules.json` 仅是一次性 bootstrap payload，原始文件已移动到
+  `data/archive/product-editorial-20261202/`，认证 snapshot 下正式模块只读取 D1 `productEditorial`；
 - Blog 历史源已移动到 `data/archive/blog-migration-20261202/`，仅供迁移和离线审计；
 - `locale_route_renderer.py` 与 `site_route_pipeline.py` 已分别承接多语路由和英文路由职责；
   多语言最终文档收口已移到 `scripts/locale_route_document.py`，两个兼容门面不再承载
@@ -142,6 +143,7 @@ python scripts/test_release.py
 
 归档输入不得重新成为正式构建入口；任何新增产品编辑规则只能写入统一 bundle 或 D1/CMS
 正式字段，并通过两次干净构建和线上 URL/内容/媒体回读。清单见 `docs/LEGACY_SOURCE_MAP.md`。
+
 
 
 

@@ -27,6 +27,14 @@ for path in ROOT.rglob("*"):
         production.append(path.relative_to(ROOT).as_posix())
     if "data/blog-guides.json" in text:
         production.append(path.relative_to(ROOT).as_posix())
+    if "data/product-editorial-modules.json" in text and path.name not in {"product_editorial_source.py", "migrate_product_editorial_source.py"}:
+        production.append(path.relative_to(ROOT).as_posix())
 assert not production, "archived product/Blog inputs still referenced: " + ", ".join(production)
 
+source = (ROOT / "product_editorial_source.py").read_text(encoding="utf8")
+assert "XUYI_BUILD_SNAPSHOT" in source
+assert "productEditorial" in source
+assert "XUYI_PRODUCT_EDITORIAL_MIGRATION_PENDING" in source
+
 print("XUYI_PRODUCT_EDITORIAL_SOURCE_PASSED", len(BUNDLE["openings"]), "opening cohorts")
+
