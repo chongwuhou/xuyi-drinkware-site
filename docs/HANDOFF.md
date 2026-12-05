@@ -37,7 +37,7 @@ python scripts/test_release.py
 
 生产 D1 目录投影已完成并通过线上验收：xuyi_product_catalog 有 254 个已发布型号，xuyi_catalog_categories 有 7 个分类；其中 LO/G 的 16 个身份记录、图片引用、分类和产品字段已经在 D1。xuyi_product_content 继续承载 238 条可编辑产品正文，产品 SEO、四语页面和发布修订由 D1/CMS 提供。
 
-第 1175 次正式发布使用主线提交 4a0ca0b64eb16195ff0fa9ec3b7e982713eb8d4b，build-and-validate（含主门禁和二次干净构建）与 deploy-and-verify 均成功；线上 build-meta.json 回读 publishRevision=1071，生产产品来源为 cloudflare-d1:xuyi_product_catalog+xuyi_product_content。G-03 的 Factory Model 标识、LO-002 的 800ml (28 oz class) H1 已在线回读通过。
+第 1176 次正式发布使用生产代码提交 4a0ca0b64eb16195ff0fa9ec3b7e982713eb8d4b，build-and-validate（含主门禁和二次干净构建）与 deploy-and-verify 均成功；线上 build-meta.json 回读 publishRevision=1071，生产产品来源为 cloudflare-d1:xuyi_product_catalog+xuyi_product_content。G-03 的 Factory Model 标识、LO-002 的 800ml (28 oz class) H1 已在线回读通过。
 
 从现在起，生产构建只接受完整鉴权 D1 snapshot；snapshot 存在但目录投影不完整时直接失败，不再静默拼接旧 JSON/LO/G。旧目录适配器和历史输入仍保留给无 snapshot 的离线单元测试、迁移和审计，不是生产运行时入口。
 
@@ -75,8 +75,9 @@ python scripts/test_release.py
 代码边界已完成本地门禁；线上完成必须以当前 CI、Pages build-meta、D1 publish revision、R2
 引用和线上回读为准，不能把本地构建或旧日志称作线上完成：
 
-本次核验的线上版本已经与发布提交对齐：线上 `sourceRevision=8e2080a`，完整提交为
-`8e2080adde99b8f85cc30c520f1757fc39e78994`，`publishRevision=1070`；本地工作区仍不作为生产基线。具体证据见
+本次核验的生产代码版本为 `sourceRevision=4a0ca0b`，完整提交为
+`4a0ca0b64eb16195ff0fa9ec3b7e982713eb8d4b`，`publishRevision=1071`；GitHub `main`
+当前指向 `890b9bf23ef85c60deadb61e3e0ebab0d68f61ae`，其相对生产代码只增加了最终基线文档同步，未改变 Pages 产物。本地工作区仍不作为生产基线。具体证据见
 [`ONLINE_BASELINE.md`](ONLINE_BASELINE.md)。后续仍必须以 GitHub/Pages CI、线上 `build-meta`
 和 URL 回读作为发布证据，不能只凭本地构建日志宣称完成。
 
@@ -139,6 +140,7 @@ python scripts/test_release.py
 
 归档输入不得重新成为正式构建入口；任何新增产品编辑规则只能写入统一 bundle 或 D1/CMS
 正式字段，并通过两次干净构建和线上 URL/内容/媒体回读。清单见 `docs/LEGACY_SOURCE_MAP.md`。
+
 
 
 
