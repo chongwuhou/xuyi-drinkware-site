@@ -68,7 +68,7 @@ def assert_no_legacy_owner_imports() -> None:
         "from gallery_catalog import",
     )
     for path in ROOT.rglob("*.py"):
-        if ".git" in path.parts or path.name.startswith("test_") or path.name in facades or path.name == "catalog_legacy_compat.py":
+        if ".git" in path.parts or path.name.startswith("test_") or path.name in facades or path.name in {"catalog_legacy_compat.py", "catalog_legacy_adapter.py"}:
             continue
         text = path.read_text(encoding="utf-8")
         if any(needle in text for needle in needles):
@@ -78,7 +78,7 @@ def assert_no_legacy_owner_imports() -> None:
     assert "from lo_catalog import" in adapter
     assert "from gallery_catalog import" in adapter
     for path in ROOT.rglob("*.py"):
-        if ".git" in path.parts or path.name.startswith("test_") or path.name in {"catalog_legacy_compat.py", "catalog_repository.py"}:
+        if ".git" in path.parts or path.name.startswith("test_") or path.name in {"catalog_legacy_compat.py", "catalog_legacy_adapter.py", "catalog_repository.py"}:
             continue
         text = path.read_text(encoding="utf-8")
         assert "from catalog_legacy_compat import" not in text, (
@@ -88,8 +88,11 @@ def assert_no_legacy_owner_imports() -> None:
 
     repository = source("catalog_repository.py")
     assert "load_d1_catalog(BUILD_STATE)" in repository
-    assert "data/products.json" in repository
-    assert "migration fallback" in repository
+    legacy_adapter = source("catalog_legacy_adapter.py")
+    assert "data/products.json" in legacy_adapter
+    assert "load_legacy_catalog" in legacy_adapter
+    assert "catalog_legacy_adapter" in repository
+    assert "migration fallback" in repository or "legacy-migration" in repository
     view_model = source("catalog_view_model.py")
     assert "from catalog_repository import" in view_model
     assert "data/products.json" not in view_model
@@ -296,6 +299,7 @@ def main() -> None:
     assert "def generate" not in english_entrypoint
     catalog_renderer = source("site_renderer.py")
     catalog_model = source("catalog_repository.py")
+    catalog_legacy_adapter = source("catalog_legacy_adapter.py")
     catalog_projection = source("catalog_d1_projection.py")
     assert "from catalog_repository import CAT, NEW_PRODUCT_COUNT, SERIES" in catalog_renderer
     assert "data/products.json" not in catalog_renderer
@@ -309,13 +313,14 @@ def main() -> None:
     assert "from site_page_shell import" in catalog_renderer
     assert "from site_catalog_render import" in catalog_renderer
     assert "from site_renderer" not in catalog_model
-    assert "D1" in catalog_model and "migration fallback" in catalog_model
+    assert "D1" in catalog_model and "legacy-migration" in catalog_model
     assert "load_d1_catalog(BUILD_STATE)" in catalog_model
     assert "from catalog_d1_projection import load_d1_catalog" in catalog_model
     assert "XUYI_REQUIRE_D1_CATALOG" in catalog_model
     release_builder = source("scripts/build_release.py")
     assert 'os.environ["XUYI_REQUIRE_D1_CATALOG"] = "1"' in release_builder
-    assert "data/products.json" in catalog_model, "legacy catalog must remain visible only as a named migration fallback"
+    assert "data/products.json" in catalog_legacy_adapter, "legacy catalog must remain visible only in the named migration adapter"
+    assert "CATALOG_SOURCE" in catalog_model
     assert "xuyi_product_catalog" in source("functions/api/build-snapshot.js")
     assert "xuyi_catalog_categories" in source("functions/api/build-snapshot.js")
     assert "ORDER BY sort_order,model" in source("functions/api/build-snapshot.js")
@@ -396,4 +401,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
 
