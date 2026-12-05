@@ -1248,9 +1248,19 @@
       "buyerContext": "Wholesale buyers need an operational report linking the ordered SKU, sample, inspection method, exceptions and carton evidence before release.",
       "articleUse": "Shows a practical pre-shipment inspection workflow for identity, assembly, leak procedure, decoration, packing and corrective actions.",
       "sceneMatch": "The warehouse inspector, unbranded bottle samples, cartons, measurement tool and report directly match the article's pre-shipment inspection workflow; the image is a contextual illustration and makes no claim of a real XUYI order, customer, factory test or certification.",
-      "topicAnchors": ["shipment", "inspection", "quality"],
+      "topicAnchors": [
+        "shipment",
+        "inspection",
+        "quality"
+      ],
       "productVisibility": "clearly-visible",
-      "scores": {"sector": 5, "productUse": 5, "commercialRealism": 5, "truthfulness": 5, "composition": 5},
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
       "articleTitle": "What Should Wholesale Water Bottle Buyers Check in a Pre-Shipment Inspection Report?",
       "cover": "/media/blog/wholesale-water-bottle-pre-shipment-inspection-report.webp",
       "source": "assets/blog/wholesale-water-bottle-pre-shipment-inspection-report.webp",
@@ -1266,9 +1276,19 @@
       "buyerContext": "B2B buyers need component-level material documents and a clear market scope before making plastic bottle or food-contact claims.",
       "articleUse": "Shows how a buyer maps body, lid, seal, decoration and custom resin options to declarations, reports, traceability and change control.",
       "sceneMatch": "The sourcing meeting, resin samples, bottle components and technical drawing directly match the article's material-document review; it is contextual and not evidence of a specific XUYI material, certification or laboratory result.",
-      "topicAnchors": ["materials", "documents", "contact"],
+      "topicAnchors": [
+        "materials",
+        "documents",
+        "contact"
+      ],
       "productVisibility": "clearly-visible",
-      "scores": {"sector": 5, "productUse": 5, "commercialRealism": 5, "truthfulness": 5, "composition": 5},
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
       "articleTitle": "What Material Documents Should Buyers Request for Plastic Water Bottles?",
       "cover": "/media/blog/plastic-water-bottle-material-documents-buyer-guide.webp",
       "source": "assets/blog/plastic-water-bottle-material-documents-buyer-guide.webp",
@@ -1284,9 +1304,19 @@
       "buyerContext": "Distributors and 3PL teams need carton fields that identify SKU, variant, quantity and receiving actions without opening every carton.",
       "articleUse": "Shows the practical proofing and receiving workflow for carton labels, mixed variants, dimensions, identifiers and repeat-order control.",
       "sceneMatch": "The warehouse cartons, scanner, workstation and visible bottle variants directly match the article's retail and 3PL carton-label planning; the image is contextual and does not claim a real XUYI shipment or warehouse result.",
-      "topicAnchors": ["carton", "receiving", "warehouse"],
+      "topicAnchors": [
+        "carton",
+        "receiving",
+        "warehouse"
+      ],
       "productVisibility": "clearly-visible",
-      "scores": {"sector": 5, "productUse": 5, "commercialRealism": 5, "truthfulness": 5, "composition": 5},
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
       "articleTitle": "How Should Distributors Plan Water Bottle Carton Labels for Retail and 3PL Receiving?",
       "cover": "/media/blog/wholesale-water-bottle-carton-label-3pl-receiving.webp",
       "source": "assets/blog/wholesale-water-bottle-carton-label-3pl-receiving.webp",
@@ -1295,6 +1325,90 @@
       "visualReview": "actual-image-and-article-compared",
       "provenance": "Generated with built-in ImageGen as a topic-specific editorial illustration; no external stock photo and no claim of factory, customer, order or certification evidence.",
       "usageDisclosure": "AI-generated editorial illustration for the buyer guide; it is not a claimed XUYI factory, customer, shipment, test or certification photograph."
+    },
+    {
+      "slug": "what-should-wholesale-water-bottle-buyers-prepare-for-gtin-and-case-labels-before-retail-delivery",
+      "articleTitle": "What Should Wholesale Water Bottle Buyers Prepare for GTIN and Case-Level Labels Before Retail Delivery?",
+      "cover": "/media/blog/wholesale-water-bottle-gtin-case-labels-20261205.webp",
+      "source": "assets/blog/wholesale-water-bottle-gtin-case-labels-20261205.webp",
+      "sha256": "ac6d59c4525d4c16b2f57e8e7f62dad413e180cb114deac7e58dadbaad298848",
+      "visualScene": "Natural editorial photograph of a retail operations buyer and warehouse coordinator reviewing blank carton labels and reusable water bottles at a receiving desk beside pallets and a loading bay.",
+      "buyerContext": "Wholesale retail buyers, inventory teams and 3PL receiving coordinators preparing unit, case and logistics identifiers.",
+      "articleUse": "GTIN, case-level label, pallet identity, pack-out mapping and physical barcode scan checks before retail delivery.",
+      "sceneMatch": "The receiving desk, cartons, scanner-ready labels, visible reusable bottles and warehouse loading setting directly match the article's unit, case and retail receiving decision; the scene is illustrative and not a claimed shipment.",
+      "topicAnchors": [
+        "gtin",
+        "labels",
+        "retail"
+      ],
+      "productVisibility": "clearly-visible",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "actual-image-and-article-compared",
+      "provenance": "Generated with built-in ImageGen as a topic-specific editorial illustration; no external stock photo and no claim of factory, customer, order or certification evidence.",
+      "usageDisclosure": "AI-generated editorial illustration for the buyer guide; it is not a claimed XUYI shipment, barcode certification, customer warehouse or product test photograph."
+    },
+    {
+      "slug": "how-should-distributors-build-a-b2b-water-bottle-sales-sample-kit-for-buyers",
+      "articleTitle": "How Should Distributors Build a B2B Water Bottle Sales Sample Kit for Buyers?",
+      "cover": "/media/blog/b2b-water-bottle-sales-sample-kit-20261205.webp",
+      "source": "assets/blog/b2b-water-bottle-sales-sample-kit-20261205.webp",
+      "sha256": "1b00da415c949efd3eb7811e4f032b64644f27d6da961c827a14a1a3b4c9a4e7",
+      "visualScene": "Natural editorial photograph of a distributor arranging three reusable water bottle samples, blank sample cards, colour swatches and a tape measure for a buyer meeting in a small showroom.",
+      "buyerContext": "B2B distributors, sales managers and wholesale buyers comparing capacity, lid, decoration and measurement evidence.",
+      "articleUse": "Sales sample kit selection, sample indexing, buyer measurement sheets, decoration boundaries and controlled feedback.",
+      "sceneMatch": "The distributor, three visibly different reusable bottles, blank cards, colour swatches and measurement tool directly match the article's B2B sample-kit workflow; the scene is illustrative and not a customer order.",
+      "topicAnchors": [
+        "distributors",
+        "sample",
+        "buyers"
+      ],
+      "productVisibility": "clearly-visible",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "actual-image-and-article-compared",
+      "provenance": "Generated with built-in ImageGen as a topic-specific editorial illustration; no external stock photo and no claim of factory, customer, order or certification evidence.",
+      "usageDisclosure": "AI-generated editorial illustration for the buyer guide; it is not a claimed XUYI customer meeting, approved sample, factory display or performance test photograph."
+    },
+    {
+      "slug": "what-should-a-wholesale-water-bottle-supplier-handover-pack-include-before-shipment",
+      "articleTitle": "What Should a Wholesale Water Bottle Supplier Handover Pack Include Before Shipment?",
+      "cover": "/media/blog/wholesale-water-bottle-supplier-handover-pack-20261205.webp",
+      "source": "assets/blog/wholesale-water-bottle-supplier-handover-pack-20261205.webp",
+      "sha256": "c1e9c67fe3ee166fdb6b35f2207a06cd1a630fb11ae1f184916e05fe4107d047",
+      "visualScene": "Natural editorial photograph of a procurement specialist and warehouse coordinator comparing reusable bottles, a specification folder and a carton checklist at a loading-area desk beside export cartons.",
+      "buyerContext": "Wholesale importers, supplier quality teams, warehouse receivers and freight coordinators preparing a controlled shipment handover.",
+      "articleUse": "Supplier handover pack, approved revision, material evidence, carton data, quality release, shipping documents and receiving closeout.",
+      "sceneMatch": "The procurement review, specification folder, visible reusable bottles, cartons and loading-area desk directly match the article's supplier handover and pre-shipment document workflow; it is illustrative, not a claimed shipment.",
+      "topicAnchors": [
+        "handover",
+        "shipment",
+        "supplier"
+      ],
+      "productVisibility": "clearly-visible",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "actual-image-and-article-compared",
+      "provenance": "Generated with built-in ImageGen as a topic-specific editorial illustration; no external stock photo and no claim of factory, customer, order or certification evidence.",
+      "usageDisclosure": "AI-generated editorial illustration for the buyer guide; it is not a claimed XUYI factory handover, customer shipment, inspection result or certification photograph."
     }
   ]
 }
