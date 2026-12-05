@@ -18,7 +18,7 @@ from blog_locale_meta import apply as apply_blog_meta_description_override
 from about_company_page import source as about_source, apply_body, metadata_unchanged, baseline_body
 
 
-def apply_reviewed_editorial_rules(
+def apply_route_editorial_rules(
     *,
     route: str,
     locale: str,
@@ -62,4 +62,10 @@ def apply_reviewed_editorial_rules(
             fields = {**fields, "title": previous["revised"]}
 
     return fields
+
+
+# Compatibility name for offline tools and old tests. New route code must use
+# apply_route_editorial_rules so the owner is expressed as a current rule
+# registry rather than a historical batch.
+apply_reviewed_editorial_rules = apply_route_editorial_rules
 

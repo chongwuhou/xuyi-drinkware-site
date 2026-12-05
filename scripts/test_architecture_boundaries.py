@@ -21,6 +21,97 @@ def source(path: str) -> str:
     return (ROOT / path).read_text(encoding="utf-8")
 
 
+def tree(path: str) -> ast.Module:
+    return ast.parse(source(path), filename=path)
+
+
+def imported_modules(path: str) -> set[str]:
+    """Return module names from Python import syntax, not source substrings."""
+
+    modules: set[str] = set()
+    for node in ast.walk(tree(path)):
+        if isinstance(node, ast.Import):
+            modules.update(alias.name for alias in node.names)
+        elif isinstance(node, ast.ImportFrom) and node.module:
+            modules.add("." * node.level + node.module)
+    return modules
+
+
+def has_function(path: str, name: str) -> bool:
+    return any(
+        isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name == name
+        for node in ast.walk(tree(path))
+    )
+
+
+def top_level_calls(path: str) -> list[ast.Call]:
+    """Return only calls executed while importing a module."""
+
+    result: list[ast.Call] = []
+    module = tree(path)
+    for node in module.body:
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            continue
+        result.extend(child for child in ast.walk(node) if isinstance(child, ast.Call))
+    return result
+
+
+def assert_build_context_lifecycle() -> None:
+    """The canonical context is lazy; compatibility projections are not loaders."""
+
+    context_tree = tree("build_context.py")
+    assert has_function("build_context.py", "get_build_context")
+    assert not any(
+        isinstance(call.func, ast.Attribute)
+        and call.func.attr == "from_environment"
+        for call in top_level_calls("build_context.py")
+    ), "build_context.py must not construct a snapshot context during import"
+
+    lazy_names = {
+        target.id
+        for node in context_tree.body
+        if isinstance(node, ast.Assign)
+        for target in node.targets
+        if isinstance(target, ast.Name)
+    }
+    assert {"BUILD_CONTEXT", "BUILD_STATE", "BUILD_OUTPUT_DIR"}.issubset(lazy_names)
+    assert any(
+        isinstance(node, ast.FunctionDef) and node.name == "reset_build_context_for_tests"
+        for node in context_tree.body
+    )
+
+
+def assert_locale_route_owners() -> None:
+    """Locale route ownership is enforced through imports and public functions."""
+
+    body_modules = imported_modules("scripts/locale_route_body.py")
+    assert {
+        "locale_route_blog",
+        "locale_route_catalog",
+        "locale_route_home",
+        "locale_route_product",
+        "locale_route_special",
+    }.issubset(body_modules)
+    assert has_function("scripts/locale_route_body.py", "prepare_localized_route")
+    assert len(source("scripts/locale_route_body.py").splitlines()) < 120
+
+    source_modules = imported_modules("scripts/locale_route_source.py")
+    assert "locale_route_blog_source" in source_modules
+    assert "locale_editorial_rules" in source_modules
+    assert not {
+        "blog_media_source",
+        "blog_listing_layout",
+        "locale_content_stages",
+    }.intersection(source_modules)
+    assert has_function("scripts/locale_route_blog_source.py", "prepare_blog_source_fields")
+    assert has_function("scripts/locale_route_blog.py", "prepare_blog_route_body")
+    assert has_function("scripts/locale_route_product.py", "apply_product_enrichment")
+    assert has_function("scripts/locale_route_catalog.py", "prepare_catalog_route_body")
+    assert has_function("scripts/locale_route_home.py", "apply_home_route")
+    assert has_function("scripts/locale_route_special.py", "prepare_special_route_body")
+    assert has_function("scripts/locale_editorial_rules.py", "apply_route_editorial_rules")
+
+
 def assert_no_internal_renderer_imports() -> None:
     """Keep the public facade from becoming a hidden dependency bus."""
     forbidden = []
@@ -29,8 +120,8 @@ def assert_no_internal_renderer_imports() -> None:
             continue
         if path.name.startswith("test_") or path.name in {"site_renderer.py", "site_page_pipeline.py"}:
             continue
-        text = path.read_text(encoding="utf-8")
-        if "from site_renderer import" in text or '__import__("site_renderer")' in text:
+        modules = imported_modules(path.relative_to(ROOT).as_posix())
+        if "site_renderer" in modules:
             forbidden.append(path.relative_to(ROOT).as_posix())
     assert not forbidden, "production modules must import owner modules, not site_renderer facade: " + ", ".join(forbidden)
 
@@ -43,8 +134,8 @@ def assert_build_context_owner() -> None:
             continue
         if path.name in {"site_context.py", "site_renderer.py", "site_page_pipeline.py"}:
             continue
-        text = path.read_text(encoding="utf-8")
-        if "from site_context import" in text or "import site_context" in text:
+        modules = imported_modules(path.relative_to(ROOT).as_posix())
+        if "site_context" in modules:
             forbidden.append(path.relative_to(ROOT).as_posix())
     assert not forbidden, "production code must import canonical build_context, not site_context facade: " + ", ".join(forbidden)
 
@@ -70,8 +161,16 @@ def assert_no_legacy_owner_imports() -> None:
     for path in ROOT.rglob("*.py"):
         if ".git" in path.parts or path.name.startswith("test_") or path.name in facades or path.name in {"catalog_legacy_compat.py", "catalog_legacy_adapter.py"}:
             continue
-        text = path.read_text(encoding="utf-8")
-        if any(needle in text for needle in needles):
+        modules = imported_modules(path.relative_to(ROOT).as_posix())
+        if modules.intersection({
+            "scripts.source_catalog_capacity_oz",
+            "source_catalog_capacity_oz",
+            "sku_unique_openings",
+            "sku_unique_openings_phase2",
+            "sku_factual_sections",
+            "lo_catalog",
+            "gallery_catalog",
+        }):
             forbidden.append(path.relative_to(ROOT).as_posix())
     assert not forbidden, "production modules must import canonical owners, not compatibility facades: " + ", ".join(forbidden)
     adapter = source("catalog_legacy_compat.py")
@@ -181,6 +280,8 @@ def assert_documentation_contract() -> None:
 def main() -> None:
     assert_no_internal_renderer_imports()
     assert_build_context_owner()
+    assert_build_context_lifecycle()
+    assert_locale_route_owners()
     assert_no_legacy_owner_imports()
     assert_no_runtime_js_compat_imports()
     assert_legacy_catalogs_are_isolated()
@@ -196,8 +297,9 @@ def main() -> None:
     assert not wildcard_imports, "build.py must use explicit imports"
 
     renderer = source("site_renderer.py")
-    context_import = "from build_context import ("
-    assert context_import in renderer, "site_renderer.py must consume canonical build_context"
+    assert "build_context" in imported_modules("site_renderer.py"), (
+        "site_renderer.py must consume canonical build_context"
+    )
     assert "XUYI_BUILD_SNAPSHOT" not in renderer, (
         "snapshot loading belongs to site_context.py, not the HTML renderer"
     )
@@ -303,8 +405,8 @@ def main() -> None:
     assert "def render_localized_routes" in locale_routes
     assert "from locale_route_body import prepare_localized_route" in locale_routes
     assert "def prepare_localized_route" in locale_body
-    assert "def apply_reviewed_editorial_rules" in locale_editorial_rules
-    assert "from locale_editorial_rules import apply_reviewed_editorial_rules" in locale_source
+    assert has_function("scripts/locale_editorial_rules.py", "apply_route_editorial_rules")
+    assert "locale_editorial_rules" in imported_modules("scripts/locale_route_source.py")
     assert len(locale_routes.splitlines()) < 140, "locale_route_renderer must remain an orchestration boundary"
     assert "from locale_build_context import (" in locale_pipeline
     assert "SNAPSHOT=ROOT" not in locale_renderer

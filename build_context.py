@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import os
+from collections.abc import Iterator, MutableMapping
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -82,15 +83,93 @@ class BuildContext:
         )
 
 
-BUILD_CONTEXT = BuildContext.from_environment()
+_CONTEXT: BuildContext | None = None
 
-# Compatibility projections. Existing tests intentionally mutate these maps to
-# simulate an administrator edit; keeping the references preserves that test
-# contract while all derived values are created in one place above.
-BUILD_STATE = BUILD_CONTEXT.state
-BUILD_LANGUAGES = BUILD_CONTEXT.languages
-PAGE_OVERRIDES = BUILD_CONTEXT.page_overrides
-PRODUCT_OVERRIDES = BUILD_CONTEXT.product_overrides
-BRAND_CONFIG = BUILD_CONTEXT.brand_config
-BODY_OVERRIDES = BUILD_CONTEXT.body_overrides
-BUILD_OUTPUT_DIR = BUILD_CONTEXT.output_dir
+
+def get_build_context() -> BuildContext:
+    """Load one validated context on first use, never during module import."""
+
+    global _CONTEXT
+    if _CONTEXT is None:
+        _CONTEXT = BuildContext.from_environment()
+    return _CONTEXT
+
+
+def reset_build_context_for_tests() -> None:
+    """Clear the process cache for isolated offline tests."""
+
+    global _CONTEXT
+    _CONTEXT = None
+
+
+class _LazyContext:
+    """Compatibility object that defers context creation until attribute use."""
+
+    def __getattr__(self, name: str):
+        return getattr(get_build_context(), name)
+
+
+class _LazyMapping(MutableMapping[str, Any]):
+    """Mutable mapping projection for legacy test/admin imports."""
+
+    def __init__(self, attribute: str):
+        self.attribute = attribute
+
+    def _mapping(self) -> MutableMapping[str, Any]:
+        return getattr(get_build_context(), self.attribute)
+
+    def __getitem__(self, key: str) -> Any:
+        return self._mapping()[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self._mapping()[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self._mapping()[key]
+
+    def __iter__(self) -> Iterator[str]:
+        return iter(self._mapping())
+
+    def __len__(self) -> int:
+        return len(self._mapping())
+
+
+class _LazyValue:
+    """Sequence/value projection used only by compatibility imports."""
+
+    def __init__(self, attribute: str):
+        self.attribute = attribute
+
+    def _value(self):
+        return getattr(get_build_context(), self.attribute)
+
+    def __iter__(self):
+        return iter(self._value())
+
+    def __len__(self):
+        return len(self._value())
+
+    def __getitem__(self, item):
+        return self._value()[item]
+
+    def __bool__(self):
+        return bool(self._value())
+
+    def __str__(self):
+        return str(self._value())
+
+    def __fspath__(self):
+        return os.fspath(self._value())
+
+
+# Explicit compatibility surface. New production modules should call
+# get_build_context() and pass the result to domain owners; these projections
+# remain solely for the stable site_renderer/site_context/test contract.
+BUILD_CONTEXT = _LazyContext()
+BUILD_STATE = _LazyMapping("state")
+BUILD_LANGUAGES = _LazyValue("languages")
+PAGE_OVERRIDES = _LazyMapping("page_overrides")
+PRODUCT_OVERRIDES = _LazyMapping("product_overrides")
+BRAND_CONFIG = _LazyMapping("brand_config")
+BODY_OVERRIDES = _LazyMapping("body_overrides")
+BUILD_OUTPUT_DIR = os.environ.get("XUYI_OUTPUT_DIR", ".")

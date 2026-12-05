@@ -58,8 +58,10 @@ python scripts/test_release.py
 1. 修改前先读 `docs/MAINTAINER_MAP.md`，按字段所有者进入 canonical owner；
    `site_renderer.py`、日期批次文件和 `dist/` 都不是新功能入口。
 2. Blog 和产品翻译继续分别由各自 service 写入 D1；路由器只认证、校验和转发。
-3. 多语言路由继续按阶段拆分：`locale_route_source.py` 负责来源字段预处理，
-   `locale_route_body.py` 负责单路由正文规则，`locale_route_document.py` 负责最终
+3. 多语言路由继续按阶段拆分：`locale_route_source.py` 负责来源编排，
+   `locale_route_blog_source.py` 负责 Blog 来源字段，`locale_route_body.py` 只调用
+   `locale_route_product.py`、`locale_route_blog.py`、`locale_route_catalog.py`、
+   `locale_route_home.py` 和 `locale_route_special.py`；`locale_route_document.py` 负责最终
    文档收口，`locale_route_renderer.py` 只做遍历、模板拆分、调用和写入。
 4. `assets/admin-content.js` 保持单一后台浏览器入口，不能机械拆成多个网络入口；Blog CMS
    已拆为 D1 records、editorial、render、index 和 page 阶段，`functions/_shared/blog-cms.js`
@@ -104,7 +106,8 @@ python scripts/test_release.py
   原 `source_catalog_capacity_oz.py` 仅兼容转发；产品编辑引导和事实模块分别由
   `product_editorial_openings.py`、`product_factual_sections.py` 统一聚合；
 - 定时发布已拆为 schema/policy、tasks、Blog 四个 owner 模块，旧
-  `publish-scheduler.js` 仅保留导出兼容；多语言路由已抽出 `locale_route_source.py`；
+  `publish-scheduler.js` 仅保留导出兼容；多语言路由已抽出 `locale_route_source.py` 及其
+  Blog、产品、目录、首页 stage；
 - Blog 静态 View Model、英文静态渲染、动态 CMS 都以 D1 published 数据为唯一运行时输入；历史 Blog JSON 仅保留在一次性迁移/审计入口；
 - 后台产品/页面身份读取已集中到 `catalog-registry.js`；旧路由清单已隔离为
   `legacy-catalog-compat.js`，页面首装默认项已隔离为 `legacy-page-catalog.js`，两者都不是新增业务数据入口；

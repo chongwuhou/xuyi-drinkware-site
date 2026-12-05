@@ -56,7 +56,8 @@ scripts/build_release.py
   └─ scripts/test_*.py         发布门禁
 ```
 
-`build_context.py` 的 `BuildContext` 只负责加载并验证一次构建快照及其派生覆盖；
+`build_context.py` 的 `BuildContext` 只负责在显式首次使用时加载并验证一次构建快照及其派生覆盖；
+导入模块不会读取 snapshot；旧的 `BUILD_STATE` 等名称只是惰性兼容投影，不是新的数据源；
 `site_context.py` 仅为旧测试和脚本保留兼容导出；
 `scripts/release_context.py` 只负责一次发布的项目身份、输出目录和子进程环境。
 它们都不渲染 HTML，也不写 `dist/`。页面渲染职责按边界分布在 `site_template_render.py`（模板原语）、
@@ -109,8 +110,10 @@ D1 产品字段覆盖逻辑。
 产品、语言或 SEO 字段追加到该兼容目录。
 
 `render_locales.py` 只负责快照入口；`locale_release_pipeline.py` 负责 D1
-翻译记录收集与发布收尾，`locale_route_source.py` 负责单路由来源字段预处理，
-`locale_route_body.py` 负责产品、Blog、目录和首页正文规则，
+翻译记录收集与发布收尾，`locale_route_source.py` 负责来源编排，`locale_route_blog_source.py` 负责 Blog 来源字段，
+`locale_route_body.py` 只负责调用领域 stage；产品、Blog、目录、首页和普通页面分别由
+`locale_route_product.py`、`locale_route_blog.py`、`locale_route_catalog.py`、
+`locale_route_home.py`、`locale_route_special.py` 承担，
 `locale_route_renderer.py` 只负责遍历、模板拆分和写入；`locale_route_document.py`
 负责逐页最终文档收口（chrome、canonical/metadata、schema、SEO/media 和写前
 返回值）。内容、元数据和媒体的可复用阶段分别由
