@@ -88,8 +88,13 @@ scripts/build_release.py
 
 产品目录的正式目标投影由 `catalog_d1_projection.py` 负责；当鉴权 snapshot 已包含
 `catalogProducts` 和 `catalogCategories` 时，静态构建只读 D1。`catalog_repository.py`
-是产品目录唯一读取入口；`catalog_view_model.py`
-仅保留兼容导出
+是产品目录唯一读取入口，并通过 `CATALOG_SOURCE=d1|legacy-migration` 明确当前模式；
+`catalog_legacy_adapter.py` 集中承接旧 JSON/LO/G 兼容输入，`catalog_view_model.py`
+仅保留兼容导出。
+
+当 `CATALOG_SOURCE=d1` 时，正式构建不会导入旧 JSON、LO 或 G Gallery 适配器；
+产品详情、列表和多语目录都直接使用 D1 投影。旧适配器只在明确的迁移/离线模式
+加载，不能作为生产渲染器的隐式补充来源。
 `CAT`、`SERIES` 和 `NEW_PRODUCT_COUNT`，不得重新放回产品数据读取、媒体聚合或
 D1 产品字段覆盖逻辑。
 
@@ -99,7 +104,8 @@ D1 产品字段覆盖逻辑。
 生成完整 payload，经管理员调用 `/api/admin/catalog-migration` 并完成 D1/R2 读回后，
 再重新取 snapshot、连续两次构建并删除该 fallback。未满足读回条件不得删除源文件。
 
-多语言主循环只负责从 D1 快照生成页面；hreflang、英文-only 兜底、多语 sitemap 和
+多语言主循环只负责从 D1 快照生成页面；语言/slug 专项的审核规则集中在
+`scripts/locale_editorial_rules.py`，不得重新散落进路由循环。hreflang、英文-only 兜底、多语 sitemap 和
 `locale-manifest.json` 由 `scripts/locale_release_finalize.py` 统一收尾。
 
 后台页面首装默认值位于 `functions/_shared/legacy-page-catalog.js`，只为历史空库
@@ -160,3 +166,4 @@ D1 产品字段覆盖逻辑。
 历史 `fix_*`、`repair_*`、`reviewed_*`、`curated_*`、`phase*` 文件不是新的
 业务入口。继续保留时必须注明：来源、适用范围、优先级、迁移目标和删除条件。
 任何兼容逻辑都不能覆盖 D1/CMS 已有人工值。
+

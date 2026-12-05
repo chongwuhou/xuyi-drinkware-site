@@ -1,6 +1,6 @@
 # XUYI 当前接手状态
 
-版本：2026-12-03
+版本：2026-12-05
 
 这是一页式“现在是什么状态”说明。目标架构、历史复盘和一次性迁移记录分别放在
 `docs/ARCHITECTURE.md`、`docs/HANDOFF.md` 和 `docs/LEGACY_SOURCE_MAP.md`，不能互相替代。
@@ -9,19 +9,29 @@
 
 ## 唯一发布基线
 
+当前三方基线（必须分别理解，不能只看一个 commit）：
+
+| 项目 | 当前值 | 证据 |
+| --- | --- | --- |
+| GitHub `main` | `8e2080adde99b8f85cc30c520f1757fc39e78994` | GitHub main |
+| Pages `sourceRevision` | `8e2080adde99b8f85cc30c520f1757fc39e78994` | `https://xuyibottles.com/build-meta.json` |
+| Pages `publishRevision` | `1070` | `https://xuyibottles.com/build-meta.json` |
+| 最后验证时间 | `2026-12-05 17:00:25 +08:00` | Pages `generatedAt` |
+| 发布状态 | `deployed` | sourceRevision 与 main 一致 |
+
 - 生产发布只能来自干净的 GitHub `main` 工作流，并以 Pages `build-meta.json`、D1
   `publish_revision`、R2 引用和线上 URL 回读共同确认。
 - 本地维护分支、`dist/`、`_local_ops/build-snapshot.json` 和旧审计目录都不是生产基线。
 - 本地分支若与 `origin/main` 分叉，必须先完成受审合并并通过两次干净构建；禁止直接
   force-push、手改 Pages 成品或从分叉工作区宣称线上完成。
-- 当前线上仍以 `ONLINE_BASELINE.md` 记录的 `sourceRevision` 为准；本地架构收口提交在
+- 当前线上仍以 `ONLINE_BASELINE.md` 和上表的 Pages 回读为准；本地架构收口提交在
   Pages `build-meta.json` 更新前，不得写成线上版本。
 
 ## 正式数据 owner
 
 | 领域 | 唯一正式来源 | 代码入口 |
 | --- | --- | --- |
-| 产品目录身份、分类、变体、已审图片 | D1 `xuyi_product_catalog` / `xuyi_catalog_categories` | `catalog_repository.py` |
+| 产品目录身份、分类、变体、已审图片 | D1 `xuyi_product_catalog` / `xuyi_catalog_categories` | `catalog_repository.py` → `catalog_d1_projection.py` |
 | 产品可编辑正文和 SEO | D1 `xuyi_product_content` / `xuyi_product_seo` | `product_content.py`、`product_seo_d1_source.py` |
 | Blog、排序和发布状态 | D1 Blog 表 | `blog_view_model.py`、`functions/_shared/blog-cms-records.js` |
 | 多语言正文和列表卡片 | D1 translation overrides | `scripts/locale_translation_sources.py`、`functions/_shared/blog-cms-index.js` |
@@ -47,7 +57,8 @@
 
 - `catalog_view_model.py`、`site_context.py`、`site_renderer.py`、`site_page_pipeline.py`
   只保留旧调用兼容导出；新代码不得导入它们作为业务 owner。
-- `catalog_repository.py` 内的旧 JSON/LO/G fallback 只在产品目录 D1 迁移门槛完成前存在。
+- `catalog_repository.py` 的正式模式由 `CATALOG_SOURCE` 标识；生产必须为 `d1`。
+  旧 JSON/LO/G fallback 已集中到 `catalog_legacy_adapter.py`，只在产品目录 D1 迁移门槛完成前存在。
   迁移完成必须重新取鉴权 snapshot、连续两次构建、线上回读后才可删除旧源。
 - `data/archive/`、`phase*`、`reviewed*`、`repair*`、`round2*` 只用于迁移或审计，不能成为
   新的运行时入口。
@@ -60,3 +71,4 @@
 2. 确认当前 Git commit、D1 revision、Pages build-meta 和 R2 引用一致。
 3. 只进入上表的 owner 文件；先跑架构、真源、发布契约门禁，再改业务内容。
 4. 任何 D1/R2 缺失、分支分叉、快照过期或线上回读不一致都停止，不用静态补丁绕过。
+

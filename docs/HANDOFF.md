@@ -74,7 +74,7 @@ python scripts/test_release.py
 5. 任何剩余历史输入只能在满足 `docs/LEGACY_SOURCE_MAP.md` 的条件后归档；
    统一 bundle、D1 和 R2 回读通过后才允许删除重复入口。
 
-## 当前完成边界（2026-12-03）
+## 当前完成边界（2026-12-05）
 
 接手前先阅读 [`CURRENT_STATE.md`](CURRENT_STATE.md)。它规定唯一发布基线和字段 owner；本文件
 记录的迁移过程不能被理解为另一套运行时入口。
@@ -82,8 +82,8 @@ python scripts/test_release.py
 代码边界已完成本地门禁；线上完成必须以当前 CI、Pages build-meta、D1 publish revision、R2
 引用和线上回读为准，不能把本地构建或旧日志称作线上完成：
 
-本次核验的线上版本已经与发布提交对齐：线上 `sourceRevision=def58a9`，完整提交为
-`def58a92844a6f1aad7c525bef0bea70a6c0ebeb`；本地工作区仍保留既有生成文件改动，不作为生产基线。具体证据见
+本次核验的线上版本已经与发布提交对齐：线上 `sourceRevision=8e2080a`，完整提交为
+`8e2080adde99b8f85cc30c520f1757fc39e78994`，`publishRevision=1070`；本地工作区仍不作为生产基线。具体证据见
 [`ONLINE_BASELINE.md`](ONLINE_BASELINE.md)。后续仍必须以 GitHub/Pages CI、线上 `build-meta`
 和 URL 回读作为发布证据，不能只凭本地构建日志宣称完成。
 
@@ -145,4 +145,5 @@ python scripts/test_release.py
 
 归档输入不得重新成为正式构建入口；任何新增产品编辑规则只能写入统一 bundle 或 D1/CMS
 正式字段，并通过两次干净构建和线上 URL/内容/媒体回读。清单见 `docs/LEGACY_SOURCE_MAP.md`。
+
 

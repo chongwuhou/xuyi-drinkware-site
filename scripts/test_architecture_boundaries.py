@@ -68,7 +68,7 @@ def assert_no_legacy_owner_imports() -> None:
         "from gallery_catalog import",
     )
     for path in ROOT.rglob("*.py"):
-        if ".git" in path.parts or path.name.startswith("test_") or path.name in facades or path.name == "catalog_legacy_compat.py":
+        if ".git" in path.parts or path.name.startswith("test_") or path.name in facades or path.name in {"catalog_legacy_compat.py", "catalog_legacy_adapter.py"}:
             continue
         text = path.read_text(encoding="utf-8")
         if any(needle in text for needle in needles):
@@ -78,7 +78,7 @@ def assert_no_legacy_owner_imports() -> None:
     assert "from lo_catalog import" in adapter
     assert "from gallery_catalog import" in adapter
     for path in ROOT.rglob("*.py"):
-        if ".git" in path.parts or path.name.startswith("test_") or path.name in {"catalog_legacy_compat.py", "catalog_repository.py"}:
+        if ".git" in path.parts or path.name.startswith("test_") or path.name in {"catalog_legacy_compat.py", "catalog_legacy_adapter.py", "catalog_repository.py"}:
             continue
         text = path.read_text(encoding="utf-8")
         assert "from catalog_legacy_compat import" not in text, (
@@ -88,8 +88,13 @@ def assert_no_legacy_owner_imports() -> None:
 
     repository = source("catalog_repository.py")
     assert "load_d1_catalog(BUILD_STATE)" in repository
-    assert "data/products.json" in repository
-    assert "migration fallback" in repository
+    legacy_adapter = source("catalog_legacy_adapter.py")
+    assert "data/products.json" in legacy_adapter
+    assert "load_legacy_catalog" in legacy_adapter
+    assert "catalog_legacy_adapter" in repository
+    assert "if _D1_CATALOG is not None:" in repository
+    assert repository.index("if _D1_CATALOG is not None:") < repository.index("from catalog_legacy_adapter import (")
+    assert "migration fallback" in repository or "legacy-migration" in repository
     view_model = source("catalog_view_model.py")
     assert "from catalog_repository import" in view_model
     assert "data/products.json" not in view_model
@@ -198,6 +203,17 @@ def main() -> None:
     assert "data/blog-guides.json" not in editorial
     assert "blog_editorial_inline" not in editorial
     assert "data/" not in editorial
+    editorial_sources = source("blog_editorial_sources.py")
+    editorial_relations = source("blog_editorial_relations.py")
+    editorial_render = source("blog_editorial_render.py")
+    assert "def render_primary_evidence" in editorial_sources
+    assert "def resolve_related_cards" in editorial_relations
+    assert "def render_article" in editorial_render
+    assert "from blog_editorial_sources import" in editorial_render
+    assert "from blog_editorial_relations import" in editorial_render
+    for runtime_file in ("site_build_pipeline.py", "site_page_builders.py", "site_blog_view.py", "site_route_body.py"):
+        runtime_source = source(runtime_file)
+        assert "from blog_editorial import" not in runtime_source, runtime_file + " must use canonical Blog owners"
     blog_model = source("blog_view_model.py")
     assert "blog_catalog_source" not in blog_model
     assert "data/blog-guides.json" not in blog_model
@@ -258,7 +274,9 @@ def main() -> None:
     locale_renderer = source("scripts/render_locales.py")
     locale_pipeline = source("scripts/locale_release_pipeline.py")
     locale_routes = source("scripts/locale_route_renderer.py")
+    locale_source = source("scripts/locale_route_source.py")
     locale_body = source("scripts/locale_route_body.py")
+    locale_editorial_rules = source("scripts/locale_editorial_rules.py")
     locale_context = source("scripts/locale_build_context.py")
     assert "from locale_build_context import load_reviewed_snapshot" in locale_renderer
     assert "from locale_release_pipeline import (" in locale_renderer
@@ -270,6 +288,8 @@ def main() -> None:
     assert "def render_localized_routes" in locale_routes
     assert "from locale_route_body import prepare_localized_route" in locale_routes
     assert "def prepare_localized_route" in locale_body
+    assert "def apply_reviewed_editorial_rules" in locale_editorial_rules
+    assert "from locale_editorial_rules import apply_reviewed_editorial_rules" in locale_source
     assert len(locale_routes.splitlines()) < 140, "locale_route_renderer must remain an orchestration boundary"
     assert "from locale_build_context import (" in locale_pipeline
     assert "SNAPSHOT=ROOT" not in locale_renderer
@@ -296,6 +316,7 @@ def main() -> None:
     assert "def generate" not in english_entrypoint
     catalog_renderer = source("site_renderer.py")
     catalog_model = source("catalog_repository.py")
+    catalog_legacy_adapter = source("catalog_legacy_adapter.py")
     catalog_projection = source("catalog_d1_projection.py")
     assert "from catalog_repository import CAT, NEW_PRODUCT_COUNT, SERIES" in catalog_renderer
     assert "data/products.json" not in catalog_renderer
@@ -309,13 +330,14 @@ def main() -> None:
     assert "from site_page_shell import" in catalog_renderer
     assert "from site_catalog_render import" in catalog_renderer
     assert "from site_renderer" not in catalog_model
-    assert "D1" in catalog_model and "migration fallback" in catalog_model
+    assert "D1" in catalog_model and "legacy-migration" in catalog_model
     assert "load_d1_catalog(BUILD_STATE)" in catalog_model
     assert "from catalog_d1_projection import load_d1_catalog" in catalog_model
     assert "XUYI_REQUIRE_D1_CATALOG" in catalog_model
     release_builder = source("scripts/build_release.py")
     assert 'os.environ["XUYI_REQUIRE_D1_CATALOG"] = "1"' in release_builder
-    assert "data/products.json" in catalog_model, "legacy catalog must remain visible only as a named migration fallback"
+    assert "data/products.json" in catalog_legacy_adapter, "legacy catalog must remain visible only in the named migration adapter"
+    assert "CATALOG_SOURCE" in catalog_model
     assert "xuyi_product_catalog" in source("functions/api/build-snapshot.js")
     assert "xuyi_catalog_categories" in source("functions/api/build-snapshot.js")
     assert "ORDER BY sort_order,model" in source("functions/api/build-snapshot.js")
@@ -396,4 +418,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
 

@@ -25,11 +25,11 @@ python scripts/test_architecture_boundaries.py
 - `fetch_build_snapshot.py`：读取已鉴权的 XUYI D1/CMS 快照，不向其他项目写入。
 - `render_locales.py`：读取 D1 snapshot 的语言入口；`locale_route_body.py` 负责单路由正文，
   `locale_route_renderer.py` 只负责循环和写入，`locale_route_document.py` 负责最终文档收口。
-- `locale_build_context.py`：一次本地化发布的显式资源上下文；`locale_route_source.py`：多语言单路由的 D1 字段预处理；`locale_route_renderer.py` 只做来源/正文编排，`locale_route_document.py` 负责最终文档收口，内容/metadata/media 规则分别在对应 stage 模块。
+- `locale_build_context.py`：一次本地化发布的显式资源上下文；`locale_route_source.py`：多语言单路由的通用 D1 字段预处理；`locale_editorial_rules.py`：语言/slug 专项审核规则；`locale_route_renderer.py` 只做来源/正文编排，`locale_route_document.py` 负责最终文档收口，内容/metadata/media 规则分别在对应 stage 模块。
 - `locale_translation_sources.py`：只收集 D1 译文和已审核产品原生译文到内存；已有译文优先，不写 D1 或 `dist/`。
 - `catalog_capacity.py`、`catalog_source_facts.py`、`catalog_seo.py`、`catalog_enrichment.py`：产品容量/来源事实、SEO 和正文增强的 canonical owners。`source_catalog_capacity_oz.py` 仅为旧脚本兼容门面。
 - `functions/_shared/catalog-registry.js`：后台 API 的产品/页面身份适配器；D1 记录优先，旧 `legacy-catalog-compat.js` 只作为集中隔离的迁移兜底。
-- `catalog_repository.py`：静态构建的产品目录唯一读取入口；D1 完整投影优先，旧 JSON/LO/G 只允许在迁移门槛完成前由此处隔离读取。
+- `catalog_repository.py`：静态构建的产品目录唯一读取入口；生产 `CATALOG_SOURCE=d1`，旧 JSON/LO/G 只经 `catalog_legacy_adapter.py` 用于迁移门槛前的离线兼容。
 - `site_route_enrichment.py` 与 `scripts/enrichment_*.py`：英文/多语公共源增强规则的唯一正式入口；旧 `reviewed_*`、`repair_*` 和批次命名文件只保留兼容导出，不得被新运行时代码导入。
 - `test_*.py`、`test_*.mjs`：回归、隔离和审计门禁，不得把测试 fixture 写入生产。
 - `publish_daily_product_reviews.py` 与 `run_publish_scheduler.py`：当前调度/评价链路的专用入口，只有对应 workflow 和授权条件满足时才运行。
@@ -70,4 +70,5 @@ python scripts/export_d1_catalog_migration.py  # stdout 作为 API 请求体，�
 - 先运行源代码门禁，再运行一次 `build_release.py`，然后运行 `test_release.py` 及依赖 `dist/` 的回归。会修改快照或产物的合成 E2E 测试必须单独运行，结束后确认快照恢复并重新构建。
 - `build_release.py` 没有 D1 snapshot 会直接失败；生产发布前先运行 `fetch_build_snapshot.py`。需要无数据库的单元测试时运行 `build.py` 或相应 fixture 测试，不得把它当生产发布。
 - 看到大量“缺少 dist 文件”时，先检查前一个测试是否清理了产物；不能把级联缺失当成全站数据丢失，也不能用修改 D1/静态页面的方式绕过测试。
+
 

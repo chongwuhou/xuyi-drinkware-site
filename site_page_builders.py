@@ -8,7 +8,7 @@ import json
 import re
 
 from blog_view_model import ARTICLES
-from catalog_repository import CAT, SERIES
+from catalog_repository import CAT, CATALOG_SOURCE, SERIES
 from build_context import BODY_OVERRIDES, BUILD_STATE, ROOT
 from site_render_context import INDEXING_APPROVED, SITE_ORIGIN
 from site_route_pipeline import URLS, build_url
@@ -20,7 +20,8 @@ from site_catalog_render import (
 )
 from capability_editorial import CAPABILITY_DATA, render_capability, enrich_capability
 from product_content import details as structured_product_details, add_schema as product_schema, factory_catalog_seo_title
-from blog_editorial import cover_path, render_article, enrich_article_html
+from blog_editorial_relations import cover_path
+from blog_editorial_render import render_article, enrich_article_html
 from why_us_layouts import render as render_why
 from why_us_content import schema_enhance
 WHY_DATA=json.loads((ROOT/"data/why-us-content.json").read_text(encoding="utf-8"))
@@ -156,6 +157,8 @@ def catalog(cat_name=None):
  pagehtml+='<section class="section"><div class="shell">'+sec("Wholesale Buying Questions","Contact XUYI with model number, quantity and destination.","Product FAQ")+faq_html(FAQS[:6])+'</div></section>'
  return pagehtml
 def detail(obj):
+ if CATALOG_SOURCE=="d1":
+  return structured_product_details(obj)
  if obj.get("loNew"):
   from catalog_repository import lo_detail
   return lo_detail(obj,"en")
@@ -367,4 +370,5 @@ RESOURCE_SEO={
  'request-sample':('Plastic Water Bottle Sample Request Guide | XUYI Bottles','Learn how to request plastic bottle samples, approve logo artwork, compare prototypes, review components and prepare for wholesale production.'),
  'capabilities':('Custom Plastic Water Bottle OEM & Branding | XUYI','Explore custom logo printing, lid and color options, OEM bottle development and custom packaging. Feasibility is confirmed by model and order brief.')
 }
+
 

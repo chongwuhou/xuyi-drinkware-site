@@ -48,7 +48,7 @@ def render_route_body(*, content, route, body_overrides, page_overrides, series)
    main=sort_d1_blog_index(main)
    main=render_d1_blog_index(main)
    if route.startswith("/blog/"):
-    from blog_editorial import ensure_related_guides
+    from blog_editorial_relations import ensure_related_guides
     main=ensure_related_guides(route,main)
   if route=="/about/":
    from about_company_page import apply_body
@@ -66,7 +66,7 @@ def render_route_body(*, content, route, body_overrides, page_overrides, series)
   # Owner-approved Blog content remains primary. Add a verified long-form
   # source supplement only while its exact baseline introduction survives.
   if route.startswith('/blog/'):
-   from blog_editorial import owner_safe_depth
+   from blog_editorial_sources import owner_safe_depth
    main+=owner_safe_depth(route,main)
   # Render reviewed buyer guidance at the CMS/template stage, not by
   # rewriting output HTML. D1-owned modules always take precedence.
@@ -86,9 +86,11 @@ def render_route_body(*, content, route, body_overrides, page_overrides, series)
    main=source_image_geometry(main,route,"en")
   if route=="/products/" or route.startswith("/collections/"):
    main=dedupe_catalog_cards(main)
-   from catalog_repository import gallery_catalog_cards, lo_catalog_cards
-   main=gallery_catalog_cards(main,"en",route)
-   main=lo_catalog_cards(main,"en",route)
+   from catalog_repository import CATALOG_SOURCE
+   if CATALOG_SOURCE!="d1":
+    from catalog_repository import gallery_catalog_cards, lo_catalog_cards
+    main=gallery_catalog_cards(main,"en",route)
+    main=lo_catalog_cards(main,"en",route)
    from factory_catalog_locales import catalog_cards as factory_catalog_cards, _page_grid_bounds
    if _page_grid_bounds(main) is not None:
     main=factory_catalog_cards(main,"en",route)
@@ -127,7 +129,7 @@ def render_route_body(*, content, route, body_overrides, page_overrides, series)
   # source-reviewed reference section. Never erase the approved article.
   if route.startswith("/blog/"):
    if 'id="primary-sources"' not in main:
-    from blog_editorial import render_primary_evidence
+    from blog_editorial_sources import render_primary_evidence
     slug=route.strip("/").split("/")[-1]
     sources_section=render_primary_evidence(slug)
     if sources_section:
@@ -147,4 +149,5 @@ def render_route_body(*, content, route, body_overrides, page_overrides, series)
   content=start+marker+render_template(family,CONTENT=main)+"</main>"+end
 
  return content
+
 
