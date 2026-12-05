@@ -226,6 +226,10 @@ def assert_legacy_catalogs_are_isolated() -> None:
     assert "export const DEFAULT_PAGES =" in legacy_pages
     assert "legacy-page-catalog.js" in pages_api
     assert "legacy-catalog-compat.js" in source("functions/_shared/catalog-registry.js")
+    registry = source("functions/_shared/catalog-registry.js")
+    assert "refusing legacy catalog fallback" in registry
+    assert "projection === null ? legacyCatalogRoutes()" not in registry
+    assert "const models = legacyCatalogModels()" not in registry
 
 
 def assert_editorial_rules_use_canonical_names() -> None:
@@ -540,6 +544,7 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
 
 
 

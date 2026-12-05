@@ -1,6 +1,6 @@
 # XUYI 当前接手状态
 
-版本：2026-12-05
+版本：2026-12-06
 
 这是一页式“现在是什么状态”说明。目标架构、历史复盘和一次性迁移记录分别放在
 `docs/ARCHITECTURE.md`、`docs/HANDOFF.md` 和 `docs/LEGACY_SOURCE_MAP.md`，不能互相替代。
@@ -14,10 +14,10 @@
 | 项目 | 当前值 | 证据 |
 | --- | --- | --- |
 | GitHub `main` | 当前分支 tip | GitHub main；以分支实时回读为准，文档不固定自引用 SHA |
-| Pages `sourceRevision` | `4a0ca0b64eb16195ff0fa9ec3b7e982713eb8d4b` | `https://xuyibottles.com/build-meta.json` |
+| Pages `sourceRevision` | `519244fd502162e618456f89988b5d329e135cd2` | `https://xuyibottles.com/build-meta.json` |
 | Pages `publishRevision` | `1071` | `https://xuyibottles.com/build-meta.json` |
-| 最后验证时间 | `2026-12-05 23:38:55 +08:00` | Pages `generatedAt` |
-| 发布状态 | `deployed` | 生产代码来自 main 的 `4a0ca0b`；之后仅有文档提交，未改变 Pages 产物 |
+| 最后验证时间 | `2026-12-06 01:45:04 +08:00` | Pages `generatedAt` |
+| 发布状态 | `deployed` | 生产代码来自 main 的 `519244f`；run #1178 的构建、部署和线上回读均成功 |
 
 - 生产发布只能来自干净的 GitHub `main` 工作流，并以 Pages `build-meta.json`、D1
   `publish_revision`、R2 引用和线上 URL 回读共同确认。
@@ -71,4 +71,5 @@
 2. 确认当前 Git commit、D1 revision、Pages build-meta 和 R2 引用一致。
 3. 只进入上表的 owner 文件；先跑架构、真源、发布契约门禁，再改业务内容。
 4. 任何 D1/R2 缺失、分支分叉、快照过期或线上回读不一致都停止，不用静态补丁绕过。
+
 
