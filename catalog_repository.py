@@ -8,7 +8,7 @@ must not read product JSON, LO or gallery manifests directly.
 
 import os
 
-from build_context import BUILD_STATE, ROOT
+from build_context import BUILD_LANGUAGES, BUILD_STATE, ROOT
 from catalog_d1_projection import load_d1_catalog
 _D1_CATALOG = load_d1_catalog(BUILD_STATE)
 if _D1_CATALOG is not None:
@@ -24,7 +24,22 @@ if _D1_CATALOG is not None:
     # mistaken for a complete one just because one flag has arrived.
     _has_lo_identity = sum(item.get("loNew") is True for item in SERIES.values()) >= 8
     _has_gallery_identity = sum(item.get("galleryReference") is True for item in SERIES.values()) >= 8
-    if _has_lo_identity and _has_gallery_identity:
+    _localized_priority_cards_ready = True
+    translation_rows = {
+        (str(row.get("resourceId") or ""), str(row.get("locale") or "")): row.get("content") or {}
+        for row in BUILD_STATE.get("translations", [])
+        if isinstance(row, dict)
+    }
+    for language in BUILD_LANGUAGES:
+        locale = str(language.get("code") or "")
+        if not locale or locale == "en":
+            continue
+        fields = translation_rows.get(("page:/products/", locale))
+        body = fields.get("mainHtml") if isinstance(fields, dict) else ""
+        if not isinstance(body, str) or body.count('data-gallery-reference="true"') < 8 or body.count('data-lo-reference="true"') < 8:
+            _localized_priority_cards_ready = False
+            break
+    if _has_lo_identity and _has_gallery_identity and _localized_priority_cards_ready:
         CATALOG_SOURCE = "d1"
         NEW_PRODUCT_COUNT = sum(1 for item in SERIES.values() if item.get("manualNew"))
         GALLERY = {}
