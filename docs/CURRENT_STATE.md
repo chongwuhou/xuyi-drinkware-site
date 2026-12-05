@@ -13,7 +13,7 @@
 
 | 项目 | 当前值 | 证据 |
 | --- | --- | --- |
-| GitHub `main` | `890b9bf23ef85c60deadb61e3e0ebab0d68f61ae` | GitHub main；包含生产代码提交后的文档同步提交 |
+| GitHub `main` | `e808da61864aacbb84eb7a67fa41ecf34bca4e3c` | GitHub main；包含生产代码提交后的文档同步提交 |
 | Pages `sourceRevision` | `4a0ca0b64eb16195ff0fa9ec3b7e982713eb8d4b` | `https://xuyibottles.com/build-meta.json` |
 | Pages `publishRevision` | `1071` | `https://xuyibottles.com/build-meta.json` |
 | 最后验证时间 | `2026-12-05 23:38:55 +08:00` | Pages `generatedAt` |
