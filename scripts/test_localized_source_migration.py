@@ -42,7 +42,7 @@ assert "allowExplicitMigration" in translation_common
 assert "conditional-source-migration" in endpoint
 assert "authorizedExplicitPublishRequest" in translation_common
 assert 'error.code == 401' in runner
-assert 'path.startswith("/api/admin/page-translations?raw=1")' in runner
+assert 'path.startswith("/api/admin/page-translations")' in runner
 assert "pages secret put XUYI_PUBLISH_TOKEN" in workflow
 special = read("scripts/locale_route_special.py")
 source_stage = read("scripts/locale_route_source.py")
