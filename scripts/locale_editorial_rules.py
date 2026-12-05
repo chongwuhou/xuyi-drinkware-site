@@ -28,7 +28,13 @@ def repair_about_structure(fields: dict, locale: str) -> dict:
     """
     body = str(fields.get("mainHtml") or "")
     if body.count('id="xuyi-about-company"') != 1:
-        return {**fields, "mainHtml": render_about(locale)}
+        reviewed = about_source(locale)
+        return {
+            **fields,
+            "title": reviewed["title"],
+            "description": reviewed["description"],
+            "mainHtml": render_about(locale),
+        }
     return fields
 
 
