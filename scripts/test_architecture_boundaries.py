@@ -219,6 +219,7 @@ def assert_release_and_docs() -> None:
     release = source("scripts/build_release.py")
     context = source("scripts/release_context.py")
     stages = source("scripts/release_stages.py")
+    online_baseline = source("docs/ONLINE_BASELINE.md")
     assert "release_context" in py_imports("scripts/build_release.py") and "ReleaseContext" in source("scripts/build_release.py")
     assert "build_environment" in py_functions("scripts/release_context.py")
     assert "prepare_static_tree" in py_functions("scripts/release_stages.py")
@@ -229,6 +230,8 @@ def assert_release_and_docs() -> None:
     assert "source-fallback:" not in release
     assert "data/reviewed-blog-batch.json" not in source("docs/CURRENT_STATE.md")
     assert "唯一发布基线" in source("docs/CURRENT_STATE.md")
+    assert "build-meta.json" in online_baseline and "实时" in online_baseline
+    assert "不能替代实时" in online_baseline
     assert "TEST_SUITES.md" in source("项目圣经/目录.md")
 
     workflow = source(".github/workflows/publish-xuyi.yml")
