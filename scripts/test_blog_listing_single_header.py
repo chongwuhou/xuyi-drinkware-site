@@ -54,7 +54,7 @@ assert fixed.count('class="news-card"')==legacy_main.count('class="news-card"')
 assert single_blog_index_heading(fixed,'en')==fixed
 
 renderer=(ROOT/'site_route_blog.py').read_text(encoding='utf8')
-assert 'main=single_blog_index_heading(main,"en")' in renderer
+assert 'main = single_blog_index_heading(main, "en")' in renderer
 
 source=(ROOT/'site_page_builders.py').read_text(encoding='utf8')
 portion=source[source.index('def blog_index():'):source.index('\ndef blog_article(')]
