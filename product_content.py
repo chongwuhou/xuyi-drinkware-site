@@ -132,6 +132,8 @@ def details(obj):
  variants=obj['variants']
  if str(obj['model'])=='2506':name="Plastic Sports Water Bottle — Model 2506"
  capacity=capacity_display(variants,manual_new)
+ if manual_new and "oz class" in capacity and "oz class" not in name:
+  name=name+" | "+capacity
  materials=join_unique(variants,'material',material_en)
  if obj.get('manualNew') and re.fullmatch(r'G-\d+',str(obj['model']),re.I):
   materials='Customizable plastic materials including PP, PC, PETG, Tritan, PE and ABS; request and approve component-specific specification (not stock material confirmation)'
