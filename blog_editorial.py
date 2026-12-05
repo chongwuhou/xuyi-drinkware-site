@@ -44,6 +44,13 @@ def cover_path(slug):
     cover = str(GUIDES[slug].get("cover") or "")
     return cover if cover.startswith("/") else "/media/ppt/" + cover
 
+def related_cover_path(item):
+    """Resolve a related card image from the current D1 row first."""
+    cover = str(item.get("cover") or "")
+    if cover:
+        return cover if cover.startswith("/") else "/media/ppt/" + cover
+    return cover_path(str(item["slug"]))
+
 def anchor(heading):
     return re.sub(r"[^a-z0-9-]+", "-", heading.lower().replace("’", "").replace("'", "")).strip("-")[:90]
 
@@ -183,29 +190,79 @@ def ensure_related_guides(route, body):
         return body
     if existing:
         raise ValueError("Incomplete owner Blog related-card module: " + slug)
-    selected = post.get("related", [])
-    if len(selected) != 3 or len(set(selected)) != 3:
-        raise ValueError("Expected three distinct related guides: " + slug)
-    related = []
-    for linked in selected:
-        item = GUIDES.get(linked)
-        if not item:
-            raise ValueError("Unknown related guide " + linked + " for " + slug)
-        related.append(item)
+    related = resolve_related_cards(post)
     pos = body.rfind("</article>")
     if pos < 0:
         return body
     h = '<section class="section section--soft blog-related"><div class="shell"><div class="section__head"><div><span class="eyebrow">CONTINUE READING</span><h2 class="section__title">Related Buying Guides</h2></div></div>'
     h += '<div class="blog-related__grid">'
     for item in related:
-        h += '<article class="blog-related__item"><a href="/blog/' + e(item["slug"]) + '/">' + photo(cover_path(item["slug"]), item["title"], aspect_ratio="3/2") + '<strong>' + e(item["title"]) + '</strong></a><p>' + e(item["description"]) + '</p></article>'
+        h += '<article class="blog-related__item"><a href="/blog/' + e(item["slug"]) + '/">' + photo(related_cover_path(item), item["title"], aspect_ratio="3/2") + '<strong>' + e(item["title"]) + '</strong></a><p>' + e(item["description"]) + '</p></article>'
     h += '</div><p class="blog-related__all"><a href="/blog/">View all XUYI buyer guides →</a></p></div></section>'
     return body[:pos] + h + body[pos:]
+
+def resolve_related_cards(post, guides=None):
+    """Resolve related cards from the current D1 Blog view model.
+
+    Older D1 rows can retain a related slug whose article was never published
+    or was later removed.  A static release must not fall back to the archived
+    JSON registry or fail with a KeyError. Keep every valid requested card in
+    its stored order, then fill only the missing slots from the same current
+    D1 published order. A two-card owner selection remains two cards.
+    """
+    owners = GUIDES if guides is None else guides
+    requested_cards = post.get("related_cards")
+    requested = []
+    if isinstance(requested_cards, list) and requested_cards:
+        for item in requested_cards:
+            if not isinstance(item, dict):
+                continue
+            item_slug = str(item.get("slug") or "")
+            if item_slug and item_slug not in {x["slug"] for x in requested}:
+                requested.append(item)
+    else:
+        for value in post.get("related", []) or []:
+            item_slug = str(value or "")
+            if item_slug and item_slug not in {x["slug"] for x in requested}:
+                requested.append({"slug": item_slug})
+
+    target_count = len(requested)
+    if target_count == 0:
+        return []
+
+    resolved = []
+    seen = set()
+    for item in requested:
+        item_slug = str(item.get("slug") or "")
+        current = owners.get(item_slug)
+        if current is None:
+            # A card projection alone is not a live article route. Do not
+            # create a link to a missing page; fill the slot from published
+            # D1 rows below instead.
+            continue
+        if item_slug == str(post.get("slug") or "") or item_slug in seen:
+            continue
+        resolved.append(current)
+        seen.add(item_slug)
+
+    if len(resolved) < target_count:
+        for current in owners.values():
+            item_slug = str(current.get("slug") or "")
+            if item_slug == str(post.get("slug") or "") or item_slug in seen:
+                continue
+            resolved.append(current)
+            seen.add(item_slug)
+            if len(resolved) == target_count:
+                break
+
+    if len(resolved) != target_count:
+        raise ValueError("D1 Blog related cards cannot be resolved: " + str(post.get("slug")))
+    return resolved
 
 def render_article(slug):
     post=GUIDES[slug]
     sections=dedupe_section_paragraphs(post["sections"])
-    related=[GUIDES[s] for s in post["related"]]
+    related=resolve_related_cards(post)
     h=intro("Blog / Buying Guide",post["title"],post["description"])
     h+='<section class="section blog-editorial"><div class="shell">'
     h+='<div class="blog-detail__cover">'+photo(cover_path(slug),post["title"]+" | XUYI plastic drinkware buyer guide",loading="eager",aspect_ratio="3/2")+'</div>'
@@ -257,7 +314,7 @@ def render_article(slug):
     h+='<section class="section section--soft blog-related"><div class="shell"><div class="section__head"><div><span class="eyebrow">CONTINUE READING</span><h2 class="section__title">Related Buying Guides</h2></div></div>'
     h+='<div class="blog-related__grid">'
     for item in related:
-        h+='<article class="blog-related__item"><a href="/blog/'+e(item["slug"])+'/">'+photo(cover_path(item["slug"]),item["title"],aspect_ratio="3/2")+'<strong>'+e(item["title"])+'</strong></a><p>'+e(item["description"])+'</p></article>'
+        h+='<article class="blog-related__item"><a href="/blog/'+e(item["slug"])+'/">'+photo(related_cover_path(item),item["title"],aspect_ratio="3/2")+'<strong>'+e(item["title"])+'</strong></a><p>'+e(item["description"])+'</p></article>'
     h+='</div><p class="blog-related__all"><a href="/blog/">View all XUYI buyer guides →</a></p></div></section></article></div></div></section>'
     return h
 
@@ -300,5 +357,6 @@ def enrich_article_html(document, slug):
     metadata+='<meta property="og:image" content="'+e(SITE_ORIGIN+cover_path(slug))+'">'
     metadata+='<script type="application/ld+json">'+json.dumps(graph,ensure_ascii=False,separators=(",",":")).replace("</","<\\/")+'</script>'
     return document.replace("</head>",metadata+"</head>",1)
+
 
 
