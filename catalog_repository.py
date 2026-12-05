@@ -55,6 +55,17 @@ if _D1_CATALOG is not None:
         for model, item in legacy_series.items():
             if model not in SERIES:
                 SERIES[model] = item
+            elif item.get("loNew") is True or item.get("galleryReference") is True:
+                # Some D1 rows already exist but predate the LO/G identity
+                # fields.  Copy only identity/renderer markers that are absent
+                # from D1; never replace D1 content, specifications or images.
+                target = SERIES[model]
+                for field in (
+                    "loNew", "galleryReference", "factoryModel", "sourceDocument",
+                    "sourcePage", "sourceNotes",
+                ):
+                    if field not in target and field in item:
+                        target[field] = item[field]
         for key, value in legacy_cat.items():
             CAT.setdefault(key, value)
         CATALOG_SOURCE = "d1-migration-bridge"
