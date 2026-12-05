@@ -9,9 +9,9 @@
 | 项目 | 实际值 |
 | --- | --- |
 | Pages 项目 | xuyi-drinkware-site |
-| sourceRevision | eda27b218bcc050d038da3c3688950b2c31f8ae6 |
+| sourceRevision | 4a0ca0b64eb16195ff0fa9ec3b7e982713eb8d4b |
 | publishRevision | 1071 |
-| generatedAt | 2026-12-05T23:28:50+08:00 |
+| generatedAt | 2026-12-05T23:38:55+08:00 |
 | 发布语言 | en, es, pt, ru, tr |
 | 产品页存储 | static |
 | 线上静态产品页 | 254 |
@@ -21,7 +21,7 @@
 
 ## 发布与回读证据
 
-- GitHub Actions run #1175 的 build-and-validate 与 deploy-and-verify 均成功。
+- GitHub Actions run #1176 的 build-and-validate 与 deploy-and-verify 均成功。
 - 主门禁、二次干净构建、Pages 部署和线上验证均通过；生产发布没有绕过门禁。
 - 生产 D1 目录投影已包含 254 个已发布型号、7 个分类以及 16 个 LO/G 身份记录。
 - /products/g-03/、/products/lo-002/、/es/products/lo-002/ 和 /sitemap.xml 均返回 HTTP 200。
