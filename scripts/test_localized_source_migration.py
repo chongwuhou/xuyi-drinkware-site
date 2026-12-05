@@ -38,6 +38,7 @@ source_stage = read("scripts/locale_route_source.py")
 workflow = read(".github/workflows/publish-xuyi.yml")
 assert "XUYI_LOCALIZED_SOURCE_MIGRATION_PENDING" in special
 assert "XUYI_LOCALIZED_SOURCE_MIGRATION_PENDING" in source_stage
+assert "blog_locale_meta" in source_stage
 assert 'echo "XUYI_LOCALIZED_SOURCE_MIGRATION_PENDING=true"' in workflow
 
 sys.path.insert(0, str(ROOT))
@@ -51,6 +52,21 @@ repaired = apply_route_editorial_rules(
     original_owner_body=duplicated["mainHtml"], blog_sources={}, translated=duplicated,
 )
 assert repaired["mainHtml"].count('id="xuyi-about-company"') == 1
+
+from blog_locale_meta import REFERENCE_ROUTE, OVERRIDES, apply as apply_blog_meta
+
+duplicate = "same bicycle guide description"
+for (route, locale), reviewed in OVERRIDES.items():
+    source_fields = {"title": "CMS title", "description": duplicate, "mainHtml": "<p>owner body</p>"}
+    translations = {
+        (REFERENCE_ROUTE, locale): {"description": duplicate},
+        (route, locale): {"description": duplicate},
+    }
+    fixed = apply_blog_meta(source_fields, route, locale, translations)
+    assert fixed["description"] == reviewed
+    assert fixed["title"] == source_fields["title"]
+    owner_edit = {**source_fields, "description": "owner-edited unique description"}
+    assert apply_blog_meta(owner_edit, route, locale, translations) is owner_edit
 
 print("XUYI_LOCALIZED_SOURCE_MIGRATION_CONTRACT_PASSED")
 
