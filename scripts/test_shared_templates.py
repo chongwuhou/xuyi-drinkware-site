@@ -24,7 +24,7 @@ assert '<div class="pagination">' in site.pagination()
 assert '<div class="faq-list">' in site.faq_html([("Question?","Answer")])
 assert '<table class="spec">' in site.render_template("product-spec",ROWS="<tr><th>Model</th></tr>")
 assert 'class="product-detail__thumbs"' in site.render_template("product-thumbnails",ITEMS="test")
-assert 'class="section product-overview"' in site.render_template("product-overview",BREADCRUMB="",MAIN_PHOTO="",THUMBNAILS="",MODEL="2095",NAME="Sample",LEAD="Test",SPECS="",SLUG="2095",PHOTO_NOTE="Catalog imagery")
+assert 'class="section product-overview"' in site.render_template("product-overview",BREADCRUMB="",MAIN_PHOTO="",THUMBNAILS="",MODEL="2095",NAME="Sample",LEAD="Test",SPECS="",SLUG="2095",INQUIRY_MODEL="2095",PHOTO_NOTE="Catalog imagery")
 header=site.header()
 assert 'id="mobile-navigation"' in header
 assert 'id="menu-products"' in header
