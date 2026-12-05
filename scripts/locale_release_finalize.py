@@ -9,6 +9,21 @@ from product_image_sitemap import xml_image_for_product
 from sitemap_modification import fallback_lastmods, review_change_dates, source_lastmod
 
 
+def _apply_product_alternates(markup, route, locale, languages, available_locales):
+    """Apply only the product locales whose pages passed the render gate."""
+
+    from scripts.product_hreflang import apply_to_document
+
+    return apply_to_document(
+        markup,
+        route,
+        locale,
+        languages,
+        available_locales,
+    )
+
+
+
 def finalize_locale_release(dist, origin, ready, live, translated, created):
     """Add only real alternates, sitemap URLs and the output locale manifest."""
 
@@ -22,6 +37,22 @@ def finalize_locale_release(dist, origin, ready, live, translated, created):
 
     for route, aliases in alternates.items():
         if route.startswith("/products/"):
+            available = {"en", *(locale for locale, _ in aliases)}
+            links = [
+                (dist / route.lstrip("/") / "index.html", route, "en"),
+                *[
+                    (dist / url.lstrip("/") / "index.html", url, locale)
+                    for locale, url in aliases
+                ],
+            ]
+            for link, url, locale in links:
+                if not link.is_file():
+                    raise RuntimeError("Product alternate destination missing: " + url)
+                content = link.read_text(encoding="utf-8")
+                content = _apply_product_alternates(
+                    content, url, locale, ready, available
+                )
+                link.write_text(content, encoding="utf-8")
             continue
         source = dist / route.lstrip("/") / "index.html" if route != "/" else dist / "index.html"
         for link in [source] + [dist / url.lstrip("/") / "index.html" for _, url in aliases]:
