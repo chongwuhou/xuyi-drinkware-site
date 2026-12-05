@@ -11,7 +11,7 @@ import re
 
 from locale_build_context import LOCALIZED_DATE_LABELS
 
-def correct_reviewed_drinkware_terms(markup,locale):
+def normalize_drinkware_terms(markup,locale):
 
     """Repair identified false-friend translations without altering SKU/specs.
 
@@ -48,6 +48,11 @@ def correct_reviewed_drinkware_terms(markup,locale):
         markup=pat.sub(replacement,markup)
 
     return markup
+
+
+# Offline compatibility for historical tests. Runtime document rendering uses
+# the neutral owner name above.
+correct_reviewed_drinkware_terms = normalize_drinkware_terms
 
 def dedupe_catalog_cards(body):
     """Keep one localized product card per href before catalog enrichers run."""

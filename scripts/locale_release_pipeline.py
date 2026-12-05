@@ -46,7 +46,7 @@ from locale_release_finalize import finalize_locale_release
 from locale_content_stages import (
     BLOG_BYLINES,
     _localized_blog_card,
-    correct_reviewed_drinkware_terms,
+    normalize_drinkware_terms,
     dedupe_catalog_cards,
     dedupe_localized_blog_sections,
     localize_blog_byline,

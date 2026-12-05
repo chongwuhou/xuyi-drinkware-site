@@ -25,7 +25,7 @@ python scripts/test_architecture_boundaries.py
 - `fetch_build_snapshot.py`：读取已鉴权的 XUYI D1/CMS 快照，不向其他项目写入。
 - `render_locales.py`：读取 D1 snapshot 的语言入口；`locale_route_body.py` 负责单路由正文，
   `locale_route_renderer.py` 只负责循环和写入，`locale_route_document.py` 负责最终文档收口。
-- `locale_build_context.py`：一次本地化发布的显式资源上下文；`locale_route_source.py`：多语言单路由的通用 D1 字段预处理；`locale_editorial_rules.py`：语言/slug 专项审核规则；`locale_route_renderer.py` 只做来源/正文编排，`locale_route_document.py` 负责最终文档收口，内容/metadata/media 规则分别在对应 stage 模块。
+- `locale_build_context.py`：一次本地化发布的显式资源上下文；`locale_route_source.py`：只做多语言单路由的通用 D1 字段预处理；`locale_editorial_rules.py` 只由 `repair_localized_source.py` 调用，负责一次性、条件写入 D1 的语言/slug 专项迁移；`locale_route_renderer.py` 只做来源/正文编排，`locale_route_document.py` 负责最终文档收口，内容/metadata/media 规则分别在对应 stage 模块。
 - `locale_translation_sources.py`：只收集 D1 译文和已审核产品原生译文到内存；已有译文优先，不写 D1 或 `dist/`。
 - `catalog_capacity.py`、`catalog_source_facts.py`、`catalog_seo.py`、`catalog_enrichment.py`：产品容量/来源事实、SEO 和正文增强的 canonical owners。`source_catalog_capacity_oz.py` 仅为旧脚本兼容门面。
 - `functions/_shared/catalog-registry.js`：后台 API 的产品/页面身份适配器；D1 记录优先，旧 `legacy-catalog-compat.js` 只作为集中隔离的迁移兜底。
@@ -34,6 +34,8 @@ python scripts/test_architecture_boundaries.py
 - `test_*.py`、`test_*.mjs`：回归、隔离和审计门禁，不得把测试 fixture 写入生产。
 - `publish_daily_product_reviews.py` 与 `run_publish_scheduler.py`：当前调度/评价链路的专用入口，只有对应 workflow 和授权条件满足时才运行。
 - Blog 批量发布、翻译修复、图片批次和 SEO 批次统一使用当前通用 D1/CMS API；按日期拆分的一次性入口已经移除，禁止重新创建。
+- `publish_blog_batch.py` 仅是四阶段编排器；`blog_batch_input.py` 负责 D1 语种读取、输入/内容契约和媒体准备，`blog_batch_render.py` 负责纯 HTML，`blog_batch_transport.py` 负责 R2/D1 网络提交。任何人工或 AI 发布都只能走这个入口。
+- 翻译按 `translation-schema/settings/source/jobs/approval/runner/provider` 分域；`translation.js` 只保留旧调用兼容导出，新 API 不得再导入它。
 - 任何脚本不得直接修改 `dist/`、线上 HTML 或 R2 缓存来替代源模板、D1/CMS 或 R2 正式修改。
 - `test_architecture_boundaries.py` 保护构建上下文、显式导入、项目身份和 Blog 默认静态入口，防止后续整顿又退回隐式耦合。
 - 产品编辑引导和事实模块的 canonical owners 是根目录 `product_editorial_openings.py`、`product_factual_sections.py`；旧 `sku_*` 文件不允许新增生产依赖。

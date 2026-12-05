@@ -2,9 +2,9 @@
 // only repairs the exact bicycle decision-table defect after a full old-value
 // match.  It is called by the existing generic D1/CMS Blog batch entrypoint.
 import { reviewedEditorialPatch, reviewedLocalizedMedia, reviewedLocalizedTranslation } from "./blog-migration-data.js";
+import { publishableLanguageCodes } from "./site-settings.js";
 
 const SLUG = "bicycle-shop-water-bottle-cage-fit-wholesale-buying";
-const locales = ["es", "pt", "ru", "tr"];
 // Exact, reviewed translation repairs for one legacy article. These are
 // source migrations, not render-time substitutions: after the guarded D1
 // update, a future admin/API republish keeps the corrected translation.
@@ -190,6 +190,8 @@ async function applyGuardedChanges(db,changes){
 }
 
 export async function repairReviewedBlogSource(db){
+ const configuredLocales=await publishableLanguageCodes(db,{excludeSource:true});
+ const locales=configuredLocales.filter(locale=>Object.prototype.hasOwnProperty.call(TRANSLATION_TEXT_REPAIRS,locale));
  const publishedRows=(await db.prepare("SELECT slug,status,content_json FROM xuyi_blog_posts WHERE status='published'").all()).results||[];
  const publishedBySlug=new Map(publishedRows.map(row=>[String(row.slug),row]));
  const postSlugs=[...new Set([...publishedBySlug.keys(),SLUG,...Object.keys(FAQ_REPAIRS),...Object.keys(BUYER_TABLE_REPAIRS),...BOILERPLATE_SLUGS,...FAQ_PAIR_FORMAT_SLUGS])];
@@ -258,9 +260,11 @@ export async function repairReviewedBlogSource(db){
   {resource:"page:/blog/",text:true}
  ];
  for(const plan of resources){
+  if(!locales.length)continue;
+  const localePlaceholders=locales.map(()=>"?").join(",");
   const translations=plan.resourcePrefix
-   ?((await db.prepare("SELECT resource_id,locale,translated_json FROM xuyi_translation_overrides WHERE resource_id LIKE 'page:/blog/%/' AND resource_id!='page:/blog/' AND locale IN ('es','pt','ru','tr')").all()).results||[])
-   :((await db.prepare("SELECT resource_id,locale,translated_json FROM xuyi_translation_overrides WHERE resource_id=? AND locale IN ('es','pt','ru','tr')").bind(plan.resource).all()).results||[]);
+   ?((await db.prepare("SELECT resource_id,locale,translated_json FROM xuyi_translation_overrides WHERE resource_id LIKE 'page:/blog/%/' AND resource_id!='page:/blog/' AND locale IN ("+localePlaceholders+")").bind(...locales).all()).results||[])
+   :((await db.prepare("SELECT resource_id,locale,translated_json FROM xuyi_translation_overrides WHERE resource_id=? AND locale IN ("+localePlaceholders+")").bind(plan.resource,...locales).all()).results||[]);
   if(!translations.length)throw Error("Missing reviewed Blog translation source: "+(plan.resourcePrefix||plan.resource));
   for(const row of translations){
    const locale=String(row.locale||"");

@@ -1,13 +1,9 @@
-import {
-  applyTranslationOverride,
-  autoTranslateQueuedBlogJobs,
-  autoTranslateQueuedModelJobs,
-  ensureTranslationSchema,
-  languageAndTranslationSettings,
-  machineTranslatePayload,
-  queueBlogTranslationJobs,
-  queueModelTranslationJobs
-} from "../../_shared/translation.js";
+import { ensureTranslationSchema } from "../../_shared/translation-schema.js";
+import { languageAndTranslationSettings } from "../../_shared/translation-settings.js";
+import { queueBlogTranslationJobs, queueModelTranslationJobs } from "../../_shared/translation-jobs.js";
+import { applyTranslationOverride } from "../../_shared/translation-approval.js";
+import { autoTranslateQueuedBlogJobs, autoTranslateQueuedModelJobs } from "../../_shared/translation-runner.js";
+import { machineTranslatePayload } from "../../_shared/translation-provider.js";
 import { authorizedBuildRequest } from "../../_shared/build-auth.js";
 
 const clean = (value, max = 12000) => String(value ?? "").replace(/\0/g, "").trim().slice(0, max);

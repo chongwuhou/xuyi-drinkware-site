@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+"""Move exact localized source repairs into D1, once and conditionally.
+
+The renderer no longer applies reviewed title/body substitutions. This script
+reads the current D1 translation rows, computes only the registered exact
+correction, and writes through the conditional CMS endpoint. An owner edit that
+does not match the original fingerprint is never overwritten.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import sys
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from locale_editorial_rules import apply_route_editorial_rules
+
+
+TOKEN = os.environ.get("CLOUDFLARE_API_TOKEN", "")
+ORIGIN = os.environ.get("SITE_ORIGIN", "https://xuyibottles.com").rstrip("/")
+ALLOW_BOOTSTRAP = "--allow-bootstrap" in sys.argv[1:]
+
+
+def write_output(name: str, value: object) -> None:
+    output = os.environ.get("GITHUB_OUTPUT")
+    if output:
+        with open(output, "a", encoding="utf-8") as handle:
+            handle.write(f"{name}={value}\n")
+
+
+def request(path: str, payload: dict | None = None):
+    if not TOKEN:
+        raise RuntimeError("CLOUDFLARE_API_TOKEN is required for the localized D1 source migration")
+    body = None if payload is None else json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    headers = {
+        "Authorization": "Bearer " + TOKEN,
+        "Accept": "application/json",
+        "Cache-Control": "no-store",
+        "User-Agent": "XUYI-Localized-Source-Migration/1.0",
+        "x-xuyi-publish-intent": "explicit-owner-approval",
+    }
+    if body is not None:
+        headers["Content-Type"] = "application/json"
+    req = urllib.request.Request(ORIGIN + path, data=body, method="GET" if body is None else "POST", headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=60) as response:
+            result = json.load(response)
+    except urllib.error.HTTPError as error:
+        detail = error.read().decode("utf-8", "replace")[:1200]
+        if ALLOW_BOOTSTRAP and error.code in (400, 404) and "Unknown" in detail:
+            raise SystemExit(2) from error
+        raise RuntimeError(f"{path} returned HTTP {error.code}: {detail}") from error
+    if not isinstance(result, dict):
+        raise RuntimeError(path + " returned invalid JSON")
+    if result.get("error"):
+        if ALLOW_BOOTSTRAP and "Unknown" in str(result["error"]):
+            raise SystemExit(2)
+        raise RuntimeError(f"{path} failed: {result['error']}")
+    return result
+
+
+def migration_changes():
+    pages = request("/api/admin/page-translations?raw=1").get("items") or []
+    blog_rows = request("/api/admin/blog?includeContent=1").get("posts") or []
+    blog_sources = {str(row.get("slug")): row for row in blog_rows if row.get("slug")}
+    changes = []
+    for item in pages:
+        route = str(item.get("route") or "")
+        locale = str(item.get("locale") or "")
+        current = item.get("content")
+        if not route or not locale or not isinstance(current, dict) or not item.get("rawJson"):
+            continue
+        next_fields = apply_route_editorial_rules(
+            route=route,
+            locale=locale,
+            fields=current,
+            original_owner_body=current.get("mainHtml", ""),
+            blog_sources=blog_sources,
+            translated=current,
+        )
+        if next_fields != current:
+            changes.append({
+                "route": route,
+                "locale": locale,
+                "expectedRaw": item["rawJson"],
+                "next": next_fields,
+            })
+    return changes
+
+
+def main() -> None:
+    changes = migration_changes()
+    changed = 0
+    already = 0
+    for start in range(0, len(changes), 400):
+        result = request(
+            "/api/admin/page-translations",
+            {"action": "conditional-source-migration", "changes": changes[start:start + 400]},
+        )
+        changed += int(result.get("changed") or 0)
+        already += int(result.get("alreadyCorrect") or 0)
+    write_output("localized_changed", changed)
+    print("XUYI_LOCALIZED_SOURCE_MIGRATION", json.dumps({"planned": len(changes), "changed": changed, "alreadyCorrect": already}, ensure_ascii=False, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

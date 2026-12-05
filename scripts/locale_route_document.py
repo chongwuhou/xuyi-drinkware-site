@@ -14,7 +14,7 @@ import re
 from pathlib import Path
 
 from locale_build_context import LocaleRenderContext
-from locale_content_stages import correct_reviewed_drinkware_terms, dedupe_catalog_cards, sort_localized_blog_index
+from locale_content_stages import normalize_drinkware_terms, dedupe_catalog_cards, sort_localized_blog_index
 from locale_metadata_stages import localize_structured_data, localize_verified_links, swap_meta, translate_chrome
 from product_locale_seo import polish_product_head
 from image_alt_quality import polish_image_alt
@@ -78,7 +78,7 @@ def render_document(
         text = article_social_image_from_cms_source(text, route, post=blog_sources.get(route.strip("/").split("/")[-1]))
 
     text = polish_product_head(text, locale, route)
-    text = correct_reviewed_drinkware_terms(text, locale)
+    text = normalize_drinkware_terms(text, locale)
     text = polish_image_alt(text, locale)
     text = apply_media_alts(text, data, locale)
 

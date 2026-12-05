@@ -1,9 +1,9 @@
-"""Named one-off editorial rules for reviewed localized source records.
+"""Conditional migration rules for reviewed localized D1 source records.
 
-The locale route source stage owns generic D1 field preparation.  This module
-isolates reviewed, slug- or language-specific corrections so a new engineer
-can audit their scope without reading the route loop.  These rules are not a
-translation source and never write D1 or generated files.
+The locale route source stage does not import this module. It is used only by
+``repair_localized_source.py`` to compute an exact D1 conditional migration.
+The rules respect the current field fingerprint and therefore never overwrite
+a later human edit or run as a hidden build-time patch.
 """
 
 from __future__ import annotations

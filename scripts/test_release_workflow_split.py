@@ -17,6 +17,7 @@ for marker in (
     "credential_ready: ${{ steps.credential.outputs.ready }}",
     "build_needed: ${{ steps.plan.outputs.needed }}",
     "migration_pending: ${{ steps.source-migration-before.outputs.pending }}",
+    "localized_migration_pending: ${{ steps.localized-source-migration-before.outputs.pending }}",
     "uses: actions/upload-artifact@v4",
     "uses: actions/download-artifact@v4",
 ):
@@ -29,6 +30,8 @@ assert "v.sourceRevision===process.env.GITHUB_SHA" in deploy_block
 assert "xuyi-pages-release-${{ github.run_id }}" in build_block
 assert "xuyi-pages-release-${{ github.run_id }}" in deploy_block
 assert "Require bootstrap Blog migration to change D1" in deploy_block
+assert "Require bootstrap localized migration to change D1" in deploy_block
+assert "steps.localized-source-migration-after.outputs.localized_changed != '0'" in deploy_block
 
 print("XUYI_RELEASE_WORKFLOW_SPLIT_PASSED")
 

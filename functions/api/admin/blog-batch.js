@@ -4,7 +4,7 @@
 import { authorizedReviewedBlogBatchRequest } from "../../_shared/build-auth.js";
 import { ensureBlogSchema, listBlogPosts } from "../../_shared/blog-cms-records.js";
 import { sortLocalizedBlogIndexByD1Order } from "../../_shared/blog-cms-index.js";
-import { ensureTranslationSchema } from "../../_shared/translation.js";
+import { ensureTranslationSchema } from "../../_shared/translation-schema.js";
 import { bumpPublishRevision, loadLanguageConfig, publicLanguages } from "../../_shared/site-settings.js";
 import { repairReviewedBlogSource } from "../../_shared/blog-source-repairs.js";
 

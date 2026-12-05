@@ -40,7 +40,7 @@ Pages Functions
 | 多语言快照/资源 | `scripts/locale_build_context.py`、`scripts/locale_release_pipeline.py` | 语种从 D1/config 读取，不写死数量；一次发布显式创建 `LocaleRenderContext` |
 | 多语言翻译源收集 | `scripts/locale_translation_sources.py` | 只收集 D1 译文和已审核产品原生译文到内存；已有翻译优先，不写 D1/dist |
 | 多语言单路由来源预处理 | `scripts/locale_route_source.py` | 只处理通用 D1 字段和列表来源；不能写 D1 或 dist |
-| 多语言审核专项规则 | `scripts/locale_editorial_rules.py` | 集中登记语言/slug 专项规则；条件只改内存，不承担通用路由循环 |
+| 多语言源数据迁移规则 | `scripts/locale_editorial_rules.py`、`scripts/repair_localized_source.py` | 只在发布前/部署后以精确旧值条件写入 D1；生产渲染不得再次执行，人工值不匹配时拒绝覆盖 |
 | 多语言路由正文阶段 | `scripts/locale_route_body.py` | 只负责逐路由正文规则；不写 D1/dist，不负责最终 metadata |
 | 多语言路由循环与写入 | `scripts/locale_route_renderer.py` | 只负责逐路由取源、调用正文/文档阶段和写入 |
 | 多语言文档最终收口 | `scripts/locale_route_document.py` | 只负责 chrome、canonical/metadata、schema、SEO/media 收口和返回 HTML；不依赖隐式资源全局 |
@@ -48,6 +48,8 @@ Pages Functions
 | 定时任务领取 | `functions/_shared/publish-scheduler-tasks.js` | 任务 CRUD 和 due claim |
 | Blog 定时发布 | `functions/_shared/publish-scheduler-blog.js` | 正文+所有 D1 publishReady 语种一致性门禁 |
 | 旧定时入口 | `functions/_shared/publish-scheduler.js` | 只做导出兼容，不放 SQL 或业务实现 |
+| Blog 批量发布 | `scripts/blog_batch_input.py`、`scripts/blog_batch_render.py`、`scripts/blog_batch_transport.py` | `scripts/publish_blog_batch.py` 只编排 validate → render → R2 → D1；任何失败不得提前写入 |
+| 翻译队列与审批 | `functions/_shared/translation-schema.js`、`translation-settings.js`、`translation-jobs.js`、`translation-approval.js`、`translation-runner.js`、`translation-provider.js` | 每个模块只有一个职责；`translation.js` 仅兼容导出 |
 | Blog D1 记录与校验 | `functions/_shared/blog-cms-records.js` | 表结构、规范化、读取和可编辑草稿；不读历史 JSON |
 | Blog 正文与编辑证据 | `functions/_shared/blog-cms-editorial.js`、`blog-cms-render.js` | 只消费 D1 已保存字段，不能在渲染器补历史内容 |
 | Blog 列表/页面收口 | `functions/_shared/blog-cms-index.js`、`blog-cms-page.js` | 列表按 D1 顺序；metadata/schema 与正文同一 D1 记录 |
