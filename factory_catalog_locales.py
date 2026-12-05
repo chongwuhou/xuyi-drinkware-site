@@ -328,19 +328,40 @@ def catalog_cards(body: str, locale: str, route: str, translated_routes=None, se
                 lo_matches.append(item)
             elif 'data-gallery-reference="true"' in opening:
                 gallery_matches.append(item)
+        existing_priority_urls = set(item[3] for item in lo_matches + gallery_matches)
+        generated_lo_cards = []
+        generated_gallery_cards = []
+        for product in products:
+            slug = str(product.get("slug") or product.get("model") or "").strip("/")
+            paths = [f"/products/{slug}/"]
+            if locale != "en":
+                paths.append(f"/{locale}/products/{slug}/")
+            if any(path in existing_priority_urls for path in paths):
+                continue
+            if product.get("loNew") is True:
+                card = _render_card(product, locale, CAT[product["category"]][1], translated, photo)
+                card = card.replace("data-product-card", 'data-product-card data-lo-reference="true"', 1)
+                generated_lo_cards.append((card, paths[0]))
+            elif product.get("galleryReference") is True:
+                card = _render_card(product, locale, CAT[product["category"]][1], translated, photo)
+                card = card.replace("data-product-card", 'data-product-card data-gallery-reference="true"', 1)
+                generated_gallery_cards.append((card, paths[0]))
         lo_urls = [item[3] for item in lo_matches]
         gallery_urls = [item[3] for item in gallery_matches]
+        lo_urls.extend(url for _card, url in generated_lo_cards)
+        gallery_urls.extend(url for _card, url in generated_gallery_cards)
         if len(lo_urls) != len(set(lo_urls)):
             raise ValueError("Duplicate LO launch card in " + locale + " " + route)
         if len(gallery_urls) != len(set(gallery_urls)):
             raise ValueError("Duplicate gallery reference card in " + locale + " " + route)
-        if route == "/products/" and len(lo_matches) != 8:
+        if route == "/products/" and len(lo_matches) + len(generated_lo_cards) != 8:
             raise ValueError("Main product catalog must retain all eight LO launch cards")
-        if route == "/products/" and len(gallery_matches) != 8:
+        if route == "/products/" and len(gallery_matches) + len(generated_gallery_cards) != 8:
             raise ValueError("Main product catalog must retain all eight gallery reference cards")
         for start, end, _card, _url in sorted(lo_matches + gallery_matches, key=lambda item: item[0], reverse=True):
             grid_content = grid_content[:start] + grid_content[end:]
-        priority_cards = [item[2] for item in lo_matches] + [item[2] for item in gallery_matches]
+        priority_cards = ([item[2] for item in lo_matches] + [card for card, _url in generated_lo_cards] +
+                          [item[2] for item in gallery_matches] + [card for card, _url in generated_gallery_cards])
         priority_urls = set(lo_urls + gallery_urls)
         from product_slug_fix import REVERSE as LEGACY_PRODUCT_SLUGS
         priority_products = {}
