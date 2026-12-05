@@ -88,8 +88,9 @@ scripts/build_release.py
 
 产品目录的正式目标投影由 `catalog_d1_projection.py` 负责；当鉴权 snapshot 已包含
 `catalogProducts` 和 `catalogCategories` 时，静态构建只读 D1。`catalog_repository.py`
-是产品目录唯一读取入口；`catalog_view_model.py`
-仅保留兼容导出
+是产品目录唯一读取入口，并通过 `CATALOG_SOURCE=d1|legacy-migration` 明确当前模式；
+`catalog_legacy_adapter.py` 集中承接旧 JSON/LO/G 兼容输入，`catalog_view_model.py`
+仅保留兼容导出。
 `CAT`、`SERIES` 和 `NEW_PRODUCT_COUNT`，不得重新放回产品数据读取、媒体聚合或
 D1 产品字段覆盖逻辑。
 
@@ -160,3 +161,4 @@ D1 产品字段覆盖逻辑。
 历史 `fix_*`、`repair_*`、`reviewed_*`、`curated_*`、`phase*` 文件不是新的
 业务入口。继续保留时必须注明：来源、适用范围、优先级、迁移目标和删除条件。
 任何兼容逻辑都不能覆盖 D1/CMS 已有人工值。
+
