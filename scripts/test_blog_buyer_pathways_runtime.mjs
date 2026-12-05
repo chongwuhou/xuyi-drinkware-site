@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {blogHtml} from "../functions/_shared/blog-cms.js";
+import {blogHtml} from "../functions/_shared/blog-cms-render.js";
 import mapping from "../data/blog-buyer-pathways.json" with {type:"json"};
 import featurePaths from "../data/blog-feature-pathways.json" with {type:"json"};
 
@@ -32,3 +32,4 @@ for(const [route,targets] of Object.entries(featurePaths)){
  }
 }
 console.log("XUYI_RUNTIME_BLOG_CURATED_PATHWAYS_PASSED 9 buyer guide targets + 6 source routes + 3 inbound buyer-guide links, static/D1 consistent");
+

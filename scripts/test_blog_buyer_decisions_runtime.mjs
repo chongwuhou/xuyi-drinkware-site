@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import DATA from "../data/blog-buyer-decision-tables.json" with {type:"json"};
-import {esc,blogHtml,renderBuyerDecisionTable,normalizeBlogPost,composePage} from "../functions/_shared/blog-cms.js";
+import {esc} from "../functions/_shared/blog-cms-escape.js";
+import {blogHtml} from "../functions/_shared/blog-cms-render.js";
+import {renderBuyerDecisionTable} from "../functions/_shared/blog-cms-editorial.js";
+import {normalizeBlogPost} from "../functions/_shared/blog-cms-records.js";
+import {composePage} from "../functions/_shared/blog-cms-page.js";
 
 const titles=new Set();
 for(const [slug,row] of Object.entries(DATA.articles)){
@@ -59,3 +63,4 @@ assert.equal(faq.mainEntity[0].name,base.faqs[0].question);
 assert.equal(faq.mainEntity[0].acceptedAnswer.text,base.faqs[0].answer);
 console.log("XUYI_BLOG_BUYER_DECISIONS_RUNTIME_PASSED",Object.keys(DATA.articles).length,
  "CMS original/override/opt-out; actual FAQ text; no invented price/review");
+

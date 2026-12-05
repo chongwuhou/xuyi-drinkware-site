@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import {BLOG_GUIDES as GUIDES} from "../functions/_shared/blog-migration-archive.js";
 import PART1 from "../data/blog-inline-edits-reviewed-part1.json" with {type:"json"};
 import PART2 from "../data/blog-inline-edits-reviewed-part2.json" with {type:"json"};
-import {blogHtml,reviewedBlogParagraphNote,reviewedBlogRelatedAtEnd} from "../functions/_shared/blog-cms.js";
+import {reviewedBlogParagraphNote,reviewedBlogRelatedAtEnd} from "../functions/_shared/blog-cms-editorial.js";
+import {blogHtml} from "../functions/_shared/blog-cms-render.js";
 const changes={...PART1,...PART2};
 assert(Object.keys(changes).length>=16);
 assert(GUIDES.length>=Object.keys(changes).length);
@@ -53,3 +54,4 @@ const newArticle={...GUIDES[0],slug:"a-new-2027-guide",related:[],related_cards:
 assert.equal((blogHtml(newArticle).match(/data-editorial-model="/g)||[]).length,0);
 assert.equal((blogHtml(newArticle).match(/class="blog-related__item"/g)||[]).length,0);
 console.log("XUYI_ENGLISH_D1_RUNTIME_16_POSTS_WITH_NATURAL_SKU_LINKS_END_RELATED_OWNER_FIRST_PASSED",GUIDES.length);
+

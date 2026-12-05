@@ -27,11 +27,11 @@
 - `data/factory-catalog-manifest-2026-11-03.json` 与对应 `scripts/fixtures/`：当前工厂目录导入和图片契约的固定输入；替换前必须完成 D1/R2 对照迁移。
 - `data/products.json`、`data/excel-images.json`、`data/lo-products.json`、`data/gallery-reference-products.json`：完整 D1 目录投影迁移前的兼容输入。它们只能由 `catalog_legacy_adapter.py` 的显式迁移 fallback 和 `scripts/export_d1_catalog_migration.py` 读取，不能作为新产品、后台目录或正式发布的第二真源；`catalog_repository.py` 只选择 D1 或该适配器，`catalog_view_model.py` 只做兼容导出。
 
-## 产品全目录 D1 迁移结果（2026-12-05）
+## 产品全目录 D1 迁移结果（2026-12-06）
 
 生产 D1 目录投影已完成并通过线上验收：xuyi_product_catalog 为 254 个已发布型号，xuyi_catalog_categories 为 7 个分类；16 个 LO/G 身份、图片引用、分类和产品字段均已写入 D1。xuyi_product_content 仍保存 238 条可编辑产品正文，产品 SEO 与多语译文由 D1/CMS 提供。
 
-正式发布 run `47571272887` 使用生产代码提交 `82aaef09f88923ef4d4d48b62e1f3c2f273015bc`，两次干净构建、主门禁、Pages 部署和线上回读均通过；publishRevision=1072，产品来源为 cloudflare-d1:xuyi_product_catalog+xuyi_product_content，产品编辑模块已通过 `product_editorial_modules` 条件迁移进入 D1。因此生产构建已不再需要旧目录或产品编辑 JSON 作为正式来源。
+正式发布 run `47574790489` 使用生产代码提交 `0a2d7967845e91e75e8bc398cf1db2a92c305e8b`，两次干净构建、主门禁、Pages 部署和线上回读均通过；publishRevision=1074，产品来源为 cloudflare-d1:xuyi_product_catalog+xuyi_product_content，产品编辑模块已通过 `site_state.product_editorial_modules` 条件迁移进入 D1。因此生产构建已不再需要旧目录或产品编辑 JSON 作为正式来源。
 
 data/products.json、data/excel-images.json、data/lo-products.json、data/gallery-reference-products.json、catalog_legacy_adapter.py 继续保留，但职责已收窄为一次性迁移、离线审计和无 snapshot 的单元测试。只要构建 snapshot 存在，目录投影不完整就直接失败，不允许回退或拼接旧目录。未来若要删除这些文件，仍需独立的依赖审计和回归，不在本次顺手删除。
 
@@ -48,6 +48,7 @@ data/products.json、data/excel-images.json、data/lo-products.json、data/galle
 5. 项目圣经和本清单同步更新。
 
 在这些条件完成前，保留文件比“看起来干净”更安全。禁止创建新的日期批次文件；新内容必须进入 D1/CMS，新的模板规则进入共享源模块和测试。
+
 
 
 

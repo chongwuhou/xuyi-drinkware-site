@@ -8,7 +8,12 @@ def read(path):
     return (ROOT / path).read_text(encoding="utf-8")
 
 settings = read("functions/_shared/site-settings.js")
-scheduler = read("functions/_shared/publish-scheduler.js")
+scheduler = "\n".join(read(path) for path in (
+    "functions/_shared/publish-scheduler-schema.js",
+    "functions/_shared/publish-scheduler-policy.js",
+    "functions/_shared/publish-scheduler-tasks.js",
+    "functions/_shared/publish-scheduler-blog.js",
+))
 batch = read("functions/api/admin/blog-batch.js")
 auth = read("functions/_shared/build-auth.js")
 cms = read("functions/_shared/blog-cms-records.js")
@@ -41,6 +46,7 @@ assert "已配置语种的图片 ALT" in content_admin
 assert 'models.includes("2292")' not in product_seo_admin
 
 print("XUYI_DYNAMIC_LANGUAGE_AND_SINGLE_BLOG_PUBLISH_GUARDS_PASS")
+
 
 
 

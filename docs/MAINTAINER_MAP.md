@@ -26,7 +26,7 @@ Pages Functions
 | 产品容量、单位和来源事实 | `scripts/catalog_capacity.py`、`scripts/catalog_source_facts.py` | mL 是事实，oz 只按审核 size class/approximate 输出 |
 | 产品 SEO、H1、meta | `scripts/catalog_seo.py` | D1 人工值优先；旧入口只兼容，不再接新调用 |
 | 产品正文/卡片增强 | `scripts/catalog_enrichment.py` | 只在源渲染阶段组合，不改生成 HTML |
-| 产品编辑引导 | `product_editorial_openings.py` | 所有 cohort 从 `data/product-editorial-modules.json` 聚合；D1 hash 不匹配就保留人工内容 |
+| 产品编辑引导 | `product_editorial_openings.py` → `product_editorial_source.py` | 生产从 D1 `site_state.product_editorial_modules` 读取；`data/product-editorial-modules.json` 仅允许一次性 bootstrap，D1 条件写入且人工值优先 |
 | 产品事实模块/FAQ | `product_factual_sections.py` | 统一聚合 90 个已审核 SKU；旧 `sku_factual_sections.py` 只是门面 |
 | 英文页面组件 | `site_page_builders.py` | 只负责页面组合和局部组件 |
 | 英文构建编排 | `site_build_pipeline.py` | 负责 URL 顺序、robots、sitemap、manifest 和发布统计 |
@@ -87,4 +87,5 @@ Pages Functions
 3. 只修改一个 canonical owner，并为后台编辑优先、重复执行和新增语种/产品加回归测试。
 4. 依次运行源码门禁、一次构建、产物门禁、第二次构建；合成 E2E 不并发执行。
 5. 获准发布时再执行 CI、Pages 部署和线上多语路由/媒体回读。
+
 

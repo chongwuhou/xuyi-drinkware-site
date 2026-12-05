@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import {withInformationalIntent} from "../functions/blog/[[path]].js";
-import {blogHtml,composePage} from "../functions/_shared/blog-cms.js";
+import {blogHtml} from "../functions/_shared/blog-cms-render.js";
+import {composePage} from "../functions/_shared/blog-cms-page.js";
 import ROLE from "../data/search-intent-three-landing-roles.json" with {type:"json"};
 
 const role=ROLE.languages.en.blog;
@@ -26,3 +27,4 @@ const html=composePage(shell,blogHtml(revised),revised,"/blog/sports-water-bottl
 assert(html.includes("<title>"+source.title+"</title>"));
 assert(html.includes("<h1>"+source.title+"</h1>"));
 console.log("XUYI_DYNAMIC_D1_BLOG_INFORMATION_INTENT_OWNER_PASSED");
+

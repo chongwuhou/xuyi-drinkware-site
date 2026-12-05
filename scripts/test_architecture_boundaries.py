@@ -176,6 +176,13 @@ def assert_js_domains() -> None:
             forbidden.append(path.relative_to(ROOT).as_posix())
     assert not forbidden, "runtime JS imported a compatibility facade: " + ", ".join(forbidden)
 
+    test_facade_imports = []
+    for path in (ROOT / "scripts").rglob("*.mjs"):
+        imports = js_imports(path.relative_to(ROOT).as_posix())
+        if any(item.endswith(("/blog-cms.js", "/publish-scheduler.js", "/translation.js")) for item in imports):
+            test_facade_imports.append(path.relative_to(ROOT).as_posix())
+    assert not test_facade_imports, "new JS regression tests imported a compatibility facade: " + ", ".join(test_facade_imports)
+
     registry = source("functions/_shared/catalog-registry.js")
     assert "loadCatalogModels" in js_exports("functions/_shared/catalog-registry.js")
     assert "loadCatalogRoutes" in js_exports("functions/_shared/catalog-registry.js")
@@ -242,4 +249,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
 
