@@ -42,9 +42,16 @@ if _D1_CATALOG is not None:
         lo_catalog_cards = _legacy_catalog_disabled
         lo_detail = _legacy_catalog_disabled
     else:
-        # This is a migration bridge, not a second source of truth.  It is
-        # intentionally visible in build metadata and is removed only after
-        # the catalog-migration endpoint has supplied the missing D1 rows.
+        # A supplied D1 snapshot is the production contract. Never silently
+        # supplement an incomplete snapshot from legacy JSON/LO/G files: that
+        # creates a second runtime truth and can publish data absent from D1.
+        if BUILD_STATE:
+            raise RuntimeError(
+                "D1 catalog projection is incomplete; refresh the authenticated "
+                "snapshot after catalog migration before building production"
+            )
+        # Offline unit tests and the one-time migration exporter may still use
+        # the named adapter when no build snapshot exists.
         from catalog_legacy_adapter import (
             GALLERY, LO_MODELS, LO_PRODUCTS, add_gallery_references,
             add_lo_products, gallery_catalog_cards, gallery_detail,
