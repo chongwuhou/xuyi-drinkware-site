@@ -1,6 +1,6 @@
 # XUYI 网站架构与职责边界
 
-版本：2026-12-03
+版本：2026-12-05
 
 这份文档是代码层面的架构说明。日常操作顺序仍以
 `docs/XUYI_OPERATIONAL_RUNBOOK_ZH.md` 为准，业务规则以 `项目圣经/` 和
@@ -98,11 +98,7 @@ scripts/build_release.py
 `CAT`、`SERIES` 和 `NEW_PRODUCT_COUNT`，不得重新放回产品数据读取、媒体聚合或
 D1 产品字段覆盖逻辑。
 
-当前生产 snapshot 的 D1 目录尚未包含 LO/G 的完整身份投影，因此旧的
-`data/products.json`、`data/excel-images.json`、LO/G 系列模块仍被一个明确的
-`d1-migration-bridge` 使用；它只补充 D1 缺失的型号，绝不覆盖已有 D1 记录，LO/G 的正式渲染引用统一经过 `catalog_legacy_compat.py`，它们不是新的业务入口。运行 `scripts/export_d1_catalog_migration.py`
-生成完整 payload，经管理员调用 `/api/admin/catalog-migration` 并完成 D1/R2 读回后，
-再重新取 snapshot、连续两次构建并删除该 fallback。未满足读回条件不得删除源文件。
+生产 D1 snapshot 已包含 LO/G 的完整身份投影，目录投影为 254 个已发布型号和 7 个分类，并已通过第 1175 次双构建、Pages 部署和线上回读。生产构建只读完整 D1；snapshot 存在但投影不完整时由 catalog_repository.py 直接失败。旧的 catalog_legacy_adapter.py 及其 JSON/LO/G 输入只保留给迁移、离线审计和无 snapshot 单元测试，不能作为生产补充来源。
 
 多语言主循环只负责从 D1 快照生成页面；语言/slug 专项的审核规则集中在
 `scripts/locale_editorial_rules.py`，不得重新散落进路由循环。hreflang、英文-only 兜底、多语 sitemap 和
