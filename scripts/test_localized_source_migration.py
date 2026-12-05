@@ -28,6 +28,8 @@ assert "changed by an owner" in endpoint
 assert "bumpPublishRevision" in endpoint
 assert "if (row.translated_json !== expectedRaw)" in endpoint
 assert "The locale route source stage does not import this module" in rules
-assert '"/api/admin/blog"' in auth
+assert '"/api/build-snapshot"' in runner
+assert '"/api/admin/blog"' not in auth
 
 print("XUYI_LOCALIZED_SOURCE_MIGRATION_CONTRACT_PASSED")
+

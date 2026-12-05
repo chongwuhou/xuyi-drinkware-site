@@ -67,7 +67,11 @@ def request(path: str, payload: dict | None = None):
 
 def migration_changes():
     pages = request("/api/admin/page-translations?raw=1").get("items") or []
-    blog_rows = request("/api/admin/blog?includeContent=1").get("posts") or []
+    # Blog source content must come from the same authenticated D1 snapshot
+    # used by the renderer.  Do not widen the admin Blog endpoint just for a
+    # migration: the browser/admin route has a different authorization
+    # boundary and is not a build input.
+    blog_rows = request("/api/build-snapshot").get("blogPosts") or []
     blog_sources = {str(row.get("slug")): row for row in blog_rows if row.get("slug")}
     changes = []
     for item in pages:
@@ -111,3 +115,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
