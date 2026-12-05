@@ -10,10 +10,24 @@ import { clean, loadConfiguredLanguages, requirePageTranslationAdmin, respond, v
 export async function onRequestGet(context) {
   const denied = await requirePageTranslationAdmin(context);
   if (denied) return denied;
-  const rows = (await context.env.XUYI_DB.prepare(
+  const params = new URL(context.request.url).searchParams;
+  const includeRaw = params.get("raw") === "1";
+  const limitParam = params.get("limit");
+  const offsetParam = params.get("offset");
+  let statement = context.env.XUYI_DB.prepare(
     "SELECT resource_id,locale,translated_json,reviewed_at FROM xuyi_translation_overrides WHERE resource_id LIKE 'page:%' ORDER BY locale,resource_id"
-  ).all()).results || [];
-  const includeRaw = new URL(context.request.url).searchParams.get("raw") === "1";
+  );
+  if (limitParam !== null || offsetParam !== null) {
+    const limit = Number.parseInt(limitParam || "100", 10);
+    const offset = Number.parseInt(offsetParam || "0", 10);
+    if (!Number.isInteger(limit) || limit < 1 || limit > 200 || !Number.isInteger(offset) || offset < 0) {
+      return respond({ error: "Invalid page translation pagination" }, 400);
+    }
+    statement = context.env.XUYI_DB.prepare(
+      "SELECT resource_id,locale,translated_json,reviewed_at FROM xuyi_translation_overrides WHERE resource_id LIKE 'page:%' ORDER BY locale,resource_id LIMIT ? OFFSET ?"
+    ).bind(limit, offset);
+  }
+  const rows = (await statement.all()).results || [];
   return respond({ items: rows.map(row => ({
     route: row.resource_id.slice(5),
     locale: row.locale,
