@@ -173,9 +173,10 @@ def details(obj):
  spec=render_template("product-spec",ROWS=''.join('<tr><th scope="row">'+e(k)+'</th><td>'+e(v)+'</td></tr>' for k,v in data))
  thumbs=render_template("product-thumbnails",ITEMS=''.join('<button type="button" class="product-detail__thumb" data-main-photo="'+e(x)+'" aria-label="Show model '+e(model)+' product image '+str(i+1)+'">'+photo(x,"")+'</button>' for i,x in enumerate(photos)))
  breadcrumb='<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/products/">Products</a> / <a href="/collections/'+e(CAT[category][1])+'/">'+e(display)+'</a> / '+e(model)+'</nav>'
+ inquiry_model=model if (obj.get("loNew") or obj.get("galleryReference")) else obj["slug"]
  h=render_template("product-overview",BREADCRUMB=breadcrumb,
    MAIN_PHOTO=photo(img,name+" model "+model,"eager").replace('<img ','<img id="main-photo" ',1),
-   THUMBNAILS=thumbs,MODEL=e(model),NAME=e(name),LEAD=e(lead),SPECS=spec,SLUG=e(obj["slug"]),
+   THUMBNAILS=thumbs,MODEL=e(model),NAME=e(name),LEAD=e(lead),SPECS=spec,SLUG=e(obj["slug"]),INQUIRY_MODEL=e(inquiry_model),
     PHOTO_NOTE=e(
       "Factory catalog family image shared by related variants; it does not confirm the exact SKU appearance. Confirm the selected model, capacity and sample before ordering."
       if factory_catalog and obj.get("imageReviewStatus") == "visually_reviewed_source_family_image"
