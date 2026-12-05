@@ -8,6 +8,11 @@
 
 ## 正式线上真源
 
+当前四字段发布记录（Pages sourceRevision、publishRevision、generatedAt、Actions run）
+只维护在 [`ONLINE_BASELINE.md`](ONLINE_BASELINE.md)。本文件中的日期、提交和 run
+只表示历史迁移证据，不能被当作当前线上基线；接手者必须先回读线上
+`build-meta.json` 再操作。
+
 | 领域 | 正式来源 | 仓库文件的角色 |
 | --- | --- | --- |
 | 产品业务字段、Blog 状态/正文、语言与翻译审核 | Cloudflare D1/CMS | `_local_ops/build-snapshot.json` 只用于本次受审构建，不能当生产库 |
@@ -27,7 +32,7 @@
 - `data/factory-catalog-manifest-2026-11-03.json` 与对应 `scripts/fixtures/`：当前工厂目录导入和图片契约的固定输入；替换前必须完成 D1/R2 对照迁移。
 - `data/products.json`、`data/excel-images.json`、`data/lo-products.json`、`data/gallery-reference-products.json`：完整 D1 目录投影迁移前的兼容输入。它们只能由 `catalog_legacy_adapter.py` 的显式迁移 fallback 和 `scripts/export_d1_catalog_migration.py` 读取，不能作为新产品、后台目录或正式发布的第二真源；`catalog_repository.py` 只选择 D1 或该适配器，`catalog_view_model.py` 只做兼容导出。
 
-## 产品全目录 D1 迁移结果（2026-12-06）
+## 历史产品全目录 D1 迁移结果（2026-12-06；非当前基线）
 
 生产 D1 目录投影已完成并通过线上验收：xuyi_product_catalog 为 254 个已发布型号，xuyi_catalog_categories 为 7 个分类；16 个 LO/G 身份、图片引用、分类和产品字段均已写入 D1。xuyi_product_content 仍保存 238 条可编辑产品正文，产品 SEO 与多语译文由 D1/CMS 提供。
 
@@ -48,6 +53,7 @@ data/products.json、data/excel-images.json、data/lo-products.json、data/galle
 5. 项目圣经和本清单同步更新。
 
 在这些条件完成前，保留文件比“看起来干净”更安全。禁止创建新的日期批次文件；新内容必须进入 D1/CMS，新的模板规则进入共享源模块和测试。
+
 
 
 

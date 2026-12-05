@@ -1,4 +1,4 @@
-import { authorizedBuildRequest } from "../../_shared/build-auth.js";
+import { authorizedBuildRequest, authorizedExplicitPublishRequest } from "../../_shared/build-auth.js";
 
 const clean = (value) => String(value ?? "").trim();
 
@@ -178,9 +178,11 @@ function response(data, status = 200) {
   });
 }
 
-async function requireAdmin(context) {
-  if (!clean(context.env.ADMIN_TOKEN)) return response({ error: "ADMIN_TOKEN is not configured" }, 503);
-  if (!(await authorizedBuildRequest(context.request, context.env))) return response({ error: "Unauthorized" }, 401);
+async function requireAdmin(context, { allowExplicit = false } = {}) {
+  const authorized = (clean(context.env.ADMIN_TOKEN) && await authorizedBuildRequest(context.request, context.env))
+    || (allowExplicit && await authorizedExplicitPublishRequest(context.request, context.env));
+  if (!clean(context.env.ADMIN_TOKEN) && !allowExplicit) return response({ error: "ADMIN_TOKEN is not configured" }, 503);
+  if (!authorized) return response({ error: "Unauthorized" }, 401);
   if (!context.env.XUYI_DB) return response({ error: "XUYI_DB binding missing" }, 503);
   return null;
 }
@@ -270,11 +272,12 @@ async function queuePublish(db) {
 }
 
 async function load(db) {
-  const [redirectsResult, navigationResult] = await db.batch([
+  const [redirectsResult, navigationResult, navigationConfigResult] = await db.batch([
     db.prepare(`SELECT source_path,target_path,status_code FROM site_redirects
       WHERE enabled=1 ORDER BY source_path`),
     db.prepare(`SELECT id,parent_id,label,url,sort_order,new_window FROM site_navigation
-      WHERE enabled=1 ORDER BY COALESCE(parent_id,''),sort_order,id`)
+      WHERE enabled=1 ORDER BY COALESCE(parent_id,''),sort_order,id`),
+    db.prepare("SELECT value FROM site_state WHERE key='navigation_config'")
   ]);
   const storedRedirects = (redirectsResult.results || []).map((row) => ({
     sourcePath: row.source_path, targetPath: row.target_path, statusCode: Number(row.status_code || 301)
@@ -283,11 +286,41 @@ async function load(db) {
     id: row.id, parentId: row.parent_id || "", label: row.label, url: row.url,
     sortOrder: Number(row.sort_order || 0), newWindow: Boolean(row.new_window)
   }));
+  let navigationConfig = null;
+  try { navigationConfig = JSON.parse(navigationConfigResult.results?.[0]?.value || "null"); }
+  catch { navigationConfig = null; }
   return {
     redirects: storedRedirects.length ? storedRedirects : DEFAULT_REDIRECTS,
     navigation: storedNavigation.length ? storedNavigation : DEFAULT_NAVIGATION,
     redirectsUsingDefaults: !storedRedirects.length,
     navigationUsingDefaults: !storedNavigation.length
+    ,navigationConfig
+  };
+}
+
+function validateNavigationConfig(value) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error("Navigation config must be an object");
+  if (!Array.isArray(value.productColumns) || value.productColumns.length < 1 || value.productColumns.length > 12)
+    throw new Error("Navigation config productColumns is invalid");
+  if (!value.miniMenus || typeof value.miniMenus !== "object" || Array.isArray(value.miniMenus))
+    throw new Error("Navigation config miniMenus is invalid");
+  const cleanLink = (link) => {
+    const label = clean(link?.label), url = clean(link?.url);
+    if (!label || label.length > 120 || !validNavUrl(url)) throw new Error("Invalid navigation config link");
+    return { label, url };
+  };
+  return {
+    schemaVersion: 1,
+    productColumns: value.productColumns.map((group) => {
+      const heading = clean(group?.heading), image = clean(group?.image);
+      if (!heading || !image || !Array.isArray(group?.links) || group.links.length < 1)
+        throw new Error("Invalid navigation config group");
+      return { heading, image, links: group.links.map(cleanLink) };
+    }),
+    miniMenus: Object.fromEntries(Object.entries(value.miniMenus).map(([name, links]) => {
+      if (!Array.isArray(links)) throw new Error("Invalid navigation config submenu");
+      return [clean(name), links.map(cleanLink)];
+    }))
   };
 }
 
@@ -299,7 +332,10 @@ export async function onRequestGet(context) {
 }
 
 export async function onRequestPost(context) {
-  const denied = await requireAdmin(context);
+  let requestedAction = "";
+  try { requestedAction = String((await context.request.clone().json())?.action || ""); }
+  catch { /* the normal JSON error below is the source of truth */ }
+  const denied = await requireAdmin(context, { allowExplicit: requestedAction === "bootstrap_navigation_config" });
   if (denied) return denied;
   const db = context.env.XUYI_DB;
   await ensureSchema(db);
@@ -331,8 +367,19 @@ export async function onRequestPost(context) {
       await db.batch(statements);
       return response({ saved: true, kind: "navigation", count: rows.length, ...(await queuePublish(db)) });
     }
+    if (payload.action === "bootstrap_navigation_config") {
+      const value = validateNavigationConfig(payload.navigationConfig);
+      const result = await db.prepare(`INSERT INTO site_state(key,value,updated_at)
+        SELECT 'navigation_config',?,CURRENT_TIMESTAMP
+        WHERE NOT EXISTS (SELECT 1 FROM site_state WHERE key='navigation_config')`)
+        .bind(JSON.stringify(value)).run();
+      const inserted = Number(result.meta?.changes || 0);
+      return response({ saved: true, kind: "navigation_config", inserted,
+        ...(inserted ? await queuePublish(db) : {}) });
+    }
     return response({ error: "Unknown action" }, 400);
   } catch (error) {
     return response({ error: clean(error?.message || error) }, 400);
   }
 }
+

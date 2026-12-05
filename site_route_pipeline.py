@@ -6,15 +6,16 @@ site_page_pipeline; neither facade contains route logic.
 """
 
 import re,collections,hashlib
-from build_context import ROOT, get_build_context
+from build_context import ROOT, BuildContext
 from site_template_render import e, photo, read_template, render_template, write
 from site_route_body import dedupe_catalog_cards, render_route_body
 from site_render_context import ASSET_VERSION, INDEXING_APPROVED, SITE_CONFIG, SITE_ORIGIN
 from product_slug_fix import ALIASES as LEGACY_PRODUCT_SLUGS
 
 URLS={}
-def build_url(path,title,content,*,context=None):
- context=context or get_build_context()
+def build_url(path,title,content,*,context: BuildContext):
+ if context is None:
+  raise TypeError("site_route_pipeline.build_url requires an explicit BuildContext")
  from catalog_repository import SERIES
  page_overrides=context.page_overrides
  body_overrides=context.body_overrides
@@ -52,4 +53,5 @@ def build_url(path,title,content,*,context=None):
  content=finalize_route(content,route,series=SERIES,build_state=context.state,build_languages=context.languages,site_origin=SITE_ORIGIN)
  URLS[path]=title
  write(path,content)
+
 

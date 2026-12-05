@@ -30,6 +30,9 @@ def generate(context=None):
  build_state=context.state
  body_overrides=context.body_overrides
  output_dir=context.output_dir
+ page_without_context=page
+ def page(title,description,body,canonical=None,blog_pager=False):
+  return page_without_context(title,description,body,canonical=canonical,blog_pager=blog_pager,context=context)
  def emit(path,title,content):
   return build_url(path,title,content,context=context)
  emit('index.html','Homepage',page('Custom Plastic Water Bottle Manufacturer in China | XUYI Bottles','Factory-backed plastic sports, kids and shaker bottles for wholesale and OEM/ODM sourcing.',front()))
@@ -97,7 +100,7 @@ def generate(context=None):
    meta=RESOURCE_SEO[slug]
    body_markup=resources_schema(page(meta[0],meta[1],fn()),slug,meta[1],RESOURCE_DATA['categories'] if slug=='faq' else None)
   else:
-   body_markup=page(title+' | XUYI Bottles',description,fn(),blog_pager=(slug=="blog"))
+   body_markup=page(title+' | XUYI Bottles',description,fn(context) if slug=="contact" else fn(),blog_pager=(slug=="blog"))
   emit(slug+'/index.html',title,body_markup)
  emit('why-us/index.html','Why Us',resources_schema(page(*RESOURCE_SEO['why-us'],why_us()),'why-us',RESOURCE_SEO['why-us'][1]))
  emit('request-sample/index.html','Request a Sample',resources_schema(page(*RESOURCE_SEO['request-sample'],sample_page()),'request-sample',RESOURCE_SEO['request-sample'][1],[c for c in RESOURCE_DATA['categories'] if c['id']=='samples']))
@@ -132,5 +135,6 @@ def generate(context=None):
 
 if __name__ == "__main__":
     generate()
+
 
 
