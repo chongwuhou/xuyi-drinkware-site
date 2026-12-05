@@ -92,6 +92,8 @@ def assert_no_legacy_owner_imports() -> None:
     assert "data/products.json" in legacy_adapter
     assert "load_legacy_catalog" in legacy_adapter
     assert "catalog_legacy_adapter" in repository
+    assert "if _D1_CATALOG is not None:" in repository
+    assert repository.index("if _D1_CATALOG is not None:") < repository.index("from catalog_legacy_adapter import (")
     assert "migration fallback" in repository or "legacy-migration" in repository
     view_model = source("catalog_view_model.py")
     assert "from catalog_repository import" in view_model
@@ -201,6 +203,17 @@ def main() -> None:
     assert "data/blog-guides.json" not in editorial
     assert "blog_editorial_inline" not in editorial
     assert "data/" not in editorial
+    editorial_sources = source("blog_editorial_sources.py")
+    editorial_relations = source("blog_editorial_relations.py")
+    editorial_render = source("blog_editorial_render.py")
+    assert "def render_primary_evidence" in editorial_sources
+    assert "def resolve_related_cards" in editorial_relations
+    assert "def render_article" in editorial_render
+    assert "from blog_editorial_sources import" in editorial_render
+    assert "from blog_editorial_relations import" in editorial_render
+    for runtime_file in ("site_build_pipeline.py", "site_page_builders.py", "site_blog_view.py", "site_route_body.py"):
+        runtime_source = source(runtime_file)
+        assert "from blog_editorial import" not in runtime_source, runtime_file + " must use canonical Blog owners"
     blog_model = source("blog_view_model.py")
     assert "blog_catalog_source" not in blog_model
     assert "data/blog-guides.json" not in blog_model
@@ -261,7 +274,9 @@ def main() -> None:
     locale_renderer = source("scripts/render_locales.py")
     locale_pipeline = source("scripts/locale_release_pipeline.py")
     locale_routes = source("scripts/locale_route_renderer.py")
+    locale_source = source("scripts/locale_route_source.py")
     locale_body = source("scripts/locale_route_body.py")
+    locale_editorial_rules = source("scripts/locale_editorial_rules.py")
     locale_context = source("scripts/locale_build_context.py")
     assert "from locale_build_context import load_reviewed_snapshot" in locale_renderer
     assert "from locale_release_pipeline import (" in locale_renderer
@@ -273,6 +288,8 @@ def main() -> None:
     assert "def render_localized_routes" in locale_routes
     assert "from locale_route_body import prepare_localized_route" in locale_routes
     assert "def prepare_localized_route" in locale_body
+    assert "def apply_reviewed_editorial_rules" in locale_editorial_rules
+    assert "from locale_editorial_rules import apply_reviewed_editorial_rules" in locale_source
     assert len(locale_routes.splitlines()) < 140, "locale_route_renderer must remain an orchestration boundary"
     assert "from locale_build_context import (" in locale_pipeline
     assert "SNAPSHOT=ROOT" not in locale_renderer
