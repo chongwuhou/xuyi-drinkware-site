@@ -34,8 +34,10 @@ assert '"/api/admin/blog"' not in auth
 assert "rawJson" in runner
 assert "legacy response" in runner
 special = read("scripts/locale_route_special.py")
+source_stage = read("scripts/locale_route_source.py")
 workflow = read(".github/workflows/publish-xuyi.yml")
 assert "XUYI_LOCALIZED_SOURCE_MIGRATION_PENDING" in special
+assert "XUYI_LOCALIZED_SOURCE_MIGRATION_PENDING" in source_stage
 assert 'echo "XUYI_LOCALIZED_SOURCE_MIGRATION_PENDING=true"' in workflow
 
 sys.path.insert(0, str(ROOT))
