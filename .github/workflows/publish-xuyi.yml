@@ -29,7 +29,6 @@ on:
       - "product_source_identity.py"
       - "editorial_support.py"
       - "home_enhancements.py"
-      - "home_bpa_source.py"
       - "resource_pages.py"
       - "why_us_*.py"
       - "data/**"
@@ -299,6 +298,11 @@ jobs:
           name: xuyi-pages-release-${{ github.run_id }}
       - name: Artifact / Synchronize approved overflow model bundles to XUYI R2
         run: node scripts/sync_model_overflow.mjs
+      - name: Online / Synchronize XUYI runtime publish token binding
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '%s' "$CLOUDFLARE_API_TOKEN" | npx --yes wrangler@4.148.0 pages secret put XUYI_PUBLISH_TOKEN --project-name xuyi-drinkware-site
       - name: Online / Deploy XUYI production
         run: npx --yes wrangler@4.148.0 pages deploy dist --project-name xuyi-drinkware-site --branch main
       - name: Online / Verify XUYI live deployment

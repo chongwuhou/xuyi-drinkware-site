@@ -59,6 +59,11 @@ def request(path: str, payload: dict | None = None):
             # table within its Worker budget.  Let this release deploy the
             # bounded endpoint first; the post-deploy migration will run there.
             raise SystemExit(2) from error
+        if ALLOW_BOOTSTRAP and error.code == 401 and path.startswith("/api/admin/page-translations?raw=1"):
+            # The first rollout may still be served without the runtime publish
+            # token binding. Deploy the binding and bounded endpoint first;
+            # post-deploy migration runs without bootstrap tolerance.
+            raise SystemExit(2) from error
         if ALLOW_BOOTSTRAP and error.code in (400, 404) and "Unknown" in detail:
             raise SystemExit(2) from error
         raise RuntimeError(f"{path} returned HTTP {error.code}: {detail}") from error

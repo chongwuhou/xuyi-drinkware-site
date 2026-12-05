@@ -20,6 +20,7 @@ runner = read("scripts/repair_localized_source.py")
 endpoint = read("functions/api/admin/page-translations.js")
 translation_common = read("functions/_shared/page-translation-common.js")
 auth = read("functions/_shared/build-auth.js")
+workflow = read(".github/workflows/publish-xuyi.yml")
 
 assert "locale_editorial_rules" not in source
 assert "apply_route_editorial_rules" in runner
@@ -40,9 +41,11 @@ assert "Invalid page translation pagination" in endpoint
 assert "allowExplicitMigration" in translation_common
 assert "conditional-source-migration" in endpoint
 assert "authorizedExplicitPublishRequest" in translation_common
+assert 'error.code == 401' in runner
+assert 'path.startswith("/api/admin/page-translations?raw=1")' in runner
+assert "pages secret put XUYI_PUBLISH_TOKEN" in workflow
 special = read("scripts/locale_route_special.py")
 source_stage = read("scripts/locale_route_source.py")
-workflow = read(".github/workflows/publish-xuyi.yml")
 assert "XUYI_LOCALIZED_SOURCE_MIGRATION_PENDING" in special
 assert "XUYI_LOCALIZED_SOURCE_MIGRATION_PENDING" in source_stage
 assert "blog_locale_meta" in source_stage
