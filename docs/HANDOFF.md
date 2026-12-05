@@ -77,7 +77,7 @@ python scripts/test_release.py
 
 本次核验的生产代码版本为 `sourceRevision=4a0ca0b`，完整提交为
 `4a0ca0b64eb16195ff0fa9ec3b7e982713eb8d4b`，`publishRevision=1071`；GitHub `main`
-当前指向 `890b9bf23ef85c60deadb61e3e0ebab0d68f61ae`，其相对生产代码只增加了最终基线文档同步，未改变 Pages 产物。本地工作区仍不作为生产基线。具体证据见
+当前指向 `e808da61864aacbb84eb7a67fa41ecf34bca4e3c`，其相对生产代码只增加了最终基线文档同步，未改变 Pages 产物。本地工作区仍不作为生产基线。具体证据见
 [`ONLINE_BASELINE.md`](ONLINE_BASELINE.md)。后续仍必须以 GitHub/Pages CI、线上 `build-meta`
 和 URL 回读作为发布证据，不能只凭本地构建日志宣称完成。
 
