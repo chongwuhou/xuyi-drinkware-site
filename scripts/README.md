@@ -25,7 +25,7 @@ python scripts/test_architecture_boundaries.py
 - `fetch_build_snapshot.py`：读取已鉴权的 XUYI D1/CMS 快照，不向其他项目写入。
 - `render_locales.py`：读取 D1 snapshot 的语言入口；`locale_route_body.py` 负责单路由正文，
   `locale_route_renderer.py` 只负责循环和写入，`locale_route_document.py` 负责最终文档收口。
-- `locale_build_context.py`：一次本地化发布的显式资源上下文；`locale_route_source.py`：多语言单路由的 D1 字段预处理；`locale_route_renderer.py` 只做来源/正文编排，`locale_route_document.py` 负责最终文档收口，内容/metadata/media 规则分别在对应 stage 模块。
+- `locale_build_context.py`：一次本地化发布的显式资源上下文；`locale_route_source.py`：多语言单路由的通用 D1 字段预处理；`locale_editorial_rules.py`：语言/slug 专项审核规则；`locale_route_renderer.py` 只做来源/正文编排，`locale_route_document.py` 负责最终文档收口，内容/metadata/media 规则分别在对应 stage 模块。
 - `locale_translation_sources.py`：只收集 D1 译文和已审核产品原生译文到内存；已有译文优先，不写 D1 或 `dist/`。
 - `catalog_capacity.py`、`catalog_source_facts.py`、`catalog_seo.py`、`catalog_enrichment.py`：产品容量/来源事实、SEO 和正文增强的 canonical owners。`source_catalog_capacity_oz.py` 仅为旧脚本兼容门面。
 - `functions/_shared/catalog-registry.js`：后台 API 的产品/页面身份适配器；D1 记录优先，旧 `legacy-catalog-compat.js` 只作为集中隔离的迁移兜底。
