@@ -21,7 +21,7 @@ Pages Functions
 
 | 任务 | 正式 owner | 维护规则 |
 | --- | --- | --- |
-| 产品目录和 D1 覆盖 | `catalog_repository.py` | 产品事实从 snapshot/CMS 读取；不要在渲染器复制产品源表；`catalog_view_model.py` 仅兼容导出 |
+| 产品目录和 D1 覆盖 | `catalog_repository.py` → `catalog_d1_projection.py` | 生产 `CATALOG_SOURCE` 必须为 `d1`；旧源只经 `catalog_legacy_adapter.py` 进入迁移/离线边界；不要在渲染器复制产品源表 |
 | 后台产品/页面身份注册 | `functions/_shared/catalog-registry.js` | 先读 D1 产品/页面记录；旧 `legacy-catalog-compat.js` 只能作为集中隔离的迁移兜底 |
 | 产品容量、单位和来源事实 | `scripts/catalog_capacity.py`、`scripts/catalog_source_facts.py` | mL 是事实，oz 只按审核 size class/approximate 输出 |
 | 产品 SEO、H1、meta | `scripts/catalog_seo.py` | D1 人工值优先；旧入口只兼容，不再接新调用 |
@@ -84,3 +84,4 @@ Pages Functions
 3. 只修改一个 canonical owner，并为后台编辑优先、重复执行和新增语种/产品加回归测试。
 4. 依次运行源码门禁、一次构建、产物门禁、第二次构建；合成 E2E 不并发执行。
 5. 获准发布时再执行 CI、Pages 部署和线上多语路由/媒体回读。
+
