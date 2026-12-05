@@ -301,7 +301,7 @@ def catalog_cards(body: str, locale: str, route: str, translated_routes=None, se
             href_match = re.search(r'\bhref=["\']([^"\']+)["\']', opening, re.I)
             href = href_match.group(1) if href_match else ""
             item = (match.start(), match.end(), card, href)
-            if "/products/lo-" in href:
+            if "/products/lo-" in href or 'data-lo-reference="true"' in opening:
                 lo_matches.append(item)
             elif 'data-gallery-reference="true"' in opening:
                 gallery_matches.append(item)
@@ -519,3 +519,4 @@ def catalog_cards(body: str, locale: str, route: str, translated_routes=None, se
             cards.append(_render_card(product, locale, category_slug, translated, photo))
 
     return body[:content_start] + "".join(priority_cards + cards) + grid_content + body[content_end:]
+
