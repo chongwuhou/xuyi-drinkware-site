@@ -100,7 +100,16 @@ def factory_catalog_seo_title(obj):
 def details(obj):
  category=obj['category'];display=CAT[category][0]
  manual_new=bool(obj.get("manualNew"))
- factory_catalog=manual_new and bool(obj.get("sourceDocument")) and bool(obj.get("sourcePage"))
+ # D1 gallery-reference rows are verified factory models even when their
+ # identity comes from the reviewed gallery record rather than a page-numbered
+ # source document.  Do not let the absence of sourceDocument/sourcePage
+ # downgrade them to the generic "Submitted" product wording.
+ gallery_reference=bool(obj.get("galleryReference"))
+ factory_catalog=manual_new and (
+  gallery_reference or
+  (bool(obj.get("sourceDocument")) and bool(obj.get("sourcePage")))
+ )
+ factory_model_reference=gallery_reference
  model=model_en(factory_model_code(obj))
  name=public_display_name(obj)
  if manual_new:name=name+" — Model "+model
@@ -119,7 +128,7 @@ def details(obj):
  packing=join_unique(variants,'packing',lambda x:str(x) if manual_new else pack_en(x))
  qty=join_unique(variants,'carton_quantity',lambda x:str(x)+" pcs/carton")
  carton=join_unique(variants,'carton_size',dimension_value)
- source_word="Factory Catalog" if factory_catalog else ("Submitted" if manual_new else "Catalog")
+ source_word=("Factory Model" if factory_model_reference else "Factory Catalog") if factory_catalog else ("Submitted" if manual_new else "Catalog")
  data=[
  ("Model",model),("Product Category",display),(source_word+" Capacity",capacity),
  ("Materials (confirm by exact SKU)" if manual_new else "Materials Listed in Catalog",materials),(source_word+" Dimensions",dims),
@@ -229,3 +238,4 @@ def add_schema(html,obj):
  graph={"@context":"https://schema.org","@graph":[product,breadcrumb]}
  fragment='<script type="application/ld+json">'+json.dumps(graph,ensure_ascii=False).replace("</","<\\/")+'</script>'
  return html.replace("</head>",fragment+"</head>",1)
+
