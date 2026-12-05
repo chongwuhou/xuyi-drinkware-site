@@ -66,7 +66,15 @@ def call(bundle: dict) -> dict:
             result = json.load(response)
     except urllib.error.HTTPError as error:
         detail = error.read().decode("utf-8", "replace")[:1200]
-        if ALLOW_BOOTSTRAP and error.code in (400, 401, 404) and ("Unknown" in detail or "Not Found" in detail or "Unauthorized" in detail):
+        # The pre-migration production build has no POST handler at this path.
+        # Pages may answer that old route with 404 or 405; both are a narrow,
+        # expected bootstrap signal. Keep 400/401 gated by their diagnostics so
+        # malformed payloads and authorization failures never become bootstrap.
+        old_route = error.code in (404, 405) or (
+            error.code in (400, 401)
+            and ("Unknown" in detail or "Not Found" in detail or "Unauthorized" in detail)
+        )
+        if ALLOW_BOOTSTRAP and old_route:
             raise SystemExit(2) from error
         raise RuntimeError(f"product editorial migration returned HTTP {error.code}: {detail}") from error
     if not isinstance(result, dict) or result.get("error"):
