@@ -1,6 +1,6 @@
 # XUYI 线上基线记录
 
-更新时间：2026-12-06（以 Actions run 47574790489 正式发布后的线上回读为准）
+更新时间：2026-12-06（本次验收记录；当前值始终以线上 `build-meta.json` 实时回读为准）
 
 这份文件只记录线上实际版本。任何本地构建、旧 snapshot 或未部署提交都不能替代这里的线上证据。
 
@@ -9,9 +9,9 @@
 | 项目 | 实际值 |
 | --- | --- |
 | Pages 项目 | xuyi-drinkware-site |
-| sourceRevision | 0a2d7967845e91e75e8bc398cf1db2a92c305e8b |
+| sourceRevision | `d7eb50d56320f6ee4b390d29fb21faf5708a6d74`（本次验收回读；文档后续提交会产生新的源码提交） |
 | publishRevision | 1074 |
-| generatedAt | 2026-12-06T06:10:01.547383+08:00 |
+| generatedAt | 2026-12-06T06:21:46+08:00 |
 | 发布语言 | en, es, pt, ru, tr |
 | 产品页存储 | static |
 | 线上静态产品页 | 254 |
@@ -21,7 +21,7 @@
 
 ## 发布与回读证据
 
-- GitHub Actions run `47574790489` 的 build-and-validate 与 deploy-and-verify 均成功；产品编辑 bundle 已由 `site_state.product_editorial_modules` 条件迁移到 D1，最终构建从 `productEditorial` snapshot 读取。
+- GitHub Actions run `47576212118` 的 build-and-validate 与 deploy-and-verify 均成功；产品编辑 bundle 已由 `site_state.product_editorial_modules` 条件迁移到 D1，最终构建从 `productEditorial` snapshot 读取。该 run 的线上回读 sourceRevision 为 `d7eb50d56320f6ee4b390d29fb21faf5708a6d74`。
 - 主门禁、二次干净构建、Pages 部署和线上验证均通过；生产发布没有绕过门禁。
 - 生产 D1 目录投影已包含 254 个已发布型号、7 个分类以及 16 个 LO/G 身份记录。
 - /products/g-03/、/products/lo-002/、/es/products/lo-002/ 和 /sitemap.xml 均返回 HTTP 200。
@@ -36,7 +36,7 @@
 
 ## 验收规则
 
-只有 GitHub main、CI 两个 Job、Pages build-meta、D1 publish revision、代表性 URL 和媒体/多语言回读同时通过，才可更新本文件。
+只有 GitHub main、CI 两个 Job、Pages build-meta、D1 publish revision、代表性 URL 和媒体/多语言回读同时通过，才可更新本文件。后续任何提交都会改变 `sourceRevision`；本文件中的 SHA 只表示对应验收时刻，不能替代实时 `build-meta.json`。
 
 ## 禁止的捷径
 
