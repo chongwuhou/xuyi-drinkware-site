@@ -43,7 +43,7 @@ class D1Mock{
     }return null;
    },
    async all(){
-      if(sql.startsWith("SELECT model,catalog_json,publication_status,sort_order FROM xuyi_product_catalog"))throw Error("no such table: xuyi_product_catalog");
+      if(sql.startsWith("SELECT model,catalog_json,publication_status,sort_order FROM xuyi_product_catalog")) return {results:["LO-001","LO-002","LO-004","2306透明款"].map((model,sort_order)=>({model,catalog_json:JSON.stringify({model}),publication_status:"published",sort_order}))};
      if(sql.startsWith("SELECT daily_limit FROM xuyi_publish_tasks"))return {results:[...db.tasks.values()].filter(x=>x.content_type==="reviews"&&x.enabled===1).map(x=>({daily_limit:x.daily_limit}))};
      if(sql.startsWith("SELECT review_id,model,source_file,source_row,source_model,source_fingerprint,published_date FROM xuyi_review_publication_ledger_v2"))     return {results:[...db.ledger.values()]};
     if(sql.startsWith("SELECT DISTINCT model FROM xuyi_product_reviews"))
@@ -111,3 +111,4 @@ assert.equal(reply.status,200,"Increasing the backend daily limit permits the ad
 assert.equal((await reply.json()).todayCount,4);
 globalThis.fetch=originalFetch;
 console.log("XUYI_D1_V2_MULTI_REVIEW_PER_SKU_LEGACY_MIGRATION_FINGERPRINT_IDEMPOTENCE_DAILY_LIMIT_PASS");
+
