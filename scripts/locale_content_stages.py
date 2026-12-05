@@ -120,6 +120,62 @@ def sort_localized_blog_index(body,ordered_slugs,replacements=None):
     replacement="\n".join(ordered_cards)
     return body[:grid.start(2)]+replacement+body[grid.end(2):]
 
+def repair_blog_related_routes(body, locale, current_slug, blog_order, blog_sources, translated):
+    """Keep localized Blog related cards on currently published D1 routes.
+
+    A historical CMS row can retain a related slug after that article was
+    retired. Do not emit a localized 404 or an untranslated stale card. Keep
+    valid cards in place and replace each missing card with the first unused
+    published D1 article, using its reviewed localized title/description.
+    """
+    if not re.fullmatch(r"/blog/[a-z0-9-]+/", current_slug):
+        return body
+    published = [str(slug) for slug in blog_order if str(slug) in blog_sources]
+    if not published:
+        return body
+    card_pattern = re.compile(r'<article class="blog-related__item">[\s\S]*?</article>', re.I)
+    cards = list(card_pattern.finditer(body))
+    if not cards:
+        return body
+    route_pattern = re.compile(r'(?:/(?:es|pt|ru|tr))?/blog/([a-z0-9-]+)/', re.I)
+    existing = []
+    for match in cards:
+        found = route_pattern.findall(match.group(0))
+        existing.append(found[0] if len(found) == 1 else "")
+    used = {slug for slug in existing if slug in published}
+    replacements = {}
+    for index, slug in enumerate(existing):
+        if slug in published:
+            continue
+        fallback = next(
+            (candidate for candidate in published
+             if candidate not in used and candidate != current_slug),
+            None,
+        )
+        if fallback is None:
+            raise RuntimeError("No published D1 Blog route available for related card: " + current_slug)
+        used.add(fallback)
+        localized = translated.get(("/blog/" + fallback + "/", locale), {})
+        source = blog_sources.get(fallback, {})
+        title = str(localized.get("title") or source.get("title") or fallback)
+        description = str(localized.get("description") or source.get("description") or "")
+        prefix = "/" + locale
+        replacements[index] = (
+            '<article class="blog-related__item"><a href="' + prefix + '/blog/' + fallback + '/">'
+            + html.escape(title, quote=True) + '</a><p>' + html.escape(description, quote=True)
+            + '</p></article>'
+        )
+    if not replacements:
+        return body
+    output = []
+    cursor = 0
+    for index, match in enumerate(cards):
+        output.append(body[cursor:match.start()])
+        output.append(replacements.get(index, match.group(0)))
+        cursor = match.end()
+    output.append(body[cursor:])
+    return "".join(output)
+
 def relocate_product_intro(body):
     """Move the existing product intro below the full two-column product block.
 
@@ -236,4 +292,5 @@ def dedupe_localized_blog_sections(body,route):
             kept.append(chunk)
         return match.group(1)+"\n\n".join(kept)+match.group(3)
     return pattern.sub(replace,body)
+
 
