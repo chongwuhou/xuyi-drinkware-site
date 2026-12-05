@@ -1,6 +1,6 @@
 # XUYI 线上基线记录
 
-更新时间：2026-12-06（以第 1178 次正式发布后的线上回读为准）
+更新时间：2026-12-06（以第 1181 次正式发布后的线上回读为准）
 
 这份文件只记录线上实际版本。任何本地构建、旧 snapshot 或未部署提交都不能替代这里的线上证据。
 
@@ -9,9 +9,9 @@
 | 项目 | 实际值 |
 | --- | --- |
 | Pages 项目 | xuyi-drinkware-site |
-| sourceRevision | 519244fd502162e618456f89988b5d329e135cd2 |
+| sourceRevision | 036687d67502a0c6e7f65063e9ab4096add93713 |
 | publishRevision | 1071 |
-| generatedAt | 2026-12-06T01:45:04+08:00 |
+| generatedAt | 2026-12-06T02:01:13+08:00 |
 | 发布语言 | en, es, pt, ru, tr |
 | 产品页存储 | static |
 | 线上静态产品页 | 254 |
@@ -21,7 +21,7 @@
 
 ## 发布与回读证据
 
-- GitHub Actions run #1178 的 build-and-validate 与 deploy-and-verify 均成功。
+- GitHub Actions run #1181 的 build-and-validate 与 deploy-and-verify 均成功。
 - 主门禁、二次干净构建、Pages 部署和线上验证均通过；生产发布没有绕过门禁。
 - 生产 D1 目录投影已包含 254 个已发布型号、7 个分类以及 16 个 LO/G 身份记录。
 - /products/g-03/、/products/lo-002/、/es/products/lo-002/ 和 /sitemap.xml 均返回 HTTP 200。
