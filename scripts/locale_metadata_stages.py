@@ -187,11 +187,28 @@ def localize_verified_links(markup, locale, path_prefix, published_routes):
 
         parts = urlsplit(raw)
 
-        if not raw.startswith("/") or raw.startswith("//") or parts.path not in published_routes:
+        canonical_path = parts.path
+        if prefix != "/" and canonical_path.startswith(prefix + "/"):
+            # Older reviewed HTML can contain a locale-prefixed target. The
+            # current locale is the only prefix this stage owns; normalize it
+            # before checking the D1-approved canonical route set.
+            canonical_path = canonical_path[len(prefix):] or "/"
 
+        if not raw.startswith("/") or raw.startswith("//"):
             return match.group(0)
 
-        target = prefix + parts.path
+        if canonical_path not in published_routes:
+            # A localized-looking legacy link must never become a localized
+            # 404. Keep the real English route when the current locale has no
+            # reviewed D1 page for that target.
+            if canonical_path != parts.path and canonical_path.startswith("/"):
+                target = canonical_path
+                if parts.query: target += "?" + parts.query
+                if parts.fragment: target += "#" + parts.fragment
+                return match.group(1) + html.escape(target, quote=True) + match.group(3)
+            return match.group(0)
+
+        target = prefix + canonical_path
 
         if parts.query: target += "?" + parts.query
 
