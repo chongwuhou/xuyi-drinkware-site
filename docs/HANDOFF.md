@@ -33,24 +33,15 @@ python scripts/test_release.py
 | 构建后语言不一致 | `language_config`、locale renderer | 写死语言数组 |
 | 线上和本地不同 | build revision、Pages 部署、线上回读 | 盲目重发 D1 |
 
-## 产品目录全量 D1 化的当前状态（迁移闭环尚未验收）
+## 产品目录全量 D1 化的当前状态（已完成线上验收）
 
-产品编辑字段已经由 `xuyi_product_content` 管理；目录身份目标投影为
-`xuyi_product_catalog`，分类目录目标投影为 `xuyi_catalog_categories`。两张表的迁移入口是 `/api/admin/catalog-migration`，
-只允许后台认证，采用只新增和稳定值比较，发现冲突直接停止，不会覆盖人工修改。
+生产 D1 目录投影已完成并通过线上验收：xuyi_product_catalog 有 254 个已发布型号，xuyi_catalog_categories 有 7 个分类；其中 LO/G 的 16 个身份记录、图片引用、分类和产品字段已经在 D1。xuyi_product_content 继续承载 238 条可编辑产品正文，产品 SEO、四语页面和发布修订由 D1/CMS 提供。
 
-当前已知线上静态结果是 `254` 个产品页、`7` 个分类，但这不能单独证明纯 D1
-闭环：D1 产品内容快照仍记录 `238` 条，16 个 LO/G 相关身份、四语内容和产品 SEO
-迁移仍需在正式入口执行并读回。`catalog_repository.py` 的旧源 fallback 与
-`catalog_legacy_compat.py` 仍被保留为显式迁移/离线审计边界，不能重新成为业务数据入口，
-也不能在没有单独回归前直接删除。后续固定操作顺序：
+第 1175 次正式发布使用主线提交 eda27b218bcc050d038da3c3688950b2c31f8ae6，build-and-validate（含主门禁和二次干净构建）与 deploy-and-verify 均成功；线上 build-meta.json 回读 publishRevision=1071，生产产品来源为 cloudflare-d1:xuyi_product_catalog+xuyi_product_content。G-03 的 Factory Model 标识、LO-002 的 800ml (28 oz class) H1 已在线回读通过。
 
-1. 先获取鉴权 D1 snapshot，再设置 `XUYI_BUILD_SNAPSHOT` 运行 `python scripts/export_d1_catalog_migration.py`，把 stdout 作为接口 payload；没有 snapshot 时脚本会拒绝导出不完整目录；
-2. 后台调用 `/api/admin/catalog-migration`，确认完整产品和分类读回；
-3. 重新获取鉴权 D1 snapshot；
-4. 连续运行两次 `python scripts/build_release.py`，再跑 release、多语言和架构门禁；
-5. 线上按产品总数、分类、图片、hreflang、LO/G 四语详情和后台编辑回读；全部通过后，
-   更新 [`ONLINE_BASELINE.md`](ONLINE_BASELINE.md)，否则保留“迁移未验收”。
+从现在起，生产构建只接受完整鉴权 D1 snapshot；snapshot 存在但目录投影不完整时直接失败，不再静默拼接旧 JSON/LO/G。旧目录适配器和历史输入仍保留给无 snapshot 的离线单元测试、迁移和审计，不是生产运行时入口。
+
+后续新增产品、分类或身份字段必须先写入 D1 正式投影并重新取 snapshot，再走两次构建和线上回读。
 
 任何人不得为了“看起来全 D1”手改 `_local_ops/build-snapshot.json`、`dist/` 或线上 HTML。
 
