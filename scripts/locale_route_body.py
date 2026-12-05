@@ -8,8 +8,6 @@ logic itself.
 from __future__ import annotations
 
 import json
-
-from build_context import PRODUCT_OVERRIDES
 from locale_build_context import LocaleRenderContext
 from locale_route_blog import prepare_blog_route_body
 from locale_route_catalog import prepare_catalog_route_body
@@ -64,7 +62,7 @@ def prepare_localized_route(
         body,
         route=route,
         locale=locale,
-        product_overrides=PRODUCT_OVERRIDES,
+        product_overrides=context.product_overrides,
         series=SERIES,
         context=context,
     )
@@ -105,3 +103,4 @@ def prepare_localized_route(
         )
 
     return fields, prefix, body
+

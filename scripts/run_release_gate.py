@@ -32,6 +32,7 @@ PENDING = {"XUYI_ALLOW_REVIEWED_MIGRATION_PENDING": "1"}
 POST_MIGRATION_CORE: tuple[tuple[tuple[str, ...], dict[str, str]], ...] = (
     (py("scripts/test_release.py"), {}),
     (py("scripts/test_shared_templates.py"), {}),
+    (py("scripts/test_navigation_d1_source.py"), {}),
     (py("scripts/test_source_of_truth_policy.py"), {}),
     (py("scripts/test_blog_source_migrations.py"), {}),
     (py("scripts/test_d1_blog_field_authority.py"), {}),
@@ -47,6 +48,7 @@ SUITES: dict[str, tuple[tuple[tuple[str, ...], dict[str, str]], ...]] = {
         (py("scripts/test_release.py"), {}),
         (py("scripts/test_sitemap_lastmod_coverage.py"), {}),
         (py("scripts/test_shared_templates.py"), {}),
+        (py("scripts/test_navigation_d1_source.py"), {}),
         (py("scripts/test_responsive_images.py"), {}),
         (py("scripts/test_faq_access.py"), {}),
         (py("scripts/test_shaker_wholesale_faq_source.py"), {}),
@@ -145,5 +147,6 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
 
 

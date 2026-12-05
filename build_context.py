@@ -52,6 +52,7 @@ class BuildContext:
     product_overrides: dict[str, Any]
     brand_config: dict[str, Any]
     body_overrides: dict[str, str]
+    navigation_config: dict[str, Any]
 
     @classmethod
     def from_environment(cls) -> "BuildContext":
@@ -80,6 +81,7 @@ class BuildContext:
                 for record in state.get("pageBodies", [])
                 if isinstance(record, dict)
             },
+            navigation_config=state.get("navigationConfig") or {},
         )
 
 
@@ -173,3 +175,4 @@ PRODUCT_OVERRIDES = _LazyMapping("product_overrides")
 BRAND_CONFIG = _LazyMapping("brand_config")
 BODY_OVERRIDES = _LazyMapping("body_overrides")
 BUILD_OUTPUT_DIR = os.environ.get("XUYI_OUTPUT_DIR", ".")
+

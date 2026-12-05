@@ -41,6 +41,7 @@ class LocaleRenderContext:
     runtime_ui_translations: dict
     localized_date_labels: dict
     gallery_fallback_titles: dict
+    product_overrides: dict
 
     @classmethod
     def from_snapshot(cls, _snapshot):
@@ -52,6 +53,11 @@ class LocaleRenderContext:
             runtime_ui_translations=RUNTIME_UI_TRANSLATIONS,
             localized_date_labels=LOCALIZED_DATE_LABELS,
             gallery_fallback_titles=GALLERY_FALLBACK_TITLES,
+            product_overrides={
+                str(row.get("model")): row.get("content", {})
+                for row in (_snapshot.get("products") or [])
+                if isinstance(row, dict) and isinstance(row.get("model"), str)
+            },
         )
 
 
@@ -78,3 +84,4 @@ def live_locales(snapshot):
         for row in ready
         if row["code"] != snapshot.get("languages", {}).get("sourceLocale", "en")
     }
+

@@ -204,9 +204,9 @@ def shipping():
 def faq_page():
  return faq_expanded()
 
-def contact():
+def contact(context=None):
  h=intro("Contact Us","Contact XUYI Bottles","Bulk plastic bottle sourcing, OEM/ODM projects, custom branding and samples.")
- h+='<section class="section"><div class="shell"><div class="contact-layout"><div><span class="eyebrow">BUSINESS ENQUIRIES</span><h2 class="section__title">Let’s Talk About Your Project.</h2><p class="copy-muted">Tell us the model, material, quantity, desired customization and destination market.</p><div class="benefit"><h3>What to include</h3><p>Model or photo, capacity, preferred PC / Tritan / PP / PETG material, BPA-free requirements, logo, quantity and shipping details.</p></div><div class="benefit"><h3>Company</h3><p>台州市旭一家居用品有限公司<br>Taizhou, Zhejiang, China</p><p><a data-site-email href="mailto:Janey@xuyibottles.com">Janey@xuyibottles.com</a></p><p><a data-site-whatsapp data-site-whatsapp-number href="https://wa.me/8615395897937" target="_blank" rel="noopener noreferrer">WhatsApp: '+e(whatsapp_display_number())+' · Chat →</a></p></div></div>' + render_template("contact-form") + '</div></div></section>'
+ h+='<section class="section"><div class="shell"><div class="contact-layout"><div><span class="eyebrow">BUSINESS ENQUIRIES</span><h2 class="section__title">Let’s Talk About Your Project.</h2><p class="copy-muted">Tell us the model, material, quantity, desired customization and destination market.</p><div class="benefit"><h3>What to include</h3><p>Model or photo, capacity, preferred PC / Tritan / PP / PETG material, BPA-free requirements, logo, quantity and shipping details.</p></div><div class="benefit"><h3>Company</h3><p>台州市旭一家居用品有限公司<br>Taizhou, Zhejiang, China</p><p><a data-site-email href="mailto:Janey@xuyibottles.com">Janey@xuyibottles.com</a></p><p><a data-site-whatsapp data-site-whatsapp-number href="https://wa.me/8615395897937" target="_blank" rel="noopener noreferrer">WhatsApp: '+e(whatsapp_display_number(context))+' · Chat →</a></p></div></div>' + render_template("contact-form") + '</div></div></section>'
  return h
 
 def news_cover(slug,title,alt_suffix="",cover=None):
@@ -370,5 +370,6 @@ RESOURCE_SEO={
  'request-sample':('Plastic Water Bottle Sample Request Guide | XUYI Bottles','Learn how to request plastic bottle samples, approve logo artwork, compare prototypes, review components and prepare for wholesale production.'),
  'capabilities':('Custom Plastic Water Bottle OEM & Branding | XUYI','Explore custom logo printing, lid and color options, OEM bottle development and custom packaging. Feasibility is confirmed by model and order brief.')
 }
+
 
 

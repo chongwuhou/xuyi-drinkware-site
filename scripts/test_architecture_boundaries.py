@@ -117,12 +117,21 @@ def assert_python_boundaries() -> None:
     assert "build_context" in py_imports("site_renderer.py")
     assert "build_url" not in py_functions("site_renderer.py")
     assert "build_url" in py_functions("site_route_pipeline.py")
-    assert "get_build_context" in py_imported_names("site_route_pipeline.py", "build_context")
+    assert "BuildContext" in py_imported_names("site_route_pipeline.py", "build_context")
+    assert "get_build_context" not in py_imported_names("site_route_pipeline.py", "build_context")
     assert "catalog_repository" not in top_level_py_imports("site_route_pipeline.py")
     assert "catalog_repository" not in top_level_py_imports("site_build_pipeline.py")
     assert "finalize_route" in py_functions("site_route_finalize.py")
     assert "generate" in py_functions("site_build_pipeline.py")
     assert "generate" not in py_functions("build.py")
+    for path, owner in {
+        "site_route_home.py": "render_home",
+        "site_route_blog.py": "render_blog",
+        "site_route_catalog.py": "render_catalog",
+        "site_route_product.py": "render_product",
+        "site_route_static.py": "render_static",
+    }.items():
+        assert owner in py_functions(path), f"missing route-family owner {path}:{owner}"
 
     facades = {"site_context", "site_renderer", "site_page_pipeline"}
     legacy = {"source_catalog_capacity_oz", "sku_unique_openings", "sku_unique_openings_phase2", "sku_factual_sections", "lo_catalog", "gallery_catalog"}
@@ -279,5 +288,6 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
 
 
