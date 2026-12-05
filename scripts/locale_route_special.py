@@ -30,6 +30,14 @@ def prepare_special_route_body(body: str, *, route: str, locale: str, original: 
     if route == "/":
         from home_bpa_source import add_home_bpa_note
 
+        if (
+            locale != "en"
+            and os.environ.get("XUYI_LOCALIZED_SOURCE_MIGRATION_PENDING") == "true"
+        ):
+            from home_bpa_source import dedupe_home_bpa_note
+
+            body = dedupe_home_bpa_note(body)
+
         body = add_home_bpa_note(body, locale)
     if route == "/why-us/":
         from why_us_source import augment as why_us_buyer_evidence

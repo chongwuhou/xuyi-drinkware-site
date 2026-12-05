@@ -15,6 +15,7 @@ from locale_rules_turkish import reviewed_turkish_bottle_caps
 from locale_rules_spanish import reviewed_spanish_copy
 from blog_locale_inline import reviewed_localized_article
 from blog_locale_meta import apply as apply_blog_meta_description_override
+from home_bpa_source import dedupe_home_bpa_note
 from about_company_page import source as about_source, render as render_about, apply_body, metadata_unchanged, baseline_body
 
 
@@ -51,6 +52,12 @@ def apply_route_editorial_rules(
 
     if route == "/about/" and locale != "en":
         fields = repair_about_structure(fields, locale)
+
+    if route == "/" and locale != "en":
+        fields = {
+            **fields,
+            "mainHtml": dedupe_home_bpa_note(str(fields.get("mainHtml") or "")),
+        }
 
     fields = reviewed_turkish_bottle_caps(route, locale, fields)
     fields = reviewed_spanish_copy(route, locale, fields)
