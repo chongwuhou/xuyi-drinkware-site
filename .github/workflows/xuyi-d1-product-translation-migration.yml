@@ -1,0 +1,136 @@
+name: XUYI one-time D1 product translation migration
+
+on:
+  push:
+    branches:
+      - codex/d1-product-translation-migration-20261205
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  migrate-reviewed-d1-translations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CLOUDFLARE_API_TOKEN: \${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: a4032d0251103d6ef680b2aaddce1afc
+      GITHUB_TOKEN: \${{ github.token }}
+    steps:
+      - name: Download the last successful reviewed static release
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --retry 2 \
+            -H "Authorization: Bearer $GITHUB_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -L "https://api.github.com/repos/chongwuhou/xuyi-drinkware-site/actions/artifacts/15933848647/zip" \
+            -o /tmp/xuyi-release.zip
+          mkdir -p /tmp/xuyi-release
+          unzip -q /tmp/xuyi-release.zip -d /tmp/xuyi-release
+
+      - name: Write reviewed LO/G translations and SEO to D1
+        shell: bash
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs = require("fs");
+          const path = require("path");
+
+          const account = process.env.CLOUDFLARE_ACCOUNT_ID;
+          const token = process.env.CLOUDFLARE_API_TOKEN;
+          if (!token) throw new Error("Cloudflare deployment credential is unavailable");
+          const headers = {
+            authorization: "Bearer " + token,
+            accept: "application/json",
+            "content-type": "application/json"
+          };
+
+          async function request(url, init = {}) {
+            const response = await fetch(url, { ...init, headers: { ...headers, ...(init.headers || {}) } });
+            const text = await response.text();
+            let body;
+            try { body = JSON.parse(text); } catch { body = { raw: text }; }
+            if (!response.ok || body.success === false) {
+              throw new Error("Cloudflare API " + response.status + ": " + JSON.stringify(body).slice(0, 800));
+            }
+            return body;
+          }
+
+          const databases = await request("https://api.cloudflare.com/client/v4/accounts/" + account + "/d1/database?per_page=100");
+          const database = (databases.result || []).find(item => item.name === "xuyi-drinkware-d1");
+          if (!database?.uuid) throw new Error("XUYI D1 database was not found by exact name");
+
+          const queryUrl = "https://api.cloudflare.com/client/v4/accounts/" + account + "/d1/database/" + database.uuid + "/query";
+          async function query(sql, params = []) {
+            return request(queryUrl, { method: "POST", body: JSON.stringify({ sql, params }) });
+          }
+
+          await query("CREATE TABLE IF NOT EXISTS xuyi_product_seo (slug TEXT NOT NULL, locale TEXT NOT NULL, seo_title TEXT NOT NULL, meta_description TEXT NOT NULL, updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY(slug,locale))");
+
+          const models = ["lo-001","lo-002","lo-003","lo-004","lo-005","lo-006","lo-007","lo-008","g-01","g-02","g-03","g-04","g-05","g-09","g-10","g-12"];
+          const locales = ["es","pt","ru","tr"];
+          const roots = ["/tmp/xuyi-release/dist/dist", "/tmp/xuyi-release/dist"];
+          const artifactRoot = roots.find(root => fs.existsSync(path.join(root, "products", "lo-001", "index.html")));
+          if (!artifactRoot) throw new Error("Reviewed release artifact does not contain the expected English product pages");
+
+          const decode = value => String(value || "")
+            .replace(/&amp;/g, "&").replace(/&quot;/g, '"')
+            .replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, "<")
+            .replace(/&gt;/g, ">").replace(/&#(\\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+            .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)));
+
+          function readPage(locale, model) {
+            const file = locale === "en"
+              ? path.join(artifactRoot, "products", model, "index.html")
+              : path.join(artifactRoot, locale, "products", model, "index.html");
+            if (!fs.existsSync(file)) throw new Error("Missing reviewed release page: " + locale + "/" + model);
+            const html = fs.readFileSync(file, "utf8");
+            const titleMatch = html.match(/<title>([\\s\\S]*?)<\\/title>/i);
+            const descriptionMatch = html.match(/<meta\\s+name="description"\\s+content="([\\s\\S]*?)"/i);
+            const mainMatch = html.match(/<main\\s+id="main-content">([\\s\\S]*?)<\\/main>/i);
+            if (!titleMatch || !descriptionMatch || !mainMatch) throw new Error("Incomplete reviewed page: " + locale + "/" + model);
+            const title = decode(titleMatch[1]).trim();
+            const description = decode(descriptionMatch[1]).trim();
+            const mainHtml = mainMatch[1].trim();
+            if (title.length < 12 || title.length > 90 || description.length < 30 || description.length > 240 || mainHtml.length < 120) {
+              throw new Error("Reviewed page fields failed bounds: " + locale + "/" + model);
+            }
+            if (/<\\s*(?:script|iframe|object|embed|form|style|link|base|meta|svg|math|template)\\b|\\bon[a-z-]+\\s*=|(?:javascript|vbscript|data)\\s*:/i.test(mainHtml)) {
+              throw new Error("Unsafe reviewed page body: " + locale + "/" + model);
+            }
+            return { title, description, mainHtml };
+          }
+
+          let writes = 0;
+          for (const locale of locales) {
+            for (const model of models) {
+              const page = readPage(locale, model);
+              const resourceId = "page:/products/" + model + "/";
+              await query(
+                "INSERT INTO xuyi_translation_overrides(resource_id,locale,translated_json,reviewed_at) VALUES(?,?,?,CURRENT_TIMESTAMP) ON CONFLICT(resource_id,locale) DO UPDATE SET translated_json=excluded.translated_json,reviewed_at=CURRENT_TIMESTAMP",
+                [resourceId, locale, JSON.stringify(page)]
+              );
+              await query(
+                "INSERT INTO xuyi_product_seo(slug,locale,seo_title,meta_description,updated_at) VALUES(?,?,?,?,CURRENT_TIMESTAMP) ON CONFLICT(slug,locale) DO UPDATE SET seo_title=excluded.seo_title,meta_description=excluded.meta_description,updated_at=CURRENT_TIMESTAMP",
+                [model, locale, page.title, page.description]
+              );
+              writes += 1;
+            }
+          }
+
+          await query("INSERT OR IGNORE INTO site_state(key,value) VALUES('publish_revision','0')");
+          await query("UPDATE site_state SET value=CAST(COALESCE(value,'0') AS INTEGER)+1 WHERE key='publish_revision'");
+
+          const translationReadback = await query("SELECT COUNT(*) AS count FROM xuyi_translation_overrides WHERE (resource_id LIKE 'page:/products/lo-%/' OR resource_id LIKE 'page:/products/g-%/') AND locale IN ('es','pt','ru','tr')");
+          const seoReadback = await query("SELECT COUNT(*) AS count FROM xuyi_product_seo WHERE (slug LIKE 'lo-%' OR slug LIKE 'g-%') AND locale IN ('es','pt','ru','tr')");
+          const revisionReadback = await query("SELECT value FROM site_state WHERE key='publish_revision'");
+          const translationCount = Number(translationReadback.result?.[0]?.results?.[0]?.count ?? -1);
+          const seoCount = Number(seoReadback.result?.[0]?.results?.[0]?.count ?? -1);
+          const revision = revisionReadback.result?.[0]?.results?.[0]?.value;
+          if (translationCount !== 64 || seoCount !== 64) {
+            throw new Error("D1 read-back mismatch: translations=" + translationCount + " seo=" + seoCount);
+          }
+          console.log("XUYI_D1_REVIEWED_PRODUCT_TRANSLATION_MIGRATION_PASSED", JSON.stringify({ database: database.name, writes, translationCount, seoCount, revision }));
+          NODE
