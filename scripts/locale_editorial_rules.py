@@ -27,7 +27,7 @@ def repair_about_structure(fields: dict, locale: str) -> dict:
     remain owner-controlled and are handled by ``apply_body`` below.
     """
     body = str(fields.get("mainHtml") or "")
-    if body.count('id="xuyi-about-company"') > 1:
+    if body.count('id="xuyi-about-company"') != 1:
         return {**fields, "mainHtml": render_about(locale)}
     return fields
 

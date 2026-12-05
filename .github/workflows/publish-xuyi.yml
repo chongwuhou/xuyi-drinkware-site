@@ -176,6 +176,7 @@ jobs:
           code=$?
           set -e
           if [ "$code" -eq 2 ]; then
+            echo "XUYI_LOCALIZED_SOURCE_MIGRATION_PENDING=true" >> "$GITHUB_ENV"
             echo "pending=true" >> "$GITHUB_OUTPUT"
             echo "Localized D1 migration endpoint will be activated by the bootstrap deployment."
           elif [ "$code" -ne 0 ]; then
@@ -381,6 +382,7 @@ jobs:
             exit 0
           fi
           python scripts/search_submission.py --submit
+
 
 
 
