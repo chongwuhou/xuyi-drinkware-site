@@ -14,18 +14,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      CLOUDFLARE_API_TOKEN: \${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: a4032d0251103d6ef680b2aaddce1afc
-      GITHUB_TOKEN: \${{ github.token }}
+      GITHUB_TOKEN: ${{ github.token }}
     steps:
       - name: Download the last successful reviewed static release
         shell: bash
         run: |
           set -euo pipefail
           curl --fail --silent --show-error --retry 2 \
-            -H "Authorization: Bearer $GITHUB_TOKEN" \
-            -H "Accept: application/vnd.github+json" \
-            -L "https://api.github.com/repos/chongwuhou/xuyi-drinkware-site/actions/artifacts/15933848647/zip" \
+            -L "https://sdmntprwestus.oaiusercontent.com/files/00000000-8eb4-8230-9afe-34133379f6e3/raw?se=2026-12-05T13%3A42%3A31Z&sp=r&sv=2026-06-06&sr=b&scid=fed1df87-edd8-4d1b-8c0b-6d3672313189&skoid=89c13f8f-c33a-46d8-9bf3-ad7158c7790a&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-12-05T00%3A43%3A35Z&ske=2026-12-06T00%3A43%3A35Z&sks=b&skv=2026-06-06&sig=GXSIxYkqipNBIvUGdg7n3t7qLdI5wH4sNtBzsdW2VkE%3D" \
             -o /tmp/xuyi-release.zip
           mkdir -p /tmp/xuyi-release
           unzip -q /tmp/xuyi-release.zip -d /tmp/xuyi-release
