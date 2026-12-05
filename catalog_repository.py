@@ -19,8 +19,11 @@ if _D1_CATALOG is not None:
     # observable instead of silently falling back to the old catalog.  The
     # adapter may only add models absent from D1; it can never replace an
     # existing D1 row or overwrite a D1 category.
-    _has_lo_identity = any(item.get("loNew") is True for item in SERIES.values())
-    _has_gallery_identity = any(item.get("galleryReference") is True for item in SERIES.values())
+    # The current reviewed catalog contract contains eight LO launch rows and
+    # eight G-series gallery rows.  A partial D1 projection must not be
+    # mistaken for a complete one just because one flag has arrived.
+    _has_lo_identity = sum(item.get("loNew") is True for item in SERIES.values()) >= 8
+    _has_gallery_identity = sum(item.get("galleryReference") is True for item in SERIES.values()) >= 8
     if _has_lo_identity and _has_gallery_identity:
         CATALOG_SOURCE = "d1"
         NEW_PRODUCT_COUNT = sum(1 for item in SERIES.values() if item.get("manualNew"))
