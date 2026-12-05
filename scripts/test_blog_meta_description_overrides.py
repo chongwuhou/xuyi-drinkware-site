@@ -20,6 +20,11 @@ def run():
         assert apply(owner_edit, route, locale, translations) is owner_edit
         no_reference = {(route, locale): {"description": duplicate}}
         assert apply(fields, route, locale, no_reference) is fields
+        legacy_reference = {
+            (REFERENCE_ROUTE.rstrip("/"), locale): {"description": duplicate},
+            (route, locale): {"description": duplicate},
+        }
+        assert apply(fields, route, locale, legacy_reference)["description"] == reviewed
     assert apply({"description": "same"}, REFERENCE_ROUTE, "es", {})["description"] == "same"
     assert len({value for (route, locale), value in OVERRIDES.items() if locale == "es"}) == 2
     assert len({value for (route, locale), value in OVERRIDES.items() if locale == "pt"}) == 2
@@ -29,3 +34,4 @@ def run():
 
 if __name__ == "__main__":
     run()
+
