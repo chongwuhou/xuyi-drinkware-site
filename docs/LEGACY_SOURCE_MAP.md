@@ -25,7 +25,7 @@
 - `data/blog-cover-overrides.json`、`data/blog-photo-corrections.json`、`data/gpt-reviewed-shaker-hd-20261013.json`、`data/search-intent-three-landing-roles.json`：一次性媒体/标题迁移输入；运行时使用 D1 的 `cover`、`coverAlt`、`title`、`description`。
 - `data/product-editorial-modules.json`：当前唯一的产品编辑模块源，包含已审核的买家引导、事实模块和条件基线；由 `product_editorial_source.py` 统一读取。原始 `phase/baseline/reviewed` 文件已移动到 `data/archive/product-editorial-20261202/`，只用于回滚审计，不参与正式构建。
 - `data/factory-catalog-manifest-2026-11-03.json` 与对应 `scripts/fixtures/`：当前工厂目录导入和图片契约的固定输入；替换前必须完成 D1/R2 对照迁移。
-- `data/products.json`、`data/excel-images.json`、`data/lo-products.json`、`data/gallery-reference-products.json`：完整 D1 目录投影迁移前的兼容输入。它们只能由 `catalog_repository.py` 的显式迁移 fallback 和 `scripts/export_d1_catalog_migration.py` 读取，不能作为新产品、后台目录或正式发布的第二真源；`catalog_view_model.py` 只做兼容导出。
+- `data/products.json`、`data/excel-images.json`、`data/lo-products.json`、`data/gallery-reference-products.json`：完整 D1 目录投影迁移前的兼容输入。它们只能由 `catalog_legacy_adapter.py` 的显式迁移 fallback 和 `scripts/export_d1_catalog_migration.py` 读取，不能作为新产品、后台目录或正式发布的第二真源；`catalog_repository.py` 只选择 D1 或该适配器，`catalog_view_model.py` 只做兼容导出。
 
 ## 产品全目录 D1 迁移门槛（2026-12-03）
 
@@ -50,3 +50,4 @@
 5. 项目圣经和本清单同步更新。
 
 在这些条件完成前，保留文件比“看起来干净”更安全。禁止创建新的日期批次文件；新内容必须进入 D1/CMS，新的模板规则进入共享源模块和测试。
+
