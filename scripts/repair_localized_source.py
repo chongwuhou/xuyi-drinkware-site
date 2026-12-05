@@ -25,6 +25,7 @@ from locale_editorial_rules import apply_route_editorial_rules
 TOKEN = os.environ.get("CLOUDFLARE_API_TOKEN", "")
 ORIGIN = os.environ.get("SITE_ORIGIN", "https://xuyibottles.com").rstrip("/")
 ALLOW_BOOTSTRAP = "--allow-bootstrap" in sys.argv[1:]
+PAGE_SIZE = 100
 
 
 def write_output(name: str, value: object) -> None:
@@ -53,6 +54,11 @@ def request(path: str, payload: dict | None = None):
             result = json.load(response)
     except urllib.error.HTTPError as error:
         detail = error.read().decode("utf-8", "replace")[:1200]
+        if ALLOW_BOOTSTRAP and error.code == 503 and ("Error 1102" in detail or "worker_exceeded_resources" in detail):
+            # The previous Pages revision cannot enumerate the raw translation
+            # table within its Worker budget.  Let this release deploy the
+            # bounded endpoint first; the post-deploy migration will run there.
+            raise SystemExit(2) from error
         if ALLOW_BOOTSTRAP and error.code in (400, 404) and "Unknown" in detail:
             raise SystemExit(2) from error
         raise RuntimeError(f"{path} returned HTTP {error.code}: {detail}") from error
@@ -66,8 +72,20 @@ def request(path: str, payload: dict | None = None):
 
 
 def migration_changes():
-    page_response = request("/api/admin/page-translations?raw=1")
-    pages = page_response.get("items") or []
+    pages = []
+    offset = 0
+    while True:
+        page_response = request(f"/api/admin/page-translations?raw=1&limit={PAGE_SIZE}&offset={offset}")
+        batch = page_response.get("items") or []
+        # A pre-pagination Pages revision may ignore the query parameters.
+        # Accept that one legacy response once; never loop on the same rows.
+        if len(batch) > PAGE_SIZE:
+            pages = batch
+            break
+        pages.extend(batch)
+        if len(batch) < PAGE_SIZE:
+            break
+        offset += len(batch)
     # The first rollout may still be served by the previous Pages revision.
     # A legacy response can look valid but omit the raw fingerprint required
     # for an owner-safe conditional write. Treat that as bootstrap-pending;
@@ -111,7 +129,7 @@ def main() -> None:
     changes = migration_changes()
     changed = 0
     already = 0
-    for start in range(0, len(changes), 400):
+    for start in range(0, len(changes), PAGE_SIZE):
         result = request(
             "/api/admin/page-translations",
             {"action": "conditional-source-migration", "changes": changes[start:start + 400]},
@@ -124,4 +142,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

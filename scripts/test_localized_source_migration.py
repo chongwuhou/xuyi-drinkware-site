@@ -33,6 +33,9 @@ assert '"/api/build-snapshot"' in runner
 assert '"/api/admin/blog"' not in auth
 assert "rawJson" in runner
 assert "legacy response" in runner
+assert "limit={PAGE_SIZE}" in runner
+assert "LIMIT ? OFFSET ?" in endpoint
+assert "Invalid page translation pagination" in endpoint
 special = read("scripts/locale_route_special.py")
 source_stage = read("scripts/locale_route_source.py")
 workflow = read(".github/workflows/publish-xuyi.yml")
