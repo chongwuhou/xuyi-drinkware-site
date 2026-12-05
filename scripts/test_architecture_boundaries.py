@@ -347,6 +347,8 @@ def main() -> None:
     assert "from site_renderer" not in catalog_model
     assert "D1" in catalog_model and "legacy-migration" in catalog_model
     assert "d1-migration-bridge" in catalog_model
+    assert "if BUILD_STATE:" in catalog_model
+    assert "D1 catalog projection is incomplete" in catalog_model
     assert "_has_lo_identity" in catalog_model and "_has_gallery_identity" in catalog_model
     assert "if model not in SERIES" in catalog_model
     assert "load_d1_catalog(BUILD_STATE)" in catalog_model
