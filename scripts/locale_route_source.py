@@ -6,7 +6,6 @@ It never edits generated HTML or writes to D1.
 
 from __future__ import annotations
 
-import json
 import sys
 from pathlib import Path
 
@@ -18,6 +17,7 @@ try:
         repair_blog_related_routes,
         sort_localized_blog_index,
     )
+    from locale_editorial_rules import apply_reviewed_editorial_rules
 except ModuleNotFoundError:  # Direct package import from repository tooling/tests.
     from scripts.locale_build_context import ROOT
     from scripts.locale_content_stages import (
@@ -25,6 +25,7 @@ except ModuleNotFoundError:  # Direct package import from repository tooling/tes
         repair_blog_related_routes,
         sort_localized_blog_index,
     )
+    from scripts.locale_editorial_rules import apply_reviewed_editorial_rules
 
 
 def prepare_fields(route, loc, fields, translated, blog_order, blog_sources):
@@ -59,24 +60,7 @@ def prepare_fields(route, loc, fields, translated, blog_order, blog_sources):
             "mainHtml": sort_localized_blog_index(fields["mainHtml"], blog_order, fallback_cards),
         }
 
-    from turkish_bottle_cap_source import reviewed_turkish_bottle_caps
-    from spanish_reviewed_copy import reviewed_spanish_copy
-
-    fields = reviewed_turkish_bottle_caps(route, loc, fields)
-    fields = reviewed_spanish_copy(route, loc, fields)
-
     if route.startswith("/blog/"):
-        from blog_editorial_inline import reviewed_localized_article
-
-        slug = route.strip("/").split("/")[-1]
-        fields = {
-            **fields,
-            "mainHtml": reviewed_localized_article(
-                fields["mainHtml"], route, loc,
-                source_original=original_owner_body,
-                post=blog_sources.get(slug),
-            ),
-        }
         if route != "/blog/":
             fields = {
                 **fields,
@@ -90,27 +74,15 @@ def prepare_fields(route, loc, fields, translated, blog_order, blog_sources):
                 ),
             }
 
-    from blog_meta_description_overrides import apply as apply_blog_meta_description_override
-
-    fields = apply_blog_meta_description_override(fields, route, loc, translated)
-
-    if route == "/about/":
-        from about_company_page import source as about_source, apply_body, metadata_unchanged, baseline_body
-
-        fields = {**fields}
-        owner_body_is_baseline = baseline_body(fields["mainHtml"], loc)
-        fields["mainHtml"] = apply_body(fields["mainHtml"], loc)
-        if owner_body_is_baseline and metadata_unchanged(fields.get("title", ""), fields.get("description", ""), loc):
-            fields["title"] = about_source(loc)["title"]
-            fields["description"] = about_source(loc)["description"]
-
-    if route == "/products/2506/":
-        source_titles = json.loads(
-            (ROOT / "data/product-2506-short-titles.json").read_text(encoding="utf8")
-        )["locales"]
-        previous = source_titles.get(loc)
-        if previous and fields["title"] == previous["original"]:
-            fields = {**fields, "title": previous["revised"]}
+    fields = apply_reviewed_editorial_rules(
+        route=route,
+        locale=loc,
+        fields=fields,
+        original_owner_body=original_owner_body,
+        blog_sources=blog_sources,
+        translated=translated,
+    )
 
     return fields, original_owner_body
+
 
