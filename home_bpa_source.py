@@ -15,7 +15,7 @@ _SOURCE={
 "tr":("Taizhou, Çin · Plastik içecek ürünleri · OEM/ODM talepleri","BPA İÇERMEZ Mİ?","Modele özel malzeme ve test doğrulaması isteyin")
 }
 _MARKER_RE = re.compile(
-    r'<div\b(?=[^>]*\bclass="[^"]*\bhome-bpa-verification\b[^"]*")[^>]*>[\s\S]*?</div>'
+    r'<(?P<tag>[a-z][\w:-]*)\b(?=[^>]*\bclass="[^"]*\bhome-bpa-verification\b[^"]*")[^>]*>[\s\S]*?</(?P=tag)>'
 )
 
 
