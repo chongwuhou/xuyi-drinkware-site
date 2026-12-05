@@ -14,8 +14,10 @@ _SOURCE={
 "ru":("Тайчжоу, Китай · Пластиковая посуда для питья · Запросы OEM/ODM","БЕЗ BPA?","Запросите документы на материал и испытания для модели"),
 "tr":("Taizhou, Çin · Plastik içecek ürünleri · OEM/ODM talepleri","BPA İÇERMEZ Mİ?","Modele özel malzeme ve test doğrulaması isteyin")
 }
+
 _MARKER_RE = re.compile(
-    r'<(?P<tag>[a-z][\w:-]*)\b(?=[^>]*\bclass="[^"]*\bhome-bpa-verification\b[^"]*")[^>]*>[\s\S]*?</(?P=tag)>'
+    r'<(?P<tag>[a-z][\w:-]*)\b(?=[^>]*\bclass="[^"]*\bhome-bpa-verification\b[^"]*")[^>]*>[\s\S]*?</(?P=tag)>',
+    re.IGNORECASE,
 )
 
 
@@ -27,7 +29,6 @@ def _canonicalize_marker(body, match):
         count=1,
     )
     return body[: match.start()] + block + body[match.end() :]
-
 
 
 def dedupe_home_bpa_note(body):
