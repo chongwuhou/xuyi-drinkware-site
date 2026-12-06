@@ -1,6 +1,5 @@
 import {authorizedDailyProductReviewRequest} from "../../_shared/build-auth.js";
 import {loadCatalogModels} from "../../_shared/catalog-registry.js";
-import {legacyCatalogModels} from "../../_shared/catalog-migration-registry.js";
 import {ensureProductReviews} from "../../_shared/product-reviews.js";
 import {bumpPublishRevision} from "../../_shared/site-settings.js";
 import {ensurePublishScheduler} from "../../_shared/publish-scheduler-schema.js";
@@ -62,7 +61,7 @@ async function getExisting(db){
  const publishedFingerprints=await Promise.all((published.results||[]).map(fingerprint));
  return {ledger:ledger.results||[],models:new Set((reviews.results||[]).map(x=>x.model)),publishedFingerprints:[...new Set(publishedFingerprints)]};
 }
-export async function validateDailyInput(input,today=beijingDate(),catalogModels=legacyCatalogModels()){
+export async function validateDailyInput(input,today=beijingDate(),catalogModels=new Set()){
  if(input?.date!==today||!dayOK(today))throw Error("发布日期必须是北京时间今天");
  if(input.confirmedAuthentic!==true)throw Error("只能上传已核实且获公开授权的真实客户评价");
  if(!Array.isArray(input.items)||input.items.length<1||input.items.length>20)throw Error("每批只允许 1–20 条客户评价"); const rows=new Set(),fingerprints=new Set();
@@ -114,3 +113,4 @@ export async function onRequestPost(c){
  return json({success:true,date:today,inserted:candidates.length,skipped:records.length-candidates.length,
   todayCount:finalState.ledger.filter(x=>x.published_date===today).length,recorded:finalState.ledger,...revision});
 }
+
