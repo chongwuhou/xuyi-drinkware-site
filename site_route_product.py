@@ -3,7 +3,7 @@
 import collections
 
 
-def render_product(main: str, route: str, *, body_overrides: dict[str, str], series) -> str:
+def render_product(main: str, route: str, *, body_overrides: dict[str, str], series, catalog=None) -> str:
     if not route.startswith("/products/") or route == "/products/":
         return main
     product = next((obj for obj in series.values() if "/products/" + obj["slug"] + "/" == route), None)
@@ -14,8 +14,8 @@ def render_product(main: str, route: str, *, body_overrides: dict[str, str], ser
     if not body_overrides.get(route):
         from product_editorial_registry import verified_sku_sections
 
-        main = verified_sku_sections(main, product, "en")
-    main = inject_materials(main, product, "en", route)
+        main = verified_sku_sections(main, product, "en", series)
+    main = inject_materials(main, product, "en", route, catalog=catalog)
     from product_source_identity import source_product_identity
 
     if not body_overrides.get(route):
@@ -31,5 +31,6 @@ def render_product(main: str, route: str, *, body_overrides: dict[str, str], ser
 
     main = editor_intro(main, product, "en")
     return main + render_g_material_options(route, "en", main)
+
 
 

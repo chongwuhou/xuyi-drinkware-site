@@ -17,18 +17,19 @@ const make=(model,row,rating,file,author)=>({model,sourceModel:model,sourceRow:r
 const fp=r=>createHash("sha256").update(r.model+"\n"+r.rating+"\n"+r.author+"\n"+r.content).digest("hex");
 const records=[make("LO-001",2,5,FILE_A,"Buyer A"),make("LO-001",2,4,FILE_B,"Buyer B"),make("LO-002",3,5,FILE_A,"Buyer C"),make("LO-004",4,5,FILE_A,"Buyer D")];
 for(const r of records)r.sourceFingerprint=fp(r);
+const catalogModels=new Set(records.map(r=>r.model).concat("2306透明款"));
 const payload={date:today,confirmedAuthentic:true,items:records.slice(0,3)};
-assert.deepEqual(await validateDailyInput(payload),payload.items,"Two different buyers may review the same SKU");
-assert.deepEqual(await validateDailyInput({...payload,items:records}),records,"Batch validation permits more than three; the configured daily cap is enforced against D1 at publish time");
+assert.deepEqual(await validateDailyInput(payload,today,catalogModels),payload.items,"Two different buyers may review the same SKU");
+assert.deepEqual(await validateDailyInput({...payload,items:records},today,catalogModels),records,"Batch validation permits more than three; the configured daily cap is enforced against D1 at publish time");
 for(const changed of [
  {...payload,date:"2020-01-01"},{...payload,confirmedAuthentic:false}, {...payload,items:[records[0],{...records[1],sourceFile:FILE_A,sourceRow:2}]},
  {...payload,items:[records[0],{...records[0],sourceFile:FILE_B,sourceRow:2}]},
  {...payload,items:[{...records[0],sourceFile:"third-source.xlsx"}]},
  {...payload,items:[{...records[0],rating:1}]},{...payload,items:[{...records[0],sourceModel:"OTHER"}]}
-])await assert.rejects(()=>validateDailyInput(changed));
+])await assert.rejects(()=>validateDailyInput(changed,today,catalogModels));
 const transparent=make("2306透明款",75,4,FILE_A,"Transparent Buyer");
 transparent.sourceModel="2306-transparent";transparent.sourceFingerprint=fp(transparent);
-assert.deepEqual(await validateDailyInput({...payload,items:[transparent]}),[transparent]);
+assert.deepEqual(await validateDailyInput({...payload,items:[transparent]},today,catalogModels),[transparent]);
 
 class D1Mock{
  constructor(){this.reviews=new Map();this.legacy=new Map();this.ledger=new Map();this.tasks=new Map();this.revision=13;} prepare(sql){
@@ -111,4 +112,5 @@ assert.equal(reply.status,200,"Increasing the backend daily limit permits the ad
 assert.equal((await reply.json()).todayCount,4);
 globalThis.fetch=originalFetch;
 console.log("XUYI_D1_V2_MULTI_REVIEW_PER_SKU_LEGACY_MIGRATION_FINGERPRINT_IDEMPOTENCE_DAILY_LIMIT_PASS");
+
 

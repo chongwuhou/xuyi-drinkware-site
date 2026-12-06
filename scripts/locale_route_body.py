@@ -49,6 +49,7 @@ def prepare_localized_route(*, inputs: LocaleRouteInputs, route, locale, fields,
         product_overrides=context.product_overrides,
         series=context.catalog.SERIES,
         context=context,
+        catalog=context.catalog,
     )
     body = prepare_blog_route_body(
         body,
@@ -75,6 +76,7 @@ def prepare_localized_route(*, inputs: LocaleRouteInputs, route, locale, fields,
         series=context.catalog.SERIES,
         routes_by_locale=inputs.routes_by_locale,
         source_generated_routes=inputs.source_generated_routes,
+        catalog=context.catalog,
     )
     if route == "/":
         body, prefix = apply_home_route(

@@ -2,7 +2,6 @@
 import { authorizedBuildRequest } from "../../_shared/build-auth.js";
 import { bumpPublishRevision,loadLanguageConfig } from "../../_shared/site-settings.js";
 import { hasCatalogModel, loadCatalogModels } from "../../_shared/catalog-registry.js";
-import { legacyCatalogModels } from "../../_shared/catalog-migration-registry.js";
 import { authorizeAdminRequest } from "../../_shared/admin-security.js";
 import { normalizeNewProduct } from "../../_shared/new-product.js";
 import { loadProductAdminConfig } from "../../_shared/product-admin-config.js";
@@ -46,8 +45,7 @@ export async function onRequestPost(context){
     let content;
     const prior=await db.prepare("SELECT content_json FROM xuyi_product_content WHERE model=?").bind(model).first();
     if(!prior&&await hasCatalogModel(db,model)){
-      const legacy=legacyCatalogModels().has(model);
-      return respond({error:legacy?"Model already owned by the legacy catalog":"Model already exists in the current XUYI catalog"},legacy?400:409);
+      return respond({error:"Model already exists in the current XUYI catalog"},409);
     }
     const productConfig=await loadProductAdminConfig(db);
     try{content=normalizeNewProduct(model,p.content,status,{categories:productConfig.config.categories})}
@@ -117,4 +115,5 @@ export async function onRequestPost(context){
   const revision=await bumpPublishRevision(db);
   return respond({saved:true,model,status,...revision});
 }
+
 
