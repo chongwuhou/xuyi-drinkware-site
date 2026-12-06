@@ -51,16 +51,18 @@ def collect_d1_page_translations(data, live, translated, dist):
     return translated
 
 
-def add_generated_product_translations(data, live, translated, source_generated_routes, dist):
+def add_generated_product_translations(data, live, translated, source_generated_routes, dist, catalog=None):
     # Reviewed source-photo LO additions have their own five-language native
 
     # content and SEO copy. Existing D1 translations always win, and no older
 
     # page translation is changed or auto-translated.
 
-    from catalog_repository import LO_PRODUCTS,lo_detail
-
-    from catalog_repository import SERIES
+    if catalog is None:
+        from catalog_repository import compatibility_catalog
+        catalog = compatibility_catalog()
+    LO_PRODUCTS, lo_detail = catalog.LO_PRODUCTS, catalog.lo_detail
+    SERIES = catalog.SERIES
 
     for row in LO_PRODUCTS:
 
@@ -92,7 +94,7 @@ def add_generated_product_translations(data, live, translated, source_generated_
 
     # unprovided per-SKU capacity, material, packaging or test specifications.
 
-    from catalog_repository import GALLERY,gallery_detail,gallery_labels
+    GALLERY, gallery_detail, gallery_labels = catalog.GALLERY, catalog.gallery_detail, catalog.gallery_labels
 
     for row in GALLERY:
 
@@ -119,7 +121,6 @@ def add_generated_product_translations(data, live, translated, source_generated_
     # New factory models have reviewed English source data but no D1 locale
     # entries yet. Generate model-specific native pages only where D1 is absent.
     from factory_product_locales import SOURCE_DOCUMENTS as FACTORY_SOURCE_DOCUMENTS, translation_for as factory_translation_for
-    from catalog_repository import SERIES
     for product in SERIES.values():
         if product.get("manualNew") is not True or product.get("sourceDocument") not in FACTORY_SOURCE_DOCUMENTS:
             continue
@@ -129,9 +130,10 @@ def add_generated_product_translations(data, live, translated, source_generated_
             continue
         for loc in live:
             if (route,loc) not in translated:
-                translated[(route,loc)]=factory_translation_for(product,loc,SERIES)
+                translated[(route,loc)]=factory_translation_for(product,loc,SERIES,catalog=catalog)
                 source_generated_routes.add((route,loc))
 
 
     return translated, source_generated_routes
+
 
