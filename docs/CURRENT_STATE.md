@@ -1,6 +1,6 @@
 # XUYI 当前接手状态
 
-版本：2026-12-06（本次最终验收回读 06:31；当前值以线上 build-meta 实时读取）
+版本：2026-12-06（本次最终验收回读 08:06:40；当前值以线上 build-meta 实时读取）
 
 这是一页式“现在是什么状态”说明。目标架构、历史复盘和一次性迁移记录分别放在
 `docs/ARCHITECTURE.md`、`docs/HANDOFF.md` 和 `docs/LEGACY_SOURCE_MAP.md`，不能互相替代。
@@ -14,10 +14,10 @@
 | 项目 | 当前值 | 证据 |
 | --- | --- | --- |
 | GitHub `main` | 当前分支 tip | GitHub main；以分支实时回读为准，文档不固定自引用 SHA |
-| Pages `sourceRevision` | 本次最终验收回读为 `19ed27860f8634bd013c961dfc50df8b80b3b3f0`；后续以实时 build-meta 为准 | `https://xuyibottles.com/build-meta.json` |
-| Pages `publishRevision` | `1074` | `https://xuyibottles.com/build-meta.json` |
-| 最后验证时间 | `2026-12-06 06:48:20 +08:00` | Pages `generatedAt` |
-| 发布状态 | `deployed` | Actions run `47578682007` 的构建、部署和线上回读均成功；本页只记录验收时刻，当前值以实时 build-meta 为准 |
+| Pages `sourceRevision` | 本次最终验收回读为 `37d0aef4f50d87c605fa6ef2cb698a49079c5513`；后续以实时 build-meta 为准 | `https://xuyibottles.com/build-meta.json` |
+| Pages `publishRevision` | `1075` | `https://xuyibottles.com/build-meta.json` |
+| 最后验证时间 | `2026-12-06 08:06:40 +08:00` | Pages `generatedAt` |
+| 发布状态 | `deployed` | Actions run `47585735615` 的构建、部署和线上回读均成功；本页只记录验收时刻，当前值以实时 build-meta 为准 |
 
 - 生产发布只能来自干净的 GitHub `main` 工作流，并以 Pages `build-meta.json`、D1
   `publish_revision`、R2 引用和线上 URL 回读共同确认。
@@ -72,6 +72,7 @@
 2. 确认当前 Git commit、D1 revision、Pages build-meta 和 R2 引用一致。
 3. 只进入上表的 owner 文件；先跑架构、真源、发布契约门禁，再改业务内容。
 4. 任何 D1/R2 缺失、分支分叉、快照过期或线上回读不一致都停止，不用静态补丁绕过。
+
 
 
 
