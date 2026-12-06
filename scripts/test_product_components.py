@@ -7,10 +7,10 @@ is complete rendering of all core detail sections and valid model routes.
 from pathlib import Path
 import sys,re
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
-import site_renderer as site
+from catalog_repository import SERIES
 ROOT=Path(__file__).resolve().parent.parent
 count=0
-for model,product in site.SERIES.items():
+for model,product in SERIES.items():
     path=ROOT/"dist"/"products"/(product["slug"])/"index.html"
     assert path.is_file(),(model,"missing detail")
     doc=path.read_text(encoding="utf8")
@@ -42,5 +42,5 @@ for model,product in site.SERIES.items():
         assert re.match(r'\s*(?:<div class="product-detail__lead"><p class="copy-muted">|<p\b[^>]*\bclass="[^"]*\bcopy-muted\b[^"]*"[^>]*>)',after),(model,locale,"intro not directly after H1")
         assert main_html.count('class="product-detail__lead"')<=1,(model,locale,"duplicate intro")
     count+=1
-assert count==len(site.SERIES) and count>=93,count
+assert count==len(SERIES) and count>=93,count
 print("XUYI_PRODUCT_DETAILS_TEMPLATE_REGRESSION_PASSED",count,"models")
