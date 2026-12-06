@@ -1,14 +1,14 @@
 """Blog-list and Blog-article transforms for English routes."""
 
 
-def render_blog(main: str, route: str) -> str:
+def render_blog(main: str, route: str, *, context=None) -> str:
     if route == "/blog/":
         from site_blog_view import render_d1_blog_index, sort_d1_blog_index
         from blog_listing_layout import single_blog_index_heading
 
         main = single_blog_index_heading(main, "en")
-        main = sort_d1_blog_index(main)
-        main = render_d1_blog_index(main)
+        main = sort_d1_blog_index(main, context=context)
+        main = render_d1_blog_index(main, context=context)
     if route.startswith("/blog/"):
         from blog_editorial_relations import ensure_related_guides
         from blog_editorial_sources import owner_safe_depth, render_primary_evidence
