@@ -12,7 +12,8 @@ from catalog_repository import CAT, CATALOG_SOURCE, SERIES
 from build_context import ROOT
 from site_route_pipeline import URLS, build_url
 from site_template_render import e, photo, render_template, write
-from site_page_shell import intro, page, whatsapp_display_number
+from site_shell_document import intro, page
+from site_shell_contact import whatsapp_display_number
 from site_catalog_render import (
     FAQS, category_card, faq_html, filters, pagination, product_grid,
     public_display_name,

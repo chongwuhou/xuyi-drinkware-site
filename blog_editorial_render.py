@@ -7,7 +7,7 @@ import re
 
 from blog_content_normalization import dedupe_section_paragraphs
 from blog_view_model import BLOG_POSTS as GUIDES
-from site_page_shell import intro
+from site_shell_document import intro
 from site_render_context import SITE_ORIGIN
 from site_template_render import e, photo
 
