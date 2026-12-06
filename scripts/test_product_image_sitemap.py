@@ -13,7 +13,9 @@ ROOT=Path(__file__).resolve().parent.parent
 SNAPSHOT=ROOT/"_local_ops"/"build-snapshot.json"
 if SNAPSHOT.is_file():os.environ["XUYI_BUILD_SNAPSHOT"]=str(SNAPSHOT)
 sys.path.insert(0,str(ROOT))
-from site_renderer import SERIES,SITE_ORIGIN,PRODUCT_OVERRIDES
+from catalog_repository import SERIES
+from site_render_context import SITE_ORIGIN
+from build_context import PRODUCT_OVERRIDES
 from product_image_sitemap import (IMAGE_NAMESPACE,image_path,source_main_photo,
     image_for_product_route,xml_image_for_product,approved_shaker_image_aliases)
 from sitemap_modification import source_lastmod
