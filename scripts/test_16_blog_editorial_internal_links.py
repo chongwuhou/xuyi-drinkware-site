@@ -8,7 +8,7 @@ ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT))
 from blog_editorial_inline import reviewed_localized_article
 from blog_editorial import GUIDES,render_article
-from site_renderer import SERIES
+from catalog_repository import SERIES
 SNAP=json.loads((ROOT/"_local_ops/build-snapshot.json").read_text(encoding="utf8"))
 D1={(r["resourceId"][5:],r["locale"]):r["content"] for r in SNAP["translations"]
     if r.get("resourceId","").startswith("page:")}
