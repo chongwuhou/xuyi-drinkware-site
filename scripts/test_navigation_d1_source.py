@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from build_context import BuildContext
-import site_page_shell as shell
+import site_shell_navigation as shell
 
 
 config = {
@@ -60,7 +60,7 @@ changed = shell.header(
 )
 assert "Changed D1" in changed and "D1 Collections" not in changed
 
-tree = ast.parse((ROOT / "site_page_shell.py").read_text(encoding="utf-8"))
+tree = ast.parse((ROOT / "site_shell_navigation.py").read_text(encoding="utf-8"))
 top_level_reads = [
     node for node in tree.body
     if isinstance(node, ast.Expr) and isinstance(node.value, ast.Call)
