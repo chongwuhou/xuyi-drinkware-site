@@ -100,7 +100,7 @@ def render_document(
         if product:
             text = at_product_source(text, product["model"], locale, data)
             from product_seo_d1_source import apply_d1_product_seo
-            text = apply_d1_product_seo(text, product["slug"], locale, data)
+            text = apply_d1_product_seo(text, product["slug"], locale, data, context.catalog.SERIES)
 
     from document_rule_registry import apply_localized_visual_rules
     text = apply_localized_visual_rules(text, localized, locale)
@@ -116,7 +116,7 @@ def render_document(
     from scripts.contextual_share_metadata import apply_to_document as apply_contextual_share_preview
     from scripts.verified_trust_technical_seo import add_at_render as add_trust_technical_seo
     from scripts.product_hreflang import apply_to_document as apply_product_hreflang
-    text = add_at_render(text, localized, locale)
+    text = add_at_render(text, localized, locale, context.catalog.SERIES)
     text, _ = apply_contextual_share_preview(text, localized, locale)
     text = add_trust_technical_seo(text, localized, locale)
     available_product_locales = None
