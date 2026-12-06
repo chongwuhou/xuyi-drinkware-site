@@ -6,12 +6,15 @@ No cloud requests, D1 mutations or generated-file writes.
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
-import site_page_pipeline as site
+import site_route_pipeline as site
+from build_context import get_build_context
+from blog_view_model import BLOG_POSTS
 from editorial_support import for_route
 from blog_editorial import render_primary_evidence
 
 old_write=site.write
-saved=dict(site.BODY_OVERRIDES)
+context=get_build_context()
+saved=dict(context.body_overrides)
 captured={}
 site.write=lambda path,body:captured.__setitem__(path,body)
 routes={
@@ -25,13 +28,13 @@ try:
  for route,(needle,marker) in routes.items():
   edited='<section class="cms-content"><h1>Approved D1 article body</h1><p>Private-label procurement text approved by the business editor; its original content must remain unchanged by source-based public supplements.</p></section>'
   assert len(edited)>=100
-  site.BODY_OVERRIDES[route]=edited
+  context.body_overrides[route]=edited
   path=route.lstrip('/')+"index.html"
   shell='<html><head><title>Approved D1 content</title></head><body><main id="main-content"><p>OLD ORIGINAL SOURCE BODY</p></main></body></html>'
-  site.build_url(path,"QA",shell)
+  site.build_url(path,"QA",shell,context=context)
   result=captured[path]
   assert edited in result,(route,"CMS body discarded")
-  if route.startswith("/blog/") and not isinstance(site.BLOG_POSTS.get(route.strip("/").split("/")[-1],{}).get("editorialEvidence"),dict):
+  if route.startswith("/blog/") and not isinstance(BLOG_POSTS.get(route.strip("/").split("/")[-1],{}).get("editorialEvidence"),dict):
    continue
   assert needle in result,(route,"verified supplement missing")
   assert marker in result,(route,"reviewed source module missing")
@@ -39,13 +42,13 @@ try:
   # It must never be appended a second time.
   supplement=(render_primary_evidence(route.strip("/").split("/")[-1])
               if route.startswith("/blog/") else for_route(route,""))
-  site.BODY_OVERRIDES[route]=edited+supplement
-  site.build_url(path,"QA",shell)
+  context.body_overrides[route]=edited+supplement
+  site.build_url(path,"QA",shell,context=context)
   unique_marker=('class="section '+marker+'"' if route in ('/manufacturing/','/quality-control/')
                  else marker)
   assert captured[path].count(unique_marker)==1,(route,"duplicate editorial supplement")
 finally:
  site.write=old_write
- site.BODY_OVERRIDES.clear()
- site.BODY_OVERRIDES.update(saved)
+ context.body_overrides.clear()
+ context.body_overrides.update(saved)
 print("XUYI_EDITORIAL_D1_OVERLAY_PASSED",len(routes),"routes; original text retained, no duplicate references")
