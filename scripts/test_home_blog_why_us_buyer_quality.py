@@ -8,7 +8,7 @@ ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT))
 from home_source_image_geometry import source_image_geometry,KNOWN
 from why_us_source import augment,DATA,LOCALE_BASELINES
-from site_renderer import SERIES
+from catalog_repository import SERIES
 SNAP=json.loads((ROOT/"_local_ops/build-snapshot.json").read_text(encoding="utf8"))
 D1={(x["resourceId"][5:],x["locale"]):x["content"] for x in SNAP["translations"]
  if x.get("resourceId","").startswith("page:")}
