@@ -31,6 +31,7 @@ PENDING = {"XUYI_ALLOW_REVIEWED_MIGRATION_PENDING": "1"}
 
 POST_MIGRATION_CORE: tuple[tuple[tuple[str, ...], dict[str, str]], ...] = (
     (py("scripts/test_release.py"), {}),
+    (py("scripts/test_catalog_context_isolation.py"), {}),
     (py("scripts/test_shared_templates.py"), {}),
     (py("scripts/test_navigation_d1_source.py"), {}),
     (node("scripts/test_page_bootstrap.mjs"), {}),
@@ -41,13 +42,14 @@ POST_MIGRATION_CORE: tuple[tuple[tuple[str, ...], dict[str, str]], ...] = (
     (py("scripts/test_blog_d1_route_boundary.py"), {}),
     (py("scripts/test_blog_d1_related_fallback.py"), {}),
     (py("scripts/test_localized_blog_related_routes.py"), {}),
-    (py("scripts/test_phase2_blog_seo.py"), {}),
+    (py("scripts/test_current_blog_seo.py"), {}),
 )
 
 
 SUITES: dict[str, tuple[tuple[tuple[str, ...], dict[str, str]], ...]] = {
     "primary": (
         (py("scripts/test_release.py"), {}),
+        (py("scripts/test_catalog_context_isolation.py"), {}),
         (py("scripts/test_sitemap_lastmod_coverage.py"), {}),
         (py("scripts/test_shared_templates.py"), {}),
         (py("scripts/test_navigation_d1_source.py"), {}),
@@ -87,7 +89,7 @@ SUITES: dict[str, tuple[tuple[tuple[str, ...], dict[str, str]], ...]] = {
         (node("scripts/test_blog_pagination_runtime.mjs"), {}),
         (node("scripts/test_blog_route_view.mjs"), {}),
         (py("scripts/test_seo_multilingual_launch.py"), {}),
-        (py("scripts/test_phase2_blog_seo.py"), PENDING),
+        (py("scripts/test_current_blog_seo.py"), {}),
         (py("scripts/test_priority_seo.py"), {}),
         (py("scripts/test_cms_seo_rebuild_policy.py"), {}),
         (py("scripts/test_source_of_truth_policy.py"), {}),
@@ -105,7 +107,7 @@ SUITES: dict[str, tuple[tuple[tuple[str, ...], dict[str, str]], ...]] = {
         *POST_MIGRATION_CORE[1:4],
         (py("scripts/test_d1_blog_field_authority.py"), PENDING),
         *POST_MIGRATION_CORE[5:8],
-        (py("scripts/test_phase2_blog_seo.py"), PENDING),
+        (py("scripts/test_current_blog_seo.py"), {}),
         (py("scripts/test_cms_seo_rebuild_policy.py"), {}),
         (py("scripts/test_seo_multilingual_launch.py"), {}),
         (py("scripts/test_blog_listing_single_header.py"), {}),
@@ -151,6 +153,7 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
 
 
 
