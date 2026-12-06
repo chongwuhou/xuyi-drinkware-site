@@ -16,7 +16,7 @@ from blog_catalog_source import load_guides
 from curated_application_feature_answers import (
     TOPICS,LOCALES,TOPIC_GRIDS,render_buyer_evidence
 )
-from site_renderer import SERIES
+from catalog_repository import SERIES
 from scripts.render_locales import CONTACT_FORM_TRANSLATIONS
 DIST=ROOT/"dist"
 
