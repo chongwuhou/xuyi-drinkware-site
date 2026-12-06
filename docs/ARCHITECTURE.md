@@ -61,7 +61,7 @@ scripts/build_release.py
 `site_context.py` 仅为旧测试和脚本保留兼容导出；
 `scripts/release_context.py` 只负责一次发布的项目身份、输出目录和子进程环境。
 它们都不渲染 HTML，也不写 `dist/`。页面渲染职责按边界分布在 `site_template_render.py`（模板原语）、
-`site_page_shell.py`（页面外壳与导航）、`site_catalog_render.py`（产品目录）和
+`site_shell_navigation.py`、`site_shell_contact.py`、`site_shell_document.py`（页面外壳）、`site_catalog_render.py`（产品目录）和
 `site_blog_view.py`（Blog 列表）；英文页面组合在 `site_page_builders.py`，构建
 编排在 `site_build_pipeline.py`。英文单路由的 `<main>` 正文阶段由
 `site_route_body.py` 负责，`site_route_pipeline.py` 只保留路由、头部覆盖和阶段编排；
@@ -99,7 +99,7 @@ scripts/build_release.py
 `CAT`、`SERIES` 和 `NEW_PRODUCT_COUNT`，不得重新放回产品数据读取、媒体聚合或
 D1 产品字段覆盖逻辑。
 
-生产 D1 snapshot 已包含 LO/G 的完整身份投影，目录投影为 254 个已发布型号和 7 个分类；最新正式 run `47585735615` 的主门禁、二次干净构建、Pages 部署和线上回读均成功。生产构建只读完整 D1；snapshot 存在但投影不完整时由 catalog_repository.py 直接失败。旧的 catalog_legacy_adapter.py 及其 JSON/LO/G 输入只保留给迁移、离线审计和无 snapshot 单元测试，不能作为生产补充来源。
+生产 D1 snapshot 已包含 LO/G 的完整身份投影；产品数量、分类、生产 SHA 和 Actions 证据只以 [`ONLINE_BASELINE.md`](ONLINE_BASELINE.md) 的实时回读记录为准。生产构建只读完整 D1；snapshot 存在但投影不完整时由 catalog_repository.py 直接失败。旧的 catalog_legacy_adapter.py 及其 JSON/LO/G 输入只保留给迁移、离线审计和无 snapshot 单元测试，不能作为生产补充来源。
 
 多语言主循环只负责从 D1 快照生成页面；语言/slug 专项规则由
 `scripts/repair_localized_source.py` 通过条件 D1 迁移执行一次，`scripts/locale_route_source.py`
