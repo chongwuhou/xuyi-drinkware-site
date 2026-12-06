@@ -24,7 +24,7 @@ def _apply_product_alternates(markup, route, locale, languages, available_locale
 
 
 
-def finalize_locale_release(dist, origin, ready, live, translated, created):
+def finalize_locale_release(\n    dist,\n    origin,\n    ready,\n    live,\n    translated,\n    created,\n    *,\n    build_state,\n    series,\n):
     """Add only real alternates, sitemap URLs and the output locale manifest."""
 
     dist = Path(dist)
@@ -110,7 +110,7 @@ def finalize_locale_release(dist, origin, ready, live, translated, created):
                 )
                 modified = modified or fallback.get(re.sub(r"^/(?:es|pt|ru|tr)(?=/)","",url))
                 owner_body = translated.get((route, locale), {}).get("mainHtml")
-                image_xml = xml_image_for_product(route, SERIES, owner_body, origin)
+                image_xml = xml_image_for_product(route, series, owner_body, origin)
                 added.append(
                     " <url><loc>" + html.escape(absolute) + "</loc>"
                     + ("<lastmod>" + modified + "</lastmod>" if modified else "")
