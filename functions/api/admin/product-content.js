@@ -1,7 +1,8 @@
 // XUYI product copy/SEO CMS. Do not mutate the source-import 151 draft rows.
 import { authorizedBuildRequest } from "../../_shared/build-auth.js";
 import { bumpPublishRevision,loadLanguageConfig } from "../../_shared/site-settings.js";
-import { hasCatalogModel, legacyCatalogModels, loadCatalogModels } from "../../_shared/catalog-registry.js";
+import { hasCatalogModel, loadCatalogModels } from "../../_shared/catalog-registry.js";
+import { legacyCatalogModels } from "../../_shared/catalog-migration-registry.js";
 import { authorizeAdminRequest } from "../../_shared/admin-security.js";
 import { normalizeNewProduct } from "../../_shared/new-product.js";
 import { loadProductAdminConfig } from "../../_shared/product-admin-config.js";

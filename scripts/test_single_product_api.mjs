@@ -35,8 +35,10 @@ globalThis.__raceInsert={value:false};
 const apiText=source("functions/api/admin/product-content.js")
  .replace('import { authorizedBuildRequest } from "../../_shared/build-auth.js";','const authorizedBuildRequest=async()=>true;')
  .replace('import { bumpPublishRevision,loadLanguageConfig } from "../../_shared/site-settings.js";','const bumpPublishRevision=async()=>({revision:++globalThis.__rev.value});const loadLanguageConfig=async()=>({sourceLocale:"en",languages:[]});')
- .replace('import { hasCatalogModel, legacyCatalogModels, loadCatalogModels } from "../../_shared/catalog-registry.js";',
-  'const legacyCatalogModels=()=>new Set(["2095","LO-008"]);const hasCatalogModel=async(db,model)=>model==="2095"||model==="LO-008"||Boolean(await db.prepare("SELECT model FROM xuyi_product_content WHERE model=?").bind(model).first());const loadCatalogModels=async(db)=>new Set(["2095","LO-008",...[...globalThis.__dbRows.keys()]]);')
+ .replace('import { hasCatalogModel, loadCatalogModels } from "../../_shared/catalog-registry.js";',
+  'const hasCatalogModel=async(db,model)=>model==="2095"||model==="LO-008"||Boolean(await db.prepare("SELECT model FROM xuyi_product_content WHERE model=?").bind(model).first());const loadCatalogModels=async(db)=>new Set(["2095","LO-008",...[...globalThis.__dbRows.keys()]]);')
+ .replace('import { legacyCatalogModels } from "../../_shared/catalog-migration-registry.js";',
+  'const legacyCatalogModels=()=>new Set(["2095","LO-008"]);')
  .replace('import { authorizeAdminRequest } from "../../_shared/admin-security.js";','const authorizeAdminRequest=async()=>globalThis.__allowed.value;')
  .replace('import { normalizeNewProduct } from "../../_shared/new-product.js";','import {normalizeNewProduct,CATEGORY_OPTIONS} from "'+url(productSource)+'";')
  .replace('import { loadProductAdminConfig } from "../../_shared/product-admin-config.js";','const loadProductAdminConfig=async()=>({config:{categories:["Plastic Sports Water Bottles","Large Capacity Water Jugs","Kids Plastic Water Bottles","Plastic Shaker Bottles","Spray Water Bottles","Two-Way Drinking Cups","Titanium Vacuum Cups"]}});')

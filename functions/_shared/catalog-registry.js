@@ -3,20 +3,13 @@
 // D1 product/page records are the only runtime catalog source. The checked-in
 // manifest is retained only for explicit migration/offline compatibility
 // helpers; an authenticated admin request must never silently validate against
-// an old catalog when D1 is unavailable.
-import { MANAGED_MODELS, MANAGED_ROUTES } from "./legacy-catalog-compat.js";
+// an old catalog when D1 is unavailable.  The old manifest is deliberately
+// not imported here; migration/audit callers use catalog-migration-registry.js.
 import { canonicalProductSlug } from "./product-seo.js";
 import { readCatalogProjection } from "./product-catalog.js";
 
 const clean = (value) => String(value ?? "").trim();
 
-export function legacyCatalogModels() {
-  return new Set(MANAGED_MODELS);
-}
-
-export function legacyCatalogRoutes() {
-  return new Set(MANAGED_ROUTES);
-}
 
 async function productRows(db) {
   try {
