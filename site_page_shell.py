@@ -260,7 +260,7 @@ def page(title,description,body,canonical=None,blog_pager=False,context=None):
  # enabled, all public locales inherit the same indexable head from this template.
  asset_version=context.asset_version if context is not None else ASSET_VERSION
  indexing_approved=context.indexing_approved if context is not None else bool(INDEXING_APPROVED)
- head=render_template("head",TITLE=e(title),DESCRIPTION=e(description)[:220],ASSET_VERSION=asset_version)
+ head=render_template("head",TITLE=e(title),DESCRIPTION=e(description)[:220],ASSET_VERSION=str(asset_version))
  if blog_pager:
   # Blog-only shared source component; the English D1 runtime and all four
   # localized builds inherit this exact head. Never patch generated HTML.
