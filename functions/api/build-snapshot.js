@@ -3,6 +3,7 @@
 // or other private tables; responses are no-store and not indexable.
 import { authorizedBuildRequest } from "../_shared/build-auth.js";
 import { defaultLanguageConfig, normalizeLanguageConfig, publicLanguages } from "../_shared/site-settings.js";
+import { BLOG_D1_ORDER_SQL, parsePublishedBlogRow } from "../_shared/blog-d1-contract.js";
 
 const json=(body,status=200)=>Response.json(body,{status,headers:{"cache-control":"no-store","x-robots-tag":"noindex,nofollow,noarchive"}});
 async function list(db,sql){
@@ -36,7 +37,7 @@ export async function onRequestGet(context){
       // Keep the build snapshot in the same deterministic order as the live
       // English Blog route. Localized static indexes are rendered from this
       // D1 order so every language presents the same article sequence.
-      list(db,"SELECT slug,status,content_json,updated_at,published_at FROM xuyi_blog_posts WHERE status='published' ORDER BY COALESCE(published_at,updated_at) DESC,slug ASC")
+      list(db,"SELECT slug,status,content_json,updated_at,published_at FROM xuyi_blog_posts WHERE status='published' ORDER BY "+BLOG_D1_ORDER_SQL)
     ]);
       const config=Object.fromEntries(state.map(r=>[r.key,r.value]));
       const languageConfig=normalizeLanguageConfig(parseJson(config.language_config,defaultLanguageConfig()));
@@ -47,15 +48,7 @@ export async function onRequestGet(context){
       throw new Error("Invalid XUYI admin route");
     const onlyRoutes=pages.filter(r=>(r.route==="/"||/^\/(?:[a-z0-9_-]+\/)+$/.test(r.route))&&r.route.length<=300);
     const onlyProducts=products.filter(r=>/^[a-zA-Z0-9_\-\u4e00-\u9fff]{1,80}$/.test(r.model));
-    const onlyBlogPosts=blogPosts.flatMap(r=>{
-      if(typeof r.slug!=="string"||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(r.slug)
-         ||r.status!=="published"||typeof r.content_json!=="string"||r.content_json.length>100000)return [];
-      try{
-        const post=JSON.parse(r.content_json);
-        if(!post||typeof post!=="object"||Array.isArray(post))return [];
-        return [{...post,slug:r.slug,status:"published",updated_at:r.updated_at||"",published_at:r.published_at||""}];
-      }catch{return [];}
-    });
+    const onlyBlogPosts=blogPosts.flatMap(r=>{const post=parsePublishedBlogRow(r);return post?[post]:[]});
     return json({
       site:"xuyi-drinkware-site",schemaVersion:1,
       adminPath,

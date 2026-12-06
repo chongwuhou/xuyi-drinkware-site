@@ -9,7 +9,6 @@ from build_context import get_build_context
 def generate(context=None):
  context=context or get_build_context()
  from catalog_repository import CAT, SERIES
- from site_render_context import INDEXING_APPROVED, SITE_ORIGIN
  from site_route_pipeline import URLS, build_url
  from site_template_render import e, write
  from site_page_shell import intro, page
@@ -73,7 +72,7 @@ def generate(context=None):
    seo_name=seo_name+' | XUYI Bottles'
    seo_desc=description_name+': compare catalog specifications, material, color and packing options; request a product-specific wholesale quotation.'
   product_markup=page(seo_name,seo_desc,detail(product))
-  emit('products/'+product['slug']+'/index.html','Model '+product['slug'],product_schema(product_markup,product))
+  emit('products/'+product['slug']+'/index.html','Model '+product['slug'],product_schema(product_markup,product,site_origin=context.site_origin))
  emit('capabilities/index.html','Capabilities',resources_schema(page(*RESOURCE_SEO['capabilities'],capabilities_page()),'capabilities',RESOURCE_SEO['capabilities'][1]))
  for cap in CAPABILITIES:
   title,slug,desc,*_=cap
@@ -81,7 +80,7 @@ def generate(context=None):
   if slug=="oem-odm":cap_markup=schema_enhance(cap_markup,WHY_DATA["capabilities/oem-odm"])
   elif slug in CAPABILITY_DATA:
    cap_markup=page(CAPABILITY_DATA[slug]["title"]+' | XUYI Bottles',CAPABILITY_DATA[slug]["lead"],capability_detail(cap))
-   cap_markup=enrich_capability(cap_markup,slug)
+   cap_markup=enrich_capability(cap_markup,slug,site_origin=context.site_origin)
   emit('capabilities/'+slug+'/index.html',title,cap_markup)
  for slug,title,description,fn in [
  ('about','About', 'Learn about XUYI’s factory-backed plastic water bottle business.',about),
@@ -112,7 +111,7 @@ def generate(context=None):
   emit('applications/'+slug+'/index.html',title,page(title+' | XUYI Bottles',description,topic_page('applications',row)))
  for slug,title,desc in ARTICLES:
   article_html=page(title,desc,blog_article(slug,title,desc))
-  emit('blog/'+slug+'/index.html',title,enrich_article_html(article_html,slug))
+  emit('blog/'+slug+'/index.html',title,enrich_article_html(article_html,slug,site_origin=context.site_origin))
  # All published Blog rows already entered the D1-first view model above.
  # There is no second CMS-only static renderer: the dynamic Function remains
  # the optional runtime fallback, while the static build uses one article path.
@@ -120,16 +119,16 @@ def generate(context=None):
  notfound=notfound.replace('<meta name="robots" content="index,follow">','<meta name="robots" content="noindex,follow">',1)
  emit('404.html','404',notfound)
  # A fully accurate domain and multilingual sitemap will be generated after domain verification, translation and product approval.
- if INDEXING_APPROVED:
+ if context.indexing_approved:
   # Never publish a public indexed site while robots.txt still blocks crawling.
   # /admin/ stays out of search; its authorization gate is independent.
-  write('robots.txt','User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: '+SITE_ORIGIN+'/sitemap.xml\n')
+  write('robots.txt','User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: '+context.site_origin+'/sitemap.xml\n')
  else:
   write('robots.txt','User-agent: *\nDisallow: /\n')
  # Maintain the current English URL inventory even while indexing is withheld.
  # This stays ready for the later approved SEO launch without publishing
  # unreviewed multilingual paths.
- write_english_sitemap(root/output_dir,SITE_ORIGIN,URLS,SERIES,build_state,body_overrides,e)
+ write_english_sitemap(root/output_dir,context.site_origin,URLS,SERIES,build_state,body_overrides,e)
  write('data/route-manifest.json',json.dumps([{'path':'/'+x.replace('index.html',''),'title':title} for x,title in sorted(URLS.items()) if x.endswith('index.html')],ensure_ascii=False,indent=2))
  print('BUILD_OK','HTML_FILES',len(URLS),'PRODUCT_PAGES',len(SERIES),'CAT_PAGES',len(CAT),'CAPABILITY_PAGES',len(CAPABILITIES),'ARTICLES',len(ARTICLES))
 

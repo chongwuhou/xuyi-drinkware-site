@@ -106,25 +106,26 @@ def render_article(slug):
     return html
 
 
-def enrich_article_html(document, slug):
+def enrich_article_html(document, slug, *, site_origin=None):
+    origin = str(site_origin or SITE_ORIGIN).rstrip('/')
     post = GUIDES[slug]
     updated = article_modified_date(slug, post)
     keyword_values = [str(post.get("primary_keyword") or "").strip()]
     keyword_values.extend(str(value).strip() for value in (post.get("secondary_keywords") or []) if str(value).strip())
     keyword_text = ", ".join(value for value in keyword_values if value)
-    url = SITE_ORIGIN + "/blog/" + slug + "/"
+    url = origin + "/blog/" + slug + "/"
     breadcrumb = {"@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE_ORIGIN + "/"},
-        {"@type": "ListItem", "position": 2, "name": "Blog", "item": SITE_ORIGIN + "/blog/"},
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": origin + "/"},
+        {"@type": "ListItem", "position": 2, "name": "Blog", "item": origin + "/blog/"},
         {"@type": "ListItem", "position": 3, "name": post["title"], "item": url},
     ]}
     blogpost = {
         "@type": "BlogPosting", "@id": url + "#article", "headline": post["title"],
         "description": post["description"], "mainEntityOfPage": {"@type": "WebPage", "@id": url},
-        "image": [SITE_ORIGIN + cover_path(slug)], "datePublished": post["updated"],
+        "image": [origin + cover_path(slug)], "datePublished": post["updated"],
         "dateModified": updated, "inLanguage": "en",
-        "author": {"@type": "Organization", "name": "XUYI Bottles", "url": SITE_ORIGIN + "/"},
-        "publisher": {"@type": "Organization", "name": "XUYI Bottles", "url": SITE_ORIGIN + "/"},
+        "author": {"@type": "Organization", "name": "XUYI Bottles", "url": origin + "/"},
+        "publisher": {"@type": "Organization", "name": "XUYI Bottles", "url": origin + "/"},
     }
     if keyword_text:
         blogpost["keywords"] = keyword_text
@@ -139,7 +140,8 @@ def enrich_article_html(document, slug):
     metadata = '<meta property="og:type" content="article"><meta property="article:published_time" content="' + e(post["updated"]) + '"><meta property="article:modified_time" content="' + e(updated) + '">'
     if keyword_text:
         metadata += '<meta name="keywords" content="' + e(keyword_text) + '">'
-    metadata += '<meta property="og:image" content="' + e(SITE_ORIGIN + cover_path(slug)) + '"><script type="application/ld+json">'
+    metadata += '<meta property="og:image" content="' + e(origin + cover_path(slug)) + '"><script type="application/ld+json">'
     metadata += json.dumps(graph, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + '</script>'
     return document.replace("</head>", metadata + "</head>", 1)
+
 

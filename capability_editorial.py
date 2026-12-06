@@ -77,12 +77,13 @@ def render_capability(slug):
  h+='<section class="section cap-end"><div class="shell"><div class="cap-end__body"><div><span class="eyebrow">DISCUSS THE NEXT STEP</span><h2>'+e(closing[0])+'</h2><p>'+e(closing[1])+'</p></div><a class="button" href="'+quote+'">'+e(closing[2])+' →</a></div></div></section>'
  return h
 
-def enrich_capability(doc,slug):
- d=CAPABILITY_DATA[slug];url=SITE_ORIGIN+'/capabilities/'+slug+'/'
- service={"@type":"Service","@id":url+"#service","name":d["title"],"description":d["overview"],"serviceType":SERVICE_NAMES[slug],"provider":{"@type":"Organization","name":"XUYI Bottles","url":SITE_ORIGIN+"/"},"url":url}
- crumbs={"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":SITE_ORIGIN+"/"},{"@type":"ListItem","position":2,"name":"Capabilities","item":SITE_ORIGIN+"/capabilities/"},{"@type":"ListItem","position":3,"name":SERVICE_NAMES[slug],"item":url}]}
+def enrich_capability(doc,slug,*,site_origin=None):
+ origin=str(site_origin or SITE_ORIGIN).rstrip('/');d=CAPABILITY_DATA[slug];url=origin+'/capabilities/'+slug+'/'
+ service={"@type":"Service","@id":url+"#service","name":d["title"],"description":d["overview"],"serviceType":SERVICE_NAMES[slug],"provider":{"@type":"Organization","name":"XUYI Bottles","url":origin+"/"},"url":url}
+ crumbs={"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":origin+"/"},{"@type":"ListItem","position":2,"name":"Capabilities","item":origin+"/capabilities/"},{"@type":"ListItem","position":3,"name":SERVICE_NAMES[slug],"item":url}]}
  faq={"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q["question"],"acceptedAnswer":{"@type":"Answer","text":q["answer"]}} for q in d["faqs"]]}
  graph={"@context":"https://schema.org","@graph":[service,crumbs,faq]}
  schema='<script type="application/ld+json">'+json.dumps(graph,ensure_ascii=False,separators=(",",":")).replace("</","<\\/")+'</script>'
- meta='<meta name="keywords" content="'+e(d["seo"])+'"><meta property="og:image" content="'+e(SITE_ORIGIN+d["hero"])+'">'
+ meta='<meta name="keywords" content="'+e(d["seo"])+'"><meta property="og:image" content="'+e(origin+d["hero"])+'">'
  return doc.replace('href="/assets/site.css"','href="/assets/site.css?v=cap-modules-20261009"',1).replace('</head>',meta+schema+'</head>',1)
+

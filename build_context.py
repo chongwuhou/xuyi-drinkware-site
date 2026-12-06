@@ -9,9 +9,10 @@ migrate to this owner.
 from __future__ import annotations
 
 import json
+import hashlib
 import os
 from collections.abc import Iterator, MutableMapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -53,6 +54,10 @@ class BuildContext:
     brand_config: dict[str, Any]
     body_overrides: dict[str, str]
     navigation_config: dict[str, Any]
+    site_config: dict[str, Any] = field(default_factory=dict)
+    site_origin: str = ""
+    indexing_approved: bool = False
+    asset_version: str = ""
 
     @classmethod
     def from_environment(cls) -> "BuildContext":
@@ -60,6 +65,18 @@ class BuildContext:
         output_dir = os.environ.get("XUYI_OUTPUT_DIR", ".")
         if output_dir not in (".", "dist"):
             raise ValueError("XUYI_OUTPUT_DIR must be . or dist")
+        config_path = ROOT / "deployment" / "site.config.json"
+        site_config = json.loads(config_path.read_text(encoding="utf-8"))
+        site = site_config.get("site") or {}
+        site_origin = str(site.get("origin") or "").rstrip("/")
+        if not site_origin:
+            raise RuntimeError("Missing site.origin in deployment/site.config.json")
+        assets = []
+        for name in ("site.css", "site-settings.css"):
+            asset = ROOT / "assets" / name
+            if asset.is_file():
+                assets.append(asset.read_bytes())
+        asset_version = hashlib.sha256(b"\0".join(assets)).hexdigest()[:12]
         return cls(
             root=ROOT,
             state=state,
@@ -82,6 +99,10 @@ class BuildContext:
                 if isinstance(record, dict)
             },
             navigation_config=state.get("navigationConfig") or {},
+            site_config=site_config,
+            site_origin=site_origin,
+            indexing_approved=site.get("indexingApproved") is True,
+            asset_version=asset_version,
         )
 
 

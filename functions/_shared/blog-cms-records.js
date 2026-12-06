@@ -1,5 +1,6 @@
 // Canonical Blog CMS stage. Historical JSON is migration-only; runtime fields come from D1.
 import { esc } from './blog-cms-escape.js';
+import { BLOG_D1_ORDER_SQL, parsePublishedBlogRow } from './blog-d1-contract.js';
 
 export function contentModifiedDate(post){
  const value=String(post?.updated||"").slice(0,10);
@@ -76,7 +77,7 @@ export function normalizeBlogPost(raw){
 }
 export async function listBlogPosts(db,status=''){
  await ensureBlogSchema(db);
-  const st=status?db.prepare('SELECT * FROM xuyi_blog_posts WHERE status=? ORDER BY COALESCE(published_at,updated_at) DESC,slug ASC').bind(status):db.prepare('SELECT * FROM xuyi_blog_posts ORDER BY COALESCE(published_at,updated_at) DESC,slug ASC');
+ const st=status?db.prepare('SELECT * FROM xuyi_blog_posts WHERE status=? ORDER BY '+BLOG_D1_ORDER_SQL).bind(status):db.prepare('SELECT * FROM xuyi_blog_posts ORDER BY '+BLOG_D1_ORDER_SQL);
  const rows=(await st.all()).results||[];
  const saved=(await db.prepare('SELECT slug FROM xuyi_blog_drafts').all()).results||[];
  const hasDraft=new Set(saved.map(x=>x.slug));
@@ -109,3 +110,4 @@ export function vettedBlogPerson(post){
    return null;
  return {"@type":"Person",name,jobTitle,url};
 }
+

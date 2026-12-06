@@ -258,17 +258,20 @@ def footer(context=None):
 def page(title,description,body,canonical=None,blog_pager=False,context=None):
  # The release gate defaults to noindex until business approval. Once explicitly
  # enabled, all public locales inherit the same indexable head from this template.
- head=render_template("head",TITLE=e(title),DESCRIPTION=e(description)[:220],ASSET_VERSION=ASSET_VERSION)
+ asset_version=context.asset_version if context is not None else ASSET_VERSION
+ indexing_approved=context.indexing_approved if context is not None else bool(INDEXING_APPROVED)
+ head=render_template("head",TITLE=e(title),DESCRIPTION=e(description)[:220],ASSET_VERSION=asset_version)
  if blog_pager:
   # Blog-only shared source component; the English D1 runtime and all four
   # localized builds inherit this exact head. Never patch generated HTML.
   pager='<link rel="stylesheet" href="/assets/blog-pagination.css"><script defer src="/assets/blog-pagination.js"></script>'
   head=head.replace('</head>',pager+'</head>',1)
- if INDEXING_APPROVED:
+ if indexing_approved:
   head=head.replace('<meta name="robots" content="noindex,nofollow">',
                     '<meta name="robots" content="index,follow">',1)
   rail=render_template("sidebar",ICON_FORM=ICONS["form"],ICON_MAIL=ICONS["mail"],ICON_WHATSAPP=ICONS["whatsapp"],ICON_TOP=ICONS["top"])
   return render_template("shell",HEAD=head,HEADER=header(context),SIDEBAR=rail,BODY=body,FOOTER=footer(context))
+ return render_template("shell",HEAD=head,HEADER=header(context),SIDEBAR="",BODY=body,FOOTER=footer(context))
 
 def intro(crumb,title,subtitle=""):
  return render_template("page-intro",CRUMB=e(crumb),TITLE=e(title),SUBTITLE=e(subtitle))
