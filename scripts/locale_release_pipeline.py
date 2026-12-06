@@ -137,7 +137,7 @@ def render_locales(data):
     )
     translated, created = render_localized_routes(inputs, context=context)
 
-    finalize_locale_release(DIST, ORIGIN, ready, live, translated, created)
+    finalize_locale_release(\n        DIST,\n        ORIGIN,\n        ready,\n        live,\n        translated,\n        created,\n        build_state=context.state,\n        series=context.catalog.SERIES,\n    )
 
 
 
