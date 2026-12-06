@@ -205,6 +205,9 @@ jobs:
           else
             echo "pending=false" >> "$GITHUB_OUTPUT"
           fi
+      - name: Source / Bootstrap guarded D1 navigation presentation once
+        if: steps.credential.outputs.ready == 'true' && (github.event_name != 'schedule' || steps.revision.outputs.needed == 'true')
+        run: python scripts/migrate_navigation_config.py
       - name: Source / Read XUYI D1 publish revision
         if: steps.credential.outputs.ready == 'true' && github.event_name == 'schedule'
         id: revision
@@ -416,6 +419,7 @@ jobs:
             exit 0
           fi
           python scripts/search_submission.py --submit
+
 
 
 
