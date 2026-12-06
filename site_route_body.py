@@ -27,7 +27,7 @@ def render_route_body(*, content, route, body_overrides, page_overrides, series,
     elif route.startswith("/products/"):
         from site_route_product import render_product
 
-        main = render_product(main, route, body_overrides=body_overrides, series=series)
+        main = render_product(main, route, body_overrides=body_overrides, series=series, catalog=catalog)
     else:
         from site_route_static import render_static
 
