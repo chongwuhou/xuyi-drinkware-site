@@ -237,7 +237,9 @@ def assert_catalog_and_blog_source() -> None:
 
     model = source("blog_view_model.py")
     assert "blog_catalog_source" not in model and "data/blog-guides.json" not in model
-    assert "BLOG_POSTS" in py_functions("blog_view_model.py") or "BLOG_POSTS" in model
+    assert "get_build_context" in py_imports("blog_view_model.py")
+    assert "BLOG_POSTS = {" not in model and "ARTICLES = [" not in model
+    assert "BLOG_POSTS" in model
     blog_runtime = source("functions/blog/[[path]].js")
     assert '||"static"' in blog_runtime
     assert "../../data/" not in source("functions/_shared/blog-route-view.js")
