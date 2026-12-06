@@ -79,7 +79,7 @@ from media_alt_render import apply_media_alts
 
 from image_alt_quality import polish_image_alt
 
-from product_material_performance import inject as inject_materials
+from product_editorial_registry import inject_materials
 
 from factory_catalog_locales import catalog_cards as factory_catalog_cards
 
