@@ -170,6 +170,20 @@ def assert_python_boundaries() -> None:
             forbidden.append(rel)
     assert not forbidden, "production Python imported a compatibility owner: " + ", ".join(forbidden)
 
+    # Current release tests must follow the same owner boundary. Historical
+    # phase/pilot/PPT batch tests remain audit fixtures and are intentionally
+    # excluded from this rule; they must not become new release gates.
+    historical_test_names = re.compile(r"test_(?:phase\\d+|pilot_|ppt_new_)")
+    test_facade_imports = []
+    for path in (ROOT / "scripts").glob("test_*.py"):
+        if historical_test_names.match(path.stem):
+            continue
+        rel = path.relative_to(ROOT).as_posix()
+        imports = py_imports(rel)
+        if imports & facades:
+            test_facade_imports.append(rel)
+    assert not test_facade_imports, "current regression tests imported a compatibility owner: " + ", ".join(test_facade_imports)
+
     adapter_imports = py_imports("catalog_legacy_compat.py")
     assert "lo_catalog" in adapter_imports and "gallery_catalog" in adapter_imports
     assert "catalog_repository" in py_imports("catalog_view_model.py")
@@ -306,6 +320,12 @@ def assert_release_and_docs() -> None:
     assert "唯一发布基线" in source("docs/CURRENT_STATE.md")
     assert "build-meta.json" in online_baseline and "实时" in online_baseline
     assert "不能替代实时" in online_baseline
+    assert "37d0aef" not in online_baseline
+    assert "site_shell_navigation.py" in online_baseline
+    assert "document_rule_registry.py" in online_baseline
+    assert "blog-cms-records.js" in source("项目圣经/每日文章与评价发布标准.md")
+    for path in ("docs/CURRENT_STATE.md", "docs/HANDOFF.md", "项目圣经/系统架构与数据真源.md"):
+        assert "37d0aef" not in source(path), f"stale production baseline in {path}"
     assert "兼容层弃用台账" in source("docs/MAINTAINER_MAP.md")
     assert "TEST_SUITES.md" in source("项目圣经/目录.md")
 
