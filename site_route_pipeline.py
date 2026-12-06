@@ -47,7 +47,7 @@ def build_url(path,title,content,*,context: BuildContext):
   original_body=body_overrides.get(route)
   if not original_body or baseline_body(original_body,'en'):
    content=replace_head_if_original(content,'en',old.get('seo_title',''),old.get('meta_description',''))
- content=render_route_body(content=content,route=route,body_overrides=body_overrides,page_overrides=page_overrides,series=SERIES)
+ content=render_route_body(content=content,route=route,body_overrides=body_overrides,page_overrides=page_overrides,series=SERIES,context=context)
  from site_route_finalize import finalize_route
  content=finalize_route(content,route,series=SERIES,build_state=context.state,build_languages=context.languages,site_origin=context.site_origin)
  URLS[path]=title
