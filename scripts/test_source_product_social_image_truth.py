@@ -19,7 +19,8 @@ import xml.etree.ElementTree as ET
 
 ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT))
-from site_renderer import SERIES,SITE_ORIGIN
+from catalog_repository import SERIES
+from site_render_context import SITE_ORIGIN
 from product_share_source import CATEGORY_PREVIEWS,real_product_images,social_path,add_social_head
 from product_image_sitemap import image_path,xml_image_for_product
 from product_content import add_schema
