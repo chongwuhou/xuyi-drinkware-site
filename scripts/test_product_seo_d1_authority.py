@@ -11,7 +11,7 @@ if SNAPSHOT.is_file():os.environ["XUYI_BUILD_SNAPSHOT"]=str(SNAPSHOT)
 sys.path.insert(0,str(ROOT))
 sys.path.insert(0,str(ROOT/"scripts"))
 from product_seo_d1_source import apply_d1_product_seo
-from site_renderer import SERIES
+from catalog_repository import SERIES
 from factory_catalog_locales import _source_products
 from source_catalog_capacity_oz import catalog_volume_numbers,new_seo,new_seo_without_capacity,LOCALES,source_field_allowed
 from cms_seo_curation_guard import snapshot
