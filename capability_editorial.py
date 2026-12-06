@@ -3,7 +3,6 @@ import json
 from build_context import ROOT
 from site_render_context import SITE_ORIGIN
 from site_template_render import e,photo
-from catalog_repository import SERIES
 from site_catalog_render import product_grid
 from capability_modules import render_distinct_sections
 
@@ -25,7 +24,7 @@ BUYING_GUIDES={
  "custom-packaging":[("Export Packaging for Custom Bottles","custom-water-bottle-export-packaging"),("MOQ & Wholesale Pricing","custom-water-bottle-moq-pricing")]
 }
 
-def render_capability(slug):
+def render_capability(slug,catalog=None):
  d=CAPABILITY_DATA[slug]
  service=SERVICE_NAMES[slug]
  quote='/contact/?type='+e(slug)+'#inquiry'
@@ -65,7 +64,7 @@ def render_capability(slug):
  h+='</ul></div></div></div></section>'
  # Each capability needs useful domain-specific sections, not four generic
  # shared bottom modules (product grid / FAQ / services / buying guides).
- h+=render_distinct_sections(slug,d)
+ h+=render_distinct_sections(slug,d,catalog)
  closing={
   "custom-water-bottle":("Build a Bottle Range Around an Actual SKU","Send capacity, closure, resin preference, target quantity and branding direction.","Discuss Your Bottle Range"),
   "custom-molding":("Validate the Design Before Paying for Tooling","Share part geometry, material targets, tolerance requirements and expected production volume.","Request a Tooling Review"),
@@ -86,4 +85,5 @@ def enrich_capability(doc,slug,*,site_origin=None):
  schema='<script type="application/ld+json">'+json.dumps(graph,ensure_ascii=False,separators=(",",":")).replace("</","<\\/")+'</script>'
  meta='<meta name="keywords" content="'+e(d["seo"])+'"><meta property="og:image" content="'+e(origin+d["hero"])+'">'
  return doc.replace('href="/assets/site.css"','href="/assets/site.css?v=cap-modules-20261009"',1).replace('</head>',meta+schema+'</head>',1)
+
 
