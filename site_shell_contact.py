@@ -20,9 +20,9 @@ def whatsapp_display_number(context=None):
     return "+" + value
 
 
-def footer(context=None):
+def footer(context=None, catalog=None):
     _, brand, _, _ = shell_inputs(context)
-    links = "".join('<p><a href="' + uri + '">' + e(label) + "</a></p>" for label, uri in category_links(context))
+    links = "".join('<p><a href="' + uri + '">' + e(label) + "</a></p>" for label, uri in category_links(context, catalog))
     result = render_template("footer", PRODUCT_LINKS=links, WHATSAPP_NUMBER=e(whatsapp_display_number(context)))
     footer_config = brand.get("footer") or {}
     identity = brand.get("identity") or {}
@@ -40,4 +40,5 @@ def footer(context=None):
     if contact.get("whatsappUrl") and str(contact["whatsappUrl"]).startswith("https://wa.me/"):
         result = result.replace("https://wa.me/8615395897937", e(str(contact["whatsappUrl"])))
     return result
+
 
