@@ -7,7 +7,7 @@ import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
 from product_material_performance import material_codes,render,inject
 from product_material_performance import catalog_purchase_facts
-from site_renderer import SERIES
+from catalog_repository import SERIES
 
 root=Path(__file__).resolve().parent.parent
 dist=root/"dist"
