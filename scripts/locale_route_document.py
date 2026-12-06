@@ -103,27 +103,15 @@ def render_document(
             from product_seo_d1_source import apply_d1_product_seo
             text = apply_d1_product_seo(text, product["slug"], locale, data)
 
-    from scripts.enrichment_editorial_images import apply_to_document as apply_editorial_images
-    from scripts.enrichment_lowres_images import apply_to_document as apply_lowres_images
-    from scripts.enrichment_sports_category import apply_to_document as apply_sports_category_image
-    from scripts.enrichment_category_cards import apply_to_document as apply_category_images
-    from scripts.enrichment_shaker_hd import apply_to_document as apply_product_images
-    text = apply_editorial_images(text, localized, locale)
-    text = apply_lowres_images(text, localized, locale)
-    text = apply_sports_category_image(text, localized, locale)
-    text = apply_category_images(text, localized, locale)
-    text = apply_product_images(text, localized, locale)
+    from document_rule_registry import apply_localized_visual_rules
+    text = apply_localized_visual_rules(text, localized, locale)
     if route.startswith("/blog/") and route != "/blog/":
         from responsive_image_render import promote_primary_blog_image
         text = promote_primary_blog_image(text)
     text = enhance_source_markup(text, include_legacy=True)
 
-    from scripts.polish_priority_seo import apply_to_document as apply_priority_seo
-    from scripts.enrichment_buyer_seo import apply_to_document as apply_curated_buyer_seo
-    from scripts.buyer_journey_internal_links import apply_to_document as apply_buyer_journey_links
-    text = apply_priority_seo(text, localized, locale)
-    text = apply_curated_buyer_seo(text, localized, locale)
-    text, _ = apply_buyer_journey_links(text, localized, locale)
+    from document_rule_registry import apply_localized_buyer_rules
+    text, _ = apply_localized_buyer_rules(text, localized, locale)
 
     from seo_structured_components import add_at_render
     from scripts.contextual_share_metadata import apply_to_document as apply_contextual_share_preview
@@ -143,4 +131,5 @@ def render_document(
     if route == "/blog/":
         text = sort_localized_blog_index(text, blog_order)
     return text
+
 
