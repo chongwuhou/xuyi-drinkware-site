@@ -9,9 +9,9 @@
 | 项目 | 实际值 |
 | --- | --- |
 | Pages 项目 | xuyi-drinkware-site |
-| sourceRevision | `19ed27860f8634bd013c961dfc50df8b80b3b3f0`（本次验收回读；文档后续提交不会改变该 Pages 代码产物） |
-| publishRevision | 1074 |
-| generatedAt | 2026-12-06T06:48:20+08:00 |
+| sourceRevision | `37d0aef4f50d87c605fa6ef2cb698a49079c5513`（本次验收回读；文档后续提交不会改变该 Pages 代码产物） |
+| publishRevision | 1075 |
+| generatedAt | 2026-12-06T00:06:40.185581+00:00（北京时间 2026-12-06 08:06:40） |
 | 发布语言 | en, es, pt, ru, tr |
 | 产品页存储 | static |
 | 线上静态产品页 | 254 |
@@ -21,7 +21,7 @@
 
 ## 发布与回读证据
 
-- GitHub Actions run `47578682007` 的 build-and-validate 与 deploy-and-verify 均成功；产品编辑 bundle 已由 `site_state.product_editorial_modules` 条件迁移到 D1，最终构建从 `productEditorial` snapshot 读取。该 run 的线上回读 sourceRevision 为 `19ed27860f8634bd013c961dfc50df8b80b3b3f0`。
+- GitHub Actions run `47585735615` 的 build-and-validate 与 deploy-and-verify 均成功；主门禁 49 项、二次干净构建 16 项均通过。导航展示配置通过 create-only D1 bootstrap 写入 `site_state.navigation_config`（inserted=1，revision=1075），最终构建从鉴权 snapshot 读取。该 run 的线上回读 sourceRevision 为 `37d0aef4f50d87c605fa6ef2cb698a49079c5513`。
 - 主门禁、二次干净构建、Pages 部署和线上验证均通过；生产发布没有绕过门禁。
 - 生产 D1 目录投影已包含 254 个已发布型号、7 个分类以及 16 个 LO/G 身份记录。
 - /products/g-03/、/products/lo-002/、/es/products/lo-002/ 和 /sitemap.xml 均返回 HTTP 200。
@@ -43,6 +43,14 @@
 - 不直接改线上 HTML、静态产物、Cloudflare 缓存或本地旧 snapshot。
 - 不用 force-push，不把旧分支或历史审计文件当新的业务入口。
 - 新产品、翻译、SEO、Blog 和导航更新必须先写正式 D1/R2 源，再走标准构建与线上回读。
+
+## 当前代码收口证据
+
+- 英文路由正文已按首页、Blog、目录、产品、普通页五类 owner 分开；`site_route_body.py` 只做分发。
+- 生产路径使用显式 `BuildContext` / `LocaleRenderContext`；旧全局变量和兼容门面仅服务旧测试、迁移或旧调用方。
+- `site-navigation-defaults.json` 仅作为一次性 bootstrap 输入；正式构建的导航展示配置来自 D1，迁移只在目标不存在时插入，绝不覆盖后台已有值。
+- `scripts/test_source_buyer_decision_content.py` 与 `scripts/test_blog_listing_single_header.py` 已跟随 canonical owner 更新，避免重构后门禁继续绑定旧文件或旧字符串格式。
+
 
 
 

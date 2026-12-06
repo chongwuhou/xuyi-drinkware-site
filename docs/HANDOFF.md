@@ -77,8 +77,8 @@ Actions run `47574790489` 正式发布使用生产代码提交 `0a2d7967845e91e7
 代码边界已完成本地门禁；线上完成必须以当前 CI、Pages build-meta、D1 publish revision、R2
 引用和线上回读为准，不能把本地构建或旧日志称作线上完成：
 
-本次最终核验的线上回读为 `sourceRevision=19ed2786`，完整提交为
-`19ed27860f8634bd013c961dfc50df8b80b3b3f0`，`publishRevision=1074`；GitHub Actions run `47578682007` 的构建、部署和线上回读均成功。该 SHA 只记录验收时刻；当前线上始终以实时 `build-meta.json` 回读为准。GitHub `main` 当前分支 tip 以实时回读为准，本地工作区仍不作为生产基线。具体证据见
+本次最终核验的线上回读为 `sourceRevision=37d0aef4`，完整提交为
+`37d0aef4f50d87c605fa6ef2cb698a49079c5513`，`publishRevision=1075`；GitHub Actions run `47585735615` 的构建、部署和线上回读均成功。该 SHA 只记录验收时刻；当前线上始终以实时 `build-meta.json` 回读为准。GitHub `main` 当前分支 tip 以实时回读为准，本地工作区仍不作为生产基线。具体证据见
 [`ONLINE_BASELINE.md`](ONLINE_BASELINE.md)。后续仍必须以 GitHub/Pages CI、线上 `build-meta`
 和 URL 回读作为发布证据，不能只凭本地构建日志宣称完成。
 
@@ -143,6 +143,7 @@ Actions run `47574790489` 正式发布使用生产代码提交 `0a2d7967845e91e7
 
 归档输入不得重新成为正式构建入口；任何新增产品编辑规则只能写入统一 bundle 或 D1/CMS
 正式字段，并通过两次干净构建和线上 URL/内容/媒体回读。清单见 `docs/LEGACY_SOURCE_MAP.md`。
+
 
 
 
