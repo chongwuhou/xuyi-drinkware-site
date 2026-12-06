@@ -12,10 +12,12 @@ from site_route_body import dedupe_catalog_cards, render_route_body
 from product_slug_fix import ALIASES as LEGACY_PRODUCT_SLUGS
 
 URLS={}
-def build_url(path,title,content,*,context: BuildContext):
+def build_url(path,title,content,*,context: BuildContext,catalog=None):
  if context is None:
   raise TypeError("site_route_pipeline.build_url requires an explicit BuildContext")
- from catalog_repository import SERIES
+ if catalog is None:
+  from catalog_repository import load_catalog
+  catalog=load_catalog(context)
  page_overrides=context.page_overrides
  body_overrides=context.body_overrides
  product_overrides=context.product_overrides
@@ -47,10 +49,11 @@ def build_url(path,title,content,*,context: BuildContext):
   original_body=body_overrides.get(route)
   if not original_body or baseline_body(original_body,'en'):
    content=replace_head_if_original(content,'en',old.get('seo_title',''),old.get('meta_description',''))
- content=render_route_body(content=content,route=route,body_overrides=body_overrides,page_overrides=page_overrides,series=SERIES,context=context)
+ content=render_route_body(content=content,route=route,body_overrides=body_overrides,page_overrides=page_overrides,series=catalog.SERIES,context=context,catalog=catalog)
  from site_route_finalize import finalize_route
- content=finalize_route(content,route,series=SERIES,build_state=context.state,build_languages=context.languages,site_origin=context.site_origin)
+ content=finalize_route(content,route,series=catalog.SERIES,build_state=context.state,build_languages=context.languages,site_origin=context.site_origin)
  URLS[path]=title
  write(path,content)
+
 
 
