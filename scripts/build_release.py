@@ -88,11 +88,9 @@ def main():
         "blogPosts":"cloudflare-d1:xuyi_blog_posts",
         "locales":"cloudflare-d1:reviewed-translations"
     }
-    from catalog_repository import CATALOG_SOURCE
-    if CATALOG_SOURCE == "d1-migration-bridge":
-        sources["products"] += "+explicit-catalog-migration-bridge"
-    elif CATALOG_SOURCE != "d1":
-        sources["products"] = "cloudflare-d1:xuyi_product_content+catalog-migration-pending"
+    # A release is created only from the authenticated D1 projection. Offline
+    # catalog adapters are migration/test inputs and must never change the
+    # production build manifest.
     metadata={
         "version":"XUYI source-templated static build v1",
         "localizationFrameworkVersion":config["localizationFrameworkVersion"],
@@ -133,5 +131,6 @@ def main():
 
 if __name__=="__main__":
     main()
+
 
 
