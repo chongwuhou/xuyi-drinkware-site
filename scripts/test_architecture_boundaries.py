@@ -212,7 +212,7 @@ def assert_catalog_and_blog_source() -> None:
     repository = source("catalog_repository.py")
     assert "load_d1_catalog" in py_functions("catalog_d1_projection.py")
     assert "XUYI_REQUIRE_D1_CATALOG" in repository
-    assert "D1 catalog projection is incomplete" in repository
+    assert "Production release requires the complete D1 catalog projection" in repository
     assert 'd1-migration-bridge' not in repository
     assert "_has_lo_identity" not in repository
     assert "legacy_cat, legacy_series" not in repository
