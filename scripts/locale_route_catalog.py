@@ -19,17 +19,17 @@ def prepare_catalog_route_body(
     if route != "/products/" and not route.startswith("/collections/"):
         return body
 
-    from catalog_repository import CATALOG_SOURCE
     from factory_catalog_locales import catalog_cards as factory_catalog_cards
 
     body = dedupe_catalog_cards(body)
-    if CATALOG_SOURCE != "d1":
+    if context.catalog.CATALOG_SOURCE != "d1":
         # Offline migration/test-only branch. Production D1 builds fail closed.
-        from catalog_repository import gallery_catalog_cards, lo_catalog_cards
-
-        body = gallery_catalog_cards(body, locale, route)
-        body = lo_catalog_cards(body, locale, route)
-    body = factory_catalog_cards(body, locale, route, routes_by_locale[locale])
+        body = context.catalog.gallery_catalog_cards(body, locale, route)
+        body = context.catalog.lo_catalog_cards(body, locale, route)
+    body = factory_catalog_cards(
+        body, locale, route, routes_by_locale[locale],
+        series=context.catalog.SERIES, catalog=context.catalog,
+    )
     body = dedupe_catalog_cards(body)
 
     from catalog_crawlable_pagination import (
@@ -46,4 +46,5 @@ def prepare_catalog_route_body(
         context.ui_translations.get(locale, {}),
         route,
     )
+
 
