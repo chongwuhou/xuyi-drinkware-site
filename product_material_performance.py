@@ -140,7 +140,7 @@ def catalog_purchase_facts(product, locale):
             '</h3><ul>'+rows+'</ul><p class="material-brief__note">'+esc(labels[4])+
             '</p></div>')
 
-def render(product,locale,route,approved_routes=None):
+def render(product,locale,route,approved_routes=None,catalog=None):
     if locale not in TEXT:raise ValueError("Missing reviewed material copy for "+locale)
     words=TEXT[locale]
     escape=lambda s:html.escape(str(s),quote=True)
@@ -157,11 +157,14 @@ def render(product,locale,route,approved_routes=None):
     # with verified model facts. The combined material field NEVER assigns
     # body/lid/seal chemistry, nor establishes certification or test results.
     if product.get("slug") in PEERS:
-        from catalog_repository import SERIES
-        specific=sku_facts(product,locale,SERIES)
+        view=catalog
+        if view is None:
+            from catalog_repository import compatibility_catalog
+            view=compatibility_catalog()
+        specific=sku_facts(product,locale,view.SERIES)
         source_variation=MATERIAL_VARIATION[locale].format(**specific)
         model_focus=FOCUS[product["slug"]][locale].split(". ",1)[0].rstrip(".")+"."
-        evidence=material_annotation(product,locale)
+        evidence=material_annotation(product,locale,view.SERIES)
         return (
          '<section class="section material-brief" id="material-performance" aria-labelledby="material-performance-title">'
          '<div class="shell"><div class="section__head"><div>'
@@ -190,9 +193,10 @@ def render(product,locale,route,approved_routes=None):
         '<a class="button" href="'+escape(contact)+'">'+escape(words[8])+' →</a></div>'
         '</div></div></section>')
 
-def inject(body,product,locale,route,approved_routes=None):
+def inject(body,product,locale,route,approved_routes=None,catalog=None):
     if 'id="material-performance"' in body:return body
     anchor='</section><section class="section section--soft product-content">'
     if body.count(anchor)!=1:raise ValueError("Missing unique product-section insertion marker: "+route)
-    return body.replace(anchor,'</section>'+render(product,locale,route,approved_routes)+
+    return body.replace(anchor,'</section>'+render(product,locale,route,approved_routes,catalog=catalog)+
                         '<section class="section section--soft product-content">',1)
+
