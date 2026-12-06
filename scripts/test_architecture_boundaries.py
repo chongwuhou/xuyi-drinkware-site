@@ -129,7 +129,7 @@ def assert_python_boundaries() -> None:
     assert "site_render_context" not in py_imports("site_build_pipeline.py")
     assert "context.site_origin" in source("site_route_pipeline.py")
     assert "context.indexing_approved" in source("site_build_pipeline.py")
-    assert "context.asset_version" in source("site_page_shell.py")
+    assert "context.asset_version" in source("site_shell_document.py")
     assert "finalize_route" in py_functions("site_route_finalize.py")
     assert "generate" in py_functions("site_build_pipeline.py")
     assert "generate" not in py_functions("build.py")
@@ -142,14 +142,14 @@ def assert_python_boundaries() -> None:
     }.items():
         assert owner in py_functions(path), f"missing route-family owner {path}:{owner}"
 
-    facades = {"site_context", "site_renderer", "site_page_pipeline"}
+    facades = {"site_context", "site_renderer", "site_page_pipeline", "site_page_shell"}
     legacy = {"source_catalog_capacity_oz", "sku_unique_openings", "sku_unique_openings_phase2", "sku_factual_sections", "lo_catalog", "gallery_catalog"}
     forbidden = []
     for path in ROOT.rglob("*.py"):
         if ".git" in path.parts or path.name.startswith("test_"):
             continue
         rel = path.relative_to(ROOT).as_posix()
-        if path.name in {"site_context.py", "site_renderer.py", "site_page_pipeline.py", "catalog_legacy_compat.py", "catalog_legacy_adapter.py"}:
+        if path.name in {"site_context.py", "site_renderer.py", "site_page_pipeline.py", "site_page_shell.py", "catalog_legacy_compat.py", "catalog_legacy_adapter.py"}:
             continue
         imports = py_imports(rel)
         if imports & facades or imports & legacy or "catalog_legacy_compat" in imports:
