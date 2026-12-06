@@ -86,7 +86,7 @@ for lang in langs:
     for category in {p["category"] for p in items}:
         from sys import path
         sys.path.insert(0,str(ROOT))
-        from site_renderer import CAT
+        from catalog_repository import CAT
         folder=CAT[category][1]
         category_html=(DIST/prefix/"collections"/folder/"index.html").read_text(encoding="utf8")
         cat_urls=card_urls(category_html)

@@ -20,7 +20,7 @@ from factory_product_locales import SOURCE_DOCUMENTS, translation_for, localized
 from seo_structured_components import visible_faq
 from product_source_identity import matches_owner_field
 from product_seo_d1_source import apply_d1_product_seo
-from site_renderer import SERIES, CAT
+from catalog_repository import SERIES, CAT
 from scripts.source_catalog_capacity_oz import (
     MILLILITERS_PER_US_FL_OZ, LOCALES, catalog_volume_numbers, volume_terms,
     format_oz, current_baseline, new_seo, new_seo_without_capacity,

@@ -10,7 +10,7 @@ from pathlib import Path
 from html import unescape
 ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT))
-from site_renderer import SERIES
+from catalog_repository import SERIES
 from gallery_catalog import GALLERY,UI_LABELS,LABELS
 from lo_catalog import LO_PRODUCTS
 from scripts.render_locales import BLOG_DATE_LABELS

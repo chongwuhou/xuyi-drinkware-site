@@ -6,7 +6,7 @@ import json,re,xml.etree.ElementTree as ET,os,sys
 ROOT=Path(__file__).resolve().parent.parent
 os.environ.setdefault("XUYI_BUILD_SNAPSHOT",str(ROOT/"_local_ops/build-snapshot.json"))
 sys.path.insert(0,str(ROOT))
-from site_renderer import NEW_PRODUCT_COUNT
+from catalog_repository import NEW_PRODUCT_COUNT
 DIST=ROOT/"dist"
 info=json.loads((DIST/"build-meta.json").read_text(encoding="utf8"))
 indexable=not info["noindex"]

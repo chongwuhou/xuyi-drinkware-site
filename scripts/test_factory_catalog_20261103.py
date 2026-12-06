@@ -17,7 +17,8 @@ sys.path.insert(0, str(ROOT))
 from catalog_extensions import append_new_products, is_factory_catalog_source_default  # noqa: E402
 from factory_catalog_locales import LABELS, catalog_cards, _card_title  # noqa: E402
 from factory_product_locales import localized_name  # noqa: E402
-from site_renderer import product_card as english_product_card, CAT  # noqa: E402
+from site_catalog_render import product_card as english_product_card  # noqa: E402
+from catalog_repository import CAT  # noqa: E402
 from gallery_catalog import catalog_cards as gallery_catalog_cards  # noqa: E402
 from lo_catalog import catalog_cards as lo_catalog_cards  # noqa: E402
 from product_content import details as product_details, factory_catalog_seo_title  # noqa: E402

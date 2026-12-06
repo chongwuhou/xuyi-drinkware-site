@@ -8,7 +8,8 @@ ROOT=Path(__file__).resolve().parent.parent
 SNAPSHOT=ROOT/"_local_ops"/"build-snapshot.json"
 if SNAPSHOT.is_file():os.environ["XUYI_BUILD_SNAPSHOT"]=str(SNAPSHOT)
 sys.path.insert(0,str(ROOT))
-from site_renderer import SERIES,BUILD_STATE
+from catalog_repository import SERIES
+from build_context import BUILD_STATE
 from factory_product_locales import SOURCE_DOCUMENTS
 from catalog_extensions import is_factory_catalog_source_default
 from product_source_identity import source_product_identity,main_image_alt,matches_owner_field
