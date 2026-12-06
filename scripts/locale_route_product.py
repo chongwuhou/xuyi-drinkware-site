@@ -19,6 +19,7 @@ def apply_product_source_fields(
     product_overrides: dict,
     series: dict,
     context,
+    catalog=None,
 ) -> str:
     """Apply D1-selected identity and main-photo fields to a product body."""
 
@@ -32,7 +33,7 @@ def apply_product_source_fields(
     from product_image_sitemap import image_path
 
     body = editor_intro(body, product, locale)
-    body = verified_sku_sections(body, product, locale)
+    body = verified_sku_sections(body, product, locale, series)
     override = product_overrides.get(str(product.get("model")), {})
     selected = override.get("image") if isinstance(override, dict) else None
     if not isinstance(selected, str):
@@ -66,6 +67,7 @@ def apply_product_enrichment(
     series: dict,
     routes_by_locale: dict,
     source_generated_routes: set,
+    catalog=None,
 ) -> str:
     """Apply material, source-identity and buyer-facing product modules."""
 
@@ -80,7 +82,7 @@ def apply_product_enrichment(
     from product_source_identity import source_product_identity
     from scripts.catalog_enrichment import source_body_enrichment
 
-    body = inject_materials(body, product, locale, route, routes_by_locale[locale])
+    body = inject_materials(body, product, locale, route, routes_by_locale[locale], catalog=catalog)
     body = source_body_enrichment(body, locale, product)
     body = source_product_identity(
         body,
@@ -90,5 +92,6 @@ def apply_product_enrichment(
         allow_unbaselined=(route, locale) in source_generated_routes,
     )
     return body + render_g_material_options(route, locale, body)
+
 
 
