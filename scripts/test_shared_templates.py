@@ -43,7 +43,7 @@ try:
        "parent_id":"","sort_order":75,"new_window":False}
     ]
     changed=render_header()
-    assert "Sample Options" not in header_markup_markup
+    assert "Sample Options" not in header_markup
     assert header_markup.count('href="/faq/"')==2, "FAQ must exist in primary desktop and mobile navigation"
     assert changed.count(">Sample Options</a>")==2, "Custom D1 nav must reach desktop and mobile"
     assert '<div class="mega" id="menu-products">' in changed
