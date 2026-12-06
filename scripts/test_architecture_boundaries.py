@@ -130,6 +130,20 @@ def assert_python_boundaries() -> None:
     assert "context.site_origin" in source("site_route_pipeline.py")
     assert "context.indexing_approved" in source("site_build_pipeline.py")
     assert "context.asset_version" in source("site_shell_document.py")
+    product_registry = source("product_editorial_registry.py")
+    assert "product_editorial_openings" in product_registry
+    assert "product_factual_sections" in product_registry
+    assert "product_material_performance" in product_registry
+    for path in ("site_route_product.py", "scripts/locale_route_product.py", "scripts/locale_release_pipeline.py"):
+        route_source = source(path)
+        assert "product_editorial_registry" in route_source
+        assert "from product_editorial_openings" not in route_source
+        assert "from product_factual_sections" not in route_source
+        assert "from product_material_performance" not in route_source
+    rule_registry = source("document_rule_registry.py")
+    assert "apply_english_rules" in rule_registry and "apply_localized_visual_rules" in rule_registry
+    assert "document_rule_registry" in source("site_route_enrichment.py")
+    assert "document_rule_registry" in source("scripts/locale_route_document.py")
     assert "finalize_route" in py_functions("site_route_finalize.py")
     assert "generate" in py_functions("site_build_pipeline.py")
     assert "generate" not in py_functions("build.py")

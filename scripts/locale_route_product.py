@@ -28,8 +28,7 @@ def apply_product_source_fields(
     if product is None:
         return body
 
-    from product_editorial_openings import editor_intro
-    from product_factual_sections import apply as verified_sku_sections
+    from product_editorial_registry import editor_intro, verified_sku_sections
     from product_image_sitemap import image_path
 
     body = editor_intro(body, product, locale)
@@ -77,7 +76,7 @@ def apply_product_enrichment(
         raise ValueError("Missing material source for " + route)
 
     from g_series_material_options import render_g_material_options
-    from product_material_performance import inject as inject_materials
+    from product_editorial_registry import inject_materials
     from product_source_identity import source_product_identity
     from scripts.catalog_enrichment import source_body_enrichment
 
@@ -91,4 +90,5 @@ def apply_product_enrichment(
         allow_unbaselined=(route, locale) in source_generated_routes,
     )
     return body + render_g_material_options(route, locale, body)
+
 
