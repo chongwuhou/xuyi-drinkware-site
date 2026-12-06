@@ -2,7 +2,7 @@
 from pathlib import Path
 import re
 ROOT=Path(__file__).resolve().parent.parent
-site=(ROOT/"site_page_shell.py").read_text(encoding="utf8")
+site=(ROOT/"site_shell_document.py").read_text(encoding="utf8")
 build=(ROOT/"site_build_pipeline.py").read_text(encoding="utf8")
 route=(ROOT/"functions/blog/[[path]].js").read_text(encoding="utf8")
 cms=(ROOT/"functions/_shared/blog-cms-page.js").read_text(encoding="utf8")
@@ -36,3 +36,4 @@ for prefix, label in locale_roots:
         canonical_prefix=re.escape(prefix+"/" if prefix else "")
         assert re.search(r'<link rel="canonical" href="https://xuyibottles.com/'+canonical_prefix+r'blog/">',page)
 print('XUYI_BLOG_LOCALE_SOURCE_PAGER_AND_CMS_GROWTH_PASSED')
+
