@@ -198,13 +198,15 @@ def _update_existing(page,canonical,locale,title,description,product_id,breadcru
         return match.group(1)+payload+match.group(3)
     return JSONLD.sub(update,page)
 
-def _product_row(route,locale):
+def _product_row(route,locale,series=None):
     base=_route_base(route,locale)
     match=re.fullmatch(r"/products/([a-z0-9_-]+)/",base,re.I)
     if not match:return None
-    from catalog_repository import SERIES
+    if series is None:
+        from catalog_repository import compatibility_catalog
+        series=compatibility_catalog().SERIES
     slug=match.group(1)
-    return next((row for row in SERIES.values() if row.get("slug")==slug),None)
+    return next((row for row in series.values() if row.get("slug")==slug),None)
 
 def _approved_image_url(url):
     from scripts.enrichment_shaker_hd import approved_image_url
@@ -366,7 +368,7 @@ def _remove_schema_type(page,schema_type):
         return match.group(1)+payload+match.group(3)
     return JSONLD.sub(update,page)
 
-def add_at_render(page,route,locale):
+def add_at_render(page,route,locale,series=None):
     """Add/update structured data from the final visible source-rendered page."""
     if "</head>" not in page:return page
     base=_route_base(route,locale)
@@ -374,7 +376,7 @@ def add_at_render(page,route,locale):
     title,description=_head_meta(page)
     nodes=[]
     if base.startswith("/products/") and base!="/products/":
-        row=_product_row(route,locale)
+        row=_product_row(route,locale,series)
         if row:
             product,breadcrumb,webpage,faq,product_id,breadcrumb_id,webpage_id=_product_nodes(page,route,locale,row)
             page=_update_existing(page,canonical,locale,title,description,product_id,breadcrumb_id,webpage_id,
@@ -406,4 +408,5 @@ def add_at_render(page,route,locale):
                        ensure_ascii=False,separators=(",",":")).replace("<",r"\u003c")
     tag='<script type="application/ld+json">'+payload+'</script>'
     return page.replace("</head>",tag+"</head>",1)
+
 
