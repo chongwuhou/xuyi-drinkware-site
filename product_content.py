@@ -1,6 +1,5 @@
 """English structured XUYI product details built from catalog figures, not invented performance claims."""
 import re,json
-from catalog_repository import CAT,SERIES
 from site_render_context import SITE_ORIGIN
 from site_template_render import e,photo,render_template
 from site_catalog_render import product_grid,public_display_name
@@ -113,8 +112,14 @@ def factory_catalog_seo_title(obj):
  if len(title)>60:
   raise ValueError("Factory catalog SEO title exceeds 60 characters: "+model)
  return title
-def details(obj):
- category=obj['category'];display=CAT[category][0]
+def _catalog_view(catalog=None):
+ if catalog is not None:return catalog
+ from catalog_repository import compatibility_catalog
+ return compatibility_catalog()
+
+def details(obj,catalog=None):
+ view=_catalog_view(catalog)
+ category=obj['category'];display=view.CAT[category][0]
  manual_new=bool(obj.get("manualNew"))
  # D1 gallery-reference rows are verified factory models even when their
  # identity comes from the reviewed gallery record rather than a page-numbered
@@ -199,7 +204,7 @@ def details(obj):
    ("Brand-ready customization","Choose compatible colors, logos and packing based on this model's tooling and decoration area.") ]
  spec=render_template("product-spec",ROWS=''.join('<tr><th scope="row">'+e(k)+'</th><td>'+e(v)+'</td></tr>' for k,v in data))
  thumbs=render_template("product-thumbnails",ITEMS=''.join('<button type="button" class="product-detail__thumb" data-main-photo="'+e(x)+'" aria-label="Show model '+e(model)+' product image '+str(i+1)+'">'+photo(x,"")+'</button>' for i,x in enumerate(photos)))
- breadcrumb='<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/products/">Products</a> / <a href="/collections/'+e(CAT[category][1])+'/">'+e(display)+'</a> / '+e(model)+'</nav>'
+ breadcrumb='<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/products/">Products</a> / <a href="/collections/'+e(view.CAT[category][1])+'/">'+e(display)+'</a> / '+e(model)+'</nav>'
  inquiry_model=model if (obj.get("loNew") or obj.get("galleryReference")) else obj["slug"]
  h=render_template("product-overview",BREADCRUMB=breadcrumb,
    MAIN_PHOTO=photo(img,name+" model "+model,"eager").replace('<img ','<img id="main-photo" ',1),
@@ -231,12 +236,13 @@ def details(obj):
  h+='<section class="section section--soft"><div class="shell"><div class="section__head"><div><span class="eyebrow">MODEL FAQ</span><h2 class="section__title">Frequently Asked Questions</h2></div></div><div class="faq-list">'
  for question,answer in qs:h+='<details><summary>'+e(question)+'</summary><p>'+e(answer)+'</p></details>'
  h+='</div></div></section>'
- similar=[x for x in SERIES.values() if x["category"]==category and x["model"]!=obj['model']][:4]
- if similar:h+='<section class="section"><div class="shell"><div class="section__head"><div><span class="eyebrow">PRODUCT RANGE</span><h2 class="section__title">Related Drinkware Models</h2></div></div>'+product_grid(similar)+'</div></section>'
+ similar=[x for x in view.SERIES.values() if x["category"]==category and x["model"]!=obj['model']][:4]
+ if similar:h+='<section class="section"><div class="shell"><div class="section__head"><div><span class="eyebrow">PRODUCT RANGE</span><h2 class="section__title">Related Drinkware Models</h2></div></div>'+product_grid(similar,view)+'</div></section>'
  from scripts.catalog_enrichment import source_body_enrichment
  return source_body_enrichment(h,"en",obj)
 
-def add_schema(html,obj,*,site_origin=None):
+def add_schema(html,obj,*,site_origin=None,catalog=None):
+ view=_catalog_view(catalog)
  origin=str(site_origin or SITE_ORIGIN).rstrip('/')
  from product_share_source import real_product_images
  model=model_en(factory_model_code(obj))
@@ -246,7 +252,7 @@ def add_schema(html,obj,*,site_origin=None):
  product={
   "@type":"Product","name":title,"sku":model,"description":obj.get("seoDescription") or ("Wholesale "+title+". Confirm model materials, capacity, colors, logo options and packaging with XUYI before ordering."),
   "brand":{"@type":"Brand","name":"XUYI Bottles"},
-  "category":CAT[obj['category']][0],
+  "category":view.CAT[obj['category']][0],
   "url":site,
   "additionalProperty":[{"@type":"PropertyValue","name":"Material (catalog reference)","value":join_unique(obj['variants'],'material',material_en)},
                         {"@type":"PropertyValue","name":"Capacity (catalog reference)","value":join_unique(obj['variants'],'capacity',lambda x:str(x) if obj.get("manualNew") else capacity_en(x,obj['model']))}]
@@ -257,5 +263,6 @@ def add_schema(html,obj,*,site_origin=None):
  graph={"@context":"https://schema.org","@graph":[product,breadcrumb]}
  fragment='<script type="application/ld+json">'+json.dumps(graph,ensure_ascii=False).replace("</","<\\/")+'</script>'
  return html.replace("</head>",fragment+"</head>",1)
+
 
 

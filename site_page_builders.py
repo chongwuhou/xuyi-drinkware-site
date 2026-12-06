@@ -8,7 +8,6 @@ import json
 import re
 
 from blog_view_model import ARTICLES
-from catalog_repository import CAT, CATALOG_SOURCE, SERIES
 from build_context import ROOT
 from site_route_pipeline import URLS, build_url
 from site_template_render import e, photo, render_template, write
@@ -45,15 +44,23 @@ def steps():
  ("Production & QC","Produce to agreed specifications and perform relevant quality checks."),
  ("Packing & Dispatch","Confirm carton details, shipment method and shipping documents.")
  ],1))+'</div>'
-def catnav(active=None):
- return '<aside class="catalog-side"><strong>Products</strong><a href="/products/"'+(' class="active"' if not active else '')+'>All products</a>'+''.join('<a '+('class="active"' if slug==active else '')+' href="/collections/'+slug+'/">'+e(title)+'</a>' for title,slug,*_ in CAT.values())+'</aside>'
-def featured_items():
+def _catalog_view(catalog=None):
+ if catalog is not None:return catalog
+ from catalog_repository import compatibility_catalog
+ return compatibility_catalog()
+
+def catnav(active=None,catalog=None):
+ view=_catalog_view(catalog)
+ return '<aside class="catalog-side"><strong>Products</strong><a href="/products/"'+(' class="active"' if not active else '')+'>All products</a>'+''.join('<a '+('class="active"' if slug==active else '')+' href="/collections/'+slug+'/">'+e(title)+'</a>' for title,slug,*_ in view.CAT.values())+'</aside>'
+def featured_items(catalog=None):
+ view=_catalog_view(catalog)
  out=[];seen=collections.Counter()
- for x in SERIES.values():
+ for x in view.SERIES.values():
   if seen[x["category"]]>=2:continue
   out.append(x);seen[x["category"]]+=1
  return out
-def front():
+def front(catalog=None):
+ view=_catalog_view(catalog)
  hero=(
   '<section class="hero" data-hero aria-roledescription="carousel" aria-label="Featured XUYI bottle collections">'
   '<button class="hero__arrow hero__arrow--prev" data-hero-nav="-1" type="button" aria-label="Previous slide">‹</button>'
@@ -71,9 +78,9 @@ def front():
   '<span class="sr-only" id="hero-status" role="status" aria-live="polite" aria-atomic="true"></span>'
   '</div><button class="hero__arrow hero__arrow--next" data-hero-nav="1" type="button" aria-label="Next slide">›</button></section>'
  )
- cat='<section class="section"><div class="shell">'+sec("Explore Our Plastic Drinkware","Browse four focused product lines. All first-phase photos and models come from the supplied XUYI catalog.","Product Categories")+'<div class="grid grid--4">'+''.join(category_card(v) for v in CAT.values())+'</div></div></section>'
+ cat='<section class="section"><div class="shell">'+sec("Explore Our Plastic Drinkware","Browse four focused product lines. All first-phase photos and models come from the supplied XUYI catalog.","Product Categories")+'<div class="grid grid--4">'+''.join(category_card(v,view) for v in view.CAT.values())+'</div></div></section>'
  why='<section class="section section--soft"><div class="shell"><div class="split"><div>'+photo("/media/ppt/slide-049.webp","Plastic sports water bottle catalog photography", 'lazy')+'</div><div><span class="eyebrow">WHY XUYI</span><h2 class="section__title">A Plastic Bottle Partner for B2B Buyers.</h2><p class="copy-muted">We combine our own manufacturing facility with selected production partners for additional requirements. Focus on the right bottle design, custom branding and an organized purchasing process.</p><div class="why-bullets">'+''.join('<article><h3>'+e(t)+'</h3><p>'+e(d)+'</p></article>' for t,d in [("Own Manufacturing","Real production capability, with facility media to be verified."),("Flexible Bottle Range","Sports, kids, large capacity and fitness shaker collections."),("Branding Support","Logo, color, artwork and packaging requirements reviewed by model."),("Wholesale Service","Specification, sample and order coordination for importers.")])+'</div><a class="text-link" href="/about/">Discover XUYI →</a></div></div></div></section>'
- items='<section class="section"><div class="shell">'+sec("Explore Featured Models","A selection from our current source catalog. Model-specific photos and final specifications require review.","Our Products")+product_grid(featured_items())+'<p style="margin-top:26px"><a class="button button--outline" href="/products/">View All Models →</a></p></div></section>'
+ items='<section class="section"><div class="shell">'+sec("Explore Featured Models","A selection from our current source catalog. Model-specific photos and final specifications require review.","Our Products")+product_grid(featured_items(view),view)+'<p style="margin-top:26px"><a class="button button--outline" href="/products/">View All Models →</a></p></div></section>'
  caps='<section class="section section--soft"><div class="shell">'+sec("Make Every Bottle Your Brand","Review options with our team. Availability, techniques and MOQ depend on the actual bottle and order.","Capabilities")+'<div class="grid grid--3">'+''.join('<a class="category" href="'+link+'"><div class="category__photo">'+photo(im,alt)+'</div><div class="category__body"><h3>'+e(title)+'</h3><span>View Capability ↗</span></div></a>' for title,link,im,alt in [
   ("Custom Logo & Graphics","/capabilities/custom-logo/","/media/ppt/slide-061.webp","Custom colorful plastic sports bottle designs"),
   ("Custom Manufacturing","/capabilities/custom-manufacturing/","/media/ppt/slide-037.webp","Plastic water bottles with different caps"),
@@ -84,10 +91,11 @@ def front():
  buyer='<section class="section"><div class="shell">'+sec("Built for Business Buyers","Product sourcing and customization for global trade.","Buyer Applications")+'<div class="grid grid--4">'+''.join(render_template("product-benefit",HEADING=e(t),DESCRIPTION=e(d)) for t,d in [("Importers","Select models and shipping configurations for your market."),("Wholesale Distributors","Browse reusable bottles by capacity, lid and material."),("Brands & Private Label","Explore custom logo, color and branded packaging options."),("Sports & Gift Buyers","Find sports, kids and shaker bottle designs for bulk projects.")])+'</div></div></section>'
  faq='<section class="section section--soft"><div class="shell">'+sec("Frequently Asked Questions","Answers to common questions from international purchasing teams.","FAQ")+faq_html(FAQS[:6])+'<p style="margin-top:25px"><a class="text-link" href="/faq/">Read All FAQs →</a></p></div></section>'
  blog=target_news_and_blogs()
- return hero+factory_intro_module()+bottle_collection_tabs()+new_drinkware_collections()+buyer_project_paths()+target_why_choose()+interactive_bottle_customization()+materials_responsibility_module()+target_production_capacity()+dark_buyer_faq()+customer_logo_section()+blog
-def new_drinkware_collections():
+ return hero+factory_intro_module()+bottle_collection_tabs(view)+new_drinkware_collections(view)+buyer_project_paths()+target_why_choose()+interactive_bottle_customization()+materials_responsibility_module()+target_production_capacity()+dark_buyer_faq()+customer_logo_section()+blog
+def new_drinkware_collections(catalog=None):
+ view=_catalog_view(catalog)
  names=["Spray Water Bottles","Two-Way Drinking Cups","Titanium Vacuum Cups"]
- cards=''.join(category_card(CAT[name]) for name in names if any(item.get("category")==name for item in SERIES.values()))
+ cards=''.join(category_card(view.CAT[name],view) for name in names if any(item.get("category")==name for item in view.SERIES.values()))
  if not cards:return ""
  return '<section class="section section--soft"><div class="shell">'+sec("Additional Drinkware Collections","The latest factory catalog adds spray water bottles, two-way drinking cups and titanium vacuum cups. Review model-level specifications and confirm materials, variants and packaging before ordering.","NEW PRODUCT SERIES")+'<div class="grid grid--3">'+cards+'</div></div></section>'
 def buyer_project_paths():
@@ -136,17 +144,18 @@ def catalog_buying_guide(category=None):
   ("Request a Comparable Quote","Include expected quantity, destination, customization and packaging so different options can be assessed.")]
  cards=''.join(render_template("product-benefit",HEADING=e(title),DESCRIPTION=e(desc)) for title,desc in rows)
  return '<section class="section section--soft catalog-buyer-guide"><div class="shell">'+sec("How to Choose Before You Order","These are buying checkpoints, not claims that every model has the same features or approvals.","B2B SOURCING NOTES")+'<div class="grid grid--3">'+cards+'</div><p class="catalog-buyer-guide__cta"><a class="button" href="/contact/#inquiry">Send Your Model & Requirements →</a><a class="text-link" href="/faq/">Read Wholesale Buying FAQs →</a></p></div></section>'
-def catalog(cat_name=None):
+def catalog(cat_name=None,catalog=None):
+ view=_catalog_view(catalog)
  if cat_name:
-  title,slug,im,desc=CAT[cat_name]
-  arr=[x for x in SERIES.values() if x["category"]==cat_name]
+  title,slug,im,desc=view.CAT[cat_name]
+  arr=[x for x in view.SERIES.values() if x["category"]==cat_name]
   arr.sort(key=lambda item:item.get("sourceDocument")!="puyunsm(1).pdf")
   heading=title;subtitle=desc+' Explore model-specific specifications, colors and wholesale quotation options.'
  else:
-  arr=list(SERIES.values())
+  arr=list(view.SERIES.values())
   arr.sort(key=lambda item:item.get("sourceDocument")!="puyunsm(1).pdf");heading="Explore All Drinkware Products";subtitle="Browse sports water bottles, large-capacity jugs, shaker bottles, spray bottles, two-way drinking cups and titanium vacuum cups."
- pagehtml=intro("Products" if not cat_name else "Products / "+CAT[cat_name][0],heading,subtitle)
- pagehtml+='<section class="section"><div class="shell"><div class="catalog-layout">'+catnav(CAT[cat_name][1] if cat_name else None)+'<div>'+filters(not cat_name)+product_grid(arr)+pagination(len(arr) if not cat_name else None)+'</div></div></div></section>'
+ pagehtml=intro("Products" if not cat_name else "Products / "+view.CAT[cat_name][0],heading,subtitle)
+ pagehtml+='<section class="section"><div class="shell"><div class="catalog-layout">'+catnav(view.CAT[cat_name][1] if cat_name else None,view)+'<div>'+filters(not cat_name,view)+product_grid(arr,view)+pagination(len(arr) if not cat_name else None)+'</div></div></div></section>'
  pagehtml+=catalog_buying_guide(cat_name)
  if cat_name=="Plastic Shaker Bottles":
   # Source-authored, model-verified wholesale guidance; never patch dist HTML.
@@ -155,16 +164,15 @@ def catalog(cat_name=None):
  pagehtml+='<section class="section section--soft"><div class="shell">'+sec("Wholesale & Custom Bottle Solutions","Ask about available colors, custom printing, branding and packing for the models that interest you.","OEM & CUSTOMIZATION")+features()+'</div></section>'
  pagehtml+='<section class="section"><div class="shell">'+sec("Wholesale Buying Questions","Contact XUYI with model number, quantity and destination.","Product FAQ")+faq_html(FAQS[:6])+'</div></section>'
  return pagehtml
-def detail(obj):
- if CATALOG_SOURCE=="d1":
-  return structured_product_details(obj)
+def detail(obj,catalog=None):
+ view=_catalog_view(catalog)
+ if view.CATALOG_SOURCE=="d1":
+  return structured_product_details(obj,view)
  if obj.get("loNew"):
-  from catalog_repository import lo_detail
-  return lo_detail(obj,"en")
+  return view.lo_detail(obj,"en")
  if obj.get("galleryReference"):
-  from catalog_repository import gallery_detail
-  return gallery_detail(obj,"en")
- return structured_product_details(obj)
+  return view.gallery_detail(obj,"en")
+ return structured_product_details(obj,view)
 
 CAPABILITIES=[
 ("Custom Water Bottle","custom-water-bottle","Explore OEM designs and decoration options for selected plastic drinkware models.",["Select model, capacity and lid format.","Provide any logo, color or branding brief.","Review source material, test requirements and packaging.","Confirm samples, production route and project terms."],"/media/ppt/slide-059.webp"),
@@ -178,10 +186,10 @@ CAPABILITIES=[
 def capabilities_page():
  return capabilities_expanded()
 
-def capability_detail(item):
+def capability_detail(item,catalog=None):
  title,slug,desc,stepslist,im=item
  if slug=="oem-odm":return render_why(WHY_DATA["capabilities/oem-odm"])
- if slug in CAPABILITY_DATA:return render_capability(slug)
+ if slug in CAPABILITY_DATA:return render_capability(slug,catalog)
  h=intro("Capabilities / "+title,title,desc)
  h+='<section class="section"><div class="shell"><div class="split"><div>'+photo(im,title+' source catalog imagery')+'</div><div><span class="eyebrow">BRAND & MANUFACTURING SERVICES</span><h2 class="section__title">Plan Your '+e(title)+' Project.</h2><p class="copy-muted">'+e(desc)+'</p><p class="copy-muted">Actual techniques, order quantity and testing depend on the selected bottle and materials. XUYI will confirm feasibility when preparing a quotation.</p><a href="/contact/?type='+slug+'#inquiry" class="button">Discuss This Service →</a></div></div></div></section>'
  h+='<section class="section section--soft"><div class="shell">'+sec("What We Need from Buyers","A clear brief helps us check the correct manufacturing and custom options.","Project Checklist")+'<div class="grid grid--4">'+''.join('<article class="benefit"><h3>0'+str(i+1)+' · '+e(t.split(' ')[0])+'</h3><p>'+e(t)+'</p></article>' for i,t in enumerate(stepslist))+'</div></div></section>'
@@ -278,14 +286,15 @@ APPLICATIONS=[
  ('everyday-hydration','Everyday Water Bottles','Practical drinkware for everyday use, reusable bottle programs and routine carry.',('/collections/sports-water-bottles/',),'/media/ppt/slide-066.webp'),
  ('promotional-gifts','Custom Promotional Bottles','B2B promotional drinkware projects with model-dependent printing and branded packing.',('/collections/sports-water-bottles/','/collections/plastic-shaker-bottles/'),'/media/ppt/slide-061.webp')
 ]
-def topic_page(kind,entry):
+def topic_page(kind,entry,catalog=None):
+ view=_catalog_view(catalog)
  slug,title,description,links,photo_src=entry
- allowed=[cat for cat,v in CAT.items() if '/collections/'+v[1]+'/' in links]
- selected=[x for x in SERIES.values() if x['category'] in allowed][:12]
+ allowed=[cat for cat,v in view.CAT.items() if '/collections/'+v[1]+'/' in links]
+ selected=[x for x in view.SERIES.values() if x['category'] in allowed][:12]
  body=intro(('Bottle by Feature' if kind=='features' else 'Bottle by Use')+' / '+title,title,description)
  body+='<section class="section"><div class="shell"><div class="split"><div><span class="eyebrow">XUYI BOTTLE COLLECTIONS</span><h2 class="section__title">Select the Right Bottle for Your Market.</h2><p class="copy-muted">'+e(description)+'</p><p class="notice">Catalog photos illustrate possible styles. Verify the exact SKU, lid parts, material and available finish before purchasing or promoting a product.</p><a class="button" href="/contact/#inquiry">Discuss Your Requirements →</a></div><div>'+photo(photo_src,title+' XUYI bottle catalog source image')+'</div></div></div></section>'
- body+='<section class="section section--soft"><div class="shell">'+sec('Explore Related Bottle Models','A starting selection from XUYI product source materials.','PLASTIC BOTTLE COLLECTION')+product_grid(selected)+'</div></section>'
- body+='<section class="section"><div class="shell">'+sec('Browse More Categories','Compare other plastic bottle styles by product family.','PRODUCT TYPES')+'<div class="grid grid--4">'+''.join(category_card(v) for v in CAT.values())+'</div></div></section>'
+ body+='<section class="section section--soft"><div class="shell">'+sec('Explore Related Bottle Models','A starting selection from XUYI product source materials.','PLASTIC BOTTLE COLLECTION')+product_grid(selected,view)+'</div></section>'
+ body+='<section class="section"><div class="shell">'+sec('Browse More Categories','Compare other plastic bottle styles by product family.','PRODUCT TYPES')+'<div class="grid grid--4">'+''.join(category_card(v,view) for v in view.CAT.values())+'</div></div></section>'
  body+='<section class="section section--soft"><div class="shell">'+sec('Questions for Wholesale Buyers','Check model-specific availability, decoration, materials and destination requirements.','SOURCING FAQ')+faq_html(FAQS[:6])+'</div></section>'
  return body
 def why_us():
@@ -309,7 +318,8 @@ def customization_gallery_module():
  return '<section class="section"><div class="shell">'+sec('Custom Unique Bottles for Your Brand','Explore model-dependent options for caps, shapes, artwork, capacity and packaging. Final feasibility is confirmed by sample and quotation.','CUSTOM BOTTLES')+'<div class="custom-grid">'+''.join('<a class="custom-tile" href="'+uri+'"><div class="custom-tile__photo">'+photo(im,title)+'</div><div class="custom-tile__copy"><h3>'+e(title)+'</h3><p>'+e(desc)+'</p><span>Explore Options →</span></div></a>' for title,desc,im,uri in options)+'</div></div></section>'
 
 
-def bottle_collection_tabs():
+def bottle_collection_tabs(catalog=None):
+ view=_catalog_view(catalog)
  # KREAT ordering: concise heading, compact category navigation, two rows of four square cards.
  from pathlib import Path
  import hashlib
@@ -320,7 +330,7 @@ def bottle_collection_tabs():
   ("Shaker Bottles","Plastic Shaker Bottles")
  ]
  def curated(category):
-  values=[v for v in SERIES.values() if v["category"]==category]
+  values=[v for v in view.SERIES.values() if v["category"]==category]
   chosen=[];seen=set();spare=[]
   for item in values:
    path=item["images"][0]
@@ -343,9 +353,9 @@ def bottle_collection_tabs():
   for item in products:
    content+='<a class="kreat-collections__item" href="/products/'+e(item["slug"])+'/"><span class="kreat-collections__photo">'+photo(item["images"][0],item["name"]+' Model '+item["model"])+'</span><strong>'+e(item["name"])+'</strong><span class="kreat-collections__model">Model '+e(item["model"])+'</span></a>'
   if len(products)<8:
-   img=CAT[category][2]
-   content+='<a class="kreat-collections__item kreat-collections__item--more" href="/collections/'+CAT[category][1]+'/"><span class="kreat-collections__photo">'+photo(img,'Explore more '+name)+'</span><strong>Explore More '+e(name)+'</strong><span class="kreat-collections__model">View all products →</span></a>'
-  content+='</div><div class="kreat-collections__more"><a href="/collections/'+CAT[category][1]+'/" class="text-link">View All '+e(name)+' →</a></div></div>'
+   img=view.CAT[category][2]
+   content+='<a class="kreat-collections__item kreat-collections__item--more" href="/collections/'+view.CAT[category][1]+'/"><span class="kreat-collections__photo">'+photo(img,'Explore more '+name)+'</span><strong>Explore More '+e(name)+'</strong><span class="kreat-collections__model">View all products →</span></a>'
+  content+='</div><div class="kreat-collections__more"><a href="/collections/'+view.CAT[category][1]+'/" class="text-link">View All '+e(name)+' →</a></div></div>'
  content+='</div></section>'
  return content
 
@@ -369,6 +379,7 @@ RESOURCE_SEO={
  'request-sample':('Plastic Water Bottle Sample Request Guide | XUYI Bottles','Learn how to request plastic bottle samples, approve logo artwork, compare prototypes, review components and prepare for wholesale production.'),
  'capabilities':('Custom Plastic Water Bottle OEM & Branding | XUYI','Explore custom logo printing, lid and color options, OEM bottle development and custom packaging. Feasibility is confirmed by model and order brief.')
 }
+
 
 
 

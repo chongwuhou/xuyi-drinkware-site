@@ -9,7 +9,6 @@ from __future__ import annotations
 import json
 
 from build_context import BRAND_CONFIG as _LEGACY_BRAND_CONFIG, BUILD_STATE as _LEGACY_BUILD_STATE, ROOT
-from catalog_repository import CAT
 from locale_registry import approved_locales
 from site_template_render import e, photo, render_template
 
@@ -77,10 +76,17 @@ def shell_inputs(context=None):
     return BUILD_STATE, BRAND_CONFIG, approved_locales(BUILD_STATE), navigation_config()
 
 
-def category_links(context=None):
+def category_links(context=None, catalog=None):
+    if catalog is None:
+        from catalog_repository import load_catalog
+        if context is None:
+            from catalog_repository import compatibility_catalog
+            catalog = compatibility_catalog()
+        else:
+            catalog = load_catalog(context)
     state, _, _, _ = shell_inputs(context)
     nav = {row.get("url"): row.get("label") for row in state.get("navigation", []) if isinstance(row, dict)}
-    return [(nav.get("/collections/" + value[1] + "/") or value[0], "/collections/" + value[1] + "/") for value in CAT.values()]
+    return [(nav.get("/collections/" + value[1] + "/") or value[0], "/collections/" + value[1] + "/") for value in catalog.CAT.values()]
 
 
 ICONS = {
@@ -195,4 +201,5 @@ def header(context=None):
     search = '<div id="search-panel" class="search-panel"><form class="shell search-panel__form" action="/products/" method="get"><input type="search" name="q" placeholder="Search product model or type…" aria-label="Search product models"><button class="button" type="submit">Search →</button></form></div>'
     from home_source_image_geometry import source_image_geometry
     return source_image_geometry(render_template("header", TOPBAR=top, LOGO=logo, NAV_DESKTOP=''.join(item[2] for item in combined), ACTIONS=actions, SEARCH=search, NAV_MOBILE=mobile), "/", "en")
+
 

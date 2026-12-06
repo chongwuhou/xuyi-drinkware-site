@@ -47,16 +47,17 @@ def dedupe_catalog_cards(body: str) -> str:
     return pattern.sub(replace, body)
 
 
-def append_global_editorial(main: str, route: str) -> str:
+def append_global_editorial(main: str, route: str, catalog=None) -> str:
     """Apply source-checked supplements shared by all route families."""
     from editorial_support import for_route
 
     if route != "/about/" or 'id="xuyi-about-company"' not in main:
-        main += for_route(route, main)
+        main += for_route(route, main, catalog)
     if route.startswith(("/applications/", "/features/")):
         from scripts.curated_application_feature_answers import render_buyer_evidence
 
         main += render_buyer_evidence(route, "en", main)
     return main
+
 
 

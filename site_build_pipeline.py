@@ -8,7 +8,8 @@ import json
 from build_context import get_build_context
 def generate(context=None):
  context=context or get_build_context()
- from catalog_repository import CAT, SERIES
+ from catalog_repository import load_catalog
+ catalog_view=load_catalog(context)
  from site_route_pipeline import URLS, build_url
  from site_template_render import e, write
  from site_shell_document import intro, page
@@ -31,14 +32,14 @@ def generate(context=None):
  output_dir=context.output_dir
  page_without_context=page
  def page(title,description,body,canonical=None,blog_pager=False):
-  return page_without_context(title,description,body,canonical=canonical,blog_pager=blog_pager,context=context)
+  return page_without_context(title,description,body,canonical=canonical,blog_pager=blog_pager,context=context,catalog=catalog_view)
  def emit(path,title,content):
-  return build_url(path,title,content,context=context)
- emit('index.html','Homepage',page('Custom Plastic Water Bottle Manufacturer in China | XUYI Bottles','Factory-backed plastic sports, kids and shaker bottles for wholesale and OEM/ODM sourcing.',front()))
- emit('products/index.html','All Products',page('Plastic Water Bottle Catalog | XUYI Bottles','Explore plastic sports water bottles, large capacity water jugs, kids bottles and shaker bottles.',catalog()))
- for cat,(title,slug,im,desc) in CAT.items():
-  emit('collections/'+slug+'/index.html',title,page(title+' Wholesale | XUYI Bottles',desc,catalog(cat)))
- for product in SERIES.values():
+  return build_url(path,title,content,context=context,catalog=catalog_view)
+ emit('index.html','Homepage',page('Custom Plastic Water Bottle Manufacturer in China | XUYI Bottles','Factory-backed plastic sports, kids and shaker bottles for wholesale and OEM/ODM sourcing.',front(catalog_view)))
+ emit('products/index.html','All Products',page('Plastic Water Bottle Catalog | XUYI Bottles','Explore plastic sports water bottles, large capacity water jugs, kids bottles and shaker bottles.',catalog(catalog=catalog_view)))
+ for cat,(title,slug,im,desc) in catalog_view.CAT.items():
+  emit('collections/'+slug+'/index.html',title,page(title+' Wholesale | XUYI Bottles',desc,catalog(cat,catalog_view)))
+ for product in catalog_view.SERIES.values():
   model=str(product['model'])
   public_name=public_display_name(product)
   # Every real model has its own SEO title and description from the content source.
@@ -71,15 +72,15 @@ def generate(context=None):
   else:
    seo_name=seo_name+' | XUYI Bottles'
    seo_desc=description_name+': compare catalog specifications, material, color and packing options; request a product-specific wholesale quotation.'
-  product_markup=page(seo_name,seo_desc,detail(product))
-  emit('products/'+product['slug']+'/index.html','Model '+product['slug'],product_schema(product_markup,product,site_origin=context.site_origin))
+  product_markup=page(seo_name,seo_desc,detail(product,catalog_view))
+  emit('products/'+product['slug']+'/index.html','Model '+product['slug'],product_schema(product_markup,product,site_origin=context.site_origin,catalog=catalog_view))
  emit('capabilities/index.html','Capabilities',resources_schema(page(*RESOURCE_SEO['capabilities'],capabilities_page()),'capabilities',RESOURCE_SEO['capabilities'][1]))
  for cap in CAPABILITIES:
   title,slug,desc,*_=cap
-  cap_markup=page((WHY_DATA["capabilities/oem-odm"]["seo_title"] if slug=="oem-odm" else title+' | XUYI Bottles'),(WHY_DATA["capabilities/oem-odm"]["description"] if slug=="oem-odm" else desc),capability_detail(cap))
+  cap_markup=page((WHY_DATA["capabilities/oem-odm"]["seo_title"] if slug=="oem-odm" else title+' | XUYI Bottles'),(WHY_DATA["capabilities/oem-odm"]["description"] if slug=="oem-odm" else desc),capability_detail(cap,catalog_view))
   if slug=="oem-odm":cap_markup=schema_enhance(cap_markup,WHY_DATA["capabilities/oem-odm"])
   elif slug in CAPABILITY_DATA:
-   cap_markup=page(CAPABILITY_DATA[slug]["title"]+' | XUYI Bottles',CAPABILITY_DATA[slug]["lead"],capability_detail(cap))
+   cap_markup=page(CAPABILITY_DATA[slug]["title"]+' | XUYI Bottles',CAPABILITY_DATA[slug]["lead"],capability_detail(cap,catalog_view))
    cap_markup=enrich_capability(cap_markup,slug,site_origin=context.site_origin)
   emit('capabilities/'+slug+'/index.html',title,cap_markup)
  for slug,title,description,fn in [
@@ -105,10 +106,10 @@ def generate(context=None):
  emit('request-sample/index.html','Request a Sample',resources_schema(page(*RESOURCE_SEO['request-sample'],sample_page()),'request-sample',RESOURCE_SEO['request-sample'][1],[c for c in RESOURCE_DATA['categories'] if c['id']=='samples']))
  for row in FEATURES:
   slug,title,description,*rest=row
-  emit('features/'+slug+'/index.html',title,page(title+' | XUYI Bottles',description,topic_page('features',row)))
+  emit('features/'+slug+'/index.html',title,page(title+' | XUYI Bottles',description,topic_page('features',row,catalog_view)))
  for row in APPLICATIONS:
   slug,title,description,*rest=row
-  emit('applications/'+slug+'/index.html',title,page(title+' | XUYI Bottles',description,topic_page('applications',row)))
+  emit('applications/'+slug+'/index.html',title,page(title+' | XUYI Bottles',description,topic_page('applications',row,catalog_view)))
  for slug,title,desc in ARTICLES:
   article_html=page(title,desc,blog_article(slug,title,desc))
   emit('blog/'+slug+'/index.html',title,enrich_article_html(article_html,slug,site_origin=context.site_origin))
@@ -128,12 +129,13 @@ def generate(context=None):
  # Maintain the current English URL inventory even while indexing is withheld.
  # This stays ready for the later approved SEO launch without publishing
  # unreviewed multilingual paths.
- write_english_sitemap(root/output_dir,context.site_origin,URLS,SERIES,build_state,body_overrides,e)
+ write_english_sitemap(root/output_dir,context.site_origin,URLS,catalog_view.SERIES,build_state,body_overrides,e)
  write('data/route-manifest.json',json.dumps([{'path':'/'+x.replace('index.html',''),'title':title} for x,title in sorted(URLS.items()) if x.endswith('index.html')],ensure_ascii=False,indent=2))
- print('BUILD_OK','HTML_FILES',len(URLS),'PRODUCT_PAGES',len(SERIES),'CAT_PAGES',len(CAT),'CAPABILITY_PAGES',len(CAPABILITIES),'ARTICLES',len(ARTICLES))
+ print('BUILD_OK','HTML_FILES',len(URLS),'PRODUCT_PAGES',len(catalog_view.SERIES),'CAT_PAGES',len(catalog_view.CAT),'CAPABILITY_PAGES',len(CAPABILITIES),'ARTICLES',len(ARTICLES))
 
 if __name__ == "__main__":
     generate()
+
 
 
 

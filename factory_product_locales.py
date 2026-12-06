@@ -287,13 +287,16 @@ def _spec_rows(row: dict, locale: str) -> list[tuple[str, str]]:
         rows.append((labels["source"], {"en":f"Factory catalog, page {page}","es":f"Catálogo de fábrica, página {page}","pt":f"Catálogo da fábrica, página {page}","ru":f"Каталог производителя, стр. {page}","tr":f"Fabrika kataloğu, sayfa {page}"}[locale]))
     return rows
 
-def detail(row: dict, locale: str, series: dict | None = None) -> str:
+def detail(row: dict, locale: str, series: dict | None = None, catalog=None) -> str:
     if locale not in LABEL:
         raise ValueError("Unsupported factory product locale: " + str(locale))
-    from catalog_repository import CAT
     from site_template_render import photo, render_template
     from scripts.catalog_seo import product_h1_text
 
+    if catalog is None:
+        from catalog_repository import compatibility_catalog
+        catalog = compatibility_catalog()
+    CAT = catalog.CAT
     labels = LABEL[locale]
     model = _model(row)
     slug = str(row.get("slug") or model).strip("/")
@@ -384,9 +387,10 @@ def detail(row: dict, locale: str, series: dict | None = None) -> str:
             body += '</ul></div></section>'
     return body
 
-def translation_for(row: dict, locale: str, series: dict | None = None) -> dict:
+def translation_for(row: dict, locale: str, series: dict | None = None, catalog=None) -> dict:
     from scripts.catalog_capacity import catalog_volume_numbers
     from scripts.catalog_seo import new_seo, new_seo_without_capacity
     numbers = catalog_volume_numbers(row)
     title,description = new_seo(locale,row,numbers) if numbers else new_seo_without_capacity(locale,row)
-    return {"title":title,"description":description,"mainHtml":detail(row,locale,series)}
+    return {"title":title,"description":description,"mainHtml":detail(row,locale,series,catalog=catalog)}
+
