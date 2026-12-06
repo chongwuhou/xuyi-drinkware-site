@@ -24,7 +24,7 @@ second59=next(x for x in second["reviews"] if x["sourceRow"]==59)
 first59=next(x for x in entries if x["sourceFile"]=="101-zhenshipingjia.xlsx" and x["sourceRow"]==59)
 assert (first59["model"],first59["author"])==("2319","Beatriz Santos")
 assert (second59["model"],second59["author"])==("2319","Beatriz Santos")
-from site_renderer import SERIES
+from catalog_repository import SERIES
 catalog={v["model"]:v for v in SERIES.values()}
 # Authentic review rows cover only SKUs present in the source spreadsheets.
 # A larger D1 catalogue must not require fabricated reviews for every product.
