@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from catalog_repository import CAT, SERIES
-from build_context import BUILD_STATE
 from site_template_render import e, photo, render_template
 
 
