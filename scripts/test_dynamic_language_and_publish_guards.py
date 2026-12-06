@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Static guardrails for the D1-configured language and Blog publish paths."""
+"""Static guardrails for the D1-configured language and Blog publish paths.
+
+The Blog ordering expression is deliberately owned by the shared D1 contract.
+Do not assert its expanded SQL here: that recreates a second source of truth
+and makes a contract refactor fail for the wrong reason.
+"""
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -21,6 +27,7 @@ snapshot = read("functions/api/build-snapshot.js")
 admin = read("admin/index.html")
 content_admin = read("assets/admin-content.js")
 product_seo_admin = read("assets/admin-product-seo.js")
+blog_contract = json.loads((ROOT / "contracts/blog-d1-record.json").read_text(encoding="utf-8"))
 
 assert "export async function loadLanguageConfig" in settings
 assert "export async function publishableLanguageCodes" in settings
@@ -33,8 +40,11 @@ assert "/api/admin/blog-batch-20261111" not in auth
 assert "if (await authorizeAdminRequest(request, env)) return true;" in auth
 assert "locale IN ('es','pt','ru','tr')" not in scheduler
 assert "prepared.length!==4" not in scheduler
-assert "ORDER BY COALESCE(published_at,updated_at) DESC,slug ASC" in cms
-assert "ORDER BY COALESCE(published_at,updated_at) DESC,slug ASC" in snapshot
+assert blog_contract["table"] == "xuyi_blog_posts"
+assert blog_contract["publishedStatus"] == "published"
+assert blog_contract["order"] == ["COALESCE(published_at,updated_at) DESC", "slug ASC"]
+assert "BLOG_D1_ORDER_SQL" in cms and "blog-d1-contract.js" in cms
+assert "BLOG_D1_ORDER_SQL" in snapshot and "blog-d1-contract.js" in snapshot
 runtime = read("functions/blog/[[path]].js")
 assert 'runtimeMode=String(context.env.XUYI_BLOG_RUNTIME_MODE||"static").trim().toLowerCase()' in runtime
 assert 'if(runtimeMode!=="dynamic")return context.next();' in runtime
@@ -46,6 +56,7 @@ assert "已配置语种的图片 ALT" in content_admin
 assert 'models.includes("2292")' not in product_seo_admin
 
 print("XUYI_DYNAMIC_LANGUAGE_AND_SINGLE_BLOG_PUBLISH_GUARDS_PASS")
+
 
 
 
