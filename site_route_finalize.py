@@ -173,4 +173,6 @@ def finalize_route(content, route, *, series, build_state, build_languages, site
         route,
         build_state=build_state,
         build_languages=build_languages,
+        series=series,
     )
+
