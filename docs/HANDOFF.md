@@ -33,11 +33,11 @@ python scripts/test_release.py
 | 构建后语言不一致 | `language_config`、locale renderer | 写死语言数组 |
 | 线上和本地不同 | build revision、Pages 部署、线上回读 | 盲目重发 D1 |
 
-## 产品目录全量 D1 化的当前状态（已完成线上验收）
+## 产品目录全量 D1 化历史里程碑（非当前线上基线）
 
 生产 D1 目录投影已完成并通过线上验收：xuyi_product_catalog 有 254 个已发布型号，xuyi_catalog_categories 有 7 个分类；其中 LO/G 的 16 个身份记录、图片引用、分类和产品字段已经在 D1。xuyi_product_content 继续承载 238 条可编辑产品正文，产品 SEO、四语页面和发布修订由 D1/CMS 提供。
 
-Actions run `47574790489` 正式发布使用生产代码提交 `0a2d7967845e91e75e8bc398cf1db2a92c305e8b`，build-and-validate（含主门禁和二次干净构建）与 deploy-and-verify 均成功；线上 build-meta.json 回读 publishRevision=1074，生产产品来源为 cloudflare-d1:xuyi_product_catalog+xuyi_product_content，产品编辑 bundle 已由 D1 `site_state.product_editorial_modules` 提供。G-03 的 Factory Model 标识、LO-002 的 800ml (28 oz class) H1 已在线回读通过。
+历史里程碑 run `47574790489` 使用生产代码提交 `0a2d7967845e91e75e8bc398cf1db2a92c305e8b`，当时 build-and-validate（含主门禁和二次干净构建）与 deploy-and-verify 均成功；当时线上 build-meta.json 的 publishRevision 为 1074。该记录只证明 D1 目录迁移曾经通过，不代表当前线上版本；当前产品来源仍为 cloudflare-d1:xuyi_product_catalog+xuyi_product_content，产品编辑 bundle 已由 D1 `site_state.product_editorial_modules` 提供。当前线上 SHA、publishRevision 和 URL 回读只看 [`ONLINE_BASELINE.md`](ONLINE_BASELINE.md)。
 
 从现在起，生产构建只接受完整鉴权 D1 snapshot；snapshot 存在但目录投影不完整时直接失败，不再静默拼接旧 JSON/LO/G。旧目录适配器和历史输入仍保留给无 snapshot 的离线单元测试、迁移和审计，不是生产运行时入口。
 
