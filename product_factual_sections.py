@@ -211,10 +211,12 @@ def facts(row,locale,series):
 
 def _e(v):return escape(str(v),quote=True)
 
-def material_annotation(row,locale):
+def material_annotation(row,locale,series=None):
     if row.get("slug") not in PEERS:return ""
-    from catalog_repository import SERIES
-    f=facts(row,locale,SERIES);words=T[locale]
+    if series is None:
+        from catalog_repository import compatibility_catalog
+        series=compatibility_catalog().SERIES
+    f=facts(row,locale,series);words=T[locale]
     return ('<div class="material-brief__sku-evidence" data-sku-material="'+_e(row["slug"])+'">'
        '<p>'+_e(words["materialNote"].format(**f))+'</p>'
        '<p>'+_e(words["materialCompare"].format(**f))+'</p></div>')
@@ -226,15 +228,17 @@ LO_CUSTOM_SAFETY={
  "ru":"Для LO {sku} материалы без BPA или использование воды при 100°C — лишь цели индивидуальной разработки, НЕ подтвержденные свойства стандартного изделия PC+PP. Необходимы спецификации по деталям и испытания готовой сборки.",
  "tr":"LO {sku} için BPA içermeyen malzeme seçeneği veya 100°C su kullanımı yalnızca özel geliştirme hedefidir, standart PC+PP ürününün doğrulanmış özelliği DEĞİLDİR. Parça şartnamesi ve bitmiş ürün testlerini onaylayın."
 }
-def _replacement(body,row,locale,kind):
+def _replacement(body,row,locale,kind,series=None):
     found=section(body,kind)
     if found is None:return body
     start,end,current=found
     baseline=BASE.get(row["slug"],{}).get(locale,{}).get(kind)
     if baseline is None or sha256(current.encode("utf8")).hexdigest()[:16]!=baseline:
         return body   # Owner edited this exact section: never restore template.
-    from catalog_repository import SERIES
-    f=facts(row,locale,SERIES)
+    if series is None:
+        from catalog_repository import compatibility_catalog
+        series=compatibility_catalog().SERIES
+    f=facts(row,locale,series)
     words=T[locale]
     if kind=="design":
         cut=current.find('<div class="grid grid--3">')
@@ -261,7 +265,8 @@ def _replacement(body,row,locale,kind):
         updated=head+"".join('<details><summary>'+_e(q)+'</summary><p>'+_e(a)+'</p></details>' for q,a in pairs)+'</div></div></section>'
     return body[:start]+updated+body[end:]
 
-def apply(body,row,locale):
+def apply(body,row,locale,series=None):
     if locale not in T or row.get("slug") not in PEERS:return body
-    for kind in ("design","faq"):body=_replacement(body,row,locale,kind)
+    for kind in ("design","faq"):body=_replacement(body,row,locale,kind,series)
     return body
+
