@@ -22,17 +22,15 @@ from catalog_repository import CAT, NEW_PRODUCT_COUNT, SERIES
 from blog_view_model import ARTICLES, BLOG_POSTS
 from site_blog_view import render_d1_blog_index, sort_d1_blog_index
 from site_template_render import e, photo, read_template, render_template, write
-from site_page_shell import (
+from site_shell_navigation import (
     ICONS,
     MINI_MENUS,
     PRODUCT_COLUMNS,
     category_links,
-    footer,
     header,
-    intro,
-    page,
-    whatsapp_display_number,
 )
+from site_shell_contact import footer, whatsapp_display_number
+from site_shell_document import intro, page
 from site_render_context import ASSET_VERSION, INDEXING_APPROVED, SITE_CONFIG, SITE_ORIGIN
 from site_catalog_render import FAQS, category_card, faq_html, filters, model_label, pagination, product_card, product_grid, public_display_name
 from site_page_pipeline import URLS, build_url, dedupe_catalog_cards
@@ -44,4 +42,5 @@ __all__ = [
     "SITE_CONFIG","SITE_ORIGIN","ASSET_VERSION","INDEXING_APPROVED","e","photo",
     "read_template","render_template","write"
 ]
+
 
