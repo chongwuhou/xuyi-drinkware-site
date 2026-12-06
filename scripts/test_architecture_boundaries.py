@@ -203,7 +203,11 @@ def assert_catalog_and_blog_source() -> None:
 def assert_js_domains() -> None:
     forbidden = []
     for path in (ROOT / "functions").rglob("*.js"):
-        if path.name in {"blog-cms.js", "publish-scheduler.js", "legacy-catalog-compat.js", "catalog-registry.js"}:
+        if path.name in {
+            "blog-cms.js", "publish-scheduler.js", "legacy-catalog-compat.js",
+            "catalog-registry.js", "catalog-migration-registry.js",
+            "legacy-page-catalog.js", "page-bootstrap.js",
+        }:
             continue
         imports = js_imports(path.relative_to(ROOT).as_posix())
         if any(item.endswith("/blog-cms.js") or item.endswith("/publish-scheduler.js") or item.endswith("/legacy-catalog-compat.js") for item in imports):
@@ -221,11 +225,18 @@ def assert_js_domains() -> None:
     assert "loadCatalogModels" in js_exports("functions/_shared/catalog-registry.js")
     assert "loadCatalogRoutes" in js_exports("functions/_shared/catalog-registry.js")
     assert "refusing legacy catalog fallback" in registry
+    assert "legacy-catalog-compat.js" not in registry
     assert "projection === null ? legacyCatalogRoutes()" not in registry
+    migration_registry = source("functions/_shared/catalog-migration-registry.js")
+    assert "legacy-catalog-compat.js" in migration_registry
+    assert "legacyCatalogModels" in js_exports("functions/_shared/catalog-migration-registry.js")
 
     pages_api = source("functions/api/admin/pages.js")
     assert "const DEFAULT_PAGES" not in pages_api
-    assert "legacy-page-catalog.js" in pages_api
+    assert "legacy-page-catalog.js" not in pages_api
+    assert "page-bootstrap.js" in pages_api
+    assert "page-repository.js" in pages_api
+    assert "bootstrapEmptyPageCatalog" in pages_api
 
     translation_facade = source("functions/_shared/translation.js")
     assert len(translation_facade.splitlines()) < 30

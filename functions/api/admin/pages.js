@@ -1,27 +1,10 @@
 import { authorizedBuildRequest } from "../../_shared/build-auth.js";
 import {ensureProductSeo,canonicalProductSlug} from "../../_shared/product-seo.js";
-import { DEFAULT_PAGES, KNOWN_ROUTES } from "../../_shared/legacy-page-catalog.js";
+import { bootstrapEmptyPageCatalog, bootstrapPageRoutes } from "../../_shared/page-bootstrap.js";
+import { ensurePageSchema, readConfiguredPageRoutes, readPageRows, queuePagePublish } from "../../_shared/page-repository.js";
 
 const clean = (value) => String(value ?? "").trim();
 const ROBOTS = new Set(["index,follow", "noindex,follow", "noindex,nofollow"]);
-
-const SCHEMA = [
-  `CREATE TABLE IF NOT EXISTS site_state (
-    key TEXT PRIMARY KEY,
-    value TEXT NOT NULL DEFAULT '',
-    updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-  )`,
-  `CREATE TABLE IF NOT EXISTS site_pages (
-    route TEXT PRIMARY KEY,
-    label TEXT NOT NULL,
-    seo_title TEXT NOT NULL DEFAULT '',
-    meta_description TEXT NOT NULL DEFAULT '',
-    robots TEXT NOT NULL DEFAULT 'index,follow'
-      CHECK (robots IN ('index,follow','noindex,follow','noindex,nofollow')),
-    sitemap_enabled INTEGER NOT NULL DEFAULT 1 CHECK (sitemap_enabled IN (0,1)),
-    updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-  )`
-];
 
 function response(data, status = 200) {
   return Response.json(data, {
@@ -40,23 +23,7 @@ async function requireAdmin(context) {
   return null;
 }
 
-async function ensureSchema(db) {
-  for (const sql of SCHEMA) await db.prepare(sql).run();
-}
-
-async function queuePublish(db) {
-  const now = new Date().toISOString();
-  await db.batch([
-    db.prepare(`INSERT INTO site_state(key,value,updated_at) VALUES('publish_revision','1',CURRENT_TIMESTAMP)
-      ON CONFLICT(key) DO UPDATE SET value=CAST(site_state.value AS INTEGER)+1,updated_at=CURRENT_TIMESTAMP`),
-    db.prepare(`INSERT INTO site_state(key,value,updated_at) VALUES('publish_requested_at',?,CURRENT_TIMESTAMP)
-      ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_at=CURRENT_TIMESTAMP`).bind(now)
-  ]);
-  const row = await db.prepare("SELECT value FROM site_state WHERE key='publish_revision'").first();
-  return { revision: Number(row?.value || 0), requestedAt: now };
-}
-
-function validatePages(input, knownRoutes = KNOWN_ROUTES) {
+function validatePages(input, knownRoutes = bootstrapPageRoutes()) {
   if (!Array.isArray(input) || !input.length) {
     throw new Error("Page list must contain at least one configured page");
   }
@@ -81,45 +48,27 @@ function validatePages(input, knownRoutes = KNOWN_ROUTES) {
   });
 }
 
-async function loadPages(db) {
-  const result = await db.prepare(`SELECT route,label,seo_title,meta_description,robots,sitemap_enabled
-    FROM site_pages ORDER BY route`).all();
-  const stored = (result.results || []).map((row) => ({
-    route: row.route,
-    label: row.label,
-    seoTitle: row.seo_title || "",
-    metaDescription: row.meta_description || "",
-    robots: row.robots || "noindex,nofollow",
-    sitemapEnabled: Boolean(row.sitemap_enabled)
-  }));
-  if (!stored.length) return { pages: DEFAULT_PAGES, usingDefaults: true };
-  const byRoute = new Map(stored.map((row) => [row.route, row]));
-  const extras=stored.filter(row=>!KNOWN_ROUTES.has(row.route));
-  return {
-    pages: [...DEFAULT_PAGES.map((fallback) => ({ ...fallback, ...(byRoute.get(fallback.route) || {}) })),...extras].sort((a,b)=>a.route.localeCompare(b.route)),
-    usingDefaults: false
-  };
-}
-
 export async function onRequestGet(context) {
   const denied = await requireAdmin(context);
   if (denied) return denied;
-  await ensureSchema(context.env.XUYI_DB);
-  return response(await loadPages(context.env.XUYI_DB));
+  const db = context.env.XUYI_DB;
+  await ensurePageSchema(db);
+  const bootstrap = await bootstrapEmptyPageCatalog(db);
+  return response({ pages: await readPageRows(db), usingDefaults: bootstrap.inserted > 0, bootstrap });
 }
 
 export async function onRequestPost(context) {
   const denied = await requireAdmin(context);
   if (denied) return denied;
   const db = context.env.XUYI_DB;
-  await ensureSchema(db);
+  await ensurePageSchema(db);
+  await bootstrapEmptyPageCatalog(db);
   let payload;
   try { payload = await context.request.json(); }
   catch { return response({ error: "Invalid JSON" }, 400); }
   if (payload.action !== "save_pages") return response({ error: "Unknown action" }, 400);
   try {
-    const configuredRows=(await db.prepare("SELECT route FROM site_pages").all()).results||[];
-    const knownRoutes=new Set([...KNOWN_ROUTES,...configuredRows.map(row=>String(row.route||""))].filter(Boolean));
+    const knownRoutes=new Set([...bootstrapPageRoutes(),...(await readConfiguredPageRoutes(db))]);
     const pages = validatePages(payload.pages,knownRoutes);
     // NEVER DELETE all of site_pages during an ordinary editor save: source
     // approved LO/G/transparent/new-model records would disappear forever.
@@ -148,8 +97,9 @@ export async function onRequestPost(context) {
       }
     }
     await db.batch(statements);
-    return response({ saved: true, count: pages.length, ...(await queuePublish(db)) });
+    return response({ saved: true, count: pages.length, ...(await queuePagePublish(db)) });
   } catch (error) {
     return response({ error: clean(error?.message || error) }, 400);
   }
 }
+

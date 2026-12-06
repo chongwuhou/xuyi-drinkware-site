@@ -1,5 +1,6 @@
 import {authorizedDailyProductReviewRequest} from "../../_shared/build-auth.js";
-import {legacyCatalogModels, loadCatalogModels} from "../../_shared/catalog-registry.js";
+import {loadCatalogModels} from "../../_shared/catalog-registry.js";
+import {legacyCatalogModels} from "../../_shared/catalog-migration-registry.js";
 import {ensureProductReviews} from "../../_shared/product-reviews.js";
 import {bumpPublishRevision} from "../../_shared/site-settings.js";
 import {ensurePublishScheduler} from "../../_shared/publish-scheduler-schema.js";
