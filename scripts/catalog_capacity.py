@@ -13,7 +13,6 @@ import sys
 
 ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT))
-from catalog_repository import SERIES
 from scripts.cms_seo_curation_guard import current_field
 from scripts.verified_capacity_gradient_en import SOURCE_LO
 from product_editorial_source import BUNDLE, VOLUME_SEO_BASELINES
@@ -182,3 +181,4 @@ def current_baseline(locale,row,data=None):
     if not (isinstance(title,str) and isinstance(desc,str)):return False
     actual=hashlib.sha256((title+"\x1f"+desc).encode("utf8")).hexdigest()
     return actual==expected
+

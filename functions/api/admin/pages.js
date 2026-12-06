@@ -1,6 +1,6 @@
 import { authorizedBuildRequest } from "../../_shared/build-auth.js";
 import {ensureProductSeo,canonicalProductSlug} from "../../_shared/product-seo.js";
-import { bootstrapEmptyPageCatalog, bootstrapPageRoutes } from "../../_shared/page-bootstrap.js";
+import { bootstrapEmptyPageCatalog } from "../../_shared/page-bootstrap.js";
 import { ensurePageSchema, readConfiguredPageRoutes, readPageRows, queuePagePublish } from "../../_shared/page-repository.js";
 
 const clean = (value) => String(value ?? "").trim();
@@ -23,7 +23,7 @@ async function requireAdmin(context) {
   return null;
 }
 
-function validatePages(input, knownRoutes = bootstrapPageRoutes()) {
+function validatePages(input, knownRoutes = new Set()) {
   if (!Array.isArray(input) || !input.length) {
     throw new Error("Page list must contain at least one configured page");
   }
@@ -68,7 +68,9 @@ export async function onRequestPost(context) {
   catch { return response({ error: "Invalid JSON" }, 400); }
   if (payload.action !== "save_pages") return response({ error: "Unknown action" }, 400);
   try {
-    const knownRoutes=new Set([...bootstrapPageRoutes(),...(await readConfiguredPageRoutes(db))]);
+    // Normal editor saves validate against the current D1-managed route set.
+    // The legacy catalog is allowed only inside the empty-database bootstrap.
+    const knownRoutes=new Set(await readConfiguredPageRoutes(db));
     const pages = validatePages(payload.pages,knownRoutes);
     // NEVER DELETE all of site_pages during an ordinary editor save: source
     // approved LO/G/transparent/new-model records would disappear forever.
@@ -102,4 +104,5 @@ export async function onRequestPost(context) {
     return response({ error: clean(error?.message || error) }, 400);
   }
 }
+
 

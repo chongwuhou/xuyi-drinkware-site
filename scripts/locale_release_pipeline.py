@@ -105,7 +105,7 @@ def render_locales(data):
 
     translated = collect_d1_page_translations(data, live, translated, DIST)
     translated, source_generated_routes = add_generated_product_translations(
-        data, live, translated, source_generated_routes, DIST
+        data, live, translated, source_generated_routes, DIST, catalog=context.catalog
     )
     # D1-published catalogs are fixed HTML snapshots; add only the eight
 
@@ -138,6 +138,7 @@ def render_locales(data):
     translated, created = render_localized_routes(inputs, context=context)
 
     finalize_locale_release(DIST, ORIGIN, ready, live, translated, created)
+
 
 
 

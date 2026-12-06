@@ -53,8 +53,7 @@ def render_document(
     text = localize_verified_links(text, locale, live[locale].get("pathPrefix", locale), routes_by_locale[locale])
     text = dedupe_catalog_cards(text)
     from scripts.catalog_enrichment import enrich_catalog_body
-    from catalog_repository import SERIES
-    text = enrich_catalog_body(text, locale, SERIES)
+    text = enrich_catalog_body(text, locale, context.catalog.SERIES)
     text = text.replace('<html lang="en">', '<html lang="' + locale + '">', 1)
     text = re.sub(r"<title>[^<]*</title>", "<title>" + html.escape(fields["title"]) + "</title>", text, count=1)
     text = swap_meta(text, "description", fields["description"])
@@ -85,7 +84,7 @@ def render_document(
     if route.startswith("/products/") and route != "/products/":
         from scripts.catalog_seo import pre_render_verified_meta
         model = route.removeprefix("/products/").strip("/")
-        source_row = next((value for value in SERIES.values() if value["slug"] == model), None)
+        source_row = next((value for value in context.catalog.SERIES.values() if value["slug"] == model), None)
         if source_row:
             text = pre_render_verified_meta(text, locale, source_row, data)
 
@@ -97,7 +96,7 @@ def render_document(
     if route.startswith("/products/") and route != "/products/":
         from product_reviews_source import at_product_source
         sku = route.removeprefix("/products/").strip("/")
-        product = next((value for value in SERIES.values() if value["slug"] == sku), None)
+        product = next((value for value in context.catalog.SERIES.values() if value["slug"] == sku), None)
         if product:
             text = at_product_source(text, product["model"], locale, data)
             from product_seo_d1_source import apply_d1_product_seo
@@ -131,5 +130,6 @@ def render_document(
     if route == "/blog/":
         text = sort_localized_blog_index(text, blog_order)
     return text
+
 
 

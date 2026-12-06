@@ -2,16 +2,23 @@
 
 from __future__ import annotations
 
-from catalog_repository import CAT, SERIES
 from site_template_render import e, photo, render_template
 
 
-def category_card(cat):
+def _view(catalog=None):
+    if catalog is not None:
+        return catalog
+    from catalog_repository import compatibility_catalog
+    return compatibility_catalog()
+
+
+def category_card(cat, catalog=None):
+    view = _view(catalog)
     name, slug, image, description = cat
-    category = next((key for key, value in CAT.items() if value[1] == slug), None)
+    category = next((key for key, value in view.CAT.items() if value[1] == slug), None)
     if category:
         product = next(
-            (item for item in SERIES.values()
+            (item for item in view.SERIES.values()
              if item.get("category") == category and item.get("manualNew") and item.get("images")),
             None,
         )
@@ -37,7 +44,8 @@ def model_label(value):
     return str(value).replace("透明款", " (Transparent Variant)")
 
 
-def product_card(item):
+def product_card(item, catalog=None):
+    view = _view(catalog)
     image = item["images"][0]
     two_way = item.get("category") == "Two-Way Drinking Cups"
     if two_way:
@@ -62,7 +70,7 @@ def product_card(item):
         markers += ' data-gallery-reference="true"'
     return render_template(
         "product-card",
-        CATEGORY=e(CAT[item["category"]][1]),
+        CATEGORY=e(view.CAT[item["category"]][1]),
         SEARCH=e(searchable),
         URL="/products/" + e(item["slug"]) + "/",
         IMAGE=photo(image, title + " model " + model),
@@ -73,13 +81,15 @@ def product_card(item):
     )
 
 
-def product_grid(items):
-    return '<div class="grid grid--4 product-grid">' + "".join(product_card(item) for item in items) + "</div>"
+def product_grid(items, catalog=None):
+    view = _view(catalog)
+    return '<div class="grid grid--4 product-grid">' + "".join(product_card(item, view) for item in items) + "</div>"
 
 
-def filters(with_categories=True):
+def filters(with_categories=True, catalog=None):
+    view = _view(catalog)
     options = '<option value="">All product categories</option>' + "".join(
-        '<option value="' + x[1] + '">' + e(x[0]) + '</option>' for x in CAT.values()
+        '<option value="' + x[1] + '">' + e(x[0]) + '</option>' for x in view.CAT.values()
     )
     category = '<select aria-label="Filter category" data-catalog-category>' + options + '</select>' if with_categories else ""
     return render_template("catalog-filter", CATEGORY_FILTER=category)
@@ -110,5 +120,6 @@ def faq_html(items=None):
     rows = "".join("<details><summary>" + e(question) + "</summary><p>" + e(answer) + "</p></details>"
                    for question, answer in (items or FAQS))
     return render_template("faq-list", CONTENT=rows)
+
 
 

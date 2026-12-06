@@ -130,6 +130,12 @@ def assert_python_boundaries() -> None:
     assert "context.site_origin" in source("site_route_pipeline.py")
     assert "context.indexing_approved" in source("site_build_pipeline.py")
     assert "context.asset_version" in source("site_shell_document.py")
+    assert "catalog=load_catalog" in source("scripts/locale_build_context.py")
+    assert "context.catalog.SERIES" in source("scripts/locale_route_body.py")
+    assert "context.catalog.SERIES" in source("scripts/locale_route_document.py")
+    assert "from catalog_repository import SERIES" not in source("scripts/locale_route_body.py")
+    assert "from catalog_repository import SERIES" not in source("scripts/locale_route_document.py")
+    assert "from catalog_repository import CATALOG_SOURCE" not in source("scripts/locale_route_catalog.py")
     assert "BUILD_STATE" not in source("site_blog_view.py")
     assert "BUILD_STATE" not in source("site_catalog_render.py")
     assert "context=context" in source("site_route_blog.py")
@@ -220,8 +226,13 @@ def assert_catalog_and_blog_source() -> None:
     assert 'd1-migration-bridge' not in repository
     assert "_has_lo_identity" not in repository
     assert "legacy_cat, legacy_series" not in repository
-    assert 'CATALOG_SOURCE = "d1"' in repository
-    assert 'CATALOG_SOURCE = "legacy-offline"' in repository
+    assert "class CatalogView" in repository
+    assert "def load_catalog(context" in repository
+    assert "def compatibility_catalog" in repository
+    assert "load_catalog(context)" in source("site_build_pipeline.py")
+    for path in ("site_build_pipeline.py", "site_page_builders.py", "site_catalog_render.py", "product_content.py"):
+        assert "from catalog_repository import CAT" not in source(path)
+        assert "from catalog_repository import SERIES" not in source(path)
     assert "catalog_legacy_adapter" in py_imports("catalog_repository.py")
     assert "data/products.json" in source("catalog_legacy_adapter.py")
     assert "xuyi_product_catalog" in source("functions/api/build-snapshot.js")
@@ -290,6 +301,8 @@ def assert_js_domains() -> None:
     assert "page-bootstrap.js" in pages_api
     assert "page-repository.js" in pages_api
     assert "bootstrapEmptyPageCatalog" in pages_api
+    assert "bootstrapPageRoutes" not in pages_api
+    assert "new Set(await readConfiguredPageRoutes(db))" in pages_api
 
     translation_facade = source("functions/_shared/translation.js")
     assert len(translation_facade.splitlines()) < 30
@@ -324,6 +337,11 @@ def assert_release_and_docs() -> None:
     assert "write_redirects_and_assets" in py_functions("scripts/release_stages.py")
     assert "write_homepage_headers" in py_functions("scripts/release_stages.py")
     assert "assert_unique_suite" in py_functions("scripts/run_release_gate.py")
+    gate_source = source("scripts/run_release_gate.py")
+    assert "test_current_blog_seo.py" in gate_source
+    assert "test_phase2_blog_seo.py" not in gate_source
+    assert "test_catalog_context_isolation.py" in gate_source
+    assert not re.search(r"test_(?:phase\\d+|pilot_|ppt_new_)", gate_source)
     assert "Refusing release without an authenticated D1 snapshot" in context
     assert 'os.environ["XUYI_REQUIRE_D1_CATALOG"] = "1"' in release
     assert "source-fallback:" not in release
@@ -358,6 +376,7 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
 
 
 

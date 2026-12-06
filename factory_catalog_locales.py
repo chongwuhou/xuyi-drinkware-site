@@ -259,24 +259,27 @@ def _render_card(product: dict, locale: str, category_slug: str, translated_rout
         f'<span class="product-card__link">{_escape(labels["details"] if has_translation else labels["english"])} ↗</span></div></a>'
     )
 
-def catalog_cards(body: str, locale: str, route: str, translated_routes=None, series=None) -> str:
+def catalog_cards(body: str, locale: str, route: str, translated_routes=None, series=None, catalog=None) -> str:
     """Apply source-grounded B2B titles and search terms to every catalog product card."""
     if locale not in LABELS or (route != "/products/" and not route.startswith("/collections/")):
         return body
 
-    from catalog_repository import CAT, SERIES
     from site_template_render import photo
 
-    source = SERIES if series is None else series
+    if catalog is None:
+        from catalog_repository import compatibility_catalog
+        catalog = compatibility_catalog()
+    source = catalog.SERIES if series is None else series
+    categories = catalog.CAT
     products = [
         product for product in source.values()
-        if isinstance(product, dict) and str(product.get("slug") or "").strip("/") and product.get("category") in CAT
+        if isinstance(product, dict) and str(product.get("slug") or "").strip("/") and product.get("category") in categories
     ]
     if route.startswith("/collections/"):
         category_slug = route.strip("/").split("/")[-1]
         products = [
             product for product in products
-            if product.get("category") in CAT and CAT[product["category"]][1] == category_slug
+            if product.get("category") in categories and categories[product["category"]][1] == category_slug
         ]
     if not products:
         return body
@@ -339,11 +342,11 @@ def catalog_cards(body: str, locale: str, route: str, translated_routes=None, se
             if any(path in existing_priority_urls for path in paths):
                 continue
             if product.get("loNew") is True:
-                card = _render_card(product, locale, CAT[product["category"]][1], translated, photo)
+                card = _render_card(product, locale, categories[product["category"]][1], translated, photo)
                 card = card.replace("data-product-card", 'data-product-card data-lo-reference="true"', 1)
                 generated_lo_cards.append((card, paths[0]))
             elif product.get("galleryReference") is True:
-                card = _render_card(product, locale, CAT[product["category"]][1], translated, photo)
+                card = _render_card(product, locale, categories[product["category"]][1], translated, photo)
                 card = card.replace("data-product-card", 'data-product-card data-gallery-reference="true"', 1)
                 generated_gallery_cards.append((card, paths[0]))
         lo_urls = [item[3] for item in lo_matches]
@@ -559,8 +562,9 @@ def catalog_cards(body: str, locale: str, route: str, translated_routes=None, se
                 card = re.sub(r"<a\b", '<a data-search="' + _escape(search) + '"', card, count=1, flags=re.I)
             cards.append(card)
         else:
-            category_slug = CAT[product["category"]][1]
+            category_slug = categories[product["category"]][1]
             cards.append(_render_card(product, locale, category_slug, translated, photo))
 
     return body[:content_start] + "".join(priority_cards + cards) + grid_content + body[content_end:]
+
 
