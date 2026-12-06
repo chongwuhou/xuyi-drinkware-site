@@ -42,14 +42,12 @@ def prepare_localized_route(*, inputs: LocaleRouteInputs, route, locale, fields,
     body = prepare_special_route_body(
         fields["mainHtml"], route=route, locale=locale, original=original
     )
-    from catalog_repository import SERIES
-
     body = apply_product_source_fields(
         body,
         route=route,
         locale=locale,
         product_overrides=context.product_overrides,
-        series=SERIES,
+        series=context.catalog.SERIES,
         context=context,
     )
     body = prepare_blog_route_body(
@@ -74,7 +72,7 @@ def prepare_localized_route(*, inputs: LocaleRouteInputs, route, locale, fields,
         body,
         route=route,
         locale=locale,
-        series=SERIES,
+        series=context.catalog.SERIES,
         routes_by_locale=inputs.routes_by_locale,
         source_generated_routes=inputs.source_generated_routes,
     )
@@ -89,4 +87,5 @@ def prepare_localized_route(*, inputs: LocaleRouteInputs, route, locale, fields,
         )
 
     return fields, prefix, body
+
 
