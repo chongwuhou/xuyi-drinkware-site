@@ -12,12 +12,13 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT))
-from site_renderer import SERIES
+from catalog_repository import SERIES
 from shaker_category_editorial import SECTIONS, LINKS
 from resource_pages import DATA, faq_page, schema_add
 import build
-import site_renderer as site
-import site_page_pipeline
+import site_template_render
+from build_context import get_build_context
+import site_route_pipeline
 
 class Text(HTMLParser):
     def __init__(self):
@@ -80,39 +81,39 @@ for question in REVIEWED_16:
 
 # Emulate a later D1/CMS editor replacing the English body, rather than
 # letting an old shaker source module or old FAQ dataset override their text.
-source_write=site.write
-pipeline_write=site_page_pipeline.write
-original=dict(site.BODY_OVERRIDES)
+context=get_build_context()
+source_write=site_template_render.write
+pipeline_write=site_route_pipeline.write
+original=dict(context.body_overrides)
 captured={}
 try:
     capture=lambda path,html:captured.__setitem__(path,html)
-    # build_url is intentionally owned by site_page_pipeline after the
-    # renderer split; patch the pipeline sink rather than relying on the
-    # compatibility facade's re-export.
-    site.write=capture
-    site_page_pipeline.write=capture
+    # build_url is intentionally owned by site_route_pipeline after the
+    # renderer split; patch the pipeline sink rather than relying on a compatibility facade.
+    site_template_render.write=capture
+    site_route_pipeline.write=capture
     for route in ("/collections/plastic-shaker-bottles/","/faq/"):
         owner='<section class="cms-approved"><h1>Edited in D1</h1><p>'+(
               "A site owner replaced the page with approved material, including "
               "new sales terms and precise product facts, which must survive "
               "any future complete source rebuild without old editorial copying."
               )+'</p></section>'
-        site.BODY_OVERRIDES[route]=owner
+        context.body_overrides[route]=owner
         shell='<html><head><title>CMS page</title><meta name="description" content="CMS page"><meta property="og:description" content="CMS page"></head><body><main id="main-content">'+(
             actual if route.startswith("/collections/") else faq_source
         )+'</main></body></html>'
         path=route.lstrip("/")+"index.html"
-        site.build_url(path,"CMS page",shell)
+        site_route_pipeline.build_url(path,"CMS page",shell,context=context)
         html=captured[path]
         assert owner in html,(route,"CMS owner body lost")
         assert "Compare Protein Shaker Bottle Models Before Requesting Bulk Pricing" not in html,(route,"shaker source overwrote D1")
         if route=="/faq/":
             assert "How long does delivery to the United States or Europe take?" not in html
 finally:
-    site.write=source_write
-    site_page_pipeline.write=pipeline_write
-    site.BODY_OVERRIDES.clear()
-    site.BODY_OVERRIDES.update(original)
+    site_template_render.write=source_write
+    site_route_pipeline.write=pipeline_write
+    context.body_overrides.clear()
+    context.body_overrides.update(original)
 
 if (ROOT/"dist/collections/plastic-shaker-bottles/index.html").is_file():
     release=(ROOT/"dist/collections/plastic-shaker-bottles/index.html").read_text(encoding="utf8")

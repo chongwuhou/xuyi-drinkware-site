@@ -23,7 +23,7 @@ DIST=ROOT/"dist"
 SNAPSHOT=ROOT/"_local_ops/build-snapshot.json"
 if SNAPSHOT.is_file():os.environ["XUYI_BUILD_SNAPSHOT"]=str(SNAPSHOT)
 sys.path.insert(0,str(ROOT))
-from site_renderer import SERIES
+from catalog_repository import SERIES
 from product_reviews_source import published_reviews,schema_properties,owner_schema_reviews
 STATE=json.loads(SNAPSHOT.read_text("utf8")) if SNAPSHOT.is_file() else {}
 MODELS_BY_SLUG={str(p["slug"]):str(p["model"]) for p in SERIES.values()}
