@@ -132,7 +132,7 @@ def assert_python_boundaries() -> None:
     assert "context.asset_version" in source("site_shell_document.py")
     assert "catalog=load_catalog" in source("scripts/locale_build_context.py")
     assert "context.catalog.SERIES" in source("scripts/locale_route_body.py")
-    assert "context.catalog.SERIES" in source("scripts/locale_route_document.py")
+    assert "context.catalog.SERIES" in source("scripts/locale_route_document.py")\n    locale_finalize = source("scripts/locale_release_finalize.py")\n    assert "from build_context import BUILD_STATE" not in locale_finalize\n    assert "from catalog_repository import SERIES" not in locale_finalize\n    assert "build_state" in locale_finalize and "series" in locale_finalize
     assert "from catalog_repository import SERIES" not in source("scripts/locale_route_body.py")
     assert "from catalog_repository import SERIES" not in source("scripts/locale_route_document.py")
     assert "from catalog_repository import CATALOG_SOURCE" not in source("scripts/locale_route_catalog.py")
