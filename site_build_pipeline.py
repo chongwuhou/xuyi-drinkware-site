@@ -11,7 +11,7 @@ def generate(context=None):
  from catalog_repository import CAT, SERIES
  from site_route_pipeline import URLS, build_url
  from site_template_render import e, write
- from site_page_shell import intro, page
+ from site_shell_document import intro, page
  from site_catalog_render import public_display_name
  from scripts.english_sitemap import write_english_sitemap
  from product_content import factory_catalog_seo_title, add_schema as product_schema
