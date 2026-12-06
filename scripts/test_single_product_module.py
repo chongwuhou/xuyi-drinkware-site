@@ -50,7 +50,7 @@ try:
   except ValueError:pass
   else:raise AssertionError("Unsafe or unverified manual product was accepted")
  try:
-  append_new_products(site.SERIES,[{"model":"2095","content":record}])
+  append_new_products(SERIES,[{"model":"2095","content":record}])
  except ValueError as error:assert "conflicts" in str(error)
  else:raise AssertionError("New D1 product could overwrite a legacy model")
  assert all("bottle-qa-demo" not in str(row.get("model","")) for row in BUILD_STATE.get("products",[]))
