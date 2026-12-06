@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT))
 from gallery_catalog import GALLERY,LABELS
-from site_renderer import SERIES
+from catalog_repository import SERIES
 assert len(GALLERY)==8 and len(SERIES)>=101
 assert all(row.get("factoryModel") for row in GALLERY)
 assert {p["sourceFolder"] for p in GALLERY}=={1,2,3,4,5,9,10,12}
