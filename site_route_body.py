@@ -4,7 +4,7 @@ from build_context import BuildContext
 from site_route_shared import append_global_editorial, apply_body_override, dedupe_catalog_cards, split_main
 
 
-def render_route_body(*, content, route, body_overrides, page_overrides, series, context: BuildContext):
+def render_route_body(*, content, route, body_overrides, page_overrides, series, context: BuildContext, catalog=None):
     parts = split_main(content)
     if not parts:
         return content
@@ -23,7 +23,7 @@ def render_route_body(*, content, route, body_overrides, page_overrides, series,
     elif route == "/products/" or route.startswith("/collections/"):
         from site_route_catalog import render_catalog
 
-        main = render_catalog(main, route)
+        main = render_catalog(main, route, catalog=catalog)
     elif route.startswith("/products/"):
         from site_route_product import render_product
 
@@ -33,7 +33,7 @@ def render_route_body(*, content, route, body_overrides, page_overrides, series,
 
         main = render_static(main, route, body_overrides=body_overrides)
 
-    main = append_global_editorial(main, route)
+    main = append_global_editorial(main, route, catalog)
     from scripts.catalog_enrichment import enrich_catalog_body, source_body_enrichment
 
     main = enrich_catalog_body(main, "en", series)
@@ -57,4 +57,5 @@ def render_route_body(*, content, route, body_overrides, page_overrides, series,
     from site_template_render import render_template
 
     return start + marker + render_template(family, CONTENT=main) + "</main>" + end
+
 
