@@ -15,7 +15,8 @@ from math import ceil
 ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT))
 DIST=ROOT/"dist"
-from site_renderer import SERIES,PAGE_OVERRIDES,BODY_OVERRIDES
+from catalog_repository import SERIES
+from build_context import PAGE_OVERRIDES, BODY_OVERRIDES
 from product_slug_fix import ALIASES,route,source_redirects,normalize_local_links
 from catalog_crawlable_pagination import PAGE_SIZE,navigation,upgrade_localized_cms
 from product_locale_seo import polish_product_head
