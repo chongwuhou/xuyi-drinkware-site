@@ -64,8 +64,8 @@ Actions run `47574790489` 正式发布使用生产代码提交 `0a2d7967845e91e7
    `locale_route_home.py` 和 `locale_route_special.py`；`locale_route_document.py` 负责最终
    文档收口，`locale_route_renderer.py` 只做遍历、模板拆分、调用和写入。
 4. `assets/admin-content.js` 保持单一后台浏览器入口，不能机械拆成多个网络入口；Blog CMS
-   已拆为 D1 records、editorial、render、index 和 page 阶段，`functions/_shared/blog-cms.js`
-   只保留兼容导出。任何新增逻辑进入对应 owner，并继续通过 API 合同和后台回归。
+   已拆为 D1 records、editorial、render、index 和 page 阶段，`functions/_shared/blog-cms-records.js`、`blog-cms-render.js`、`blog-cms-index.js`、`blog-cms-page.js`
+   是正式 owner，`functions/_shared/blog-cms.js` 只保留兼容导出。任何新增逻辑进入对应 owner，并继续通过 API 合同和后台回归。
 5. 任何剩余历史输入只能在满足 `docs/LEGACY_SOURCE_MAP.md` 的条件后归档；
    统一 bundle、D1 和 R2 回读通过后才允许删除重复入口。
 
@@ -77,9 +77,10 @@ Actions run `47574790489` 正式发布使用生产代码提交 `0a2d7967845e91e7
 代码边界已完成本地门禁；线上完成必须以当前 CI、Pages build-meta、D1 publish revision、R2
 引用和线上回读为准，不能把本地构建或旧日志称作线上完成：
 
-本次最终核验的线上回读为 `sourceRevision=37d0aef4`，完整提交为
-`37d0aef4f50d87c605fa6ef2cb698a49079c5513`，`publishRevision=1075`；GitHub Actions run `47585735615` 的构建、部署和线上回读均成功。该 SHA 只记录验收时刻；当前线上始终以实时 `build-meta.json` 回读为准。GitHub `main` 当前分支 tip 以实时回读为准，本地工作区仍不作为生产基线。具体证据见
-[`ONLINE_BASELINE.md`](ONLINE_BASELINE.md)。后续仍必须以 GitHub/Pages CI、线上 `build-meta`
+当前线上 sourceRevision、publishRevision、生成时间和 Actions 证据只记录在唯一线上基线
+[`ONLINE_BASELINE.md`](ONLINE_BASELINE.md)；当前线上始终以实时 `build-meta.json` 回读为准。GitHub `main` 当前分支 tip 以实时回读为准，本地工作区仍不作为生产基线。
+
+后续仍必须以 GitHub/Pages CI、线上 `build-meta`
 和 URL 回读作为发布证据，不能只凭本地构建日志宣称完成。
 
 - D1/CMS、R2、GitHub、Pages 的数据所有权和静态默认关系；
@@ -109,6 +110,7 @@ Actions run `47574790489` 正式发布使用生产代码提交 `0a2d7967845e91e7
   `publish-scheduler.js` 仅保留导出兼容；多语言路由已抽出 `locale_route_source.py` 及其
   Blog、产品、目录、首页 stage；
 - Blog 静态 View Model、英文静态渲染、动态 CMS 都以 D1 published 数据为唯一运行时输入；历史 Blog JSON 仅保留在一次性迁移/审计入口；
+- 页面外壳正式 owner 是 `site_shell_navigation.py`、`site_shell_contact.py`、`site_shell_document.py`；`site_page_shell.py` 只做兼容转发。产品编辑规则统一由 `product_editorial_registry.py` 管理，文档和多语言规则统一由 `document_rule_registry.py` 管理。
 - 后台产品/页面身份读取已集中到 `catalog-registry.js`；旧路由清单已隔离为
   `legacy-catalog-compat.js`，页面首装默认项已隔离为 `legacy-page-catalog.js`，两者都不是新增业务数据入口；
 - 发布工作流已拆成 `build-and-validate` 与 `deploy-and-verify` 两个 Job，中间通过短期制品传递；
