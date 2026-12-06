@@ -4,7 +4,9 @@ from pathlib import Path
 import json
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
-from site_renderer import ROOT,BLOG_POSTS,ARTICLES,BUILD_STATE,render_d1_blog_index
+from build_context import ROOT, BUILD_STATE
+from blog_view_model import BLOG_POSTS, ARTICLES
+from site_blog_view import render_d1_blog_index
 from blog_editorial import GUIDES,BUYER_MATRICES
 from build import blog_index,blog_index_rows
 from sitemap_modification import source_lastmod
