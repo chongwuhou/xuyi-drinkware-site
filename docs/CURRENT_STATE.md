@@ -1,6 +1,6 @@
 # XUYI 当前接手状态
 
-版本：2026-12-06（本次最终验收回读 08:06:40；当前值以线上 build-meta 实时读取）
+版本：2026-12-06（本次最终验收回读；当前值以线上 build-meta 实时读取）
 
 这是一页式“现在是什么状态”说明。目标架构、历史复盘和一次性迁移记录分别放在
 `docs/ARCHITECTURE.md`、`docs/HANDOFF.md` 和 `docs/LEGACY_SOURCE_MAP.md`，不能互相替代。
@@ -14,10 +14,10 @@
 | 项目 | 当前值 | 证据 |
 | --- | --- | --- |
 | GitHub `main` | 当前分支 tip | GitHub main；以分支实时回读为准，文档不固定自引用 SHA |
-| Pages `sourceRevision` | 本次最终验收回读为 `37d0aef4f50d87c605fa6ef2cb698a49079c5513`；后续以实时 build-meta 为准 | `https://xuyibottles.com/build-meta.json` |
-| Pages `publishRevision` | `1075` | `https://xuyibottles.com/build-meta.json` |
-| 最后验证时间 | `2026-12-06 08:06:40 +08:00` | Pages `generatedAt` |
-| 发布状态 | `deployed` | Actions run `47585735615` 的构建、部署和线上回读均成功；本页只记录验收时刻，当前值以实时 build-meta 为准 |
+| Pages `sourceRevision` | 见唯一线上基线 | [`ONLINE_BASELINE.md`](ONLINE_BASELINE.md) / `https://xuyibottles.com/build-meta.json` |
+| Pages `publishRevision` | 见唯一线上基线 | [`ONLINE_BASELINE.md`](ONLINE_BASELINE.md) / `https://xuyibottles.com/build-meta.json` |
+| 最后验证时间 | 见唯一线上基线 | [`ONLINE_BASELINE.md`](ONLINE_BASELINE.md) |
+| 发布状态 | 见唯一线上基线 | [`ONLINE_BASELINE.md`](ONLINE_BASELINE.md) |
 
 - 生产发布只能来自干净的 GitHub `main` 工作流，并以 Pages `build-meta.json`、D1
   `publish_revision`、R2 引用和线上 URL 回读共同确认。
@@ -65,6 +65,11 @@
   payload；认证 snapshot 存在时，正式构建缺少 `productEditorial` 必须失败。
 - Blog 批量发布不再依赖仓库内日期批次 JSON；只能通过显式传入的审核 payload 调用通用
   D1/R2 入口。
+
+当前页面外壳正式入口为 `site_shell_navigation.py`、`site_shell_contact.py` 和
+`site_shell_document.py`；当前产品与文档编辑规则正式入口分别为
+`product_editorial_registry.py` 和 `document_rule_registry.py`。兼容门面只服务旧调用方，
+不再作为新业务或新测试的 owner。
 
 ## 接手顺序
 
