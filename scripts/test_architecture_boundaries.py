@@ -130,6 +130,9 @@ def assert_python_boundaries() -> None:
     assert "context.site_origin" in source("site_route_pipeline.py")
     assert "context.indexing_approved" in source("site_build_pipeline.py")
     assert "context.asset_version" in source("site_shell_document.py")
+    assert "BUILD_STATE" not in source("site_blog_view.py")
+    assert "context=context" in source("site_route_blog.py")
+    assert "context: BuildContext" in source("site_route_body.py")
     product_registry = source("product_editorial_registry.py")
     assert "product_editorial_openings" in product_registry
     assert "product_factual_sections" in product_registry

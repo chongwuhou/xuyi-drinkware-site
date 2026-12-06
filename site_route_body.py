@@ -1,9 +1,10 @@
 """Dispatch English route bodies to five substantive route-family owners."""
 
+from build_context import BuildContext
 from site_route_shared import append_global_editorial, apply_body_override, dedupe_catalog_cards, split_main
 
 
-def render_route_body(*, content, route, body_overrides, page_overrides, series):
+def render_route_body(*, content, route, body_overrides, page_overrides, series, context: BuildContext):
     parts = split_main(content)
     if not parts:
         return content
@@ -18,7 +19,7 @@ def render_route_body(*, content, route, body_overrides, page_overrides, series)
     elif route == "/blog/" or route.startswith("/blog/"):
         from site_route_blog import render_blog
 
-        main = render_blog(main, route)
+        main = render_blog(main, route, context=context)
     elif route == "/products/" or route.startswith("/collections/"):
         from site_route_catalog import render_catalog
 
