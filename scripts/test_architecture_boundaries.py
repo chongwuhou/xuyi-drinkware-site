@@ -230,9 +230,18 @@ def assert_catalog_and_blog_source() -> None:
     assert "def load_catalog(context" in repository
     assert "def compatibility_catalog" in repository
     assert "load_catalog(context)" in source("site_build_pipeline.py")
-    for path in ("site_build_pipeline.py", "site_page_builders.py", "site_catalog_render.py", "product_content.py"):
+    for path in (
+        "site_build_pipeline.py", "site_page_builders.py", "site_catalog_render.py",
+        "product_content.py", "product_factual_sections.py", "product_material_performance.py",
+        "product_seo_d1_source.py", "seo_structured_components.py", "site_route_enrichment.py",
+    ):
         assert "from catalog_repository import CAT" not in source(path)
         assert "from catalog_repository import SERIES" not in source(path)
+    assert "catalog=None" in source("product_material_performance.py")
+    assert "series=None" in source("product_factual_sections.py")
+    assert "series=None" in source("product_seo_d1_source.py")
+    assert "series=None" in source("seo_structured_components.py")
+    assert "series):" in source("site_route_enrichment.py")
     assert "catalog_legacy_adapter" in py_imports("catalog_repository.py")
     assert "data/products.json" in source("catalog_legacy_adapter.py")
     assert "xuyi_product_catalog" in source("functions/api/build-snapshot.js")
