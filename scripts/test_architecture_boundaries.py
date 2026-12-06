@@ -173,7 +173,7 @@ def assert_python_boundaries() -> None:
     # Current release tests must follow the same owner boundary. Historical
     # phase/pilot/PPT batch tests remain audit fixtures and are intentionally
     # excluded from this rule; they must not become new release gates.
-    historical_test_names = re.compile(r"test_(?:phase\\d+|pilot_|ppt_new_)")
+    historical_test_names = re.compile(r"test_(?:phase\d+|pilot_|ppt_new_)")
     test_facade_imports = []
     for path in (ROOT / "scripts").glob("test_*.py"):
         if historical_test_names.match(path.stem):
