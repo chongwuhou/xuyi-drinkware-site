@@ -11,7 +11,7 @@ from __future__ import annotations
 import re
 
 from build_context import BUILD_STATE
-from blog_d1_contract import BLOG_D1_CONTENT_FIELDS, has_blog_d1_row_shape
+from blog_d1_contract import BLOG_D1_STATUS, has_blog_d1_snapshot_shape
 
 
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -28,14 +28,10 @@ def _published_rows() -> list[dict]:
     result = []
     seen = set()
     for row in rows:
-        if not has_blog_d1_row_shape(row) or row.get("status") != "published":
+        if not has_blog_d1_snapshot_shape(row) or row.get("status") != BLOG_D1_STATUS:
             continue
         slug = str(row.get("slug") or "")
         if not _valid_slug(slug) or slug in seen:
-            continue
-        # Content fields are validated by the shared contract; missing fields
-        # remain renderable for legacy reviewed rows but are not invented.
-        if not all(field in row for field in BLOG_D1_CONTENT_FIELDS if field in row):
             continue
         seen.add(slug)
         result.append(row)
