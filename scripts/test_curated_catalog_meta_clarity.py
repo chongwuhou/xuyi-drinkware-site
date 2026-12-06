@@ -6,7 +6,7 @@ import re
 import sys
 ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT))
-from site_renderer import SERIES
+from catalog_repository import SERIES
 from scripts.model_catalog_buyer_comparison import capacity_number
 from scripts.curated_catalog_meta_clarity import LOCALES
 from scripts.cms_seo_curation_guard import may_curate,current_field
