@@ -16,6 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from locale_build_context import LOCALIZED_DATE_LABELS, LocaleRenderContext
+from locale_route_contract import LocaleRouteInputs
 from locale_route_body import prepare_localized_route
 from scripts.locale_route_document import render_document
 
@@ -23,22 +24,13 @@ from scripts.locale_route_document import render_document
 BLOG_DATE_LABELS = LOCALIZED_DATE_LABELS
 
 
-def render_localized_routes(
-    data,
-    languages,
-    ready,
-    live,
-    translated,
-    blog_order,
-    blog_sources,
-    source_generated_routes,
-    routes_by_locale,
-    *,
-    context=None,
-):
+def render_localized_routes(inputs: LocaleRouteInputs, *, context: LocaleRenderContext):
     """Render every approved D1 translation without creating new data."""
 
-    context = context or LocaleRenderContext.from_snapshot(data)
+    data = inputs.data
+    languages = inputs.languages
+    live = inputs.live
+    translated = inputs.translated
     created = 0
 
     for (route, locale), fields in translated.items():
@@ -54,17 +46,10 @@ def render_localized_routes(
         _, suffix = remainder.split("</main>", 1)
 
         fields, prefix, body = prepare_localized_route(
-            data=data,
+            inputs=inputs,
             route=route,
             locale=locale,
             fields=fields,
-            translated=translated,
-            blog_order=blog_order,
-            blog_sources=blog_sources,
-            source_generated_routes=source_generated_routes,
-            routes_by_locale=routes_by_locale,
-            live=live,
-            languages=languages,
             original=original,
             prefix=prefix,
             context=context,
@@ -81,9 +66,9 @@ def render_localized_routes(
             data=data,
             live=live,
             ui=live[locale].get("uiText", {}),
-            routes_by_locale=routes_by_locale,
-            blog_sources=blog_sources,
-            blog_order=blog_order,
+            routes_by_locale=inputs.routes_by_locale,
+            blog_sources=inputs.blog_sources,
+            blog_order=inputs.blog_order,
             context=context,
         )
         localized = "/".join(
@@ -101,3 +86,4 @@ def render_localized_routes(
         created += 1
 
     return translated, created
+

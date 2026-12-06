@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "table": "xuyi_blog_posts",
+  "publishedStatus": "published",
+  "rowFields": ["slug", "status", "content_json", "updated_at", "published_at"],
+  "contentFields": ["title", "description", "intro", "cover", "sections", "faqs"],
+  "order": ["COALESCE(published_at,updated_at) DESC", "slug ASC"]
+}
+

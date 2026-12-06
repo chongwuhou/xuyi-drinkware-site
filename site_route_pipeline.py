@@ -9,7 +9,6 @@ import re,collections,hashlib
 from build_context import ROOT, BuildContext
 from site_template_render import e, photo, read_template, render_template, write
 from site_route_body import dedupe_catalog_cards, render_route_body
-from site_render_context import ASSET_VERSION, INDEXING_APPROVED, SITE_CONFIG, SITE_ORIGIN
 from product_slug_fix import ALIASES as LEGACY_PRODUCT_SLUGS
 
 URLS={}
@@ -29,7 +28,7 @@ def build_url(path,title,content,*,context: BuildContext):
   if _old_route in body_overrides:body_overrides.setdefault(_new_route,body_overrides[_old_route])
  # Canonical URL for all generated static routes on the already-live production hostname.
  route="/"+path[:-len("index.html")] if path.endswith("index.html") else "/"+path
- canonical=SITE_ORIGIN+route
+ canonical=context.site_origin+route
  override=page_overrides.get(route)
  if route.startswith("/products/"):
   model=route.strip("/").split("/")[-1]
@@ -50,7 +49,7 @@ def build_url(path,title,content,*,context: BuildContext):
    content=replace_head_if_original(content,'en',old.get('seo_title',''),old.get('meta_description',''))
  content=render_route_body(content=content,route=route,body_overrides=body_overrides,page_overrides=page_overrides,series=SERIES)
  from site_route_finalize import finalize_route
- content=finalize_route(content,route,series=SERIES,build_state=context.state,build_languages=context.languages,site_origin=SITE_ORIGIN)
+ content=finalize_route(content,route,series=SERIES,build_state=context.state,build_languages=context.languages,site_origin=context.site_origin)
  URLS[path]=title
  write(path,content)
 

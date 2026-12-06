@@ -236,12 +236,13 @@ def details(obj):
  from scripts.catalog_enrichment import source_body_enrichment
  return source_body_enrichment(h,"en",obj)
 
-def add_schema(html,obj):
+def add_schema(html,obj,*,site_origin=None):
+ origin=str(site_origin or SITE_ORIGIN).rstrip('/')
  from product_share_source import real_product_images
  model=model_en(factory_model_code(obj))
  title=public_display_name(obj)
  if obj.get("manualNew"):title=title+" — Model "+model
- site=SITE_ORIGIN+"/products/"+obj['slug']+"/"
+ site=origin+"/products/"+obj['slug']+"/"
  product={
   "@type":"Product","name":title,"sku":model,"description":obj.get("seoDescription") or ("Wholesale "+title+". Confirm model materials, capacity, colors, logo options and packaging with XUYI before ordering."),
   "brand":{"@type":"Brand","name":"XUYI Bottles"},
@@ -251,9 +252,10 @@ def add_schema(html,obj):
                         {"@type":"PropertyValue","name":"Capacity (catalog reference)","value":join_unique(obj['variants'],'capacity',lambda x:str(x) if obj.get("manualNew") else capacity_en(x,obj['model']))}]
  }
  authentic=real_product_images(obj)
- if authentic:product["image"]=[SITE_ORIGIN+src for src in authentic]
- breadcrumb={"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":SITE_ORIGIN+"/"},{"@type":"ListItem","position":2,"name":"Products","item":SITE_ORIGIN+"/products/"},{"@type":"ListItem","position":3,"name":model,"item":site}]}
+ if authentic:product["image"]=[origin+src for src in authentic]
+ breadcrumb={"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":origin+"/"},{"@type":"ListItem","position":2,"name":"Products","item":origin+"/products/"},{"@type":"ListItem","position":3,"name":model,"item":site}]}
  graph={"@context":"https://schema.org","@graph":[product,breadcrumb]}
  fragment='<script type="application/ld+json">'+json.dumps(graph,ensure_ascii=False).replace("</","<\\/")+'</script>'
  return html.replace("</head>",fragment+"</head>",1)
+
 

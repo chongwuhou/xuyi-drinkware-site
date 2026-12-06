@@ -9,8 +9,7 @@ import re
 
 from blog_view_model import ARTICLES
 from catalog_repository import CAT, CATALOG_SOURCE, SERIES
-from build_context import BODY_OVERRIDES, BUILD_STATE, ROOT
-from site_render_context import INDEXING_APPROVED, SITE_ORIGIN
+from build_context import ROOT
 from site_route_pipeline import URLS, build_url
 from site_template_render import e, photo, render_template, write
 from site_page_shell import intro, page, whatsapp_display_number
@@ -28,7 +27,6 @@ WHY_DATA=json.loads((ROOT/"data/why-us-content.json").read_text(encoding="utf-8"
 from resource_pages import (faq_page as faq_expanded, about_page as about_expanded, why_us_page as why_us_expanded, sample_page as sample_expanded, capabilities_page as capabilities_expanded, schema_add as resources_schema, DATA as RESOURCE_DATA)
 from home_enhancements import interactive_bottle_customization, dark_buyer_faq, company_strength_section, customer_logo_section, target_why_choose, target_production_capacity
 from scripts.english_sitemap import write_english_sitemap
-from build_context import BUILD_OUTPUT_DIR
 def sec(title,desc="",eyebrow="XUYI BOTTLES"):
  return render_template("section-heading",EYEBROW=e(eyebrow),TITLE=e(title),DESCRIPTION=e(desc))
 def features():

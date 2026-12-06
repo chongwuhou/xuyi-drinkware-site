@@ -121,6 +121,15 @@ def assert_python_boundaries() -> None:
     assert "get_build_context" not in py_imported_names("site_route_pipeline.py", "build_context")
     assert "catalog_repository" not in top_level_py_imports("site_route_pipeline.py")
     assert "catalog_repository" not in top_level_py_imports("site_build_pipeline.py")
+    render_context = source("site_render_context.py")
+    assert "class SiteRenderContext" in render_context
+    assert "read_text" not in render_context
+    assert "from_build_context" in render_context
+    assert "site_render_context" not in py_imports("site_route_pipeline.py")
+    assert "site_render_context" not in py_imports("site_build_pipeline.py")
+    assert "context.site_origin" in source("site_route_pipeline.py")
+    assert "context.indexing_approved" in source("site_build_pipeline.py")
+    assert "context.asset_version" in source("site_page_shell.py")
     assert "finalize_route" in py_functions("site_route_finalize.py")
     assert "generate" in py_functions("site_build_pipeline.py")
     assert "generate" not in py_functions("build.py")
@@ -154,6 +163,11 @@ def assert_python_boundaries() -> None:
 
     for path in ("scripts/locale_release_pipeline.py", "scripts/locale_route_document.py"):
         assert "reviewed_" not in source(path).replace("reviewed D1", "")
+    locale_renderer = source("scripts/locale_route_renderer.py")
+    locale_body = source("scripts/locale_route_body.py")
+    assert "LocaleRouteInputs" in locale_renderer and "def render_localized_routes(inputs:" in locale_renderer
+    assert "def prepare_localized_route(*, inputs:" in locale_body
+    assert "locale_route_contract" in py_imports("scripts/locale_route_renderer.py")
 
     # The batch publisher is deliberately a coordinator; each stage has one owner.
     assert len(source("scripts/publish_blog_batch.py").splitlines()) < 100

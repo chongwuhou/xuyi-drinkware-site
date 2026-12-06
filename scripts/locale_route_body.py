@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 from locale_build_context import LocaleRenderContext
+from locale_route_contract import LocaleRouteInputs
 from locale_route_blog import prepare_blog_route_body
 from locale_route_catalog import prepare_catalog_route_body
 from locale_route_home import apply_home_route
@@ -17,29 +18,14 @@ from locale_route_special import prepare_special_route_body
 from product_slug_fix import normalize_local_links
 
 
-def prepare_localized_route(
-    *,
-    data,
-    route,
-    locale,
-    fields,
-    translated,
-    blog_order,
-    blog_sources,
-    source_generated_routes,
-    routes_by_locale,
-    live,
-    languages,
-    original,
-    prefix,
-    context: LocaleRenderContext,
-):
+def prepare_localized_route(*, inputs: LocaleRouteInputs, route, locale, fields,
+                            original, prefix, context: LocaleRenderContext):
     """Return a fields/prefix/body tuple for one D1-backed locale route."""
 
     from locale_route_source import prepare_fields
 
     fields, original_owner_body = prepare_fields(
-        route, locale, fields, translated, blog_order, blog_sources
+        route, locale, fields, inputs.translated, inputs.blog_order, inputs.blog_sources
     )
     runtime = context.runtime_ui_translations.get(locale, {})
     encoded = json.dumps(runtime, ensure_ascii=False, separators=(",", ":")).replace(
@@ -71,16 +57,16 @@ def prepare_localized_route(
         original=original,
         route=route,
         locale=locale,
-        blog_order=blog_order,
-        blog_sources=blog_sources,
-        translated=translated,
+        blog_order=inputs.blog_order,
+        blog_sources=inputs.blog_sources,
+        translated=inputs.translated,
     )
     body = prepare_catalog_route_body(
         body,
         route=route,
         locale=locale,
-        live=live,
-        routes_by_locale=routes_by_locale,
+        live=inputs.live,
+        routes_by_locale=inputs.routes_by_locale,
         context=context,
     )
     body = normalize_local_links(body)
@@ -89,16 +75,16 @@ def prepare_localized_route(
         route=route,
         locale=locale,
         series=SERIES,
-        routes_by_locale=routes_by_locale,
-        source_generated_routes=source_generated_routes,
+        routes_by_locale=inputs.routes_by_locale,
+        source_generated_routes=inputs.source_generated_routes,
     )
     if route == "/":
         body, prefix = apply_home_route(
             body,
             prefix,
-            data=data,
+            data=inputs.data,
             locale=locale,
-            routes_by_locale=routes_by_locale,
+            routes_by_locale=inputs.routes_by_locale,
             context=context,
         )
 

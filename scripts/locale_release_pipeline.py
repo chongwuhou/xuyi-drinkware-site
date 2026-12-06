@@ -40,6 +40,7 @@ from locale_build_context import (
     live_locales,
 )
 from locale_build_context import LocaleRenderContext
+from locale_route_contract import LocaleRouteInputs
 from locale_release_finalize import finalize_locale_release
 
 # Active stage owners. render_locales.py remains the orchestration boundary.
@@ -123,12 +124,21 @@ def render_locales(data):
                         for locale in live}
 
     from locale_route_renderer import render_localized_routes
-    translated, created = render_localized_routes(
-        data, languages, ready, live, translated, blog_order, blog_sources,
-        source_generated_routes, routes_by_locale, context=context
+    inputs = LocaleRouteInputs(
+        data=data,
+        languages=languages,
+        ready=ready,
+        live=live,
+        translated=translated,
+        blog_order=blog_order,
+        blog_sources=blog_sources,
+        source_generated_routes=source_generated_routes,
+        routes_by_locale=routes_by_locale,
     )
+    translated, created = render_localized_routes(inputs, context=context)
 
     finalize_locale_release(DIST, ORIGIN, ready, live, translated, created)
+
 
 
 
