@@ -8,7 +8,7 @@ os.environ.setdefault("XUYI_BUILD_SNAPSHOT",str(ROOT/"_local_ops/build-snapshot.
 sys.path.insert(0,str(ROOT))
 sys.path.insert(0,str(ROOT/"scripts"))
 from blog_editorial import GUIDES,BLOG_DEPTH,render_depth_evidence,owner_safe_depth
-from site_renderer import SERIES
+from catalog_repository import SERIES
 from g_series_material_options import render_g_material_options
 D=ROOT/"dist"
 snapshot=json.loads((ROOT/"_local_ops/build-snapshot.json").read_text(encoding="utf8")) if (ROOT/"_local_ops/build-snapshot.json").is_file() else {}
