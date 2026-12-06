@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 CONTRACT = json.loads((ROOT / "contracts/blog-d1-record.json").read_text(encoding="utf-8"))
 BLOG_D1_TABLE = CONTRACT["table"]
+BLOG_D1_STATUS = CONTRACT["publishedStatus"]
 BLOG_D1_ROW_FIELDS = tuple(CONTRACT["rowFields"])
 BLOG_D1_SNAPSHOT_FIELDS = tuple(CONTRACT["snapshotFields"])
 BLOG_D1_CONTENT_FIELDS = tuple(CONTRACT["contentFields"])
