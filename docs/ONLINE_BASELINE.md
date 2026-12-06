@@ -1,6 +1,6 @@
 # XUYI 线上基线记录
 
-更新时间：2026-12-06（本次验收记录；当前值始终以线上 `build-meta.json` 实时回读为准）
+更新时间：2026-12-07（本次验收记录；当前值始终以线上 `build-meta.json` 实时回读为准）
 
 这份文件只记录线上实际版本。任何本地构建、旧 snapshot 或未部署提交都不能替代这里的线上证据。
 
@@ -9,23 +9,25 @@
 | 项目 | 实际值 |
 | --- | --- |
 | Pages 项目 | xuyi-drinkware-site |
-| sourceRevision | `c88cf2e413bbcb36cdc8fea6b0437795169e9d73`（本次线上回读；文档后续提交不会改变该 Pages 代码产物） |
-| publishRevision | 1075 |
-| generatedAt | 2026-12-06T11:19:40.888423+08:00（北京时间 2026-12-06 11:19:40） |
+| sourceRevision | `f229b591d0baa3e7cbb556c7692d4a73c655e379`（本次线上回读；文档后续提交不会改变该 Pages 代码产物） |
+| publishRevision | 1078 |
+| generatedAt | 2026-12-07T07:46:02.125137+08:00（北京时间 2026-12-07 07:46:02） |
 | 发布语言 | en, es, pt, ru, tr |
 | 产品页存储 | static |
 | 线上静态产品页 | 254 |
+| build-meta 产品文件数 | 255 |
+| build-meta Blog 文件数 | 146 |
 | 产品内容记录 | 238 |
 | 线上产品目录与内容来源 | cloudflare-d1:xuyi_product_catalog+xuyi_product_content |
 | 线上目录分类 | 7 |
 
 ## 发布与回读证据
 
-- GitHub Actions run `47602223787`（run #1238）的 build-and-validate 与 deploy-and-verify 最终成功；首次构建阶段的 D1 snapshot 请求遇到瞬时 503，按既有规则仅重跑失败 job 一次后通过，未重复写入 D1/R2。最终线上回读 sourceRevision 为 `c88cf2e413bbcb36cdc8fea6b0437795169e9d73`，publishRevision 为 `1075`。
+- GitHub Actions run `47717924744`（run #1247）的 `build-and-validate`（job `146298507633`）与 `deploy-and-verify`（job `146299375042`）均成功；源码门禁、产物校验、第二次干净构建、Pages 部署和线上版本校验均通过。Blog、多语言和产品编辑条件迁移均为幂等无变更，未写入 D1/R2 业务数据。最终线上回读 sourceRevision 为 `f229b591d0baa3e7cbb556c7692d4a73c655e379`，publishRevision 为 `1078`。
 - 主门禁、二次干净构建、Pages 部署和线上验证均通过；生产发布没有绕过门禁。
 - 生产 D1 目录投影已包含 254 个已发布型号、7 个分类以及 16 个 LO/G 身份记录。
-- /products/g-03/、/products/lo-002/、/es/products/lo-002/ 和 /sitemap.xml 均返回 HTTP 200。
-- G-03 线上显示 Factory Model；LO-002 线上 H1 显示 800ml (28 oz class)。
+- `/`、`/products/`、`/products/2095/`、`/es/blog/` 和 `/sitemap.xml` 均返回 HTTP 200；本次回读未发现服务器错误页。
+- 生产静态模型数量仍为 254，发布语言仍为 `en, es, pt, ru, tr`，产品页存储模式仍为 `static`。
 
 ## 生产数据源边界
 
