@@ -4,7 +4,6 @@ The original editable page remains authoritative. These distinct, verifiable
 buyer resources are source-controlled additions, never D1 replacements.
 """
 from site_template_render import e
-from catalog_repository import SERIES
 
 def quality():
  return """<section class="section quality-buyer-evidence"><div class="shell"><div class="section__head"><div><span class="eyebrow">SOURCE-CHECKED QUALITY GUIDANCE</span><h2 class="section__title">Which Quality Documents Actually Matter for Your Bottle?</h2><p>Reference the intended destination and exact material assembly. A regulatory reference does not certify an XUYI model.</p></div></div><div class="quality-reference-cards">
@@ -20,11 +19,12 @@ def manufacturing():
  <article class="benefit"><h3>Packing and Inspection Release</h3><p>Record actual units per carton, measured dimensions and weight, outer labels, inspection checkpoints and shipment terms before booking freight.</p></article>
  </div><p class="production-buyer-evidence__note">Buyer-request checklist only: no unprovided equipment counts, capacity figures or passed inspections are claimed.</p><a class="button" href="/contact/#inquiry">Discuss This Production Brief →</a></div></section>"""
 
-def about():
+def about(catalog=None):
+ view = catalog or __import__("catalog_repository", fromlist=["compatibility_catalog"]).compatibility_catalog()
  examples=[("2501","550 mL sports bottle"),("2292","3,800 mL large jug"),("2508","600 mL kids bottle"),("501","500 mL shaker bottle")]
  cards=[]
  for model,title in examples:
-  row=SERIES.get(model)
+  row=view.SERIES.get(model)
   if row:
    cards.append('<a class="rs-model-proof__card" href="/products/'+e(row["slug"])+'/"><span class="eyebrow">CATALOG MODEL '+e(model)+'</span><strong>'+e(title)+'</strong><span>Review model-specific source specifications ↗</span></a>')
  if len(cards)!=4:return ""
@@ -34,7 +34,8 @@ ROUTES={"/about/":("rs-model-proof-section",about),
         "/manufacturing/":("production-buyer-evidence",manufacturing),
         "/quality-control/":("quality-buyer-evidence",quality)}
 
-def for_route(route,main):
+def for_route(route,main,catalog=None):
  item=ROUTES.get(route)
  if not item or item[0] in main:return ""
- return item[1]()
+ return item[1](catalog) if route == "/about/" else item[1]()
+
