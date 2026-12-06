@@ -4,8 +4,7 @@ import sys,re
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT))
-import site_renderer as renderer
-import site_page_shell as shell
+import site_shell_navigation as shell
 
 nav=[
  dict(id="home",parent_id="",label="Home",url="/",sort_order=10),
