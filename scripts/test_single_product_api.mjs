@@ -89,7 +89,7 @@ let res=await api.onRequestPost(ctx(payload("bottle-qa-9001","published",good)))
 assert.equal(res.status,401,"Build token must not be able to create new products");
 globalThis.__allowed.value=true;
 res=await api.onRequestPost(ctx(payload("2095","draft",good)));
-assert.equal(res.status,400,"Legacy model collisions rejected");
+assert.equal(res.status,409,"D1 catalog model collisions rejected");
 res=await api.onRequestPost(ctx(payload("bottle-qa-9001","published",good)));
 assert.equal(res.status,409,"Missing R2 image rejects publication");
 assetFound=true;
