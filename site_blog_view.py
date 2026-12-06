@@ -36,7 +36,7 @@ def sort_d1_blog_index(body: str, context: BuildContext | None = None) -> str:
     parsed = []
     for match in cards:
         links = re.findall(
-            r'href=["\']/((?:[a-z0-9_-]+/)?blog/([a-z0-9]+(?:-[a-z0-9-]*)*)/)["\']',
+            r'href=["\']/((?:[a-z0-9_-]+/)?blog/([a-z0-9]+(?:-[a-z0-9]+)*)/)["\']',
             match.group(0),
             re.I,
         )
