@@ -12,28 +12,9 @@ def apply_route_enrichments(content, route, *, build_state, build_languages):
 
         content = apply_d1_product_seo(content, route.strip("/").split("/")[-1], "en", build_state)
 
-    from scripts.enrichment_editorial_images import apply_to_document as editorial_images
-    from scripts.enrichment_lowres_images import apply_to_document as lowres_images
-    from scripts.enrichment_sports_category import apply_to_document as sports_category
-    from scripts.enrichment_category_cards import apply_to_document as category_cards
-    from scripts.enrichment_shaker_hd import apply_to_document as shaker_images
-    from scripts.polish_priority_seo import apply_to_document as priority_seo
-    from scripts.enrichment_buyer_seo import apply_to_document as curated_buyer_seo
-    from scripts.buyer_journey_internal_links import apply_to_document as buyer_journey_links
-
-    ordered_rules = (
-        ("editorial-images", editorial_images),
-        ("lowres-images", lowres_images),
-        ("sports-category", sports_category),
-        ("category-cards", category_cards),
-        ("shaker-images", shaker_images),
-        ("priority-seo", priority_seo),
-        ("curated-buyer-seo", curated_buyer_seo),
-    )
-    for _rule_id, transform in ordered_rules:
-        content = transform(content, route, "en")
-
-    content, _ = buyer_journey_links(content, route, "en")
+    from document_rule_registry import apply_english_buyer_links, apply_english_rules
+    content = apply_english_rules(content, route, "en")
+    content = apply_english_buyer_links(content, route, "en")
 
     from responsive_image_render import promote_primary_blog_image
 
@@ -56,3 +37,4 @@ def apply_route_enrichments(content, route, *, build_state, build_languages):
     # which reviewed product routes were actually written. The source build
     # must not claim every configured language for an English-only product.
     return content
+
