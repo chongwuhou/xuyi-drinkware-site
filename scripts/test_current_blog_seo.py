@@ -21,6 +21,16 @@ JSONLD = re.compile(r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>(.*
 IMG = re.compile(r"<img\b[^>]*>", re.I)
 NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 
+# These are maintained regression guards, not a dated migration batch.  A
+# corrected page must pass this gate in every future build; the old phase test
+# remains available only for explicit historical audits.
+BAD_TRANSLATION_FRAGMENTS = {
+    "es": ("gorras deportivas",),
+    "pt": ("especificar it", "depende depende"),
+    "ru": ("спортивных кепок", "оба понятны, но не являются синонимами"),
+    "tr": ("anlaşılır olabilir",),
+}
+
 
 def attr(tag: str, key: str):
     return re.search(r"\b" + re.escape(key) + r'=["\']([^"\']+)["\']', tag, re.I)
@@ -36,6 +46,12 @@ def schema_nodes(document: str) -> list[dict]:
         values = data.get("@graph", []) if isinstance(data, dict) and isinstance(data.get("@graph"), list) else [data]
         nodes.extend(item for item in values if isinstance(item, dict))
     return nodes
+
+
+def assert_no_known_bad_translation_fragments(code: str, document: str) -> None:
+    lowered = document.casefold()
+    for fragment in BAD_TRANSLATION_FRAGMENTS.get(code, ()):
+        assert fragment.casefold() not in lowered, (code, "known translation fragment", fragment)
 
 
 def main() -> None:
@@ -68,6 +84,7 @@ def main() -> None:
             page = root / slug / "index.html"
             assert page.is_file(), (code, slug, "missing static Blog page")
             document = page.read_text(encoding="utf-8")
+            assert_no_known_bad_translation_fragments(code, document)
             parsed = schema_nodes(document)
             article = [item for item in parsed if item.get("@type") in {"BlogPosting", "Article"}]
             assert len(article) == 1 and str(article[0].get("keywords") or "").strip(), (code, slug, "Blog keywords")

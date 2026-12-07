@@ -53,7 +53,7 @@ python scripts/test_localized_release.py
 
 会临时替换 `_local_ops/build-snapshot.json` 或清理 `dist/` 的 E2E/审计测试必须单独运行。完成后必须确认快照恢复，再重新执行一次 release build。
 
-如果 `test_phase2_blog_seo.py` 在本地旧快照命中已登记的历史译文片段，正确处理是重新取得鉴权 D1 snapshot，并在 CI 中运行条件迁移；不能修改静态产物、删除测试或放宽其他 SEO 门禁。当前没有 Cloudflare 凭据时只能报告该外部验收未完成。
+`test_current_blog_seo.py` 是当前发布门禁，按 D1 snapshot 和后台配置语种检查 SEO、FAQ、Breadcrumb、图片和已登记的坏译文片段。`test_phase2_blog_seo.py` 仅是历史批次审计，不得作为正常发布门禁。若当前门禁在本地因缺少鉴权 D1 snapshot 无法运行，应在 CI 取得正式 snapshot 后验收；不能修改静态产物、删除测试或放宽 SEO 门禁。
 
 ## 5. 线上验收边界
 
