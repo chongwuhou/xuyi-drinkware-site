@@ -85,6 +85,7 @@ SUITES: dict[str, tuple[tuple[tuple[str, ...], dict[str, str]], ...]] = {
         (py("scripts/test_blog_source_migrations.py"), {}),
         (py("scripts/test_blog_catalog_growth.py"), {}),
         (node("scripts/test_blog_dynamic_evidence.mjs"), {}),
+        (node("scripts/test_blog_hreflang_runtime.mjs"), {}),
         (node("scripts/test_blog16_live_d1_render.mjs"), {}),
         (py("scripts/test_blog_listing_single_header.py"), {}),
         (py("scripts/test_blog_pagination_source.py"), {}),
@@ -92,6 +93,7 @@ SUITES: dict[str, tuple[tuple[tuple[str, ...], dict[str, str]], ...]] = {
         (node("scripts/test_blog_pagination_runtime.mjs"), {}),
         (node("scripts/test_blog_route_view.mjs"), {}),
         (py("scripts/test_seo_multilingual_launch.py"), {}),
+        (py("scripts/test_future_locale_framework.py"), {}),
         (py("scripts/test_current_blog_seo_logic.py"), {}),
         (py("scripts/test_current_blog_seo.py"), {}),
         (node("scripts/test_pages_editor_contract.mjs"), {}),
@@ -120,6 +122,8 @@ SUITES: dict[str, tuple[tuple[tuple[str, ...], dict[str, str]], ...]] = {
         (py("scripts/test_blog_pagination_source.py"), {}),
         (py("scripts/test_blog_card_contract.py"), {}),
         (node("scripts/test_blog_pagination_runtime.mjs"), {}),
+        (node("scripts/test_blog_hreflang_runtime.mjs"), {}),
+        (py("scripts/test_future_locale_framework.py"), {}),
     ),
     "post-migration": POST_MIGRATION_CORE,
 }
@@ -159,6 +163,7 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
 
 
 
