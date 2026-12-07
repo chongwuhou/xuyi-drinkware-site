@@ -9,9 +9,9 @@
 | 项目 | 实际值 |
 | --- | --- |
 | Pages 项目 | xuyi-drinkware-site |
-| sourceRevision | `b46750791d3a47b567cac065e0ba671b38e31910`（本次线上回读；文档后续提交不会改变该 Pages 代码产物） |
+| sourceRevision | `b7720d4e45d672970378c4b4d095caf1fd71a52a`（本次线上回读；文档后续提交不会改变该 Pages 代码产物） |
 | publishRevision | 1081 |
-| generatedAt | 2026-12-07T12:43:55+08:00（北京时间 2026-12-07 12:43:55） |
+| generatedAt | 2026-12-07T13:58:06.887892+08:00（北京时间 2026-12-07 13:58:06） |
 | 发布语言 | en, es, pt, ru, tr |
 | 产品页存储 | static |
 | 线上静态产品页 | 254 |
@@ -23,7 +23,7 @@
 
 ## 发布与回读证据
 
-- GitHub Actions run `47751046765`（run #1256）的 `build-and-validate`（job `146403702454`）与 `deploy-and-verify`（job `146404657478`）均成功；源码门禁、产物校验、第二次干净构建、Pages 部署和线上版本校验均通过。真实页面 POST 契约、Blog 静态默认说明和三类条件迁移均通过；未写入文章、产品或媒体业务数据。最终线上回读 sourceRevision 为 `b46750791d3a47b567cac065e0ba671b38e31910`，publishRevision 为 `1081`。
+- GitHub Actions run `47759796870`（run #1257）的 `build-and-validate` 与 `deploy-and-verify` 均成功；源码门禁、产物校验、第二次干净构建、Pages 部署和线上版本校验均通过。动态 Blog hreflang/robots/D1-only 契约、新语种 fail-closed 框架、真实页面 POST 契约和三类条件迁移均通过；未写入文章、产品或媒体业务数据。最终线上回读 sourceRevision 为 `b7720d4e45d672970378c4b4d095caf1fd71a52a`，publishRevision 为 `1081`。
 - 主门禁、二次干净构建、Pages 部署和线上验证均通过；生产发布没有绕过门禁。
 - 生产 D1 目录投影已包含 254 个已发布型号、7 个分类以及 16 个 LO/G 身份记录。
 - `/`、`/products/`、`/products/2095/`、`/es/blog/` 和 `/sitemap.xml` 均返回 HTTP 200；本次回读未发现服务器错误页。
@@ -56,6 +56,7 @@
 - 页面外壳的正式 owner 是 `site_shell_navigation.py`、`site_shell_contact.py`、`site_shell_document.py`；`site_page_shell.py` 只保留兼容导出。
 - 产品编辑规则统一由 `product_editorial_registry.py` 暴露；文档/多语言规则统一由 `document_rule_registry.py` 暴露，历史规则文件不再被正式路由直接调用。
 - Blog 静态与动态入口共同遵守 `blog_d1_contract.py` 与 `functions/_shared/blog-d1-contract.js`；历史 JSON 只允许迁移和离线审计读取。
+
 
 
 
