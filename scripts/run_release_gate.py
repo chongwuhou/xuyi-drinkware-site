@@ -42,7 +42,10 @@ POST_MIGRATION_CORE: tuple[tuple[tuple[str, ...], dict[str, str]], ...] = (
     (py("scripts/test_blog_d1_route_boundary.py"), {}),
     (py("scripts/test_blog_d1_related_fallback.py"), {}),
     (py("scripts/test_localized_blog_related_routes.py"), {}),
+    (py("scripts/test_current_blog_seo_logic.py"), {}),
     (py("scripts/test_current_blog_seo.py"), {}),
+    (node("scripts/test_pages_editor_contract.mjs"), {}),
+    (py("scripts/test_turkish_bottle_cap_terminology.py"), {}),
 )
 
 
@@ -89,7 +92,10 @@ SUITES: dict[str, tuple[tuple[tuple[str, ...], dict[str, str]], ...]] = {
         (node("scripts/test_blog_pagination_runtime.mjs"), {}),
         (node("scripts/test_blog_route_view.mjs"), {}),
         (py("scripts/test_seo_multilingual_launch.py"), {}),
+        (py("scripts/test_current_blog_seo_logic.py"), {}),
         (py("scripts/test_current_blog_seo.py"), {}),
+        (node("scripts/test_pages_editor_contract.mjs"), {}),
+        (py("scripts/test_turkish_bottle_cap_terminology.py"), {}),
         (py("scripts/test_priority_seo.py"), {}),
         (py("scripts/test_cms_seo_rebuild_policy.py"), {}),
         (py("scripts/test_source_of_truth_policy.py"), {}),

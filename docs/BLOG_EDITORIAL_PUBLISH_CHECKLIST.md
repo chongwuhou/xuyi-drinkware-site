@@ -47,8 +47,3 @@
 
 新文章发布前至少记录 slug、intent、audience、funnelStage、primaryKeyword、coveredQuestions、evidenceSources、supportingLinks、canonicalRole 和 lastReviewed。已有文章只做审核，不自动删除、合并、改 URL、canonical 或发布日期；需要整合必须另行取得明确授权并准备可回滚方案。
 
-## D1/R2 写入后的静态构建触发
-
-- `/api/admin/blog-batch` 成功回执后，内容以 D1/R2 为唯一正式数据；批次 JSON 和临时媒体目录不得合入 `main`，也不得直接修改生成 HTML。
-- 批量写入会递增 `publish_revision`。随后必须由标准 GitHub Actions 的 `main` 构建或受控定时构建读取该 revision，完成双干净构建、Pages 部署和线上回读；没有 build-meta、revision、详情页、列表页、sitemap 和媒体证据，只能标记“D1/R2 已写入，静态待验证”。
-- 若当前连接没有 workflow dispatch 入口，允许用不改变业务内容的发布门禁文档提交触发一次标准 `main` 构建；禁止为了触发构建合并日期批次 JSON、直接改静态产物或重复 POST 内容。

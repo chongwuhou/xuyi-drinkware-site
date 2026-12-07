@@ -23,7 +23,7 @@ async function requireAdmin(context) {
   return null;
 }
 
-function validatePages(input, knownRoutes = new Set()) {
+export function validatePages(input, knownRoutes = new Set()) {
   if (!Array.isArray(input) || !input.length) {
     throw new Error("Page list must contain at least one configured page");
   }

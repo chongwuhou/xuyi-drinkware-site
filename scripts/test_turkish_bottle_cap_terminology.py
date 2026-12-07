@@ -7,7 +7,7 @@ from pathlib import Path
 import sys,json,hashlib,html,re,os
 ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT))
-from turkish_bottle_cap_source import reviewed_turkish_bottle_caps,_RULES
+from locale_rules_turkish import reviewed_turkish_bottle_caps,_RULES
 DIST=ROOT/"dist"
 ALLOW_REVIEWED_MIGRATION_PENDING = (
     os.environ.get("XUYI_ALLOW_REVIEWED_MIGRATION_PENDING") == "1"

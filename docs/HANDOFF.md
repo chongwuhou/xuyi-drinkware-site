@@ -118,7 +118,7 @@ python scripts/test_release.py
 - 本地 `_local_ops/build-snapshot.json` 仍可能是旧快照，不能用它反推线上 D1；后续本地复现必须重新获取 D1 snapshot，再判断门禁结果；
 - 构建门禁、两次构建和线上校验仍保持在发布边界内。
 - 当前本地 `_local_ops/build-snapshot.json` 可能含已登记的旧多语翻译片段，因此本地
-  `test_phase2_blog_seo.py` 会按设计失败；这不是允许放宽门禁或修改静态产物的理由。
+  `test_current_blog_seo.py` 是当前正式 Blog SEO 门禁；`test_phase2_blog_seo.py` 只用于历史批次审计。若本地缺少正式 D1 snapshot 导致当前门禁无法执行，应在 CI 重新取得 snapshot，而不是修改静态产物或放宽门禁。
   必须在具备正式 D1/CMS 鉴权的 CI/Runner 中运行 `scripts/repair_blog_source.py`，
   再重新获取快照并构建。没有 `CLOUDFLARE_API_TOKEN` 时只能报告阻塞，不能伪造通过。
 - `scripts/build_release.py` 已 fail-closed：没有经过鉴权的 D1 snapshot 时不会切换到本地
