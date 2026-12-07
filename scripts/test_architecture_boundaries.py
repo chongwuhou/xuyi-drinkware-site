@@ -352,6 +352,8 @@ def assert_release_and_docs() -> None:
     assert "assert_unique_suite" in py_functions("scripts/run_release_gate.py")
     gate_source = source("scripts/run_release_gate.py")
     assert "test_current_blog_seo.py" in gate_source
+    assert "test_blog_hreflang_runtime.mjs" in gate_source
+    assert "test_future_locale_framework.py" in gate_source
     assert "test_phase2_blog_seo.py" not in gate_source
     assert "test_catalog_context_isolation.py" in gate_source
     assert not re.search(r"test_(?:phase\\d+|pilot_|ppt_new_)", gate_source)
@@ -389,6 +391,7 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
 
 
 

@@ -55,6 +55,13 @@ python scripts/test_localized_release.py
 
 `test_current_blog_seo.py` 是当前发布门禁，按 D1 snapshot 和后台配置语种检查 SEO、FAQ、Breadcrumb、图片和已登记的坏译文片段。`test_phase2_blog_seo.py` 仅是历史批次审计，不得作为正常发布门禁。若当前门禁在本地因缺少鉴权 D1 snapshot 无法运行，应在 CI 取得正式 snapshot 后验收；不能修改静态产物、删除测试或放宽 SEO 门禁。
 
+Blog 动态备用的 `scripts/test_blog_hreflang_runtime.mjs` 与新增语种框架的
+`scripts/test_future_locale_framework.py` 也属于正式 `primary/rebuild` 门禁：前者验证
+动态分支的 `noindex`、canonical、hreflang、D1 图片 ALT、署名和未翻译文章不伪造语种；
+后者在隔离临时目录验证新增后台语种的资源前置条件、URL/JSON-LD/sitemap、缺失首页时
+fail-closed，以及未发布语种不生成页面。它们不打开生产动态开关，也不写 D1/R2。
+
 ## 5. 线上验收边界
 
 只有 CI 的 `build-and-validate`、`deploy-and-verify` 都成功，并且同时核对 Pages `build-meta.json`、D1 `publish_revision`、R2 对象引用、英文和全部配置语种的列表/详情/媒体 URL，才能称为线上发布完成。源码重构完成、本地双构建通过、CI 通过和线上回读通过必须分开报告。
+
