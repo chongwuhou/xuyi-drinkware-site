@@ -103,10 +103,7 @@ def finalize_locale_release(
     if alternates and sitemap.is_file():
         xml = sitemap.read_text(encoding="utf-8")
         added = []
-        from build_context import BUILD_STATE
-        from catalog_repository import SERIES
-
-        reviewed_date_changes = review_change_dates(SERIES, BUILD_STATE.get("productReviews", []))
+        reviewed_date_changes = review_change_dates(series, build_state.get("productReviews", []))
         for route, aliases in sorted(alternates.items()):
             for locale, url in sorted(aliases):
                 absolute = origin + url
