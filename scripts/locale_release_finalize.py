@@ -24,7 +24,17 @@ def _apply_product_alternates(markup, route, locale, languages, available_locale
 
 
 
-def finalize_locale_release(\n    dist,\n    origin,\n    ready,\n    live,\n    translated,\n    created,\n    *,\n    build_state,\n    series,\n):
+def finalize_locale_release(
+    dist,
+    origin,
+    ready,
+    live,
+    translated,
+    created,
+    *,
+    build_state,
+    series,
+):
     """Add only real alternates, sitemap URLs and the output locale manifest."""
 
     dist = Path(dist)
