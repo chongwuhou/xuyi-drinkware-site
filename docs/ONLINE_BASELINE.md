@@ -9,9 +9,9 @@
 | 项目 | 实际值 |
 | --- | --- |
 | Pages 项目 | xuyi-drinkware-site |
-| sourceRevision | `42ee0278be1419a0abd608a43bb06f0a43bb908f`（本次线上回读；文档后续提交不会改变该 Pages 代码产物） |
-| publishRevision | 1080 |
-| generatedAt | 2026-12-07T09:25:37.320098+08:00（北京时间 2026-12-07 09:25:37） |
+| sourceRevision | `b46750791d3a47b567cac065e0ba671b38e31910`（本次线上回读；文档后续提交不会改变该 Pages 代码产物） |
+| publishRevision | 1081 |
+| generatedAt | 2026-12-07T12:43:55+08:00（北京时间 2026-12-07 12:43:55） |
 | 发布语言 | en, es, pt, ru, tr |
 | 产品页存储 | static |
 | 线上静态产品页 | 254 |
@@ -23,7 +23,7 @@
 
 ## 发布与回读证据
 
-- GitHub Actions run `47728742749`（run #1254）的 `build-and-validate`（job `146332963580`）与 `deploy-and-verify`（job `146333745452`）均成功；源码门禁、产物校验、第二次干净构建、Pages 部署和线上版本校验均通过。架构门禁补充、Blog 多语言 SEO 回归和页面 D1 路由契约均通过；未写入文章、产品或媒体业务数据。最终线上回读 sourceRevision 为 `42ee0278be1419a0abd608a43bb06f0a43bb908f`，publishRevision 为 `1080`。
+- GitHub Actions run `47751046765`（run #1256）的 `build-and-validate`（job `146403702454`）与 `deploy-and-verify`（job `146404657478`）均成功；源码门禁、产物校验、第二次干净构建、Pages 部署和线上版本校验均通过。真实页面 POST 契约、Blog 静态默认说明和三类条件迁移均通过；未写入文章、产品或媒体业务数据。最终线上回读 sourceRevision 为 `b46750791d3a47b567cac065e0ba671b38e31910`，publishRevision 为 `1081`。
 - 主门禁、二次干净构建、Pages 部署和线上验证均通过；生产发布没有绕过门禁。
 - 生产 D1 目录投影已包含 254 个已发布型号、7 个分类以及 16 个 LO/G 身份记录。
 - `/`、`/products/`、`/products/2095/`、`/es/blog/` 和 `/sitemap.xml` 均返回 HTTP 200；本次回读未发现服务器错误页。
