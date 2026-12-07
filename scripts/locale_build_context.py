@@ -44,6 +44,7 @@ class LocaleRenderContext:
     localized_date_labels: dict
     gallery_fallback_titles: dict
     product_overrides: dict
+    state: dict
     catalog: Any
 
     @classmethod
@@ -62,6 +63,7 @@ class LocaleRenderContext:
                 for row in (_snapshot.get("products") or [])
                 if isinstance(row, dict) and isinstance(row.get("model"), str)
             },
+            state=_snapshot,
             catalog=load_catalog(SimpleNamespace(root=ROOT, state=_snapshot)),
         )
 
