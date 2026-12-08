@@ -15,7 +15,7 @@ def localized_product_note(post, locale, prefixes, section_index):
         if pattern.count("{product}") != 1:
             raise ValueError("invalid product note " + post["slug"])
         front, back = pattern.split("{product}")
-        href = prefixes.get(locale, "/" + locale) + "/products/" + str(note["sku"]) + "/"
+        href = prefixes.get(locale, "/" + locale) + "/products/" + str(note["sku"]).lower() + "/"
         return (
             ' <span class="blog-editorial__product-note" data-editorial-model="'
             + esc(note["sku"])
