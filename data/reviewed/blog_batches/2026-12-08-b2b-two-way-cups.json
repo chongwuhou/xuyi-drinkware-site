@@ -242,16 +242,16 @@
               "paragraph": "La capacidad es una decisión comercial. Escriba el volumen nominal en ml y añada la conversión revisada en oz cuando el mercado la necesite. Compárela con el espacio de estantería, el uso y la caja; no presente un número de catálogo como volumen útil sin confirmación. Use V01001, V01002, V01003 como referencias separadas y solicite dimensiones, colores y variantes vigentes. La tabla final debe indicar qué cifra es nominal, medida o pendiente."
             },
             {
-              "heading": "3. Compruebe cierre y uso",
-              "paragraph": "Pida una muestra de cada cierre y compruebe cómo se abre, cómo se entiende el modo de beber y qué piezas se pueden limpiar. Observe goteo, movimiento de juntas, bordes, fuerza de apertura y estabilidad durante el transporte. Registre modelo y fecha, porque cuerpo, tapa y asignación de componentes pueden cambiar entre ofertas. No use “hermético” o una promesa de bebida concreta si el alcance de la prueba no lo respalda."
+              "heading": "3. Pruebe el surtido en la estantería",
+              "paragraph": "Para una tienda de conveniencia, la muestra debe responder a una decisión de estantería, no solo a una prueba de cierre. Monte el surtido previsto y registre qué capacidades, colores y variantes ocupan cada frente, si el producto se puede coger y devolver sin volcarse, si la etiqueta se lee y si la caja repone la misma combinación. Conserve una foto o plano del lineal, el SKU de cada variante y los criterios de aceptación; el resultado de una botella no valida automáticamente todo el surtido."
             },
             {
               "heading": "4. Construya una matriz",
               "paragraph": "Una primera compra no necesita todos los colores y tamaños. Ordene los modelos por capacidad, usuario, papel en la estantería, precio objetivo y riesgo de devolución; después añada color, decoración, embalaje y estado de muestra. Separe cambios de color de cambios de componente y marque las combinaciones que necesitan una nueva muestra. Esta matriz muestra por qué cada SKU entra en el surtido y evita mezclar variantes bajo un solo registro."
             },
             {
-              "heading": "5. Defina la personalización",
-              "paragraph": "Si se pide plástico personalizado, indique si cambia el cuerpo, tapa, asa, color, acabado o decoración. Pregunte qué es estándar, qué depende de cantidad y qué exige muestra o herramienta. El logotipo debe revisarse por tamaño, posición, color y método de aplicación. Guarde arte, referencia de color y aprobación junto al SKU; una imagen conceptual no demuestra material, certificación ni resultado de producción."
+              "heading": "5. Relacione la personalización con el surtido y la reposición",
+              "paragraph": "Si se pide plástico personalizado, relacione la personalización con el surtido y la reposición. Defina qué variantes comparten cuerpo, tapa y embalaje, qué colores o logotipos necesitan una nueva muestra y cómo se separan los SKU en la caja y en la estantería. Registre los frentes previstos, la combinación inicial, el punto de reposición y el responsable de aprobar cambios; así el comprador puede comparar una propuesta de fábrica por su operación real, no solo por una foto del producto."
             },
             {
               "heading": "6. Prepare embalaje y reposición",
@@ -380,16 +380,16 @@
               "paragraph": "A capacidade é uma decisão comercial. Escreva o volume nominal em ml e acrescente a conversão revista em oz quando o mercado a exigir. Compare-a com espaço de prateleira, uso e caixa; não apresente um número de catálogo como volume útil sem confirmação. Use V01001, V01002, V01003 como referências separadas e peça dimensões, cores e variantes atuais. A tabela final deve mostrar o que é nominal, medido ou pendente."
             },
             {
-              "heading": "3. Verifique fecho e utilização",
-              "paragraph": "Peça uma amostra de cada fecho e verifique como abre, se o modo de beber é compreensível e que peças podem ser lavadas. Observe pingos, movimento dos vedantes, arestas, força de abertura e estabilidade no transporte. Registe modelo e data, porque corpo, tampa e componentes podem mudar entre propostas. Não use “à prova de fugas” ou uma promessa de bebida sem que o ensaio cubra exatamente essa afirmação."
+              "heading": "3. Teste o sortido na prateleira",
+              "paragraph": "Numa loja de conveniência, a amostra deve responder a uma decisão de prateleira, não apenas a um teste de fecho. Monte o sortido previsto e registe que capacidades, cores e variantes ocupam cada frente, se o produto pode ser retirado e devolvido sem tombar, se o rótulo é legível e se a caixa repõe a mesma combinação. Guarde uma fotografia ou planta da prateleira, o SKU de cada variante e os critérios de aceitação; o resultado de uma garrafa não valida automaticamente todo o sortido."
             },
             {
               "heading": "4. Construa uma matriz",
               "paragraph": "A primeira compra não precisa de todas as cores e capacidades. Ordene os modelos por capacidade, utilizador, função na prateleira, preço objetivo e risco de devolução; acrescente cor, decoração, embalagem e estado da amostra. Separe alterações de cor de alterações de componente e marque as combinações que exigem nova amostra. A matriz mostra por que cada SKU entra no sortido e evita misturar variantes num só registo."
             },
             {
-              "heading": "5. Defina a personalização",
-              "paragraph": "Se for necessário plástico personalizado, indique se muda corpo, tampa, pega, cor, acabamento ou decoração. Pergunte o que é padrão, o que depende de quantidade e o que exige amostra ou ferramenta. O logótipo deve ser revisto por tamanho, posição, cor e método de aplicação. Guarde arte, referência de cor e aprovação junto do SKU; uma imagem conceptual não prova material, certificação ou resultado de produção."
+              "heading": "5. Relacione a personalização com o sortido e a reposição",
+              "paragraph": "Se for necessário plástico personalizado, relacione a personalização com o sortido e a reposição. Defina que variantes partilham corpo, tampa e embalagem, que cores ou logótipos exigem nova amostra e como os SKUs serão separados na caixa e na prateleira. Registe as frentes previstas, a combinação inicial, o ponto de reposição e a pessoa responsável por aprovar alterações; assim o comprador compara a proposta da fábrica pela operação real, não apenas pela fotografia do produto."
             },
             {
               "heading": "6. Prepare embalagem e reposição",
@@ -518,16 +518,16 @@
               "paragraph": "Вместимость — коммерческое решение. Укажите номинальный объём в мл и добавьте проверенную конверсию в oz, если она нужна рынку. Сопоставьте его с местом на полке, сценарием и коробом; цифра каталога не доказывает полезный объём без подтверждения. Используйте V01001, V01002, V01003 как отдельные ссылки и запросите актуальные размеры, цвета и варианты. В итоговой таблице укажите, что является номинальным, измеренным или ожидающим подтверждения."
             },
             {
-              "heading": "3. Проверьте закрытие и использование",
-              "paragraph": "Запросите образец каждой крышки и проверьте открывание, понятность режима питья и доступность деталей для очистки. Наблюдайте капли, движение уплотнений, края, усилие открытия и устойчивость при перевозке. Запишите модель и дату, поскольку корпус, крышка и состав деталей могут отличаться в предложениях. Не называйте товар герметичным и не обещайте конкретный напиток, если проверка не охватывает это утверждение."
+              "heading": "3. Проверьте ассортимент на полке",
+              "paragraph": "Для магазина у дома образец должен отвечать на вопрос о выкладке, а не только о закрытии крышки. Соберите запланированный ассортимент и зафиксируйте, какие объёмы, цвета и варианты занимают каждое место, можно ли взять и вернуть товар без опрокидывания, читается ли этикетка и воспроизводит ли коробка ту же комбинацию при пополнении. Сохраните фото или схему полки, SKU каждого варианта и критерии приемки; результат проверки одной бутылки автоматически не подтверждает весь ассортимент."
             },
             {
               "heading": "4. Составьте матрицу",
               "paragraph": "Первая закупка не требует всех цветов и объёмов. Разложите модели по вместимости, пользователю, роли на полке, целевой цене и риску возврата, затем добавьте цвет, декор, упаковку и статус образца. Отделите изменение цвета от изменения компонента и отметьте сочетания, которым нужен новый образец. Матрица показывает причину включения каждого SKU и не позволяет смешать варианты в одной записи."
             },
             {
-              "heading": "5. Зафиксируйте кастомизацию",
-              "paragraph": "Если нужен кастомный пластик, укажите, меняются ли корпус, крышка, ручка, цвет, покрытие или декор. Уточните, что является стандартом, зависит от количества или требует образца и оснастки. Логотип проверяют по размеру, положению, цвету и способу нанесения. Храните макет, цветовую ссылку и согласование рядом с SKU; визуализация не доказывает материал, сертификат или результат производства."
+              "heading": "5. Свяжите кастомизацию с ассортиментом и повторным заказом",
+              "paragraph": "Если нужен кастомный пластик, свяжите кастомизацию с ассортиментом и пополнением. Укажите, какие варианты используют один корпус, крышку и упаковку, для каких цветов или логотипов нужен новый образец и как SKU разделяются в коробе и на полке. Зафиксируйте планируемые места, стартовую комбинацию, точку повторного заказа и ответственного за согласование изменений; так покупатель сравнивает предложение фабрики по реальной операции, а не только по фотографии товара."
             },
             {
               "heading": "6. Подготовьте упаковку и повторный заказ",
@@ -656,16 +656,16 @@
               "paragraph": "Kapasite ticari bir karardır. Nominal hacmi ml olarak yazın ve pazar gerekiyorsa kontrol edilmiş oz karşılığını ekleyin. Raf alanı, kullanım ve koliyle karşılaştırın; katalog sayısı yazılı doğrulama olmadan kullanılabilir hacmi kanıtlamaz. V01001, V01002, V01003 modellerini ayrı referans olarak kullanın ve güncel ölçü, renk ve varyantları isteyin. Son tabloda hangi verinin nominal, ölçülmüş veya beklemede olduğunu gösterin."
             },
             {
-              "heading": "3. Kapağı ve kullanımı kontrol edin",
-              "paragraph": "Her kapak için numune isteyin; açılma biçimini, içme modunun anlaşılmasını ve temizlenebilen parçaları kontrol edin. Damlamayı, contaların hareketini, kenarları, açma kuvvetini ve taşıma sırasında dengeyi gözleyin. Model ve tarihi kaydedin; gövde, kapak ve parça dağılımı tekliften teklife değişebilir. Test kapsamı desteklemiyorsa ürünü sızdırmaz veya belirli içeceğe uygun ilan etmeyin."
+              "heading": "3. Ürün karmasını rafta test edin",
+              "paragraph": "Bir markette numune yalnızca kapağın kapanmasını değil, raf kararını da göstermelidir. Planlanan ürün karmasını kurun ve hangi kapasite, renk ve varyantın her rafta hangi yüzü kapladığını, ürünün devrilmeden alınıp geri konabildiğini, etiketin okunabildiğini ve kolinin aynı kombinasyonu yeniden doldurabildiğini kaydedin. Raf fotoğrafını veya planını, her varyantın SKU'sunu ve kabul kriterlerini saklayın; tek bir şişenin sonucu tüm ürün karmasını otomatik olarak doğrulamaz."
             },
             {
               "heading": "4. Bir matris oluşturun",
               "paragraph": "İlk siparişte tüm renk ve kapasiteler gerekmez. Modelleri kapasite, kullanıcı, raf görevi, hedef fiyat ve iade riskiyle sıralayın; sonra renk, dekorasyon, ambalaj ve numune durumunu ekleyin. Renk değişikliğini parça değişikliğinden ayırın ve yeni numune gerektiren kombinasyonları işaretleyin. Matris her SKU'nun neden seçildiğini gösterir ve varyantların tek kayıtta karışmasını önler."
             },
             {
-              "heading": "5. Özelleştirmeyi tanımlayın",
-              "paragraph": "Özel plastik gerekiyorsa gövde, kapak, taşıma parçası, renk, yüzey veya dekorasyondan hangisinin değişeceğini yazın. Standart olanı, miktara bağlı olanı ve numune ya da kalıp gerektireni sorun. Logo boyut, konum, renk ve uygulama yöntemiyle kontrol edilmelidir. Tasarım dosyasını, renk referansını ve onayı SKU ile saklayın; görsel malzeme, sertifika veya üretim sonucunu kanıtlamaz."
+              "heading": "5. Özelleştirmeyi ürün karması ve tekrar siparişiyle ilişkilendirin",
+              "paragraph": "Özel plastik gerekiyorsa özelleştirmeyi ürün karması ve tekrar siparişiyle ilişkilendirin. Hangi varyantların aynı gövdeyi, kapağı ve ambalajı kullandığını, hangi renk veya logolar için yeni numune gerektiğini ve SKU'ların koli ile rafta nasıl ayrılacağını belirleyin. Planlanan raf yüzlerini, ilk kombinasyonu, tekrar sipariş noktasını ve değişiklikleri onaylayacak sorumluyu kaydedin; böylece alıcı fabrika teklifini yalnızca ürün fotoğrafına göre değil, gerçek operasyonuna göre karşılaştırabilir."
             },
             {
               "heading": "6. Ambalaj ve tekrar siparişini hazırlayın",
@@ -1019,16 +1019,16 @@
               "paragraph": "La capacidad es una decisión comercial. Escriba el volumen nominal en ml y añada la conversión revisada en oz cuando el mercado la necesite. Compárela con el espacio de estantería, el uso y la caja; no presente un número de catálogo como volumen útil sin confirmación. Use V01004, V01005, V01006 como referencias separadas y solicite dimensiones, colores y variantes vigentes. La tabla final debe indicar qué cifra es nominal, medida o pendiente."
             },
             {
-              "heading": "3. Compruebe cierre y uso",
-              "paragraph": "Pida una muestra de cada cierre y compruebe cómo se abre, cómo se entiende el modo de beber y qué piezas se pueden limpiar. Observe goteo, movimiento de juntas, bordes, fuerza de apertura y estabilidad durante el transporte. Registre modelo y fecha, porque cuerpo, tapa y asignación de componentes pueden cambiar entre ofertas. No use “hermético” o una promesa de bebida concreta si el alcance de la prueba no lo respalda."
+              "heading": "3. Defina la decisión de aprobación de la muestra",
+              "paragraph": "Para una compra a granel, convierta la muestra en una decisión registrada: indique qué modelo, tapa, junta, capacidad y uso se prueban, y defina antes de la revisión qué resultado permite aprobar, qué defecto exige una nueva muestra y qué evidencia debe conservar compras. Compruebe apertura, cierre, goteo limitado, limpieza y estabilidad con el conjunto exacto; anote líquido, nivel, orientación, tiempo, fecha, SKU y fotografías o mediciones. Una impresión visual no sustituye el registro de aceptación, y una muestra de una variante no aprueba automáticamente las demás."
             },
             {
               "heading": "4. Construya una matriz",
               "paragraph": "Una primera compra no necesita todos los colores y tamaños. Ordene los modelos por capacidad, usuario, papel en la estantería, precio objetivo y riesgo de devolución; después añada color, decoración, embalaje y estado de muestra. Separe cambios de color de cambios de componente y marque las combinaciones que necesitan una nueva muestra. Esta matriz muestra por qué cada SKU entra en el surtido y evita mezclar variantes bajo un solo registro."
             },
             {
-              "heading": "5. Defina la personalización",
-              "paragraph": "Si se pide plástico personalizado, indique si cambia el cuerpo, tapa, asa, color, acabado o decoración. Pregunte qué es estándar, qué depende de cantidad y qué exige muestra o herramienta. El logotipo debe revisarse por tamaño, posición, color y método de aplicación. Guarde arte, referencia de color y aprobación junto al SKU; una imagen conceptual no demuestra material, certificación ni resultado de producción."
+              "heading": "5. Separe la aprobación de la muestra de la personalización",
+              "paragraph": "Si se pide plástico personalizado, separe la decisión de la muestra de la decisión de producción. Registre cuerpo, tapa, junta, color, acabado, decoración y arte que deben coincidir con la muestra aprobada; anote qué cambio obliga a repetir la muestra y qué cambio solo requiere una nueva aprobación documental. Para cada variante, conserve el SKU, la revisión del arte, el responsable y el resultado de la comparación; no use una imagen conceptual para demostrar material, certificación o resultado de fabricación."
             },
             {
               "heading": "6. Prepare embalaje y reposición",
@@ -1157,16 +1157,16 @@
               "paragraph": "A capacidade é uma decisão comercial. Escreva o volume nominal em ml e acrescente a conversão revista em oz quando o mercado a exigir. Compare-a com espaço de prateleira, uso e caixa; não apresente um número de catálogo como volume útil sem confirmação. Use V01004, V01005, V01006 como referências separadas e peça dimensões, cores e variantes atuais. A tabela final deve mostrar o que é nominal, medido ou pendente."
             },
             {
-              "heading": "3. Verifique fecho e utilização",
-              "paragraph": "Peça uma amostra de cada fecho e verifique como abre, se o modo de beber é compreensível e que peças podem ser lavadas. Observe pingos, movimento dos vedantes, arestas, força de abertura e estabilidade no transporte. Registe modelo e data, porque corpo, tampa e componentes podem mudar entre propostas. Não use “à prova de fugas” ou uma promessa de bebida sem que o ensaio cubra exatamente essa afirmação."
+              "heading": "3. Defina a decisão de aprovação da amostra",
+              "paragraph": "Para uma compra em volume, transforme a amostra numa decisão registada: indique o modelo, a tampa, o vedante, a capacidade e a utilização testados, e defina antes da revisão qual resultado permite aprovar, qual defeito exige nova amostra e que prova deve ficar com as compras. Verifique abertura, fecho, fuga limitada, limpeza e estabilidade com o conjunto exato; registe líquido, nível, orientação, tempo, data, SKU e fotografias ou medições. Uma impressão visual não substitui o registo de aceitação, e a amostra de uma variante não aprova automaticamente as restantes."
             },
             {
               "heading": "4. Construa uma matriz",
               "paragraph": "A primeira compra não precisa de todas as cores e capacidades. Ordene os modelos por capacidade, utilizador, função na prateleira, preço objetivo e risco de devolução; acrescente cor, decoração, embalagem e estado da amostra. Separe alterações de cor de alterações de componente e marque as combinações que exigem nova amostra. A matriz mostra por que cada SKU entra no sortido e evita misturar variantes num só registo."
             },
             {
-              "heading": "5. Defina a personalização",
-              "paragraph": "Se for necessário plástico personalizado, indique se muda corpo, tampa, pega, cor, acabamento ou decoração. Pergunte o que é padrão, o que depende de quantidade e o que exige amostra ou ferramenta. O logótipo deve ser revisto por tamanho, posição, cor e método de aplicação. Guarde arte, referência de cor e aprovação junto do SKU; uma imagem conceptual não prova material, certificação ou resultado de produção."
+              "heading": "5. Separe a aprovação da amostra da personalização",
+              "paragraph": "Se for necessário plástico personalizado, separe a decisão da amostra da decisão de produção. Registe o corpo, a tampa, o vedante, a cor, o acabamento, a decoração e a arte que devem coincidir com a amostra aprovada; anote que alteração obriga a repetir a amostra e que alteração exige apenas nova aprovação documental. Para cada variante, guarde o SKU, a revisão da arte, o responsável e o resultado da comparação; não use uma imagem conceptual para provar material, certificação ou resultado de fabrico."
             },
             {
               "heading": "6. Prepare embalagem e reposição",
@@ -1295,16 +1295,16 @@
               "paragraph": "Вместимость — коммерческое решение. Укажите номинальный объём в мл и добавьте проверенную конверсию в oz, если она нужна рынку. Сопоставьте его с местом на полке, сценарием и коробом; цифра каталога не доказывает полезный объём без подтверждения. Используйте V01004, V01005, V01006 как отдельные ссылки и запросите актуальные размеры, цвета и варианты. В итоговой таблице укажите, что является номинальным, измеренным или ожидающим подтверждения."
             },
             {
-              "heading": "3. Проверьте закрытие и использование",
-              "paragraph": "Запросите образец каждой крышки и проверьте открывание, понятность режима питья и доступность деталей для очистки. Наблюдайте капли, движение уплотнений, края, усилие открытия и устойчивость при перевозке. Запишите модель и дату, поскольку корпус, крышка и состав деталей могут отличаться в предложениях. Не называйте товар герметичным и не обещайте конкретный напиток, если проверка не охватывает это утверждение."
+              "heading": "3. Определите решение по утверждению образца",
+              "paragraph": "Для оптовой закупки превратите образец в зафиксированное решение: укажите проверяемые модель, крышку, уплотнение, объём и сценарий использования, а до проверки определите результат для одобрения, дефект, требующий нового образца, и доказательства, которые должны сохранить закупки. Проверьте открывание, закрывание, ограниченное протекание, очистку и устойчивость на точной сборке; запишите жидкость, уровень, ориентацию, время, дату, SKU и фото или измерения. Внешнего впечатления недостаточно для записи приемки, а образец одного варианта автоматически не утверждает остальные."
             },
             {
               "heading": "4. Составьте матрицу",
               "paragraph": "Первая закупка не требует всех цветов и объёмов. Разложите модели по вместимости, пользователю, роли на полке, целевой цене и риску возврата, затем добавьте цвет, декор, упаковку и статус образца. Отделите изменение цвета от изменения компонента и отметьте сочетания, которым нужен новый образец. Матрица показывает причину включения каждого SKU и не позволяет смешать варианты в одной записи."
             },
             {
-              "heading": "5. Зафиксируйте кастомизацию",
-              "paragraph": "Если нужен кастомный пластик, укажите, меняются ли корпус, крышка, ручка, цвет, покрытие или декор. Уточните, что является стандартом, зависит от количества или требует образца и оснастки. Логотип проверяют по размеру, положению, цвету и способу нанесения. Храните макет, цветовую ссылку и согласование рядом с SKU; визуализация не доказывает материал, сертификат или результат производства."
+              "heading": "5. Отделите утверждение образца от кастомизации",
+              "paragraph": "Если нужен кастомный пластик, отделите решение по образцу от решения по производству. Зафиксируйте корпус, крышку, уплотнение, цвет, покрытие, декор и макет, которые должны совпадать с утверждённым образцом; укажите, какое изменение требует нового образца, а какое — только нового документального согласования. Для каждого варианта сохраните SKU, ревизию макета, ответственного и результат сравнения; визуализация не доказывает материал, сертификат или результат производства."
             },
             {
               "heading": "6. Подготовьте упаковку и повторный заказ",
@@ -1433,16 +1433,16 @@
               "paragraph": "Kapasite ticari bir karardır. Nominal hacmi ml olarak yazın ve pazar gerekiyorsa kontrol edilmiş oz karşılığını ekleyin. Raf alanı, kullanım ve koliyle karşılaştırın; katalog sayısı yazılı doğrulama olmadan kullanılabilir hacmi kanıtlamaz. V01004, V01005, V01006 modellerini ayrı referans olarak kullanın ve güncel ölçü, renk ve varyantları isteyin. Son tabloda hangi verinin nominal, ölçülmüş veya beklemede olduğunu gösterin."
             },
             {
-              "heading": "3. Kapağı ve kullanımı kontrol edin",
-              "paragraph": "Her kapak için numune isteyin; açılma biçimini, içme modunun anlaşılmasını ve temizlenebilen parçaları kontrol edin. Damlamayı, contaların hareketini, kenarları, açma kuvvetini ve taşıma sırasında dengeyi gözleyin. Model ve tarihi kaydedin; gövde, kapak ve parça dağılımı tekliften teklife değişebilir. Test kapsamı desteklemiyorsa ürünü sızdırmaz veya belirli içeceğe uygun ilan etmeyin."
+              "heading": "3. Numune onay kararını tanımlayın",
+              "paragraph": "Toplu alımda numuneyi kayıtlı bir karara dönüştürün: test edilen model, kapak, conta, kapasite ve kullanım senaryosunu yazın; incelemeden önce hangi sonucun onay, hangi kusurun yeni numune ve hangi kanıtın satın alma ekibinde saklanacağını belirleyin. Tam eşleşen set üzerinde açılma, kapanma, sınırlı sızıntı, temizlik ve dengeyi kontrol edin; sıvıyı, seviyeyi, yönü, süreyi, tarihi, SKU'yu ve fotoğraf veya ölçümleri kaydedin. Görsel izlenim kabul kaydının yerini tutmaz ve tek varyantın numunesi diğerlerini otomatik olarak onaylamaz."
             },
             {
               "heading": "4. Bir matris oluşturun",
               "paragraph": "İlk siparişte tüm renk ve kapasiteler gerekmez. Modelleri kapasite, kullanıcı, raf görevi, hedef fiyat ve iade riskiyle sıralayın; sonra renk, dekorasyon, ambalaj ve numune durumunu ekleyin. Renk değişikliğini parça değişikliğinden ayırın ve yeni numune gerektiren kombinasyonları işaretleyin. Matris her SKU'nun neden seçildiğini gösterir ve varyantların tek kayıtta karışmasını önler."
             },
             {
-              "heading": "5. Özelleştirmeyi tanımlayın",
-              "paragraph": "Özel plastik gerekiyorsa gövde, kapak, taşıma parçası, renk, yüzey veya dekorasyondan hangisinin değişeceğini yazın. Standart olanı, miktara bağlı olanı ve numune ya da kalıp gerektireni sorun. Logo boyut, konum, renk ve uygulama yöntemiyle kontrol edilmelidir. Tasarım dosyasını, renk referansını ve onayı SKU ile saklayın; görsel malzeme, sertifika veya üretim sonucunu kanıtlamaz."
+              "heading": "5. Numune onayını özelleştirmeden ayırın",
+              "paragraph": "Özel plastik gerekiyorsa numune kararını üretim kararından ayırın. Onaylanan numuneyle aynı olması gereken gövdeyi, kapağı, contayı, rengi, yüzeyi, dekorasyonu ve tasarım dosyasını kaydedin; hangi değişikliğin yeni numune, hangisinin yalnızca yeni belge onayı gerektirdiğini belirtin. Her varyant için SKU'yu, tasarım revizyonunu, sorumluyu ve karşılaştırma sonucunu saklayın; görsel malzeme, sertifika veya üretim sonucunu kanıtlamaz."
             },
             {
               "heading": "6. Ambalaj ve tekrar siparişini hazırlayın",
@@ -2353,3 +2353,4 @@
     }
   ]
 }
+
