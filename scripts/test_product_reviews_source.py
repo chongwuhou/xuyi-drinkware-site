@@ -57,6 +57,19 @@ assert owner_schema_reviews(owner_schema_page,"2305")==[{
     "reviewDate":"2026-09-21","content":"Actual customer feedback & intact cartons on arrival."
 }]
 
+mixed_owner_page = ('<html><head><script type="application/ld+json">' +
+                    json.dumps({"@context":"https://schema.org","@graph":[
+                        {"@type":"Product","name":"Mixed owner jug","sku":"2305",**schema_properties([one,two])}
+                    ]}) +
+                    '</script></head><body><main>' + render_visible([one], "2305", "es") +
+                    '</main></body></html>')
+mixed_owner_rendered = at_product_source(mixed_owner_page, "2305", "es", {"productReviews":[one,two]})
+mixed_product = nodes(mixed_owner_rendered)[0]
+assert mixed_product["review"] == schema_properties([one])["review"]
+assert "aggregateRating" not in mixed_product
+assert mixed_owner_rendered.count('class="product-review"') == 1
+assert "Buyer Test" not in mixed_owner_rendered
+
 injection_fixture=('<html><head><script type="application/ld+json">'
                   '{"@context":"https://schema.org","@graph":[{"@type":"Product",'
                   '"name":"Review injection fixture","sku":"2305"}]}'
@@ -112,3 +125,4 @@ admin=(ROOT/"admin/index.html").read_text("utf8")
 assert 'data-admin-target="reviews"' in admin and 'id="review-admin-panel"' in admin
 assert '<script src="/assets/admin-reviews.js" defer></script>' in admin
 print("XUYI_AUTHENTIC_SKU_REVIEWS_SOURCE_5_LOCALES_CMS_OWNER_AND_SCHEMA_PASS")
+

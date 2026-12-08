@@ -5,7 +5,7 @@ post-processing change to dist. It never manufactures a rating/price or
 assigns general company testimonials to specific product models.
 """
 from collections import defaultdict
-from html import escape
+from html import escape, unescape
 from datetime import date
 import json
 import re
@@ -160,6 +160,85 @@ def render_visible(reviews, model, locale):
     return "".join(parts) + "</div></div></section>"
 
 
+def _visible_review_records(markup):
+    """Read the already-rendered owner review cards without changing them."""
+    section = re.search(
+        r'<section\b[^>]*\bid="xuyi-customer-reviews"[^>]*>.*?</section>',
+        markup or "",
+        re.S,
+    )
+    if not section:
+        return []
+    records = []
+    for index, card in enumerate(re.findall(
+        r'<article class="product-review">(.*?)</article>',
+        section.group(0),
+        re.S,
+    )):
+        rating = re.search(r'aria-label="([1-5]) out of 5 stars"', card)
+        author = re.search(r'<strong>(.*?)</strong>', card, re.S)
+        review_date = re.search(r'<time datetime="([0-9]{4}-[0-9]{2}-[0-9]{2})"', card)
+        body = re.search(r'<p class="product-review__text">(.*?)</p>', card, re.S)
+        if not (rating and author and review_date and body):
+            return []
+        records.append({
+            "id": "visible-owner-review-" + str(index),
+            "model": "visible-owner-review",
+            "rating": int(rating.group(1)),
+            "author": unescape(author.group(1)),
+            "reviewDate": review_date.group(1),
+            "content": unescape(body.group(1)).replace("<br>", "\n"),
+            "status": "published",
+        })
+    return records
+
+
+def _sync_product_schema_to_visible_reviews(markup, model):
+    """Make Product JSON-LD mirror a CMS-owned visible review module.
+
+    A localized D1 body may intentionally keep an owner-edited review module
+    while the English base document already contains newer D1 reviews. The
+    visible module is the owner in that case; retaining the base schema would
+    create a false review count and fail the structured-data contract.
+    """
+    visible = _visible_review_records(markup)
+    if not visible:
+        return markup
+    properties = schema_properties(visible)
+    updated = False
+
+    def replace_tag(match):
+        nonlocal updated
+        if updated:
+            return match.group(0)
+        tag = match.group(0)
+        first = tag.index(">") + 1
+        last = tag.lower().rfind("</script>")
+        try:
+            data = json.loads(tag[first:last])
+        except (ValueError, TypeError):
+            return tag
+        if not isinstance(data, dict):
+            return tag
+        nodes = data.get("@graph") if isinstance(data.get("@graph"), list) else [data]
+        for node in nodes:
+            if not isinstance(node, dict) or node.get("@type") != "Product":
+                continue
+            visible_sku = str(node.get("sku", ""))
+            canonical_sku = visible_sku.replace(" (Transparent Variant)", "透明款")
+            if canonical_sku != str(model):
+                continue
+            node.pop("review", None)
+            node.pop("aggregateRating", None)
+            node.update(properties)
+            updated = True
+            encoded = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+            return tag[:first] + encoded + tag[last:]
+        return tag
+
+    return LD_SCRIPT.sub(replace_tag, markup)
+
+
 def _enrich_jsonld(markup, model, properties):
     if not properties:
         return markup
@@ -206,9 +285,11 @@ def at_product_source(markup, model, locale, snapshot):
     if not reviews:
         return markup
     # User-edited D1 bodies containing this component take precedence and
-    # must not get the previous review section inserted a second time.
+    # must not get the previous review section inserted a second time. The
+    # same owner module also owns Product JSON-LD, so reconcile the head with
+    # its visible cards before returning the document.
     if 'id="xuyi-customer-reviews"' in markup:
-        return markup
+        return _sync_product_schema_to_visible_reviews(markup, model)
     if "</main>" not in markup:
         return markup
     # A Product node may already carry an owner-authored review even when the
@@ -221,3 +302,4 @@ def at_product_source(markup, model, locale, snapshot):
         return markup.replace("</main>", render_visible(owner_reviews, model, locale) + "</main>", 1)
     content = _enrich_jsonld(markup, model, schema_properties(reviews))
     return content.replace("</main>", render_visible(reviews, model, locale) + "</main>", 1)
+
