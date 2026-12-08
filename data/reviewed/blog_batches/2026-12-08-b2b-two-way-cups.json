@@ -1796,20 +1796,20 @@
               "paragraph": "La capacidad es una decisión comercial. Escriba el volumen nominal en ml y añada la conversión revisada en oz cuando el mercado la necesite. Compárela con el espacio de estantería, el uso y la caja; no presente un número de catálogo como volumen útil sin confirmación. Use V01007, V01008, V01009 como referencias separadas y solicite dimensiones, colores y variantes vigentes. La tabla final debe indicar qué cifra es nominal, medida o pendiente."
             },
             {
-              "heading": "3. Compruebe cierre y uso",
-              "paragraph": "Pida una muestra de cada cierre y compruebe cómo se abre, cómo se entiende el modo de beber y qué piezas se pueden limpiar. Observe goteo, movimiento de juntas, bordes, fuerza de apertura y estabilidad durante el transporte. Registre modelo y fecha, porque cuerpo, tapa y asignación de componentes pueden cambiar entre ofertas. No use “hermético” o una promesa de bebida concreta si el alcance de la prueba no lo respalda."
+              "heading": "3. Normalice cada línea de la cotización",
+              "paragraph": "Pida una línea separada para cada SKU y haga que todas las ofertas respondan al mismo formulario. La fila debe identificar modelo, material del cuerpo y la tapa, tipo de cierre, capacidad nominal en ml y conversión revisada a US fl oz, colores, método de logotipo, embalaje, cantidad, destino y conceptos incluidos o excluidos. Si el proveedor agrupa V01007, V01008 y V01009, solicite una aclaración antes de comparar: una cifra agrupada no demuestra que las tres variantes tengan el mismo alcance."
             },
             {
-              "heading": "4. Construya una matriz",
-              "paragraph": "Una primera compra no necesita todos los colores y tamaños. Ordene los modelos por capacidad, usuario, papel en la estantería, precio objetivo y riesgo de devolución; después añada color, decoración, embalaje y estado de muestra. Separe cambios de color de cambios de componente y marque las combinaciones que necesitan una nueva muestra. Esta matriz muestra por qué cada SKU entra en el surtido y evita mezclar variantes bajo un solo registro."
+              "heading": "4. Separe capacidad nominal y capacidad útil",
+              "paragraph": "En la RFQ, escriba por separado la capacidad nominal anunciada y, si es necesaria para el uso, la capacidad útil medida. Pida la unidad original en ml, la conversión a US fl oz y el método de medición; no mezcle una cifra redondeada de catálogo con una medición de muestra. La hoja de comparación debe indicar qué valor está confirmado, qué valor depende del nivel de llenado y qué dato aún debe verificarse en el modelo aprobado."
             },
             {
-              "heading": "5. Defina la personalización",
-              "paragraph": "Si se pide plástico personalizado, indique si cambia el cuerpo, tapa, asa, color, acabado o decoración. Pregunte qué es estándar, qué depende de cantidad y qué exige muestra o herramienta. El logotipo debe revisarse por tamaño, posición, color y método de aplicación. Guarde arte, referencia de color y aprobación junto al SKU; una imagen conceptual no demuestra material, certificación ni resultado de producción."
+              "heading": "5. Separe muestra, personalización y molde",
+              "paragraph": "Desglose la solicitud en muestra, arte y aprobación, componentes estándar, plástico personalizado y posible molde o herramienta nueva. Pregunte al proveedor qué concepto es único, cuál se calcula por unidad y cuál solo aplica si cambia una pieza. No invente un importe: pida que los costes únicos y los costes del producto aparezcan en líneas distintas y que cualquier reutilización de componentes quede escrita en la versión de la oferta."
             },
             {
-              "heading": "6. Prepare embalaje y reposición",
-              "paragraph": "Antes de comparar precio, solicite unidades por caja, medidas, peso, protección, etiquetas y forma de separar los SKU. El coste de un artículo equivocado incluye recepción, almacenamiento, devolución y nueva preparación. Vincule el registro de reposición con modelo, capacidad, ml/oz, tapa, color, logo y embalaje. MOQ y plazo deben quedar confirmados o pendientes para el alcance exacto, nunca copiarlos como promesa general."
+              "heading": "6. Controle la versión antes de comparar",
+              "paragraph": "Asigne una revisión a la RFQ y pida que cada respuesta indique la misma revisión, fecha, modelo, capacidad, muestra, arte, embalaje, cantidad y destino. Registre la validez de la propuesta y los puntos abiertos; si cambia la tapa, el color, el logotipo o la caja, cree una nueva revisión en vez de editar la anterior. Así compras puede explicar por qué dos precios no son comparables y qué debe aprobarse antes de emitir la orden."
             },
             {
               "heading": "7. Cierre con una ficha",
@@ -1830,20 +1830,20 @@
           ],
           "faqs": [
             {
-              "question": "¿Qué pruebas son mínimas?",
-              "answer": "Pruebe el modelo y la tapa exactos para manejo, cierre, fuga limitada, limpieza, decoración y embalaje. Registre condiciones y aceptación."
+              "question": "¿Qué debe contener cada línea de una cotización comparable?",
+              "answer": "Debe identificar el SKU, modelo, capacidad en ml y US fl oz, materiales, cierre, color, logotipo, embalaje, cantidad, destino y costes incluidos o excluidos. Use la misma ficha para todos los proveedores."
             },
             {
-              "question": "¿Una prueba de fuga cubre todos los usos?",
-              "answer": "No. Solo cubre líquido, nivel, orientación, tiempo y muestra probados. Repita si cambia el modelo, componente o uso."
+              "question": "¿Debo pedir la capacidad en ml o en oz?",
+              "answer": "Pida ambas: conserve la capacidad original en ml y añada la conversión revisada a US fl oz. Si la cifra es nominal o medida, indíquelo por separado para no comparar bases distintas."
             },
             {
-              "question": "¿Cómo trato una afirmación de limpieza?",
-              "answer": "Siga la instrucción prevista, registre el resultado y pida documentos del material y componentes exactos. Una prueba interna no es una certificación."
+              "question": "¿Cómo separo personalización y coste de molde?",
+              "answer": "Solicite líneas distintas para muestra, arte, componente personalizado y molde o herramienta. Pregunte qué parte es única y qué parte está incluida en el precio unitario, sin asumir importes que el proveedor no haya confirmado."
             },
             {
-              "question": "¿Cuándo libero el pedido?",
-              "answer": "Cuando muestra, arte, capacidad, material, cierre, embalaje y alcance comercial coincidan con el registro firmado."
+              "question": "¿Cuándo está lista una RFQ para comparar?",
+              "answer": "Cuando todas las respuestas usan la misma revisión y cubren modelo, capacidad, material, cierre, muestra, personalización, embalaje, cantidad, destino y puntos abiertos. Los cambios posteriores deben crear una nueva revisión."
             }
           ],
           "matrix": {
@@ -1934,20 +1934,20 @@
               "paragraph": "A capacidade é uma decisão comercial. Escreva o volume nominal em ml e acrescente a conversão revista em oz quando o mercado a exigir. Compare-a com espaço de prateleira, uso e caixa; não apresente um número de catálogo como volume útil sem confirmação. Use V01007, V01008, V01009 como referências separadas e peça dimensões, cores e variantes atuais. A tabela final deve mostrar o que é nominal, medido ou pendente."
             },
             {
-              "heading": "3. Verifique fecho e utilização",
-              "paragraph": "Peça uma amostra de cada fecho e verifique como abre, se o modo de beber é compreensível e que peças podem ser lavadas. Observe pingos, movimento dos vedantes, arestas, força de abertura e estabilidade no transporte. Registe modelo e data, porque corpo, tampa e componentes podem mudar entre propostas. Não use “à prova de fugas” ou uma promessa de bebida sem que o ensaio cubra exatamente essa afirmação."
+              "heading": "3. Normalize cada linha da proposta",
+              "paragraph": "Peça uma linha separada para cada SKU e faça todas as propostas responderem ao mesmo formulário. A linha deve identificar modelo, material do corpo e da tampa, tipo de fecho, capacidade nominal em ml e conversão revista para US fl oz, cores, método do logótipo, embalagem, quantidade, destino e itens incluídos ou excluídos. Se o fornecedor agrupar V01007, V01008 e V01009, peça esclarecimento antes de comparar: um valor agrupado não prova que as três variantes tenham o mesmo âmbito."
             },
             {
-              "heading": "4. Construa uma matriz",
-              "paragraph": "A primeira compra não precisa de todas as cores e capacidades. Ordene os modelos por capacidade, utilizador, função na prateleira, preço objetivo e risco de devolução; acrescente cor, decoração, embalagem e estado da amostra. Separe alterações de cor de alterações de componente e marque as combinações que exigem nova amostra. A matriz mostra por que cada SKU entra no sortido e evita misturar variantes num só registo."
+              "heading": "4. Separe capacidade nominal e capacidade útil",
+              "paragraph": "Na RFQ, escreva separadamente a capacidade nominal anunciada e, se for necessária para a utilização, a capacidade útil medida. Peça a unidade original em ml, a conversão para US fl oz e o método de medição; não misture um número arredondado do catálogo com uma medição da amostra. A folha de comparação deve mostrar o que está confirmado, o que depende do nível de enchimento e o que ainda tem de ser verificado no modelo aprovado."
             },
             {
-              "heading": "5. Defina a personalização",
-              "paragraph": "Se for necessário plástico personalizado, indique se muda corpo, tampa, pega, cor, acabamento ou decoração. Pergunte o que é padrão, o que depende de quantidade e o que exige amostra ou ferramenta. O logótipo deve ser revisto por tamanho, posição, cor e método de aplicação. Guarde arte, referência de cor e aprovação junto do SKU; uma imagem conceptual não prova material, certificação ou resultado de produção."
+              "heading": "5. Separe amostra, personalização e molde",
+              "paragraph": "Divida o pedido em amostra, arte e aprovação, componentes padrão, plástico personalizado e eventual molde ou ferramenta nova. Pergunte ao fornecedor que item é único, qual é calculado por unidade e qual só se aplica quando uma peça muda. Não invente um valor: peça que custos únicos e custos do produto apareçam em linhas diferentes e que qualquer reutilização de componentes fique registada na versão da proposta."
             },
             {
-              "heading": "6. Prepare embalagem e reposição",
-              "paragraph": "Antes de comparar preço, peça unidades por caixa, medidas, peso, proteção, etiquetas e forma de separar SKU. O custo de um artigo errado inclui receção, armazenamento, devolução e nova preparação. Ligue o registo de reposição a modelo, capacidade, ml/oz, tampa, cor, logótipo e embalagem. MOQ e prazo devem ficar confirmados ou pendentes para o âmbito exato, nunca copiados como promessa geral."
+              "heading": "6. Controle a versão antes de comparar",
+              "paragraph": "Atribua uma revisão à RFQ e peça que cada resposta indique a mesma revisão, data, modelo, capacidade, amostra, arte, embalagem, quantidade e destino. Registe a validade da proposta e os pontos em aberto; se mudar a tampa, a cor, o logótipo ou a caixa, crie uma nova revisão em vez de editar a anterior. Assim, as compras conseguem explicar por que duas propostas não são comparáveis e o que deve ser aprovado antes da encomenda."
             },
             {
               "heading": "7. Feche com uma ficha",
@@ -1968,20 +1968,20 @@
           ],
           "faqs": [
             {
-              "question": "Que testes são mínimos?",
-              "answer": "Teste o modelo e a tampa exatos quanto a manuseamento, fecho, fuga limitada, lavagem, decoração e embalagem. Registe condições e aceitação."
+              "question": "O que deve conter cada linha de uma proposta comparável?",
+              "answer": "Deve identificar SKU, modelo, capacidade em ml e US fl oz, materiais, fecho, cor, logótipo, embalagem, quantidade, destino e custos incluídos ou excluídos. Use a mesma ficha para todos os fornecedores."
             },
             {
-              "question": "Um teste de fuga cobre todos os usos?",
-              "answer": "Não. Cobre apenas líquido, nível, orientação, tempo e amostra testados. Repita se mudar modelo, componente ou uso."
+              "question": "Devo pedir a capacidade em ml ou em oz?",
+              "answer": "Peça as duas: conserve a capacidade original em ml e acrescente a conversão revista para US fl oz. Se o valor for nominal ou medido, indique-o separadamente para não comparar bases diferentes."
             },
             {
-              "question": "Como trato uma afirmação de lavagem?",
-              "answer": "Siga a instrução prevista, registe o resultado e peça documentos dos materiais e componentes exatos. Um ensaio interno não é certificação."
+              "question": "Como separo personalização e custo do molde?",
+              "answer": "Peça linhas distintas para amostra, arte, componente personalizado e molde ou ferramenta. Pergunte o que é único e o que está incluído no preço unitário, sem assumir valores que o fornecedor não confirmou."
             },
             {
-              "question": "Quando libero o pedido?",
-              "answer": "Quando amostra, arte, capacidade, material, fecho, embalagem e âmbito comercial coincidirem com o registo assinado."
+              "question": "Quando está uma RFQ pronta para comparar?",
+              "answer": "Quando todas as respostas usam a mesma revisão e cobrem modelo, capacidade, material, fecho, amostra, personalização, embalagem, quantidade, destino e pontos em aberto. Alterações posteriores devem criar uma nova revisão."
             }
           ],
           "matrix": {
@@ -2072,20 +2072,20 @@
               "paragraph": "Вместимость — коммерческое решение. Укажите номинальный объём в мл и добавьте проверенную конверсию в oz, если она нужна рынку. Сопоставьте его с местом на полке, сценарием и коробом; цифра каталога не доказывает полезный объём без подтверждения. Используйте V01007, V01008, V01009 как отдельные ссылки и запросите актуальные размеры, цвета и варианты. В итоговой таблице укажите, что является номинальным, измеренным или ожидающим подтверждения."
             },
             {
-              "heading": "3. Проверьте закрытие и использование",
-              "paragraph": "Запросите образец каждой крышки и проверьте открывание, понятность режима питья и доступность деталей для очистки. Наблюдайте капли, движение уплотнений, края, усилие открытия и устойчивость при перевозке. Запишите модель и дату, поскольку корпус, крышка и состав деталей могут отличаться в предложениях. Не называйте товар герметичным и не обещайте конкретный напиток, если проверка не охватывает это утверждение."
+              "heading": "3. Приведите каждую строку предложения к одному формату",
+              "paragraph": "Запросите отдельную строку для каждого SKU и попросите всех поставщиков ответить по одной форме. В строке укажите модель, материал корпуса и крышки, тип закрытия, номинальную вместимость в мл и проверенный пересчёт в US fl oz, цвета, способ нанесения логотипа, упаковку, количество, направление и включённые или исключённые позиции. Если поставщик объединяет V01007, V01008 и V01009, запросите уточнение до сравнения: общая цифра не подтверждает одинаковый объём для трёх вариантов."
             },
             {
-              "heading": "4. Составьте матрицу",
-              "paragraph": "Первая закупка не требует всех цветов и объёмов. Разложите модели по вместимости, пользователю, роли на полке, целевой цене и риску возврата, затем добавьте цвет, декор, упаковку и статус образца. Отделите изменение цвета от изменения компонента и отметьте сочетания, которым нужен новый образец. Матрица показывает причину включения каждого SKU и не позволяет смешать варианты в одной записи."
+              "heading": "4. Разделите номинальную и полезную вместимость",
+              "paragraph": "В RFQ отдельно запишите заявленную номинальную вместимость и, если это важно для использования, измеренную полезную вместимость. Попросите исходное значение в мл, пересчёт в US fl oz и метод измерения; не смешивайте округлённую цифру из каталога с измерением образца. В сравнительной таблице отметьте подтверждённые данные, зависимость от уровня наполнения и параметры, которые ещё нужно проверить на утверждённой модели."
             },
             {
-              "heading": "5. Зафиксируйте кастомизацию",
-              "paragraph": "Если нужен кастомный пластик, укажите, меняются ли корпус, крышка, ручка, цвет, покрытие или декор. Уточните, что является стандартом, зависит от количества или требует образца и оснастки. Логотип проверяют по размеру, положению, цвету и способу нанесения. Храните макет, цветовую ссылку и согласование рядом с SKU; визуализация не доказывает материал, сертификат или результат производства."
+              "heading": "5. Отделите образец, кастомизацию и оснастку",
+              "paragraph": "Разделите запрос на образец, макет и согласование, стандартные детали, кастомный пластик и возможную новую пресс-форму или оснастку. Уточните у поставщика, какая позиция разовая, какая считается за единицу и какая появляется только при изменении детали. Не придумывайте сумму: попросите показать разовые расходы и цену изделия отдельными строками и записать возможность повторного использования деталей в версии предложения."
             },
             {
-              "heading": "6. Подготовьте упаковку и повторный заказ",
-              "paragraph": "До сравнения цены запросите количество в коробе, размеры, вес, защиту, этикетки и способ разделения SKU. Ошибка в товаре означает приёмку, хранение, возврат и новую комплектацию. Свяжите повторный заказ с моделью, вместимостью, мл/oz, крышкой, цветом, логотипом и упаковкой. MOQ и срок должны быть подтверждены или оставлены открытыми для точного объёма, а не скопированы как общее обещание."
+              "heading": "6. Контролируйте версию до сравнения",
+              "paragraph": "Присвойте RFQ номер редакции и попросите в каждом ответе указать ту же редакцию, дату, модель, вместимость, образец, макет, упаковку, количество и направление. Зафиксируйте срок действия предложения и открытые вопросы; при изменении крышки, цвета, логотипа или короба создайте новую редакцию, а не исправляйте старую. Тогда закупщик сможет объяснить, почему две цены несопоставимы и что нужно утвердить до заказа."
             },
             {
               "heading": "7. Закройте одной карточкой",
@@ -2106,20 +2106,20 @@
           ],
           "faqs": [
             {
-              "question": "Какие проверки минимальны?",
-              "answer": "Проверьте точную модель и крышку по обращению, закрытию, ограниченной проверке протечки, очистке, декору и упаковке. Запишите условия и приёмку."
+              "question": "Что должна содержать каждая строка сопоставимого предложения?",
+              "answer": "В ней нужны SKU, модель, вместимость в мл и US fl oz, материалы, закрытие, цвет, логотип, упаковка, количество, направление и включённые или исключённые расходы. Используйте одну форму для всех поставщиков."
             },
             {
-              "question": "Охватывает ли один тест протечки все сценарии?",
-              "answer": "Нет. Он охватывает только проверенные жидкость, уровень, положение, время и образец. Повторите при изменении модели, детали или использования."
+              "question": "Запрашивать вместимость в мл или в oz?",
+              "answer": "Запрашивайте обе единицы: сохраняйте исходное значение в мл и добавляйте проверенный пересчёт в US fl oz. Отдельно укажите, является ли цифра номинальной или измеренной."
             },
             {
-              "question": "Как обращаться с заявлением об очистке?",
-              "answer": "Следуйте инструкции, запишите результат и запросите документы для точных материалов и деталей. Внутренняя проверка не является сертификацией."
+              "question": "Как разделить кастомизацию и стоимость оснастки?",
+              "answer": "Попросите отдельные строки для образца, макета, кастомной детали и пресс-формы или оснастки. Уточните разовые расходы и то, что входит в цену единицы, не предполагая неподтверждённую сумму."
             },
             {
-              "question": "Когда выпускать заказ?",
-              "answer": "Когда образец, макет, вместимость, материал, закрытие, упаковка и коммерческий объём совпадают с подписанной записью."
+              "question": "Когда RFQ готова для сравнения?",
+              "answer": "Когда все ответы относятся к одной редакции и охватывают модель, вместимость, материал, закрытие, образец, кастомизацию, упаковку, количество, направление и открытые вопросы. Последующие изменения оформляйте новой редакцией."
             }
           ],
           "matrix": {
@@ -2210,20 +2210,20 @@
               "paragraph": "Kapasite ticari bir karardır. Nominal hacmi ml olarak yazın ve pazar gerekiyorsa kontrol edilmiş oz karşılığını ekleyin. Raf alanı, kullanım ve koliyle karşılaştırın; katalog sayısı yazılı doğrulama olmadan kullanılabilir hacmi kanıtlamaz. V01007, V01008, V01009 modellerini ayrı referans olarak kullanın ve güncel ölçü, renk ve varyantları isteyin. Son tabloda hangi verinin nominal, ölçülmüş veya beklemede olduğunu gösterin."
             },
             {
-              "heading": "3. Kapağı ve kullanımı kontrol edin",
-              "paragraph": "Her kapak için numune isteyin; açılma biçimini, içme modunun anlaşılmasını ve temizlenebilen parçaları kontrol edin. Damlamayı, contaların hareketini, kenarları, açma kuvvetini ve taşıma sırasında dengeyi gözleyin. Model ve tarihi kaydedin; gövde, kapak ve parça dağılımı tekliften teklife değişebilir. Test kapsamı desteklemiyorsa ürünü sızdırmaz veya belirli içeceğe uygun ilan etmeyin."
+              "heading": "3. Teklifin her satırını aynı formata getirin",
+              "paragraph": "Her SKU için ayrı satır isteyin ve tüm tedarikçilerin aynı forma yanıt vermesini sağlayın. Satırda model, gövde ve kapak malzemesi, kapatma tipi, ml cinsinden nominal kapasite ve kontrol edilmiş US fl oz dönüşümü, renkler, logo uygulama yöntemi, ambalaj, miktar, varış yeri ve dahil ya da hariç kalemler yer alsın. Tedarikçi V01007, V01008 ve V01009 modellerini tek satırda toplarsa karşılaştırmadan önce açıklama isteyin; toplu değer üç varyantın aynı kapsamda olduğunu kanıtlamaz."
             },
             {
-              "heading": "4. Bir matris oluşturun",
-              "paragraph": "İlk siparişte tüm renk ve kapasiteler gerekmez. Modelleri kapasite, kullanıcı, raf görevi, hedef fiyat ve iade riskiyle sıralayın; sonra renk, dekorasyon, ambalaj ve numune durumunu ekleyin. Renk değişikliğini parça değişikliğinden ayırın ve yeni numune gerektiren kombinasyonları işaretleyin. Matris her SKU'nun neden seçildiğini gösterir ve varyantların tek kayıtta karışmasını önler."
+              "heading": "4. Nominal ve kullanılabilir kapasiteyi ayırın",
+              "paragraph": "RFQ içinde ilan edilen nominal kapasiteyi ve kullanım için gerekiyorsa ölçülen kullanılabilir kapasiteyi ayrı yazın. Orijinal ml değerini, US fl oz dönüşümünü ve ölçüm yöntemini isteyin; katalogdaki yuvarlanmış sayıyı numune ölçümüyle karıştırmayın. Karşılaştırma tablosu hangi bilginin doğrulandığını, hangisinin dolum seviyesine bağlı olduğunu ve onaylı modelde hangisinin yeniden kontrol edileceğini göstermelidir."
             },
             {
-              "heading": "5. Özelleştirmeyi tanımlayın",
-              "paragraph": "Özel plastik gerekiyorsa gövde, kapak, taşıma parçası, renk, yüzey veya dekorasyondan hangisinin değişeceğini yazın. Standart olanı, miktara bağlı olanı ve numune ya da kalıp gerektireni sorun. Logo boyut, konum, renk ve uygulama yöntemiyle kontrol edilmelidir. Tasarım dosyasını, renk referansını ve onayı SKU ile saklayın; görsel malzeme, sertifika veya üretim sonucunu kanıtlamaz."
+              "heading": "5. Numune, özelleştirme ve kalıp maliyetini ayırın",
+              "paragraph": "Talebi numune, tasarım ve onay, standart parçalar, özel plastik ve gerekebilecek yeni kalıp ya da takım olarak ayırın. Tedarikçiye hangi kalemin tek seferlik olduğunu, hangisinin adet fiyatına göre hesaplandığını ve hangisinin parça değişince ortaya çıktığını sorun. Tutar uydurmayın; tek seferlik giderlerin ve ürün fiyatının ayrı satırlarda gösterilmesini, parçaların yeniden kullanılabilirliğinin de teklif sürümüne yazılmasını isteyin."
             },
             {
-              "heading": "6. Ambalaj ve tekrar siparişini hazırlayın",
-              "paragraph": "Fiyat karşılaştırmadan önce koli adedi, ölçü, ağırlık, koruma, etiket ve SKU ayırma yöntemini isteyin. Yanlış ürün kabul, depolama, iade ve yeniden hazırlama maliyeti getirir. Tekrar siparişi model, kapasite, ml/oz, kapak, renk, logo ve ambalajla ilişkilendirin. MOQ ve süre kesin kapsam için doğrulanmış ya da açık bırakılmalı, genel bir vaat gibi kopyalanmamalıdır."
+              "heading": "6. Karşılaştırmadan önce teklif sürümünü yönetin",
+              "paragraph": "RFQ'ya bir revizyon numarası verin ve her yanıtın aynı revizyonu, tarihi, modeli, kapasiteyi, numuneyi, tasarımı, ambalajı, miktarı ve varış yerini göstermesini isteyin. Teklif geçerliliğini ve açık noktaları kaydedin; kapak, renk, logo veya koli değişirse eski satırı düzenlemek yerine yeni revizyon oluşturun. Böylece satın alma ekibi iki fiyatın neden karşılaştırılamadığını ve siparişten önce neyin onaylanacağını açıklayabilir."
             },
             {
               "heading": "7. Tek kayıtla onaylayın",
@@ -2244,20 +2244,20 @@
           ],
           "faqs": [
             {
-              "question": "Hangi testler minimumdur?",
-              "answer": "Kesin model ve kapağı kullanım, kapanma, sınırlı sızıntı, temizlik, dekorasyon ve ambalaj açısından test edin. Şartları ve kabulü kaydedin."
+              "question": "Karşılaştırılabilir bir teklif satırında neler olmalı?",
+              "answer": "SKU, model, ml ve US fl oz kapasitesi, malzemeler, kapak, renk, logo, ambalaj, miktar, varış yeri ve dahil ya da hariç maliyetler bulunmalı. Tüm tedarikçiler için aynı formu kullanın."
             },
             {
-              "question": "Bir sızıntı testi her kullanımı kapsar mı?",
-              "answer": "Hayır. Yalnızca test edilen sıvı, seviye, yön, süre ve numuneyi kapsar. Model, parça veya kullanım değişirse tekrarlayın."
+              "question": "Kapasiteyi ml olarak mı yoksa oz olarak mı istemeliyim?",
+              "answer": "İkisini birlikte isteyin: orijinal ml değerini koruyun ve kontrol edilmiş US fl oz dönüşümünü ekleyin. Değer nominal mi ölçülmüş mü ayrıca yazın."
             },
             {
-              "question": "Temizlik iddiası nasıl ele alınmalı?",
-              "answer": "Planlanan talimatı izleyin, sonucu kaydedin ve kesin malzeme ile parçaların belgelerini isteyin. İç test sertifika değildir."
+              "question": "Özelleştirme ile kalıp maliyetini nasıl ayırırım?",
+              "answer": "Numune, tasarım, özel parça ve kalıp ya da takım için ayrı satırlar isteyin. Tek seferlik giderleri ve adet fiyatına dahil olan kısmı sorun; doğrulanmamış bir tutarı varsaymayın."
             },
             {
-              "question": "Sipariş ne zaman serbest bırakılır?",
-              "answer": "Numune, tasarım, kapasite, malzeme, kapak, ambalaj ve ticari kapsam imzalı kayıtla eşleştiğinde."
+              "question": "RFQ ne zaman karşılaştırmaya hazırdır?",
+              "answer": "Tüm yanıtlar aynı revizyona ait olduğunda ve model, kapasite, malzeme, kapak, numune, özelleştirme, ambalaj, miktar, varış yeri ve açık noktaları kapsadığında hazırdır. Sonraki değişiklikler yeni revizyonla kaydedilmelidir."
             }
           ],
           "matrix": {
