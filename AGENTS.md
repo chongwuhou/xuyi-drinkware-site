@@ -81,6 +81,8 @@ test reproducing a realistic owner/CMS update before publishing.
 
 D1/CMS snapshot → 读取当前值和字段所有者 → 条件写入正式数据源 → bump publish revision → 两次干净构建/回归 → 检查 D1 当前已发布语种、canonical/hreflang、sitemap、重复卡片与链接 → 核验代表线上路由。失败停在 CI，不发布临时产物；不要用 dist、线上 HTML 或一次性后处理替代正式修复。
 
+**已发布 Blog 的实质更新也必须走同一条链路：** GitHub 中的 reviewed batch 只是可审计输入，不等于 D1 已更新。更新已有文章时，必须先用后台 Blog 多语批量 API 对当前 D1/CMS 行做条件写入并记录 publish revision，再触发静态构建；线上必须同时回读正文、列表卡片和 sitemap。日常 push/定时构建不得自动调用全量历史修复扫描；历史迁移仅在人工明确勾选受控迁移开关时运行。新 batch 进入发布前必须检查同一语种内跨文章 FAQ、正文段落和标题/描述的实质重复，发现重复先退回编辑，不得依赖发布后返工。
+
 ### 阶段二 Blog SEO 永久执行契约（2026-11-17）
 
 - Blog 详情页的 FAQPage、BreadcrumbList、首图 eager/宽高、正文图片几何属性和 sitemap lastmod 均由共享渲染器读取 D1 快照自动生成；新文章只要进入 D1 的 published 数据，不能再新增人工补丁或静态页面特判。
@@ -108,4 +110,5 @@ D1/CMS snapshot → 读取当前值和字段所有者 → 条件写入正式数�
 ## 产品目录全量 D1 规则（2026-12-03）
 
 产品目录必须最终由 D1 控制：`xuyi_product_catalog` 保存型号、slug、分类、变体、已审核图片和来源事实，`xuyi_product_content` 保存后台可编辑覆盖，`xuyi_catalog_categories` 保存分类目录。`catalog_view_model.py` 的旧 JSON/LO/G fallback 只允许在迁移完成前存在；不得把它当作新业务入口，也不得为了删除文件而手改 snapshot、dist 或线上页面。全目录迁移只能通过 `/api/admin/catalog-migration`，只新增、冲突即停、成功读回；新产品由统一产品 API 同步建立 D1 catalog projection。迁移后必须重新取鉴权 snapshot、两次干净构建、回读产品顺序/图片/分类/hreflang 和后台编辑优先，再归档旧源。
+
 
