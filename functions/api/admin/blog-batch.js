@@ -25,7 +25,7 @@ function configuredLocales(config) {
 function configuredLocalePaths(config) {
   return Object.fromEntries(publicLanguages(config)
     .filter(item => item.code !== config.sourceLocale)
-    .map(item => [item.code, String(item.pathPrefix || item.code).replace(/^\\/+|\\/+$/g, "")]));
+    .map(item => [item.code, String(item.pathPrefix || item.code).replace(/^\/+|\/+$/g, "")]));
 }
 
 function validatePayload(payload, locales, localePaths) {
