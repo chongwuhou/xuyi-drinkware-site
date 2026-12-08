@@ -50,6 +50,11 @@ on:
         description: "Reviewed Blog batch JSON to publish through the D1/R2 CMS route"
         required: false
         type: string
+      run_source_migrations:
+        description: "Run the bounded historical D1 source migrations (only when explicitly required)"
+        required: false
+        default: false
+        type: boolean
   schedule:
     - cron: "7,37 * * * *"
 
@@ -153,7 +158,7 @@ jobs:
             | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const j=JSON.parse(s);if(!j.success||j.result?.name!=='xuyi-drinkware-site')throw new Error('XUYI project identity mismatch');const c=j.result?.source?.config||{};if(c.production_deployments_enabled!==false||c.preview_deployment_setting!=='none')throw new Error('Disable old Git auto deploy for XUYI before enabling the CI publisher');console.log('One controlled production publisher verified')})"
       - name: Source / Apply guarded Blog source migrations before build
         id: source-migration-before
-        if: steps.credential.outputs.ready == 'true'
+        if: steps.credential.outputs.ready == 'true' && github.event_name == 'workflow_dispatch' && inputs.run_source_migrations == true
         shell: bash
         run: |
           set +e
@@ -171,7 +176,7 @@ jobs:
           fi
       - name: Source / Apply guarded localized source migrations before build
         id: localized-source-migration-before
-        if: steps.credential.outputs.ready == 'true'
+        if: steps.credential.outputs.ready == 'true' && github.event_name == 'workflow_dispatch' && inputs.run_source_migrations == true
         shell: bash
         run: |
           set +e
@@ -189,7 +194,7 @@ jobs:
           fi
       - name: Source / Apply guarded product editorial source migration before build
         id: product-editorial-source-migration-before
-        if: steps.credential.outputs.ready == 'true'
+        if: steps.credential.outputs.ready == 'true' && github.event_name == 'workflow_dispatch' && inputs.run_source_migrations == true
         shell: bash
         run: |
           set +e
@@ -362,12 +367,15 @@ jobs:
           exit 1
       - name: Online / Apply guarded Blog source migration after Pages deployment
         id: source-migration-after
+        if: github.event_name == 'workflow_dispatch' && inputs.run_source_migrations == true
         run: python scripts/repair_blog_source.py
       - name: Online / Apply guarded localized source migration after Pages deployment
         id: localized-source-migration-after
+        if: github.event_name == 'workflow_dispatch' && inputs.run_source_migrations == true
         run: python scripts/repair_localized_source.py
       - name: Online / Apply guarded product editorial source migration after Pages deployment
         id: product-editorial-source-migration-after
+        if: github.event_name == 'workflow_dispatch' && inputs.run_source_migrations == true
         run: python scripts/migrate_product_editorial_source.py
       - name: Online / Require bootstrap Blog migration to change D1
         if: needs.build-and-validate.outputs.migration_pending == 'true' && steps.source-migration-after.outputs.changed == '0'
@@ -419,6 +427,7 @@ jobs:
             exit 0
           fi
           python scripts/search_submission.py --submit
+
 
 
 
