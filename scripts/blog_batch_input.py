@@ -149,7 +149,7 @@ def validate_source_post(post, targets):
 
 
 def validate_translation(data, slug, locale):
-    required = ("title", "description", "intro", "category", "sections", "checklist", "faqs", "matrix", "evidence", "sourceLabels")
+    required = ("title", "description", "intro", "category", "coverAlt", "sections", "checklist", "faqs", "matrix", "evidence", "sourceLabels")
     missing = [key for key in required if key not in data]
     if missing:
         raise ValueError(slug + " " + locale + " missing " + ", ".join(missing))

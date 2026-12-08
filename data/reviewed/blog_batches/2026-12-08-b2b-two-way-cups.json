@@ -1,0 +1,2355 @@
+{
+  "batchId": "2026-12-08-b2b-two-way-cups",
+  "reviewedAt": "2026-12-08",
+  "editorialStandard": "D1/CMS source; three differentiated B2B buying questions; source plus D1-configured locales; no invented model specifications; independent 1200x800 WebP covers.",
+  "posts": [
+    {
+      "slug": "how-should-retailers-source-two-way-drinking-cups-for-convenience-stores",
+      "title": "How Should Retailers Source Two-Way Drinking Cups for Convenience Stores?",
+      "description": "A practical B2B guide to building a two-way drinking cup range for convenience stores: shelf use, capacity, closure checks, plastic customization, packing and repeat orders.",
+      "intro": "Start with the store job, not the product label. For a two-way drinking cup range, a retailer should define the user, drink scenario, cleaning route, capacity in ml and oz, closure function, decoration and replenishment record before comparing factory quotes. The phrase can cover different constructions, so approve the exact model and sample rather than assuming every supplier means the same thing.",
+      "category": "RETAIL ASSORTMENT / B2B SOURCING",
+      "cover": "/media/blog/two-way-cup-retail-range-20261208.webp",
+      "coverAlt": "Retail buyer reviewing reusable two-way drinking cups on a convenience-store shelf with a supplier sample sheet",
+      "updated": "2026-12-08",
+      "publishedAt": "2026-12-08T09:00:00+08:00",
+      "products": [
+        "V01001",
+        "V01002",
+        "V01003"
+      ],
+      "kind": "retail",
+      "localeFocus": {
+        "es": "crear un surtido inicial de vasos de doble uso para tiendas de conveniencia",
+        "pt": "montar um sortido inicial de copos de duas vias para lojas de conveniência",
+        "ru": "собрать начальный ассортимент двухрежимных стаканов для магазинов у дома",
+        "tr": "mahalle mağazaları için ilk çift kullanımlı bardak serisini kurmak"
+      },
+      "meta": {
+        "es": {
+          "title": "¿Cómo deben abastecerse los minoristas de vasos de doble uso para tiendas de conveniencia?",
+          "description": "Guía B2B para elegir vasos de doble uso por capacidad, tapa, personalización, embalaje y reposición para tiendas de conveniencia.",
+          "intro": "Antes de comparar precios, define el trabajo del vaso en la tienda: usuario, bebida, limpieza, capacidad en ml y oz, cierre, decoración y reposición.",
+          "category": "SURTIDO MINORISTA / COMPRA B2B",
+          "coverAlt": "Comprador minorista revisando vasos reutilizables de doble uso en una estantería de tienda con una ficha de proveedor"
+        },
+        "pt": {
+          "title": "Como devem os retalhistas comprar copos de duas vias para lojas de conveniência?",
+          "description": "Guia B2B para escolher copos de duas vias por capacidade, tampa, personalização, embalagem e reposição para lojas de conveniência.",
+          "intro": "Antes de comparar preços, defina o trabalho do copo na loja: utilizador, bebida, lavagem, capacidade em ml e oz, fecho, decoração e reposição.",
+          "category": "SORTIDO DE RETALHO / COMPRA B2B",
+          "coverAlt": "Comprador de retalho a analisar copos reutilizáveis de duas vias numa prateleira de loja com ficha do fornecedor"
+        },
+        "ru": {
+          "title": "Как рознице закупать двухрежимные стаканы для магазинов у дома?",
+          "description": "B2B-руководство по выбору двухрежимных стаканов: вместимость, крышка, кастомизация, упаковка и повторная закупка.",
+          "intro": "До сравнения цены определите задачу стакана в магазине: пользователь, напиток, очистка, вместимость в мл и oz, закрытие, декор и повторная поставка.",
+          "category": "РОЗНИЧНЫЙ АССОРТИМЕНТ / B2B-ЗАКУПКА",
+          "coverAlt": "Розничный покупатель проверяет многоразовые двухрежимные стаканы на полке магазина и карточку поставщика"
+        },
+        "tr": {
+          "title": "Perakendeciler mahalle mağazaları için çift kullanımlı bardakları nasıl tedarik etmeli?",
+          "description": "Mahalle mağazaları için çift kullanımlı bardak seçimi: kapasite, kapak, özelleştirme, ambalaj ve tekrar siparişi üzerine B2B rehber.",
+          "intro": "Fiyat karşılaştırmadan önce bardağın mağazadaki görevini tanımlayın: kullanıcı, içecek, temizlik, ml ve oz kapasite, kapak, dekorasyon ve tekrar siparişi.",
+          "category": "PERAKENDE ÜRÜN KARMASI / B2B TEDARİK",
+          "coverAlt": "Perakende alıcısı mağaza rafında yeniden kullanılabilir çift kullanımlı bardakları ve tedarikçi formunu inceliyor"
+        }
+      },
+      "sections": [
+        {
+          "heading": "1. Define the store job before choosing a cup",
+          "paragraph": "Start with the shelf job, not the cup name. A convenience store buyer should decide whether the first order is meant for cold drinks, refillable everyday use, commuter carry, or a promotional display. Two-way drinking cup can describe different lid or opening arrangements, so the supplier must state what the selected model actually does rather than assuming the phrase means the same thing across factories. Build a one-page brief with the selling channel, expected user, drink temperature, cleaning route, target price band, decoration method, planned colors, and destination market. The first quote should answer whether each requirement is confirmed by an available model, needs a sample change, or requires a new tool. That simple classification prevents a retailer from choosing a visually attractive item that is awkward to clean or impossible to replenish. Use the product detail pages as model references, then ask the factory to confirm the current model record, component allocation, and available color options before the commercial comparison."
+        },
+        {
+          "heading": "2. Compare capacity, shelf fit and user expectation",
+          "paragraph": "Capacity is a commercial decision as much as a product field. Put the nominal volume in ml on the buying sheet and add the reviewed fl oz equivalent when the destination market uses ounces; do not let a rounded conversion become a different promise. Compare each capacity with shelf depth, carton allocation, expected drink occasion and the way the customer will carry the cup. A smaller cup may suit a quick purchase while a larger one may need more display space and a stronger replenishment plan, but those are buyer hypotheses until the exact model record confirms dimensions and components. For the initial comparison, use V01001, V01002 and V01003 as separate model references, request current dimensions and color options, and record which figures are nominal, measured or still pending. This makes the ml/oz display useful to both a retailer and a factory quotation team."
+        },
+        {
+          "heading": "3. Verify the closure and the two-way drinking experience",
+          "paragraph": "Do not approve a two-way drinking cup from a product name alone. Ask for one sample of each proposed closure and write down how the user opens it, which opening is used in each mode, how the lid is secured, and what can be removed for cleaning. Run a practical check with the intended liquid and carry position, then repeat it after opening and closing the lid several times. Observe drips around the rim, movement of seals, sharp edges, loose parts and whether the user can understand the two-way function without a long explanation. A supplier may have a standard construction, a color variant or a component option; those are different commercial records. Keep the tested sample tied to the model, revision, artwork and intended market, and avoid publishing a leak-proof or hot-drink claim unless the exact test scope supports it."
+        },
+        {
+          "heading": "4. Build a small assortment matrix instead of a long product list",
+          "paragraph": "A first convenience-store order rarely needs every possible color and capacity. Use a matrix with five columns: model, capacity in ml and oz, primary use, shelf role and reorder risk. Then add a second line for the commercial facts that influence cash flow: available standard colors, custom-color route, decoration method, case packing and sample status. The purpose is not to make the catalogue look larger; it is to show why a particular model earns a place in the range. One item may be the simple everyday choice, another may carry the visual promotion, and a third may be held for a customer request. Keep each role explicit and ask the supplier to state which differences are real component changes rather than marketing names. This prevents the buyer from mixing variants in one SKU, misreading an oz conversion or ordering a color that was only shown in a concept image."
+        },
+        {
+          "heading": "5. Ask what plastic and customization are actually available",
+          "paragraph": "Plastic customization should be described by component, not by a vague promise that everything can be made custom. Ask whether the body, lid, handle, color, surface finish and decoration can be changed on the chosen model, and identify the approval point for each change. A logo discussion should include artwork size, position, color reference, application method, surface compatibility and whether the production sample matches the approved file. If the project needs a custom plastic part, ask whether the factory is quoting an existing component, a modified component or a new tool; the commercial and timing implications are different. Keep the exact material declaration and any food-contact documentation as separate verification fields. A finished image is not proof of a material, certification or customer case, so the retailer should use the sample and written supplier confirmation as the release evidence."
+        },
+        {
+          "heading": "6. Make packing and replenishment part of the first quote",
+          "paragraph": "The shelf price is not the only number that matters. Ask how many units are packed in each master carton, whether colors or models can be separated without relabelling, how individual pieces are protected, and what carton dimensions and gross weight the forwarder will receive. A wrong-SKU delivery creates handling cost even when the cup itself is acceptable. The repeat-order record should connect the model, capacity, ml/oz display, lid or opening, color, logo file, packing method and destination market. Request MOQ and lead time as commercial fields, but do not fill them with a generic factory promise when the exact model and decoration are not confirmed. When a buyer has a small first order, ask whether standard colors and existing components can keep the project within a practical launch path, then record the answer so the next buyer does not restart the discussion."
+        },
+        {
+          "heading": "7. Release the range with one auditable approval sheet",
+          "paragraph": "The final approval sheet should make the purchase repeatable without relying on a conversation history. Include the selected SKU, product URL, capacity in ml and reviewed oz, declared material, closure description, color, decoration, sample reference, carton plan, destination market, open questions and the person who approved each item. Compare the production sample against that sheet before the order is released, and create a new revision when the model, component, artwork or packing changes. For convenience-store sourcing, the best range is not the one with the most variants; it is the one whose differences are visible, whose evidence is easy to retrieve, and whose reorder path is clear. Send the same structured sheet to each factory so quotes can be compared on the same assumptions instead of on different interpretations of “two-way cup.”"
+        }
+      ],
+      "checklist": [
+        "State the convenience-store use case, user, drink scenario and destination market.",
+        "Record V01001, V01002 and V01003 as separate model references, not one generic cup.",
+        "Show every capacity in ml and add a reviewed fl oz equivalent when required.",
+        "Ask for the exact closure, opening modes, removable parts and cleaning route.",
+        "Test the sample for drips, movement, edges, handling and user understanding.",
+        "Separate standard colors, custom colors, logo method and any custom plastic component.",
+        "Confirm which changes need a new sample, modified component or new tool.",
+        "Request case pack, carton dimensions, gross weight, protection and SKU labels.",
+        "Leave MOQ and lead time as confirmed or pending fields tied to the exact scope.",
+        "Sign the model, artwork, sample and packing approval before releasing the order."
+      ],
+      "faqs": [
+        {
+          "question": "Should a retailer start with one model?",
+          "answer": "Not automatically. Start with the model or small combination that covers the primary use, then add colors or capacities only when demand, shelf space and replenishment records are clear."
+        },
+        {
+          "question": "How should ml and ounces appear in the range?",
+          "answer": "Use the model’s confirmed ml as the base and add a reviewed US fl oz conversion where the market needs it. Do not mix nominal capacity with usable fill volume without written confirmation."
+        },
+        {
+          "question": "Can every plastic component be customized?",
+          "answer": "No. Ask which body, lid, handle, color, finish and decoration options are available for the selected SKU, and which change needs a sample, modified component or new tool."
+        },
+        {
+          "question": "What should be saved for a repeat order?",
+          "answer": "Save the SKU, URL, capacity, material declaration, closure, color, artwork, approved sample, packing method, quantity and destination market in one revision-controlled record."
+        }
+      ],
+      "related": [
+        "how-should-wholesalers-build-a-multi-capacity-water-bottle-assortment-for-retail-shelves",
+        "how-can-retailers-reduce-wrong-sku-returns-on-custom-water-bottle-orders",
+        "what-should-buyers-check-before-approving-custom-water-bottle-color-and-logo-samples"
+      ],
+      "evidence": {
+        "insight": "A retail assortment is easier to reorder when every visible difference is tied to a model record, a sample or a market requirement.",
+        "next_step": "Prepare a comparison sheet for V01001, V01002 and V01003 with ml, reviewed oz, closure, color, decoration, packing and open questions before requesting quotes.",
+        "sources": [
+          {
+            "label": "Regulation (EC) No 1935/2004",
+            "url": "https://eur-lex.europa.eu/eli/reg/2004/1935/oj"
+          },
+          {
+            "label": "Commission Regulation (EC) No 2023/2006",
+            "url": "https://eur-lex.europa.eu/eli/reg/2006/2023/oj"
+          },
+          {
+            "label": "21 CFR Part 177",
+            "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-177"
+          }
+        ]
+      },
+      "buyerDecisionTable": {
+        "title": "Retailer decision matrix for a two-way cup range",
+        "intro": "Use the same fields for every proposed model so the first order and the reorder use the same assumptions.",
+        "head": [
+          "Decision field",
+          "What to confirm",
+          "Evidence to keep"
+        ],
+        "rows": [
+          [
+            "Store role",
+            "User, drink scenario, shelf position and cleaning route",
+            "Signed use brief and sample note"
+          ],
+          [
+            "Capacity",
+            "Nominal ml and reviewed fl oz, plus dimensions",
+            "Current model record and comparison table"
+          ],
+          [
+            "Closure and customization",
+            "Opening modes, removable parts, color, logo and plastic component",
+            "Final sample, artwork and supplier confirmation"
+          ],
+          [
+            "Replenishment",
+            "SKU identity, case packing, labels, MOQ and lead-time status",
+            "Commercial quote and revision-controlled approval"
+          ]
+        ]
+      },
+      "product_notes": [
+        {
+          "sku": "V01001",
+          "section": 1,
+          "label": {
+            "en": "VV01001 two-way cup",
+            "es": "VV01001 vaso de doble uso",
+            "pt": "VV01001 copo de duas vias",
+            "ru": "VV01001 двухрежимный стакан",
+            "tr": "VV01001 çift kullanımlı bardak"
+          },
+          "text": {
+            "en": "Use {product} as a comparison sample, then confirm the live model record and closure details.",
+            "es": "Use {product} como muestra de comparación y confirme después la ficha vigente y el cierre.",
+            "pt": "Use {product} como amostra de comparação e confirme o registo atual e o fecho.",
+            "ru": "Используйте {product} как образец сравнения, затем подтвердите карточку модели и закрытие.",
+            "tr": "{product} ürününü karşılaştırma numunesi olarak kullanın; model kaydını ve kapağı doğrulayın."
+          }
+        },
+        {
+          "sku": "V01002",
+          "section": 3,
+          "label": {
+            "en": "VV01002 two-way cup",
+            "es": "VV01002 vaso de doble uso",
+            "pt": "VV01002 copo de duas vias",
+            "ru": "VV01002 двухрежимный стакан",
+            "tr": "VV01002 çift kullanımlı bardak"
+          },
+          "text": {
+            "en": "Compare {product} with the other selected model using the same capacity, use and test fields.",
+            "es": "Compare {product} con el otro modelo usando los mismos campos de capacidad, uso y prueba.",
+            "pt": "Compare {product} com o outro modelo usando os mesmos campos de capacidade, uso e ensaio.",
+            "ru": "Сравните {product} с другой моделью по одинаковым полям вместимости, сценария и проверки.",
+            "tr": "{product} ürününü diğer modelle aynı kapasite, kullanım ve test alanlarında karşılaştırın."
+          }
+        },
+        {
+          "sku": "V01003",
+          "section": 5,
+          "label": {
+            "en": "VV01003 two-way cup",
+            "es": "VV01003 vaso de doble uso",
+            "pt": "VV01003 copo de duas vias",
+            "ru": "VV01003 двухрежимный стакан",
+            "tr": "VV01003 çift kullanımlı bardak"
+          },
+          "text": {
+            "en": "Keep {product} in the approved SKU sheet so the next reorder uses the same reference.",
+            "es": "Conserve {product} en la ficha de SKU aprobada para repetir el pedido.",
+            "pt": "Mantenha {product} na ficha de SKU aprovada para repetir o pedido.",
+            "ru": "Сохраните {product} в карточке SKU, чтобы повторить заказ по той же ссылке.",
+            "tr": "Aynı referansla tekrar sipariş için {product} ürününü onaylı SKU kaydında tutun."
+          }
+        }
+      ],
+      "locales": {
+        "es": {
+          "title": "¿Cómo deben abastecerse los minoristas de vasos de doble uso para tiendas de conveniencia?",
+          "description": "Guía B2B para elegir vasos de doble uso por capacidad, tapa, personalización, embalaje y reposición para tiendas de conveniencia.",
+          "intro": "Antes de comparar precios, define el trabajo del vaso en la tienda: usuario, bebida, limpieza, capacidad en ml y oz, cierre, decoración y reposición.",
+          "category": "SURTIDO MINORISTA / COMPRA B2B",
+          "coverAlt": "Comprador minorista revisando vasos reutilizables de doble uso en una estantería de tienda con una ficha de proveedor",
+          "sections": [
+            {
+              "heading": "1. Defina el trabajo de compra",
+              "paragraph": "Para crear un surtido inicial de vasos de doble uso para tiendas de conveniencia, la decisión debe comenzar con una ficha de uso y no con una fotografía. Especifique usuario, bebida, limpieza, canal, capacidad en ml y oz, función de cierre y mercado de destino. El término del producto puede cubrir construcciones diferentes, por lo que el proveedor debe explicar el modelo exacto y separar los datos confirmados de los que necesitan muestra. Una ficha clara permite que compras, calidad y fábrica comparen la misma propuesta y no una serie de interpretaciones."
+            },
+            {
+              "heading": "2. Compare capacidad y ajuste",
+              "paragraph": "La capacidad es una decisión comercial. Escriba el volumen nominal en ml y añada la conversión revisada en oz cuando el mercado la necesite. Compárela con el espacio de estantería, el uso y la caja; no presente un número de catálogo como volumen útil sin confirmación. Use V01001, V01002, V01003 como referencias separadas y solicite dimensiones, colores y variantes vigentes. La tabla final debe indicar qué cifra es nominal, medida o pendiente."
+            },
+            {
+              "heading": "3. Compruebe cierre y uso",
+              "paragraph": "Pida una muestra de cada cierre y compruebe cómo se abre, cómo se entiende el modo de beber y qué piezas se pueden limpiar. Observe goteo, movimiento de juntas, bordes, fuerza de apertura y estabilidad durante el transporte. Registre modelo y fecha, porque cuerpo, tapa y asignación de componentes pueden cambiar entre ofertas. No use “hermético” o una promesa de bebida concreta si el alcance de la prueba no lo respalda."
+            },
+            {
+              "heading": "4. Construya una matriz",
+              "paragraph": "Una primera compra no necesita todos los colores y tamaños. Ordene los modelos por capacidad, usuario, papel en la estantería, precio objetivo y riesgo de devolución; después añada color, decoración, embalaje y estado de muestra. Separe cambios de color de cambios de componente y marque las combinaciones que necesitan una nueva muestra. Esta matriz muestra por qué cada SKU entra en el surtido y evita mezclar variantes bajo un solo registro."
+            },
+            {
+              "heading": "5. Defina la personalización",
+              "paragraph": "Si se pide plástico personalizado, indique si cambia el cuerpo, tapa, asa, color, acabado o decoración. Pregunte qué es estándar, qué depende de cantidad y qué exige muestra o herramienta. El logotipo debe revisarse por tamaño, posición, color y método de aplicación. Guarde arte, referencia de color y aprobación junto al SKU; una imagen conceptual no demuestra material, certificación ni resultado de producción."
+            },
+            {
+              "heading": "6. Prepare embalaje y reposición",
+              "paragraph": "Antes de comparar precio, solicite unidades por caja, medidas, peso, protección, etiquetas y forma de separar los SKU. El coste de un artículo equivocado incluye recepción, almacenamiento, devolución y nueva preparación. Vincule el registro de reposición con modelo, capacidad, ml/oz, tapa, color, logo y embalaje. MOQ y plazo deben quedar confirmados o pendientes para el alcance exacto, nunca copiarlos como promesa general."
+            },
+            {
+              "heading": "7. Cierre con una ficha",
+              "paragraph": "La aprobación debe reunir enlace del modelo, capacidad en ml y oz, material declarado, cierre, color, decoración, muestra, embalaje, mercado y responsable. Compare producción con la muestra y cree una revisión si cambia un componente, arte o caja. Para crear un surtido inicial de vasos de doble uso para tiendas de conveniencia, la mejor compra es la que otra persona puede auditar y repetir. Envíe la misma ficha a cada proveedor para comparar decisiones, no solo títulos o adjetivos."
+            }
+          ],
+          "checklist": [
+            "Confirmar el objetivo de crear un surtido inicial de vasos de doble uso para tiendas de conveniencia.",
+            "Registrar por separado V01001, V01002, V01003.",
+            "Mostrar capacidad en ml y oz revisada.",
+            "Pedir material y componentes en contacto con la bebida.",
+            "Comprobar apertura, cierre, goteo y limpieza en muestras.",
+            "Separar color, acabado, logotipo y decoración.",
+            "Confirmar qué cambios requieren muestra o herramienta.",
+            "Pedir caja, medidas, peso, protección y etiquetas.",
+            "Dejar MOQ, plazo y destino confirmados o pendientes.",
+            "Firmar la ficha antes de liberar el pedido."
+          ],
+          "faqs": [
+            [
+              "¿Debo empezar con un solo modelo?",
+              "No necesariamente. Empiece con una combinación que cubra el uso principal y añada variantes solo cuando demanda, espacio y reposición estén confirmados."
+            ],
+            [
+              "¿Cómo comparo ml y oz?",
+              "Use ml como base y añada la conversión revisada en oz para el mercado. No mezcle volumen nominal y útil sin confirmación escrita."
+            ],
+            [
+              "¿Puedo personalizar cualquier pieza plástica?",
+              "No lo dé por hecho. Pregunte qué piezas, colores, acabados y métodos están disponibles para el SKU y qué cambio requiere muestra."
+            ],
+            [
+              "¿Qué guardo para repetir el pedido?",
+              "Guarde SKU, enlace, capacidad, material declarado, tapa, color, arte, muestra, embalaje, cantidad y mercado."
+            ]
+          ],
+          "matrix": {
+            "title": "Matriz de decisión del comprador",
+            "intro": "Use esta matriz para comparar crear un surtido inicial de vasos de doble uso para tiendas de conveniencia sin convertir una variante en una promesa no comprobada.",
+            "head": [
+              "Criterio",
+              "Qué confirmar",
+              "Evidencia"
+            ],
+            "rows": [
+              [
+                "Uso y usuario",
+                "Escenario, bebida y limpieza",
+                "Muestra y nota"
+              ],
+              [
+                "Capacidad",
+                "ml, oz y dimensiones",
+                "Ficha y tabla"
+              ],
+              [
+                "Cierre y personalización",
+                "Función, color, logo y piezas",
+                "Muestra y arte"
+              ],
+              [
+                "Reposición",
+                "SKU, caja y registro",
+                "Cotización y aprobación"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "La comparación B2B es más fiable cuando cada afirmación está vinculada a un modelo, una muestra o un requisito del mercado.",
+            "next_step": "Prepare una hoja para V01001, V01002, V01003 con capacidad en ml y oz, cierre, personalización, embalaje y preguntas pendientes antes de pedir precio.",
+            "sources": [
+              {
+                "label": "Regulation (EC) No 1935/2004",
+                "url": "https://eur-lex.europa.eu/eli/reg/2004/1935/oj"
+              },
+              {
+                "label": "Commission Regulation (EC) No 2023/2006",
+                "url": "https://eur-lex.europa.eu/eli/reg/2006/2023/oj"
+              },
+              {
+                "label": "21 CFR Part 177",
+                "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-177"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Reglamento europeo sobre materiales en contacto con alimentos",
+            "Buenas prácticas de fabricación de la Unión Europea",
+            "Requisitos de plásticos para contacto con alimentos en EE. UU."
+          ],
+          "related": [
+            {
+              "slug": "how-should-wholesalers-build-a-multi-capacity-water-bottle-assortment-for-retail-shelves",
+              "title": "¿Cómo puede un mayorista crear un surtido de botellas de varias capacidades para el comercio minorista?",
+              "description": "Guía para planificar capacidades, colores, MOQ y reposiciones."
+            },
+            {
+              "slug": "how-can-retailers-reduce-wrong-sku-returns-on-custom-water-bottle-orders",
+              "title": "¿Cómo pueden los minoristas reducir devoluciones por SKU incorrecto en pedidos personalizados?",
+              "description": "Lista para modelo, capacidad, decoración, embalaje y aprobación."
+            },
+            {
+              "slug": "what-should-buyers-check-before-approving-custom-water-bottle-color-and-logo-samples",
+              "title": "¿Qué deben comprobar antes de aprobar color y logotipo personalizados?",
+              "description": "Flujo para aprobar color, logotipo, superficie, embalaje y firma."
+            }
+          ]
+        },
+        "pt": {
+          "title": "Como devem os retalhistas comprar copos de duas vias para lojas de conveniência?",
+          "description": "Guia B2B para escolher copos de duas vias por capacidade, tampa, personalização, embalagem e reposição para lojas de conveniência.",
+          "intro": "Antes de comparar preços, defina o trabalho do copo na loja: utilizador, bebida, lavagem, capacidade em ml e oz, fecho, decoração e reposição.",
+          "category": "SORTIDO DE RETALHO / COMPRA B2B",
+          "coverAlt": "Comprador de retalho a analisar copos reutilizáveis de duas vias numa prateleira de loja com ficha do fornecedor",
+          "sections": [
+            {
+              "heading": "1. Clarifique o objetivo da compra",
+              "paragraph": "Para montar um sortido inicial de copos de duas vias para lojas de conveniência, a decisão deve começar por uma ficha de utilização e não por uma fotografia. Registe utilizador, bebida, lavagem, canal, capacidade em ml e oz, função do fecho e mercado de destino. O nome do produto pode cobrir construções diferentes, por isso o fornecedor deve explicar o modelo exato e separar dados confirmados dos pontos que exigem amostra. Uma ficha clara permite que compras, qualidade e fábrica comparem o mesmo âmbito."
+            },
+            {
+              "heading": "2. Compare capacidade e encaixe",
+              "paragraph": "A capacidade é uma decisão comercial. Escreva o volume nominal em ml e acrescente a conversão revista em oz quando o mercado a exigir. Compare-a com espaço de prateleira, uso e caixa; não apresente um número de catálogo como volume útil sem confirmação. Use V01001, V01002, V01003 como referências separadas e peça dimensões, cores e variantes atuais. A tabela final deve mostrar o que é nominal, medido ou pendente."
+            },
+            {
+              "heading": "3. Verifique fecho e utilização",
+              "paragraph": "Peça uma amostra de cada fecho e verifique como abre, se o modo de beber é compreensível e que peças podem ser lavadas. Observe pingos, movimento dos vedantes, arestas, força de abertura e estabilidade no transporte. Registe modelo e data, porque corpo, tampa e componentes podem mudar entre propostas. Não use “à prova de fugas” ou uma promessa de bebida sem que o ensaio cubra exatamente essa afirmação."
+            },
+            {
+              "heading": "4. Construa uma matriz",
+              "paragraph": "A primeira compra não precisa de todas as cores e capacidades. Ordene os modelos por capacidade, utilizador, função na prateleira, preço objetivo e risco de devolução; acrescente cor, decoração, embalagem e estado da amostra. Separe alterações de cor de alterações de componente e marque as combinações que exigem nova amostra. A matriz mostra por que cada SKU entra no sortido e evita misturar variantes num só registo."
+            },
+            {
+              "heading": "5. Defina a personalização",
+              "paragraph": "Se for necessário plástico personalizado, indique se muda corpo, tampa, pega, cor, acabamento ou decoração. Pergunte o que é padrão, o que depende de quantidade e o que exige amostra ou ferramenta. O logótipo deve ser revisto por tamanho, posição, cor e método de aplicação. Guarde arte, referência de cor e aprovação junto do SKU; uma imagem conceptual não prova material, certificação ou resultado de produção."
+            },
+            {
+              "heading": "6. Prepare embalagem e reposição",
+              "paragraph": "Antes de comparar preço, peça unidades por caixa, medidas, peso, proteção, etiquetas e forma de separar SKU. O custo de um artigo errado inclui receção, armazenamento, devolução e nova preparação. Ligue o registo de reposição a modelo, capacidade, ml/oz, tampa, cor, logótipo e embalagem. MOQ e prazo devem ficar confirmados ou pendentes para o âmbito exato, nunca copiados como promessa geral."
+            },
+            {
+              "heading": "7. Feche com uma ficha",
+              "paragraph": "A aprovação deve reunir ligação do modelo, capacidade em ml e oz, material declarado, fecho, cor, decoração, amostra, embalagem, mercado e responsável. Compare a produção com a amostra e crie uma revisão se mudar componente, arte ou caixa. Para montar um sortido inicial de copos de duas vias para lojas de conveniência, a melhor compra é a que outra pessoa consegue auditar e repetir. Envie a mesma ficha a cada fornecedor para comparar decisões, não apenas títulos."
+            }
+          ],
+          "checklist": [
+            "Confirmar o objetivo de montar um sortido inicial de copos de duas vias para lojas de conveniência.",
+            "Registar separadamente V01001, V01002, V01003.",
+            "Mostrar capacidade em ml e oz revista.",
+            "Pedir material e componentes em contacto com a bebida.",
+            "Verificar abertura, fecho, pingos e lavagem nas amostras.",
+            "Separar cor, acabamento, logótipo e decoração.",
+            "Confirmar que alterações exigem amostra ou ferramenta.",
+            "Pedir caixa, medidas, peso, proteção e etiquetas.",
+            "Deixar MOQ, prazo e destino confirmados ou pendentes.",
+            "Assinar a ficha antes de libertar o pedido."
+          ],
+          "faqs": [
+            [
+              "Devo começar com um único modelo?",
+              "Não necessariamente. Comece com a combinação que cobre o uso principal e acrescente variantes quando procura, espaço e reposição estiverem confirmados."
+            ],
+            [
+              "Como comparo ml e oz?",
+              "Use ml como base e acrescente a conversão revista em oz para o mercado. Não misture volume nominal e útil sem confirmação escrita."
+            ],
+            [
+              "Posso personalizar qualquer peça de plástico?",
+              "Não assuma isso. Pergunte que peças, cores, acabamentos e métodos existem para o SKU e que alteração exige amostra."
+            ],
+            [
+              "O que guardo para repetir o pedido?",
+              "Guarde SKU, ligação, capacidade, material declarado, tampa, cor, arte, amostra, embalagem, quantidade e mercado."
+            ]
+          ],
+          "matrix": {
+            "title": "Matriz de decisão do comprador",
+            "intro": "Use esta matriz para comparar montar um sortido inicial de copos de duas vias para lojas de conveniência sem transformar uma variante numa promessa não verificada.",
+            "head": [
+              "Critério",
+              "O que confirmar",
+              "Evidência"
+            ],
+            "rows": [
+              [
+                "Uso e utilizador",
+                "Cenário, bebida e lavagem",
+                "Amostra e nota"
+              ],
+              [
+                "Capacidade",
+                "ml, oz e dimensões",
+                "Ficha e tabela"
+              ],
+              [
+                "Fecho e personalização",
+                "Função, cor, logótipo e peças",
+                "Amostra e arte"
+              ],
+              [
+                "Reposição",
+                "SKU, caixa e registo",
+                "Cotação e aprovação"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "A comparação B2B é mais fiável quando cada afirmação está ligada a um modelo, a uma amostra ou a um requisito do mercado.",
+            "next_step": "Prepare uma folha para V01001, V01002, V01003 com capacidade em ml e oz, fecho, personalização, embalagem e questões pendentes antes de pedir preço.",
+            "sources": [
+              {
+                "label": "Regulation (EC) No 1935/2004",
+                "url": "https://eur-lex.europa.eu/eli/reg/2004/1935/oj"
+              },
+              {
+                "label": "Commission Regulation (EC) No 2023/2006",
+                "url": "https://eur-lex.europa.eu/eli/reg/2006/2023/oj"
+              },
+              {
+                "label": "21 CFR Part 177",
+                "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-177"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Regulamento europeu sobre materiais em contacto com alimentos",
+            "Boas práticas de fabrico da União Europeia",
+            "Requisitos norte-americanos para plásticos em contacto com alimentos"
+          ],
+          "related": [
+            {
+              "slug": "how-should-wholesalers-build-a-multi-capacity-water-bottle-assortment-for-retail-shelves",
+              "title": "Como um grossista pode montar um sortido de garrafas com várias capacidades para o retalho?",
+              "description": "Guia para planear capacidades, cores, MOQ e reposições."
+            },
+            {
+              "slug": "how-can-retailers-reduce-wrong-sku-returns-on-custom-water-bottle-orders",
+              "title": "Como os retalhistas podem reduzir devoluções por SKU errado em pedidos personalizados?",
+              "description": "Checklist para modelo, capacidade, decoração, embalagem e aprovação."
+            },
+            {
+              "slug": "what-should-buyers-check-before-approving-custom-water-bottle-color-and-logo-samples",
+              "title": "O que verificar antes de aprovar cor e logótipo personalizados?",
+              "description": "Fluxo para aprovar cor, logótipo, superfície, embalagem e validação."
+            }
+          ]
+        },
+        "ru": {
+          "title": "Как рознице закупать двухрежимные стаканы для магазинов у дома?",
+          "description": "B2B-руководство по выбору двухрежимных стаканов: вместимость, крышка, кастомизация, упаковка и повторная закупка.",
+          "intro": "До сравнения цены определите задачу стакана в магазине: пользователь, напиток, очистка, вместимость в мл и oz, закрытие, декор и повторная поставка.",
+          "category": "РОЗНИЧНЫЙ АССОРТИМЕНТ / B2B-ЗАКУПКА",
+          "coverAlt": "Розничный покупатель проверяет многоразовые двухрежимные стаканы на полке магазина и карточку поставщика",
+          "sections": [
+            {
+              "heading": "1. Определите задачу закупки",
+              "paragraph": "Для задачи «собрать начальный ассортимент двухрежимных стаканов для магазинов у дома» решение нужно начинать с карточки применения, а не с фотографии. Зафиксируйте пользователя, напиток, очистку, канал, вместимость в мл и oz, функцию закрытия и рынок назначения. Название товара может скрывать разные конструкции, поэтому поставщик должен объяснить точную модель и отделить подтверждённые сведения от пунктов, требующих образца. Такая карточка позволяет закупкам, качеству и заводу сравнивать один и тот же объём."
+            },
+            {
+              "heading": "2. Сопоставьте вместимость и посадку",
+              "paragraph": "Вместимость — коммерческое решение. Укажите номинальный объём в мл и добавьте проверенную конверсию в oz, если она нужна рынку. Сопоставьте его с местом на полке, сценарием и коробом; цифра каталога не доказывает полезный объём без подтверждения. Используйте V01001, V01002, V01003 как отдельные ссылки и запросите актуальные размеры, цвета и варианты. В итоговой таблице укажите, что является номинальным, измеренным или ожидающим подтверждения."
+            },
+            {
+              "heading": "3. Проверьте закрытие и использование",
+              "paragraph": "Запросите образец каждой крышки и проверьте открывание, понятность режима питья и доступность деталей для очистки. Наблюдайте капли, движение уплотнений, края, усилие открытия и устойчивость при перевозке. Запишите модель и дату, поскольку корпус, крышка и состав деталей могут отличаться в предложениях. Не называйте товар герметичным и не обещайте конкретный напиток, если проверка не охватывает это утверждение."
+            },
+            {
+              "heading": "4. Составьте матрицу",
+              "paragraph": "Первая закупка не требует всех цветов и объёмов. Разложите модели по вместимости, пользователю, роли на полке, целевой цене и риску возврата, затем добавьте цвет, декор, упаковку и статус образца. Отделите изменение цвета от изменения компонента и отметьте сочетания, которым нужен новый образец. Матрица показывает причину включения каждого SKU и не позволяет смешать варианты в одной записи."
+            },
+            {
+              "heading": "5. Зафиксируйте кастомизацию",
+              "paragraph": "Если нужен кастомный пластик, укажите, меняются ли корпус, крышка, ручка, цвет, покрытие или декор. Уточните, что является стандартом, зависит от количества или требует образца и оснастки. Логотип проверяют по размеру, положению, цвету и способу нанесения. Храните макет, цветовую ссылку и согласование рядом с SKU; визуализация не доказывает материал, сертификат или результат производства."
+            },
+            {
+              "heading": "6. Подготовьте упаковку и повторный заказ",
+              "paragraph": "До сравнения цены запросите количество в коробе, размеры, вес, защиту, этикетки и способ разделения SKU. Ошибка в товаре означает приёмку, хранение, возврат и новую комплектацию. Свяжите повторный заказ с моделью, вместимостью, мл/oz, крышкой, цветом, логотипом и упаковкой. MOQ и срок должны быть подтверждены или оставлены открытыми для точного объёма, а не скопированы как общее обещание."
+            },
+            {
+              "heading": "7. Закройте одной карточкой",
+              "paragraph": "Согласование должно содержать ссылку на модель, вместимость в мл и oz, заявленный материал, закрытие, цвет, декор, образец, упаковку, рынок и ответственного. Сравните производство с образцом и создайте новую редакцию при изменении детали, макета или короба. Для задачи «собрать начальный ассортимент двухрежимных стаканов для магазинов у дома» лучшая закупка — та, которую другой сотрудник может проверить и повторить. Отправляйте каждому поставщику одну и ту же карточку."
+            }
+          ],
+          "checklist": [
+            "Подтвердить задачу: собрать начальный ассортимент двухрежимных стаканов для магазинов у дома.",
+            "Записать отдельно V01001, V01002, V01003.",
+            "Указать вместимость в мл и проверенных oz.",
+            "Запросить материал и детали, контактирующие с напитком.",
+            "Проверить открытие, закрытие, капли и очистку на образцах.",
+            "Разделить цвет, покрытие, логотип и декор.",
+            "Уточнить, какие изменения требуют образца или оснастки.",
+            "Запросить короб, размеры, вес, защиту и этикетки.",
+            "Оставить MOQ, срок и направление подтверждёнными или открытыми.",
+            "Подписать карточку до выпуска заказа."
+          ],
+          "faqs": [
+            [
+              "Нужно ли начинать с одной модели?",
+              "Не обязательно. Начните с варианта для основного сценария и добавляйте варианты после подтверждения спроса, места и повторной поставки."
+            ],
+            [
+              "Как сравнивать мл и oz?",
+              "Используйте мл как основу и добавьте проверенную конверсию в oz. Не смешивайте номинальный и полезный объём без подтверждения."
+            ],
+            [
+              "Можно ли кастомизировать любую пластиковую деталь?",
+              "Не предполагайте этого. Уточните детали, цвета, покрытия и способы декора для SKU и изменения, требующие образца."
+            ],
+            [
+              "Что сохранить для повторного заказа?",
+              "Сохраните SKU, ссылку, вместимость, материал, крышку, цвет, макет, образец, упаковку, количество и рынок."
+            ]
+          ],
+          "matrix": {
+            "title": "Матрица решения покупателя",
+            "intro": "Используйте матрицу для сравнения задачи «собрать начальный ассортимент двухрежимных стаканов для магазинов у дома», не превращая вариант в неподтверждённое обещание.",
+            "head": [
+              "Критерий",
+              "Что подтвердить",
+              "Доказательство"
+            ],
+            "rows": [
+              [
+                "Сценарий",
+                "Напиток, пользователь и очистка",
+                "Образец и запись"
+              ],
+              [
+                "Вместимость",
+                "мл, oz и размеры",
+                "Карточка и таблица"
+              ],
+              [
+                "Закрытие и декор",
+                "Функция, цвет, логотип и детали",
+                "Образец и макет"
+              ],
+              [
+                "Повторный заказ",
+                "SKU, короб и запись",
+                "Предложение и согласование"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "B2B-сравнение надёжнее, когда каждое утверждение привязано к модели, образцу или требованию рынка.",
+            "next_step": "До запроса цены подготовьте лист по V01001, V01002, V01003 с вместимостью в мл и oz, крышкой, кастомизацией, упаковкой и открытыми вопросами.",
+            "sources": [
+              {
+                "label": "Regulation (EC) No 1935/2004",
+                "url": "https://eur-lex.europa.eu/eli/reg/2004/1935/oj"
+              },
+              {
+                "label": "Commission Regulation (EC) No 2023/2006",
+                "url": "https://eur-lex.europa.eu/eli/reg/2006/2023/oj"
+              },
+              {
+                "label": "21 CFR Part 177",
+                "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-177"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Европейские правила для материалов, контактирующих с пищей",
+            "Правила надлежащей производственной практики ЕС",
+            "Требования США к пластикам для контакта с пищей"
+          ],
+          "related": [
+            {
+              "slug": "how-should-wholesalers-build-a-multi-capacity-water-bottle-assortment-for-retail-shelves",
+              "title": "Как оптовику собрать ассортимент бутылок разной вместимости для розницы?",
+              "description": "Руководство по вместимости, цветам, MOQ и повторным заказам."
+            },
+            {
+              "slug": "how-can-retailers-reduce-wrong-sku-returns-on-custom-water-bottle-orders",
+              "title": "Как рознице сократить возвраты из-за неверного SKU в заказах на бутылки?",
+              "description": "Чек-лист модели, вместимости, декора, упаковки и согласования."
+            },
+            {
+              "slug": "what-should-buyers-check-before-approving-custom-water-bottle-color-and-logo-samples",
+              "title": "Что проверить перед согласованием цвета и логотипа на бутылке?",
+              "description": "Порядок проверки цвета, логотипа, поверхности, упаковки и согласования."
+            }
+          ]
+        },
+        "tr": {
+          "title": "Perakendeciler mahalle mağazaları için çift kullanımlı bardakları nasıl tedarik etmeli?",
+          "description": "Mahalle mağazaları için çift kullanımlı bardak seçimi: kapasite, kapak, özelleştirme, ambalaj ve tekrar siparişi üzerine B2B rehber.",
+          "intro": "Fiyat karşılaştırmadan önce bardağın mağazadaki görevini tanımlayın: kullanıcı, içecek, temizlik, ml ve oz kapasite, kapak, dekorasyon ve tekrar siparişi.",
+          "category": "PERAKENDE ÜRÜN KARMASI / B2B TEDARİK",
+          "coverAlt": "Perakende alıcısı mağaza rafında yeniden kullanılabilir çift kullanımlı bardakları ve tedarikçi formunu inceliyor",
+          "sections": [
+            {
+              "heading": "1. Satın alma amacını netleştirin",
+              "paragraph": "mahalle mağazaları için ilk çift kullanımlı bardak serisini kurmak için karar bir fotoğrafla değil kullanım kaydıyla başlamalıdır. Kullanıcıyı, içeceği, temizliği, kanalı, ml ve oz kapasitesini, kapak işlevini ve hedef pazarı yazın. Ürün adı farklı yapıları kapsayabilir; bu nedenle tedarikçi kesin modeli açıklamalı ve doğrulanan bilgileri numune gerektiren maddelerden ayırmalıdır. Bu kayıt satın alma, kalite ve fabrikanın aynı kapsamı karşılaştırmasını sağlar."
+            },
+            {
+              "heading": "2. Kapasiteyi ve uyumu karşılaştırın",
+              "paragraph": "Kapasite ticari bir karardır. Nominal hacmi ml olarak yazın ve pazar gerekiyorsa kontrol edilmiş oz karşılığını ekleyin. Raf alanı, kullanım ve koliyle karşılaştırın; katalog sayısı yazılı doğrulama olmadan kullanılabilir hacmi kanıtlamaz. V01001, V01002, V01003 modellerini ayrı referans olarak kullanın ve güncel ölçü, renk ve varyantları isteyin. Son tabloda hangi verinin nominal, ölçülmüş veya beklemede olduğunu gösterin."
+            },
+            {
+              "heading": "3. Kapağı ve kullanımı kontrol edin",
+              "paragraph": "Her kapak için numune isteyin; açılma biçimini, içme modunun anlaşılmasını ve temizlenebilen parçaları kontrol edin. Damlamayı, contaların hareketini, kenarları, açma kuvvetini ve taşıma sırasında dengeyi gözleyin. Model ve tarihi kaydedin; gövde, kapak ve parça dağılımı tekliften teklife değişebilir. Test kapsamı desteklemiyorsa ürünü sızdırmaz veya belirli içeceğe uygun ilan etmeyin."
+            },
+            {
+              "heading": "4. Bir matris oluşturun",
+              "paragraph": "İlk siparişte tüm renk ve kapasiteler gerekmez. Modelleri kapasite, kullanıcı, raf görevi, hedef fiyat ve iade riskiyle sıralayın; sonra renk, dekorasyon, ambalaj ve numune durumunu ekleyin. Renk değişikliğini parça değişikliğinden ayırın ve yeni numune gerektiren kombinasyonları işaretleyin. Matris her SKU'nun neden seçildiğini gösterir ve varyantların tek kayıtta karışmasını önler."
+            },
+            {
+              "heading": "5. Özelleştirmeyi tanımlayın",
+              "paragraph": "Özel plastik gerekiyorsa gövde, kapak, taşıma parçası, renk, yüzey veya dekorasyondan hangisinin değişeceğini yazın. Standart olanı, miktara bağlı olanı ve numune ya da kalıp gerektireni sorun. Logo boyut, konum, renk ve uygulama yöntemiyle kontrol edilmelidir. Tasarım dosyasını, renk referansını ve onayı SKU ile saklayın; görsel malzeme, sertifika veya üretim sonucunu kanıtlamaz."
+            },
+            {
+              "heading": "6. Ambalaj ve tekrar siparişini hazırlayın",
+              "paragraph": "Fiyat karşılaştırmadan önce koli adedi, ölçü, ağırlık, koruma, etiket ve SKU ayırma yöntemini isteyin. Yanlış ürün kabul, depolama, iade ve yeniden hazırlama maliyeti getirir. Tekrar siparişi model, kapasite, ml/oz, kapak, renk, logo ve ambalajla ilişkilendirin. MOQ ve süre kesin kapsam için doğrulanmış ya da açık bırakılmalı, genel bir vaat gibi kopyalanmamalıdır."
+            },
+            {
+              "heading": "7. Tek kayıtla onaylayın",
+              "paragraph": "Onay kaydı model bağlantısını, ml ve oz kapasitesini, beyan edilen malzemeyi, kapağı, rengi, dekorasyonu, numuneyi, ambalajı, pazarı ve sorumluyu içermelidir. Parça, tasarım veya koli değişirse üretimi numuneyle karşılaştırın ve yeni sürüm oluşturun. mahalle mağazaları için ilk çift kullanımlı bardak serisini kurmak için en iyi satın alma başka bir çalışanın denetleyip tekrarlayabileceği kaydı bırakan seçenektir. Her tedarikçiye aynı formu gönderin."
+            }
+          ],
+          "checklist": [
+            "mahalle mağazaları için ilk çift kullanımlı bardak serisini kurmak için amacı doğrulayın.",
+            " V01001, V01002, V01003 modellerini ayrı kaydedin.",
+            "Kapasiteyi kontrol edilmiş ml ve oz olarak gösterin.",
+            "Malzemeyi ve içecekle temas eden parçaları isteyin.",
+            "Numunelerde açılma, kapanma, damlama ve temizliği kontrol edin.",
+            "Renk, yüzey, logo ve dekorasyonu ayrı kaydedin.",
+            "Hangi değişikliklerin numune veya kalıp gerektirdiğini doğrulayın.",
+            "Koli, ölçü, ağırlık, koruma ve etiketleri isteyin.",
+            "MOQ, süre ve varış yerini doğrulanmış ya da açık bırakın.",
+            "Siparişi serbest bırakmadan önce formu imzalayın."
+          ],
+          "faqs": [
+            [
+              "Tek modelle mi başlamalıyım?",
+              "Şart değil. Ana kullanımı karşılayan kombinasyonla başlayın; varyantları talep, alan ve tekrar siparişi doğrulanınca ekleyin."
+            ],
+            [
+              "ml ve oz nasıl karşılaştırılır?",
+              "ml'yi temel alın ve pazar için kontrol edilmiş oz karşılığını ekleyin. Yazılı doğrulama olmadan nominal ve kullanılabilir hacmi karıştırmayın."
+            ],
+            [
+              "Her plastik parça özelleştirilebilir mi?",
+              "Bunu varsaymayın. SKU için parça, renk, yüzey ve dekorasyon seçeneklerini ve numune gereğini sorun."
+            ],
+            [
+              "Tekrar siparişi için ne saklamalıyım?",
+              "SKU, bağlantı, kapasite, malzeme, kapak, renk, tasarım, numune, ambalaj, miktar ve pazarı saklayın."
+            ]
+          ],
+          "matrix": {
+            "title": "Alıcı karar matrisi",
+            "intro": "Bu matrisi mahalle mağazaları için ilk çift kullanımlı bardak serisini kurmak konusunu karşılaştırmak için kullanın; bir varyantı doğrulanmamış vaade dönüştürmeyin.",
+            "head": [
+              "Kriter",
+              "Doğrulanacak",
+              "Kanıt"
+            ],
+            "rows": [
+              [
+                "Kullanım",
+                "Senaryo, içecek ve temizlik",
+                "Numune ve not"
+              ],
+              [
+                "Kapasite",
+                "ml, oz ve ölçüler",
+                "Model kaydı ve tablo"
+              ],
+              [
+                "Kapak ve dekorasyon",
+                "İşlev, renk, logo ve parçalar",
+                "Numune ve tasarım"
+              ],
+              [
+                "Tekrar siparişi",
+                "SKU, koli ve kayıt",
+                "Teklif ve onay"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "B2B karşılaştırması, her iddia bir model, numune veya pazar şartıyla ilişkilendirildiğinde daha güvenilirdir.",
+            "next_step": "Teklif istemeden önce V01001, V01002, V01003 için ml ve oz kapasitesi, kapak, özelleştirme, ambalaj ve açık soruları içeren bir sayfa hazırlayın.",
+            "sources": [
+              {
+                "label": "Regulation (EC) No 1935/2004",
+                "url": "https://eur-lex.europa.eu/eli/reg/2004/1935/oj"
+              },
+              {
+                "label": "Commission Regulation (EC) No 2023/2006",
+                "url": "https://eur-lex.europa.eu/eli/reg/2006/2023/oj"
+              },
+              {
+                "label": "21 CFR Part 177",
+                "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-177"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Gıda ile temas eden malzemeler için Avrupa düzenlemesi",
+            "Avrupa Birliği iyi üretim uygulamaları",
+            "Gıda temaslı plastikler için ABD şartları"
+          ],
+          "related": [
+            {
+              "slug": "how-should-wholesalers-build-a-multi-capacity-water-bottle-assortment-for-retail-shelves",
+              "title": "Toptancı perakende rafları için farklı kapasitelerde şişe serisini nasıl kurmalı?",
+              "description": "Kapasite, renk, MOQ ve yeniden sipariş rehberi."
+            },
+            {
+              "slug": "how-can-retailers-reduce-wrong-sku-returns-on-custom-water-bottle-orders",
+              "title": "Perakendeciler özel şişe siparişlerinde yanlış SKU iadelerini nasıl azaltır?",
+              "description": "Model, kapasite, baskı, ambalaj ve onay listesi."
+            },
+            {
+              "slug": "what-should-buyers-check-before-approving-custom-water-bottle-color-and-logo-samples",
+              "title": "Özel renk ve logo numunesi onaylanmadan önce ne kontrol edilmeli?",
+              "description": "Renk, logo, yüzey, ambalaj ve onay süreci."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "what-should-buyers-test-before-ordering-two-way-drinking-cups-in-bulk",
+      "title": "What Should Buyers Test Before Ordering Two-Way Drinking Cups in Bulk?",
+      "description": "A B2B sample-approval checklist for two-way drinking cups: closure fit, leak checks, cleaning, plastic claims, decoration, packing and repeat-order evidence.",
+      "intro": "Before a bulk order, test the exact two-way drinking cup configuration that will be quoted: body, lid, opening, seal, color, decoration and packing. A short, repeatable sample plan is more useful than a broad claim about quality. Record what was tested, under which conditions, and which points still need factory or market confirmation before purchase release.",
+      "category": "SAMPLE APPROVAL / WHOLESALE QUALITY",
+      "cover": "/media/blog/two-way-cup-bulk-quality-check-20261208.webp",
+      "coverAlt": "Buyer and quality technician checking reusable two-way drinking cup samples with a water test setup on a clean workbench",
+      "updated": "2026-12-08",
+      "publishedAt": "2026-12-08T09:10:00+08:00",
+      "products": [
+        "V01004",
+        "V01005",
+        "V01006"
+      ],
+      "kind": "test",
+      "localeFocus": {
+        "es": "validar muestras de vasos de doble uso antes de una compra a granel",
+        "pt": "validar amostras de copos de duas vias antes de uma compra por atacado",
+        "ru": "проверить образцы двухрежимных стаканов до оптового заказа",
+        "tr": "toplu siparişten önce çift kullanımlı bardak numunelerini doğrulamak"
+      },
+      "meta": {
+        "es": {
+          "title": "¿Qué deben probar los compradores antes de pedir vasos de doble uso al por mayor?",
+          "description": "Lista B2B para aprobar muestras de vasos de doble uso: cierre, fugas, limpieza, plástico, decoración, embalaje y reposición.",
+          "intro": "Antes del pedido a granel, pruebe la configuración exacta: cuerpo, tapa, abertura, junta, color, decoración y embalaje.",
+          "category": "APROBACIÓN DE MUESTRAS / CALIDAD MAYORISTA",
+          "coverAlt": "Comprador y técnico de calidad revisan vasos reutilizables de doble uso con una prueba de agua en una mesa de trabajo limpia"
+        },
+        "pt": {
+          "title": "O que devem testar os compradores antes de encomendar copos de duas vias por atacado?",
+          "description": "Checklist B2B para aprovar amostras de copos de duas vias: fecho, fugas, lavagem, plástico, decoração, embalagem e reposição.",
+          "intro": "Antes do pedido por atacado, teste a configuração exata: corpo, tampa, abertura, vedante, cor, decoração e embalagem.",
+          "category": "APROVAÇÃO DE AMOSTRAS / QUALIDADE POR ATACADO",
+          "coverAlt": "Comprador e técnico de qualidade verificam copos reutilizáveis de duas vias com teste de água numa bancada limpa"
+        },
+        "ru": {
+          "title": "Что проверить до оптового заказа двухрежимных стаканов?",
+          "description": "B2B-чек-лист приёмки образцов: закрытие, протечки, очистка, пластик, декор, упаковка и повторная поставка.",
+          "intro": "До оптового заказа проверьте точную конфигурацию: корпус, крышку, отверстие, уплотнение, цвет, декор и упаковку.",
+          "category": "ПРИЁМКА ОБРАЗЦОВ / ОПТОВОЕ КАЧЕСТВО",
+          "coverAlt": "Покупатель и специалист по качеству проверяют многоразовые двухрежимные стаканы с тестом воды на чистом рабочем столе"
+        },
+        "tr": {
+          "title": "Alıcılar toplu iki yönlü içme bardağı siparişinden önce neyi test etmeli?",
+          "description": "Çift kullanımlı bardak numunesi için B2B kontrol listesi: kapak, sızıntı, temizlik, plastik, dekorasyon, ambalaj ve tekrar siparişi.",
+          "intro": "Toplu siparişten önce kesin yapıyı test edin: gövde, kapak, açıklık, conta, renk, dekorasyon ve ambalaj.",
+          "category": "NUMUNE ONAYI / TOPTAN KALİTE",
+          "coverAlt": "Alıcı ve kalite teknisyeni temiz bir çalışma tezgâhında su testiyle yeniden kullanılabilir çift kullanımlı bardakları kontrol ediyor"
+        }
+      },
+      "sections": [
+        {
+          "heading": "1. Turn the buyer claim into a test plan",
+          "paragraph": "A bulk order should start with a test plan that describes the exact product configuration, not a general request to “check quality.” List the model, capacity in ml and reviewed fl oz, body and lid materials as declared by the supplier, opening arrangement, seal, color, decoration and intended use. Define the sample count, liquid, fill level, carry position, observation time and pass/fail rule before the sample arrives. If the product will be used in more than one market, keep destination requirements separate from internal preference. A clear plan protects both sides: the buyer can point to an observable condition, and the factory can identify which component or process is being reviewed. Use V01004, V01005 and V01006 as separate references rather than treating them as one interchangeable two-way cup."
+        },
+        {
+          "heading": "2. Test fit, opening and handling before aesthetics",
+          "paragraph": "The first hands-on check is about whether a real user can understand and handle the cup. Open and close the proposed lid repeatedly, try the intended drinking modes, check the force needed, and observe whether the cup remains stable when carried in a bag or placed on a counter. Look for interference between lid parts, edges that feel unfinished, seals that move out of position and openings that are difficult to clean. A beautiful color or logo cannot compensate for a confusing use sequence. Record the model revision and sample date next to every observation, because a supplier may show a standard body with a different lid or a different component allocation in the next quotation."
+        },
+        {
+          "heading": "3. Run a bounded leak and movement check",
+          "paragraph": "A leak check is useful only when its boundary is visible. Fill the sample to the agreed level, close the exact lid configuration, place it in the agreed orientations, and observe the rim, opening, seal and underside for the agreed period. Repeat after normal opening and closing so the buyer can see whether the condition changes with handling. Record liquid, temperature, orientation, time and sample identity; do not convert one successful bench check into a promise for every beverage, transport route or production batch. If a drip appears, photograph the location, isolate the component and ask for a corrective sample rather than changing the acceptance wording after the fact."
+        },
+        {
+          "heading": "4. Check cleaning and material information separately",
+          "paragraph": "Cleaning suitability and material identity answer different questions. Follow the care route planned for the destination market and inspect the lid, seal, opening and contact surfaces after the agreed cycle. Note changes in fit, odor, color, surface and readability of decoration, but do not claim a certification from an internal observation. Ask the supplier to identify the materials and relevant food-contact documentation for the exact component set, then compare that information with the destination market requirement. Regulation and general guidance can frame the questions, but they do not certify a particular XUYI model. Keep the document request, the sample result and the commercial release decision as separate records."
+        },
+        {
+          "heading": "5. Verify decoration and plastic customization on the final surface",
+          "paragraph": "Decoration must be tested on the surface and color that will actually be ordered. Check logo size, position, contrast, edge sharpness, surface finish, color reference and resistance to the care route stated in the brief. If the buyer asks for custom plastic, clarify whether the proposed change is a body color, a lid color, a component change, a modified part or a new tool. Each route can change the sample, approval and commercial assumptions. The artwork file, sample photograph and revision should travel together, and the approved sample should be marked with the model and date. Never use a concept rendering as evidence that a material, color or print result has been produced."
+        },
+        {
+          "heading": "6. Test packing, identification and receiving risk",
+          "paragraph": "A cup can pass a bench test and still create a receiving problem if cartons mix models or colors. Ask for the proposed inner and master packing, protection at the lid and rim, carton marks, SKU labels, case quantity, dimensions and gross weight. Open a representative packed unit and check whether the buyer can identify the exact model without relying on a supplier message. For a bulk order, the acceptance sheet should match the purchase order and the production sample. If the supplier has not confirmed MOQ or lead time for the exact decoration and packing, keep those fields open. This is more honest and more useful than copying a generic promise into a product page."
+        },
+        {
+          "heading": "7. Release only after evidence matches the quote",
+          "paragraph": "The release decision should compare the quote, sample, artwork, material statement, packing plan and intended market line by line. Mark each item as passed, changed, pending or not applicable, and assign an owner for any open question. When a model or component changes, repeat the relevant tests instead of carrying the old approval forward. A buyer does not need a laboratory report for every commercial choice, but does need a traceable reason for accepting a specific risk. For V01004, V01005 and V01006, keep separate records so a later reorder cannot silently switch the lid, capacity, color or decoration. The final evidence pack should be clear enough for purchasing, quality and the supplier to use together."
+        }
+      ],
+      "checklist": [
+        "Write the exact model, capacity in ml and reviewed oz, component set and intended market.",
+        "Define sample count, liquid, fill level, orientation, observation time and pass/fail rule.",
+        "Open and close the exact lid repeatedly and record handling observations.",
+        "Run a bounded leak check and record liquid, temperature, time and sample identity.",
+        "Follow the planned cleaning route and record fit, surface, odor and decoration changes.",
+        "Request material and food-contact documents for the exact component configuration.",
+        "Check logo size, position, color, surface and decoration method on the final sample.",
+        "Open a packed unit and verify case pack, labels, protection, dimensions and weight.",
+        "Keep MOQ and lead time as confirmed or pending fields for the exact scope.",
+        "Release the order only when quote, sample, artwork, packing and evidence match."
+      ],
+      "faqs": [
+        {
+          "question": "What is the minimum test before a bulk order?",
+          "answer": "At minimum, test the exact model and lid for handling, closure, bounded leakage, cleaning route, decoration and packing identification. Record the conditions and acceptance rule."
+        },
+        {
+          "question": "Does one leak test prove every use?",
+          "answer": "No. It proves only the tested liquid, fill level, orientation, time and sample. Repeat the check when the model, component or intended use changes."
+        },
+        {
+          "question": "How should cleaning claims be handled?",
+          "answer": "Follow the care instruction planned for the market, record the observed result, and request the supplier’s documentation for the exact materials and components. An internal check is not a certification."
+        },
+        {
+          "question": "When can purchasing release the order?",
+          "answer": "When the approved sample, artwork, capacity, material statement, closure, packing and commercial scope match the signed record. Any changed component needs a new review."
+        }
+      ],
+      "related": [
+        "what-should-buyers-test-before-using-dishwasher-safe-plastic-water-bottles",
+        "how-can-importers-source-replacement-lids-and-spare-parts-for-wholesale-water-bottles",
+        "what-should-buyers-check-before-approving-custom-water-bottle-color-and-logo-samples"
+      ],
+      "evidence": {
+        "insight": "A sample result becomes useful evidence only when the model, component set, condition and acceptance rule are recorded together.",
+        "next_step": "Build a one-page test sheet for V01004, V01005 and V01006 before requesting the final bulk quotation.",
+        "sources": [
+          {
+            "label": "Regulation (EC) No 1935/2004",
+            "url": "https://eur-lex.europa.eu/eli/reg/2004/1935/oj"
+          },
+          {
+            "label": "Commission Regulation (EC) No 2023/2006",
+            "url": "https://eur-lex.europa.eu/eli/reg/2006/2023/oj"
+          },
+          {
+            "label": "21 CFR Part 177",
+            "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-177"
+          }
+        ]
+      },
+      "buyerDecisionTable": {
+        "title": "Two-way cup sample-release matrix",
+        "intro": "Use the same evidence fields for every sample so purchasing and quality make one release decision.",
+        "head": [
+          "Test area",
+          "What to observe",
+          "Release evidence"
+        ],
+        "rows": [
+          [
+            "Handling",
+            "Opening modes, grip, movement and cleaning access",
+            "Dated sample notes"
+          ],
+          [
+            "Leak boundary",
+            "Liquid, fill level, orientation and time",
+            "Recorded result and photos"
+          ],
+          [
+            "Material and care",
+            "Declared components, care route and observed changes",
+            "Supplier documents and test record"
+          ],
+          [
+            "Commercial readiness",
+            "Artwork, packing, labels, MOQ and lead-time status",
+            "Signed quote-to-sample review"
+          ]
+        ]
+      },
+      "product_notes": [
+        {
+          "sku": "V01004",
+          "section": 1,
+          "label": {
+            "en": "VV01004 two-way cup",
+            "es": "VV01004 vaso de doble uso",
+            "pt": "VV01004 copo de duas vias",
+            "ru": "VV01004 двухрежимный стакан",
+            "tr": "VV01004 çift kullanımlı bardak"
+          },
+          "text": {
+            "en": "Use {product} as a comparison sample, then confirm the live model record and closure details.",
+            "es": "Use {product} como muestra de comparación y confirme después la ficha vigente y el cierre.",
+            "pt": "Use {product} como amostra de comparação e confirme o registo atual e o fecho.",
+            "ru": "Используйте {product} как образец сравнения, затем подтвердите карточку модели и закрытие.",
+            "tr": "{product} ürününü karşılaştırma numunesi olarak kullanın; model kaydını ve kapağı doğrulayın."
+          }
+        },
+        {
+          "sku": "V01005",
+          "section": 3,
+          "label": {
+            "en": "VV01005 two-way cup",
+            "es": "VV01005 vaso de doble uso",
+            "pt": "VV01005 copo de duas vias",
+            "ru": "VV01005 двухрежимный стакан",
+            "tr": "VV01005 çift kullanımlı bardak"
+          },
+          "text": {
+            "en": "Compare {product} with the other selected model using the same capacity, use and test fields.",
+            "es": "Compare {product} con el otro modelo usando los mismos campos de capacidad, uso y prueba.",
+            "pt": "Compare {product} com o outro modelo usando os mesmos campos de capacidade, uso e ensaio.",
+            "ru": "Сравните {product} с другой моделью по одинаковым полям вместимости, сценария и проверки.",
+            "tr": "{product} ürününü diğer modelle aynı kapasite, kullanım ve test alanlarında karşılaştırın."
+          }
+        },
+        {
+          "sku": "V01006",
+          "section": 5,
+          "label": {
+            "en": "VV01006 two-way cup",
+            "es": "VV01006 vaso de doble uso",
+            "pt": "VV01006 copo de duas vias",
+            "ru": "VV01006 двухрежимный стакан",
+            "tr": "VV01006 çift kullanımlı bardak"
+          },
+          "text": {
+            "en": "Keep {product} in the approved SKU sheet so the next reorder uses the same reference.",
+            "es": "Conserve {product} en la ficha de SKU aprobada para repetir el pedido.",
+            "pt": "Mantenha {product} na ficha de SKU aprovada para repetir o pedido.",
+            "ru": "Сохраните {product} в карточке SKU, чтобы повторить заказ по той же ссылке.",
+            "tr": "Aynı referansla tekrar sipariş için {product} ürününü onaylı SKU kaydında tutun."
+          }
+        }
+      ],
+      "locales": {
+        "es": {
+          "title": "¿Qué deben probar los compradores antes de pedir vasos de doble uso al por mayor?",
+          "description": "Lista B2B para aprobar muestras de vasos de doble uso: cierre, fugas, limpieza, plástico, decoración, embalaje y reposición.",
+          "intro": "Antes del pedido a granel, pruebe la configuración exacta: cuerpo, tapa, abertura, junta, color, decoración y embalaje.",
+          "category": "APROBACIÓN DE MUESTRAS / CALIDAD MAYORISTA",
+          "coverAlt": "Comprador y técnico de calidad revisan vasos reutilizables de doble uso con una prueba de agua en una mesa de trabajo limpia",
+          "sections": [
+            {
+              "heading": "1. Defina el trabajo de compra",
+              "paragraph": "Para validar muestras de vasos de doble uso antes de una compra a granel, la decisión debe comenzar con una ficha de uso y no con una fotografía. Especifique usuario, bebida, limpieza, canal, capacidad en ml y oz, función de cierre y mercado de destino. El término del producto puede cubrir construcciones diferentes, por lo que el proveedor debe explicar el modelo exacto y separar los datos confirmados de los que necesitan muestra. Una ficha clara permite que compras, calidad y fábrica comparen la misma propuesta y no una serie de interpretaciones."
+            },
+            {
+              "heading": "2. Compare capacidad y ajuste",
+              "paragraph": "La capacidad es una decisión comercial. Escriba el volumen nominal en ml y añada la conversión revisada en oz cuando el mercado la necesite. Compárela con el espacio de estantería, el uso y la caja; no presente un número de catálogo como volumen útil sin confirmación. Use V01004, V01005, V01006 como referencias separadas y solicite dimensiones, colores y variantes vigentes. La tabla final debe indicar qué cifra es nominal, medida o pendiente."
+            },
+            {
+              "heading": "3. Compruebe cierre y uso",
+              "paragraph": "Pida una muestra de cada cierre y compruebe cómo se abre, cómo se entiende el modo de beber y qué piezas se pueden limpiar. Observe goteo, movimiento de juntas, bordes, fuerza de apertura y estabilidad durante el transporte. Registre modelo y fecha, porque cuerpo, tapa y asignación de componentes pueden cambiar entre ofertas. No use “hermético” o una promesa de bebida concreta si el alcance de la prueba no lo respalda."
+            },
+            {
+              "heading": "4. Construya una matriz",
+              "paragraph": "Una primera compra no necesita todos los colores y tamaños. Ordene los modelos por capacidad, usuario, papel en la estantería, precio objetivo y riesgo de devolución; después añada color, decoración, embalaje y estado de muestra. Separe cambios de color de cambios de componente y marque las combinaciones que necesitan una nueva muestra. Esta matriz muestra por qué cada SKU entra en el surtido y evita mezclar variantes bajo un solo registro."
+            },
+            {
+              "heading": "5. Defina la personalización",
+              "paragraph": "Si se pide plástico personalizado, indique si cambia el cuerpo, tapa, asa, color, acabado o decoración. Pregunte qué es estándar, qué depende de cantidad y qué exige muestra o herramienta. El logotipo debe revisarse por tamaño, posición, color y método de aplicación. Guarde arte, referencia de color y aprobación junto al SKU; una imagen conceptual no demuestra material, certificación ni resultado de producción."
+            },
+            {
+              "heading": "6. Prepare embalaje y reposición",
+              "paragraph": "Antes de comparar precio, solicite unidades por caja, medidas, peso, protección, etiquetas y forma de separar los SKU. El coste de un artículo equivocado incluye recepción, almacenamiento, devolución y nueva preparación. Vincule el registro de reposición con modelo, capacidad, ml/oz, tapa, color, logo y embalaje. MOQ y plazo deben quedar confirmados o pendientes para el alcance exacto, nunca copiarlos como promesa general."
+            },
+            {
+              "heading": "7. Cierre con una ficha",
+              "paragraph": "La aprobación debe reunir enlace del modelo, capacidad en ml y oz, material declarado, cierre, color, decoración, muestra, embalaje, mercado y responsable. Compare producción con la muestra y cree una revisión si cambia un componente, arte o caja. Para validar muestras de vasos de doble uso antes de una compra a granel, la mejor compra es la que otra persona puede auditar y repetir. Envíe la misma ficha a cada proveedor para comparar decisiones, no solo títulos o adjetivos."
+            }
+          ],
+          "checklist": [
+            "Confirmar el objetivo de validar muestras de vasos de doble uso antes de una compra a granel.",
+            "Registrar por separado V01004, V01005, V01006.",
+            "Mostrar capacidad en ml y oz revisada.",
+            "Pedir material y componentes en contacto con la bebida.",
+            "Comprobar apertura, cierre, goteo y limpieza en muestras.",
+            "Separar color, acabado, logotipo y decoración.",
+            "Confirmar qué cambios requieren muestra o herramienta.",
+            "Pedir caja, medidas, peso, protección y etiquetas.",
+            "Dejar MOQ, plazo y destino confirmados o pendientes.",
+            "Firmar la ficha antes de liberar el pedido."
+          ],
+          "faqs": [
+            [
+              "¿Qué pruebas son mínimas?",
+              "Pruebe el modelo y la tapa exactos para manejo, cierre, fuga limitada, limpieza, decoración y embalaje. Registre condiciones y aceptación."
+            ],
+            [
+              "¿Una prueba de fuga cubre todos los usos?",
+              "No. Solo cubre líquido, nivel, orientación, tiempo y muestra probados. Repita si cambia el modelo, componente o uso."
+            ],
+            [
+              "¿Cómo trato una afirmación de limpieza?",
+              "Siga la instrucción prevista, registre el resultado y pida documentos del material y componentes exactos. Una prueba interna no es una certificación."
+            ],
+            [
+              "¿Cuándo libero el pedido?",
+              "Cuando muestra, arte, capacidad, material, cierre, embalaje y alcance comercial coincidan con el registro firmado."
+            ]
+          ],
+          "matrix": {
+            "title": "Matriz de decisión del comprador",
+            "intro": "Use esta matriz para comparar validar muestras de vasos de doble uso antes de una compra a granel sin convertir una variante en una promesa no comprobada.",
+            "head": [
+              "Criterio",
+              "Qué confirmar",
+              "Evidencia"
+            ],
+            "rows": [
+              [
+                "Uso y usuario",
+                "Escenario, bebida y limpieza",
+                "Muestra y nota"
+              ],
+              [
+                "Capacidad",
+                "ml, oz y dimensiones",
+                "Ficha y tabla"
+              ],
+              [
+                "Cierre y personalización",
+                "Función, color, logo y piezas",
+                "Muestra y arte"
+              ],
+              [
+                "Reposición",
+                "SKU, caja y registro",
+                "Cotización y aprobación"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "La comparación B2B es más fiable cuando cada afirmación está vinculada a un modelo, una muestra o un requisito del mercado.",
+            "next_step": "Prepare una hoja para V01004, V01005, V01006 con capacidad en ml y oz, cierre, personalización, embalaje y preguntas pendientes antes de pedir precio.",
+            "sources": [
+              {
+                "label": "Regulation (EC) No 1935/2004",
+                "url": "https://eur-lex.europa.eu/eli/reg/2004/1935/oj"
+              },
+              {
+                "label": "Commission Regulation (EC) No 2023/2006",
+                "url": "https://eur-lex.europa.eu/eli/reg/2006/2023/oj"
+              },
+              {
+                "label": "21 CFR Part 177",
+                "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-177"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Reglamento europeo sobre materiales en contacto con alimentos",
+            "Buenas prácticas de fabricación de la Unión Europea",
+            "Requisitos de plásticos para contacto con alimentos en EE. UU."
+          ],
+          "related": [
+            {
+              "slug": "what-should-buyers-test-before-using-dishwasher-safe-plastic-water-bottles",
+              "title": "¿Qué probar antes de usar botellas plásticas aptas para lavavajillas?",
+              "description": "Lista B2B de cuidado, temperatura, tapa, sellado y documentos."
+            },
+            {
+              "slug": "how-can-importers-source-replacement-lids-and-spare-parts-for-wholesale-water-bottles",
+              "title": "¿Cómo conseguir tapas y repuestos para botellas al por mayor?",
+              "description": "Lista de modelo, rosca, junta, cantidad, embalaje y posventa."
+            },
+            {
+              "slug": "what-should-buyers-check-before-approving-custom-water-bottle-color-and-logo-samples",
+              "title": "¿Qué deben comprobar antes de aprobar color y logotipo personalizados?",
+              "description": "Flujo para aprobar color, logotipo, superficie, embalaje y firma."
+            }
+          ]
+        },
+        "pt": {
+          "title": "O que devem testar os compradores antes de encomendar copos de duas vias por atacado?",
+          "description": "Checklist B2B para aprovar amostras de copos de duas vias: fecho, fugas, lavagem, plástico, decoração, embalagem e reposição.",
+          "intro": "Antes do pedido por atacado, teste a configuração exata: corpo, tampa, abertura, vedante, cor, decoração e embalagem.",
+          "category": "APROVAÇÃO DE AMOSTRAS / QUALIDADE POR ATACADO",
+          "coverAlt": "Comprador e técnico de qualidade verificam copos reutilizáveis de duas vias com teste de água numa bancada limpa",
+          "sections": [
+            {
+              "heading": "1. Clarifique o objetivo da compra",
+              "paragraph": "Para validar amostras de copos de duas vias antes de uma compra por atacado, a decisão deve começar por uma ficha de utilização e não por uma fotografia. Registe utilizador, bebida, lavagem, canal, capacidade em ml e oz, função do fecho e mercado de destino. O nome do produto pode cobrir construções diferentes, por isso o fornecedor deve explicar o modelo exato e separar dados confirmados dos pontos que exigem amostra. Uma ficha clara permite que compras, qualidade e fábrica comparem o mesmo âmbito."
+            },
+            {
+              "heading": "2. Compare capacidade e encaixe",
+              "paragraph": "A capacidade é uma decisão comercial. Escreva o volume nominal em ml e acrescente a conversão revista em oz quando o mercado a exigir. Compare-a com espaço de prateleira, uso e caixa; não apresente um número de catálogo como volume útil sem confirmação. Use V01004, V01005, V01006 como referências separadas e peça dimensões, cores e variantes atuais. A tabela final deve mostrar o que é nominal, medido ou pendente."
+            },
+            {
+              "heading": "3. Verifique fecho e utilização",
+              "paragraph": "Peça uma amostra de cada fecho e verifique como abre, se o modo de beber é compreensível e que peças podem ser lavadas. Observe pingos, movimento dos vedantes, arestas, força de abertura e estabilidade no transporte. Registe modelo e data, porque corpo, tampa e componentes podem mudar entre propostas. Não use “à prova de fugas” ou uma promessa de bebida sem que o ensaio cubra exatamente essa afirmação."
+            },
+            {
+              "heading": "4. Construa uma matriz",
+              "paragraph": "A primeira compra não precisa de todas as cores e capacidades. Ordene os modelos por capacidade, utilizador, função na prateleira, preço objetivo e risco de devolução; acrescente cor, decoração, embalagem e estado da amostra. Separe alterações de cor de alterações de componente e marque as combinações que exigem nova amostra. A matriz mostra por que cada SKU entra no sortido e evita misturar variantes num só registo."
+            },
+            {
+              "heading": "5. Defina a personalização",
+              "paragraph": "Se for necessário plástico personalizado, indique se muda corpo, tampa, pega, cor, acabamento ou decoração. Pergunte o que é padrão, o que depende de quantidade e o que exige amostra ou ferramenta. O logótipo deve ser revisto por tamanho, posição, cor e método de aplicação. Guarde arte, referência de cor e aprovação junto do SKU; uma imagem conceptual não prova material, certificação ou resultado de produção."
+            },
+            {
+              "heading": "6. Prepare embalagem e reposição",
+              "paragraph": "Antes de comparar preço, peça unidades por caixa, medidas, peso, proteção, etiquetas e forma de separar SKU. O custo de um artigo errado inclui receção, armazenamento, devolução e nova preparação. Ligue o registo de reposição a modelo, capacidade, ml/oz, tampa, cor, logótipo e embalagem. MOQ e prazo devem ficar confirmados ou pendentes para o âmbito exato, nunca copiados como promessa geral."
+            },
+            {
+              "heading": "7. Feche com uma ficha",
+              "paragraph": "A aprovação deve reunir ligação do modelo, capacidade em ml e oz, material declarado, fecho, cor, decoração, amostra, embalagem, mercado e responsável. Compare a produção com a amostra e crie uma revisão se mudar componente, arte ou caixa. Para validar amostras de copos de duas vias antes de uma compra por atacado, a melhor compra é a que outra pessoa consegue auditar e repetir. Envie a mesma ficha a cada fornecedor para comparar decisões, não apenas títulos."
+            }
+          ],
+          "checklist": [
+            "Confirmar o objetivo de validar amostras de copos de duas vias antes de uma compra por atacado.",
+            "Registar separadamente V01004, V01005, V01006.",
+            "Mostrar capacidade em ml e oz revista.",
+            "Pedir material e componentes em contacto com a bebida.",
+            "Verificar abertura, fecho, pingos e lavagem nas amostras.",
+            "Separar cor, acabamento, logótipo e decoração.",
+            "Confirmar que alterações exigem amostra ou ferramenta.",
+            "Pedir caixa, medidas, peso, proteção e etiquetas.",
+            "Deixar MOQ, prazo e destino confirmados ou pendentes.",
+            "Assinar a ficha antes de libertar o pedido."
+          ],
+          "faqs": [
+            [
+              "Que testes são mínimos?",
+              "Teste o modelo e a tampa exatos quanto a manuseamento, fecho, fuga limitada, lavagem, decoração e embalagem. Registe condições e aceitação."
+            ],
+            [
+              "Um teste de fuga cobre todos os usos?",
+              "Não. Cobre apenas líquido, nível, orientação, tempo e amostra testados. Repita se mudar modelo, componente ou uso."
+            ],
+            [
+              "Como trato uma afirmação de lavagem?",
+              "Siga a instrução prevista, registe o resultado e peça documentos dos materiais e componentes exatos. Um ensaio interno não é certificação."
+            ],
+            [
+              "Quando libero o pedido?",
+              "Quando amostra, arte, capacidade, material, fecho, embalagem e âmbito comercial coincidirem com o registo assinado."
+            ]
+          ],
+          "matrix": {
+            "title": "Matriz de decisão do comprador",
+            "intro": "Use esta matriz para comparar validar amostras de copos de duas vias antes de uma compra por atacado sem transformar uma variante numa promessa não verificada.",
+            "head": [
+              "Critério",
+              "O que confirmar",
+              "Evidência"
+            ],
+            "rows": [
+              [
+                "Uso e utilizador",
+                "Cenário, bebida e lavagem",
+                "Amostra e nota"
+              ],
+              [
+                "Capacidade",
+                "ml, oz e dimensões",
+                "Ficha e tabela"
+              ],
+              [
+                "Fecho e personalização",
+                "Função, cor, logótipo e peças",
+                "Amostra e arte"
+              ],
+              [
+                "Reposição",
+                "SKU, caixa e registo",
+                "Cotação e aprovação"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "A comparação B2B é mais fiável quando cada afirmação está ligada a um modelo, a uma amostra ou a um requisito do mercado.",
+            "next_step": "Prepare uma folha para V01004, V01005, V01006 com capacidade em ml e oz, fecho, personalização, embalagem e questões pendentes antes de pedir preço.",
+            "sources": [
+              {
+                "label": "Regulation (EC) No 1935/2004",
+                "url": "https://eur-lex.europa.eu/eli/reg/2004/1935/oj"
+              },
+              {
+                "label": "Commission Regulation (EC) No 2023/2006",
+                "url": "https://eur-lex.europa.eu/eli/reg/2006/2023/oj"
+              },
+              {
+                "label": "21 CFR Part 177",
+                "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-177"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Regulamento europeu sobre materiais em contacto com alimentos",
+            "Boas práticas de fabrico da União Europeia",
+            "Requisitos norte-americanos para plásticos em contacto com alimentos"
+          ],
+          "related": [
+            {
+              "slug": "what-should-buyers-test-before-using-dishwasher-safe-plastic-water-bottles",
+              "title": "O que testar antes de usar garrafas próprias para máquina de lavar?",
+              "description": "Checklist B2B de cuidados, temperatura, tampa, vedação e documentos."
+            },
+            {
+              "slug": "how-can-importers-source-replacement-lids-and-spare-parts-for-wholesale-water-bottles",
+              "title": "Como obter tampas e peças de reposição para garrafas por atacado?",
+              "description": "Checklist de modelo, rosca, vedante, quantidade, embalagem e pós-venda."
+            },
+            {
+              "slug": "what-should-buyers-check-before-approving-custom-water-bottle-color-and-logo-samples",
+              "title": "O que verificar antes de aprovar cor e logótipo personalizados?",
+              "description": "Fluxo para aprovar cor, logótipo, superfície, embalagem e validação."
+            }
+          ]
+        },
+        "ru": {
+          "title": "Что проверить до оптового заказа двухрежимных стаканов?",
+          "description": "B2B-чек-лист приёмки образцов: закрытие, протечки, очистка, пластик, декор, упаковка и повторная поставка.",
+          "intro": "До оптового заказа проверьте точную конфигурацию: корпус, крышку, отверстие, уплотнение, цвет, декор и упаковку.",
+          "category": "ПРИЁМКА ОБРАЗЦОВ / ОПТОВОЕ КАЧЕСТВО",
+          "coverAlt": "Покупатель и специалист по качеству проверяют многоразовые двухрежимные стаканы с тестом воды на чистом рабочем столе",
+          "sections": [
+            {
+              "heading": "1. Определите задачу закупки",
+              "paragraph": "Для задачи «проверить образцы двухрежимных стаканов до оптового заказа» решение нужно начинать с карточки применения, а не с фотографии. Зафиксируйте пользователя, напиток, очистку, канал, вместимость в мл и oz, функцию закрытия и рынок назначения. Название товара может скрывать разные конструкции, поэтому поставщик должен объяснить точную модель и отделить подтверждённые сведения от пунктов, требующих образца. Такая карточка позволяет закупкам, качеству и заводу сравнивать один и тот же объём."
+            },
+            {
+              "heading": "2. Сопоставьте вместимость и посадку",
+              "paragraph": "Вместимость — коммерческое решение. Укажите номинальный объём в мл и добавьте проверенную конверсию в oz, если она нужна рынку. Сопоставьте его с местом на полке, сценарием и коробом; цифра каталога не доказывает полезный объём без подтверждения. Используйте V01004, V01005, V01006 как отдельные ссылки и запросите актуальные размеры, цвета и варианты. В итоговой таблице укажите, что является номинальным, измеренным или ожидающим подтверждения."
+            },
+            {
+              "heading": "3. Проверьте закрытие и использование",
+              "paragraph": "Запросите образец каждой крышки и проверьте открывание, понятность режима питья и доступность деталей для очистки. Наблюдайте капли, движение уплотнений, края, усилие открытия и устойчивость при перевозке. Запишите модель и дату, поскольку корпус, крышка и состав деталей могут отличаться в предложениях. Не называйте товар герметичным и не обещайте конкретный напиток, если проверка не охватывает это утверждение."
+            },
+            {
+              "heading": "4. Составьте матрицу",
+              "paragraph": "Первая закупка не требует всех цветов и объёмов. Разложите модели по вместимости, пользователю, роли на полке, целевой цене и риску возврата, затем добавьте цвет, декор, упаковку и статус образца. Отделите изменение цвета от изменения компонента и отметьте сочетания, которым нужен новый образец. Матрица показывает причину включения каждого SKU и не позволяет смешать варианты в одной записи."
+            },
+            {
+              "heading": "5. Зафиксируйте кастомизацию",
+              "paragraph": "Если нужен кастомный пластик, укажите, меняются ли корпус, крышка, ручка, цвет, покрытие или декор. Уточните, что является стандартом, зависит от количества или требует образца и оснастки. Логотип проверяют по размеру, положению, цвету и способу нанесения. Храните макет, цветовую ссылку и согласование рядом с SKU; визуализация не доказывает материал, сертификат или результат производства."
+            },
+            {
+              "heading": "6. Подготовьте упаковку и повторный заказ",
+              "paragraph": "До сравнения цены запросите количество в коробе, размеры, вес, защиту, этикетки и способ разделения SKU. Ошибка в товаре означает приёмку, хранение, возврат и новую комплектацию. Свяжите повторный заказ с моделью, вместимостью, мл/oz, крышкой, цветом, логотипом и упаковкой. MOQ и срок должны быть подтверждены или оставлены открытыми для точного объёма, а не скопированы как общее обещание."
+            },
+            {
+              "heading": "7. Закройте одной карточкой",
+              "paragraph": "Согласование должно содержать ссылку на модель, вместимость в мл и oz, заявленный материал, закрытие, цвет, декор, образец, упаковку, рынок и ответственного. Сравните производство с образцом и создайте новую редакцию при изменении детали, макета или короба. Для задачи «проверить образцы двухрежимных стаканов до оптового заказа» лучшая закупка — та, которую другой сотрудник может проверить и повторить. Отправляйте каждому поставщику одну и ту же карточку."
+            }
+          ],
+          "checklist": [
+            "Подтвердить задачу: проверить образцы двухрежимных стаканов до оптового заказа.",
+            "Записать отдельно V01004, V01005, V01006.",
+            "Указать вместимость в мл и проверенных oz.",
+            "Запросить материал и детали, контактирующие с напитком.",
+            "Проверить открытие, закрытие, капли и очистку на образцах.",
+            "Разделить цвет, покрытие, логотип и декор.",
+            "Уточнить, какие изменения требуют образца или оснастки.",
+            "Запросить короб, размеры, вес, защиту и этикетки.",
+            "Оставить MOQ, срок и направление подтверждёнными или открытыми.",
+            "Подписать карточку до выпуска заказа."
+          ],
+          "faqs": [
+            [
+              "Какие проверки минимальны?",
+              "Проверьте точную модель и крышку по обращению, закрытию, ограниченной проверке протечки, очистке, декору и упаковке. Запишите условия и приёмку."
+            ],
+            [
+              "Охватывает ли один тест протечки все сценарии?",
+              "Нет. Он охватывает только проверенные жидкость, уровень, положение, время и образец. Повторите при изменении модели, детали или использования."
+            ],
+            [
+              "Как обращаться с заявлением об очистке?",
+              "Следуйте инструкции, запишите результат и запросите документы для точных материалов и деталей. Внутренняя проверка не является сертификацией."
+            ],
+            [
+              "Когда выпускать заказ?",
+              "Когда образец, макет, вместимость, материал, закрытие, упаковка и коммерческий объём совпадают с подписанной записью."
+            ]
+          ],
+          "matrix": {
+            "title": "Матрица решения покупателя",
+            "intro": "Используйте матрицу для сравнения задачи «проверить образцы двухрежимных стаканов до оптового заказа», не превращая вариант в неподтверждённое обещание.",
+            "head": [
+              "Критерий",
+              "Что подтвердить",
+              "Доказательство"
+            ],
+            "rows": [
+              [
+                "Сценарий",
+                "Напиток, пользователь и очистка",
+                "Образец и запись"
+              ],
+              [
+                "Вместимость",
+                "мл, oz и размеры",
+                "Карточка и таблица"
+              ],
+              [
+                "Закрытие и декор",
+                "Функция, цвет, логотип и детали",
+                "Образец и макет"
+              ],
+              [
+                "Повторный заказ",
+                "SKU, короб и запись",
+                "Предложение и согласование"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "B2B-сравнение надёжнее, когда каждое утверждение привязано к модели, образцу или требованию рынка.",
+            "next_step": "До запроса цены подготовьте лист по V01004, V01005, V01006 с вместимостью в мл и oz, крышкой, кастомизацией, упаковкой и открытыми вопросами.",
+            "sources": [
+              {
+                "label": "Regulation (EC) No 1935/2004",
+                "url": "https://eur-lex.europa.eu/eli/reg/2004/1935/oj"
+              },
+              {
+                "label": "Commission Regulation (EC) No 2023/2006",
+                "url": "https://eur-lex.europa.eu/eli/reg/2006/2023/oj"
+              },
+              {
+                "label": "21 CFR Part 177",
+                "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-177"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Европейские правила для материалов, контактирующих с пищей",
+            "Правила надлежащей производственной практики ЕС",
+            "Требования США к пластикам для контакта с пищей"
+          ],
+          "related": [
+            {
+              "slug": "what-should-buyers-test-before-using-dishwasher-safe-plastic-water-bottles",
+              "title": "Что проверить перед использованием бутылок для посудомойки?",
+              "description": "B2B-чек-лист ухода, температуры, крышки, герметичности и документов."
+            },
+            {
+              "slug": "how-can-importers-source-replacement-lids-and-spare-parts-for-wholesale-water-bottles",
+              "title": "Как закупать сменные крышки и запчасти для оптовых бутылок?",
+              "description": "Чек-лист модели, резьбы, уплотнения, количества, упаковки и сервиса."
+            },
+            {
+              "slug": "what-should-buyers-check-before-approving-custom-water-bottle-color-and-logo-samples",
+              "title": "Что проверить перед согласованием цвета и логотипа на бутылке?",
+              "description": "Порядок проверки цвета, логотипа, поверхности, упаковки и согласования."
+            }
+          ]
+        },
+        "tr": {
+          "title": "Alıcılar toplu iki yönlü içme bardağı siparişinden önce neyi test etmeli?",
+          "description": "Çift kullanımlı bardak numunesi için B2B kontrol listesi: kapak, sızıntı, temizlik, plastik, dekorasyon, ambalaj ve tekrar siparişi.",
+          "intro": "Toplu siparişten önce kesin yapıyı test edin: gövde, kapak, açıklık, conta, renk, dekorasyon ve ambalaj.",
+          "category": "NUMUNE ONAYI / TOPTAN KALİTE",
+          "coverAlt": "Alıcı ve kalite teknisyeni temiz bir çalışma tezgâhında su testiyle yeniden kullanılabilir çift kullanımlı bardakları kontrol ediyor",
+          "sections": [
+            {
+              "heading": "1. Satın alma amacını netleştirin",
+              "paragraph": "toplu siparişten önce çift kullanımlı bardak numunelerini doğrulamak için karar bir fotoğrafla değil kullanım kaydıyla başlamalıdır. Kullanıcıyı, içeceği, temizliği, kanalı, ml ve oz kapasitesini, kapak işlevini ve hedef pazarı yazın. Ürün adı farklı yapıları kapsayabilir; bu nedenle tedarikçi kesin modeli açıklamalı ve doğrulanan bilgileri numune gerektiren maddelerden ayırmalıdır. Bu kayıt satın alma, kalite ve fabrikanın aynı kapsamı karşılaştırmasını sağlar."
+            },
+            {
+              "heading": "2. Kapasiteyi ve uyumu karşılaştırın",
+              "paragraph": "Kapasite ticari bir karardır. Nominal hacmi ml olarak yazın ve pazar gerekiyorsa kontrol edilmiş oz karşılığını ekleyin. Raf alanı, kullanım ve koliyle karşılaştırın; katalog sayısı yazılı doğrulama olmadan kullanılabilir hacmi kanıtlamaz. V01004, V01005, V01006 modellerini ayrı referans olarak kullanın ve güncel ölçü, renk ve varyantları isteyin. Son tabloda hangi verinin nominal, ölçülmüş veya beklemede olduğunu gösterin."
+            },
+            {
+              "heading": "3. Kapağı ve kullanımı kontrol edin",
+              "paragraph": "Her kapak için numune isteyin; açılma biçimini, içme modunun anlaşılmasını ve temizlenebilen parçaları kontrol edin. Damlamayı, contaların hareketini, kenarları, açma kuvvetini ve taşıma sırasında dengeyi gözleyin. Model ve tarihi kaydedin; gövde, kapak ve parça dağılımı tekliften teklife değişebilir. Test kapsamı desteklemiyorsa ürünü sızdırmaz veya belirli içeceğe uygun ilan etmeyin."
+            },
+            {
+              "heading": "4. Bir matris oluşturun",
+              "paragraph": "İlk siparişte tüm renk ve kapasiteler gerekmez. Modelleri kapasite, kullanıcı, raf görevi, hedef fiyat ve iade riskiyle sıralayın; sonra renk, dekorasyon, ambalaj ve numune durumunu ekleyin. Renk değişikliğini parça değişikliğinden ayırın ve yeni numune gerektiren kombinasyonları işaretleyin. Matris her SKU'nun neden seçildiğini gösterir ve varyantların tek kayıtta karışmasını önler."
+            },
+            {
+              "heading": "5. Özelleştirmeyi tanımlayın",
+              "paragraph": "Özel plastik gerekiyorsa gövde, kapak, taşıma parçası, renk, yüzey veya dekorasyondan hangisinin değişeceğini yazın. Standart olanı, miktara bağlı olanı ve numune ya da kalıp gerektireni sorun. Logo boyut, konum, renk ve uygulama yöntemiyle kontrol edilmelidir. Tasarım dosyasını, renk referansını ve onayı SKU ile saklayın; görsel malzeme, sertifika veya üretim sonucunu kanıtlamaz."
+            },
+            {
+              "heading": "6. Ambalaj ve tekrar siparişini hazırlayın",
+              "paragraph": "Fiyat karşılaştırmadan önce koli adedi, ölçü, ağırlık, koruma, etiket ve SKU ayırma yöntemini isteyin. Yanlış ürün kabul, depolama, iade ve yeniden hazırlama maliyeti getirir. Tekrar siparişi model, kapasite, ml/oz, kapak, renk, logo ve ambalajla ilişkilendirin. MOQ ve süre kesin kapsam için doğrulanmış ya da açık bırakılmalı, genel bir vaat gibi kopyalanmamalıdır."
+            },
+            {
+              "heading": "7. Tek kayıtla onaylayın",
+              "paragraph": "Onay kaydı model bağlantısını, ml ve oz kapasitesini, beyan edilen malzemeyi, kapağı, rengi, dekorasyonu, numuneyi, ambalajı, pazarı ve sorumluyu içermelidir. Parça, tasarım veya koli değişirse üretimi numuneyle karşılaştırın ve yeni sürüm oluşturun. toplu siparişten önce çift kullanımlı bardak numunelerini doğrulamak için en iyi satın alma başka bir çalışanın denetleyip tekrarlayabileceği kaydı bırakan seçenektir. Her tedarikçiye aynı formu gönderin."
+            }
+          ],
+          "checklist": [
+            "toplu siparişten önce çift kullanımlı bardak numunelerini doğrulamak için amacı doğrulayın.",
+            " V01004, V01005, V01006 modellerini ayrı kaydedin.",
+            "Kapasiteyi kontrol edilmiş ml ve oz olarak gösterin.",
+            "Malzemeyi ve içecekle temas eden parçaları isteyin.",
+            "Numunelerde açılma, kapanma, damlama ve temizliği kontrol edin.",
+            "Renk, yüzey, logo ve dekorasyonu ayrı kaydedin.",
+            "Hangi değişikliklerin numune veya kalıp gerektirdiğini doğrulayın.",
+            "Koli, ölçü, ağırlık, koruma ve etiketleri isteyin.",
+            "MOQ, süre ve varış yerini doğrulanmış ya da açık bırakın.",
+            "Siparişi serbest bırakmadan önce formu imzalayın."
+          ],
+          "faqs": [
+            [
+              "Hangi testler minimumdur?",
+              "Kesin model ve kapağı kullanım, kapanma, sınırlı sızıntı, temizlik, dekorasyon ve ambalaj açısından test edin. Şartları ve kabulü kaydedin."
+            ],
+            [
+              "Bir sızıntı testi her kullanımı kapsar mı?",
+              "Hayır. Yalnızca test edilen sıvı, seviye, yön, süre ve numuneyi kapsar. Model, parça veya kullanım değişirse tekrarlayın."
+            ],
+            [
+              "Temizlik iddiası nasıl ele alınmalı?",
+              "Planlanan talimatı izleyin, sonucu kaydedin ve kesin malzeme ile parçaların belgelerini isteyin. İç test sertifika değildir."
+            ],
+            [
+              "Sipariş ne zaman serbest bırakılır?",
+              "Numune, tasarım, kapasite, malzeme, kapak, ambalaj ve ticari kapsam imzalı kayıtla eşleştiğinde."
+            ]
+          ],
+          "matrix": {
+            "title": "Alıcı karar matrisi",
+            "intro": "Bu matrisi toplu siparişten önce çift kullanımlı bardak numunelerini doğrulamak konusunu karşılaştırmak için kullanın; bir varyantı doğrulanmamış vaade dönüştürmeyin.",
+            "head": [
+              "Kriter",
+              "Doğrulanacak",
+              "Kanıt"
+            ],
+            "rows": [
+              [
+                "Kullanım",
+                "Senaryo, içecek ve temizlik",
+                "Numune ve not"
+              ],
+              [
+                "Kapasite",
+                "ml, oz ve ölçüler",
+                "Model kaydı ve tablo"
+              ],
+              [
+                "Kapak ve dekorasyon",
+                "İşlev, renk, logo ve parçalar",
+                "Numune ve tasarım"
+              ],
+              [
+                "Tekrar siparişi",
+                "SKU, koli ve kayıt",
+                "Teklif ve onay"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "B2B karşılaştırması, her iddia bir model, numune veya pazar şartıyla ilişkilendirildiğinde daha güvenilirdir.",
+            "next_step": "Teklif istemeden önce V01004, V01005, V01006 için ml ve oz kapasitesi, kapak, özelleştirme, ambalaj ve açık soruları içeren bir sayfa hazırlayın.",
+            "sources": [
+              {
+                "label": "Regulation (EC) No 1935/2004",
+                "url": "https://eur-lex.europa.eu/eli/reg/2004/1935/oj"
+              },
+              {
+                "label": "Commission Regulation (EC) No 2023/2006",
+                "url": "https://eur-lex.europa.eu/eli/reg/2006/2023/oj"
+              },
+              {
+                "label": "21 CFR Part 177",
+                "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-177"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Gıda ile temas eden malzemeler için Avrupa düzenlemesi",
+            "Avrupa Birliği iyi üretim uygulamaları",
+            "Gıda temaslı plastikler için ABD şartları"
+          ],
+          "related": [
+            {
+              "slug": "what-should-buyers-test-before-using-dishwasher-safe-plastic-water-bottles",
+              "title": "Bulaşık makinesinde yıkanabilir şişe iddiasından önce ne test edilmeli?",
+              "description": "Bakım, sıcaklık, kapak, sızdırmazlık ve belge listesi."
+            },
+            {
+              "slug": "how-can-importers-source-replacement-lids-and-spare-parts-for-wholesale-water-bottles",
+              "title": "Toptan şişeler için yedek kapak ve parça tedariki nasıl planlanır?",
+              "description": "Model, diş, conta, miktar, ambalaj ve satış sonrası listesi."
+            },
+            {
+              "slug": "what-should-buyers-check-before-approving-custom-water-bottle-color-and-logo-samples",
+              "title": "Özel renk ve logo numunesi onaylanmadan önce ne kontrol edilmeli?",
+              "description": "Renk, logo, yüzey, ambalaj ve onay süreci."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "oem-two-way-drinking-cup-rfq-comparable-factory-quotes",
+      "title": "What Should an OEM Two-Way Drinking Cup RFQ Include to Get Comparable Factory Quotes?",
+      "description": "A practical OEM RFQ guide for two-way drinking cups: define capacity, material, closure, plastic customization, artwork, packing, quantity and destination so factory quotes are comparable.",
+      "intro": "Comparable OEM quotes come from comparable inputs. Before asking several factories for a two-way drinking cup price, send the same model reference, capacity in ml and oz, material questions, closure function, custom plastic scope, artwork, packing, quantity and destination. This guide shows what to put in the RFQ and what to leave as an explicit supplier question instead of hiding it behind a vague “best price” request.",
+      "category": "OEM RFQ / FACTORY QUOTE COMPARISON",
+      "cover": "/media/blog/two-way-cup-oem-rfq-meeting-20261208.webp",
+      "coverAlt": "Buyer and supplier representative reviewing an OEM two-way drinking cup RFQ beside product samples and quote notes",
+      "updated": "2026-12-08",
+      "publishedAt": "2026-12-08T09:20:00+08:00",
+      "products": [
+        "V01007",
+        "V01008",
+        "V01009"
+      ],
+      "kind": "rfq",
+      "localeFocus": {
+        "es": "comparar cotizaciones de fábrica para un proyecto OEM de vasos de doble uso",
+        "pt": "comparar cotações de fábrica para um projeto OEM de copos de duas vias",
+        "ru": "сопоставить заводские предложения по OEM-проекту двухрежимных стаканов",
+        "tr": "OEM çift kullanımlı bardak projesi için fabrika tekliflerini karşılaştırmak"
+      },
+      "meta": {
+        "es": {
+          "title": "¿Qué debe incluir una RFQ OEM de vasos de doble uso para comparar cotizaciones?",
+          "description": "Guía B2B para preparar una RFQ OEM comparable: capacidad, material, cierre, plástico personalizado, arte, embalaje, cantidad y destino.",
+          "intro": "Una RFQ comparable necesita entradas comparables: modelo, capacidad en ml y oz, material, cierre, personalización, arte, embalaje, cantidad y destino.",
+          "category": "RFQ OEM / COMPARACIÓN DE FÁBRICAS",
+          "coverAlt": "Comprador y proveedor revisan una RFQ OEM de vasos de doble uso junto a muestras y notas de cotización"
+        },
+        "pt": {
+          "title": "O que deve incluir um RFQ OEM de copos de duas vias para comparar propostas?",
+          "description": "Guia B2B para preparar um RFQ OEM comparável: capacidade, material, fecho, plástico personalizado, arte, embalagem, quantidade e destino.",
+          "intro": "Um RFQ comparável precisa de entradas comparáveis: modelo, capacidade em ml e oz, material, fecho, personalização, arte, embalagem, quantidade e destino.",
+          "category": "RFQ OEM / COMPARAÇÃO DE FÁBRICAS",
+          "coverAlt": "Comprador e fornecedor analisam um RFQ OEM de copos de duas vias junto a amostras e notas de cotação"
+        },
+        "ru": {
+          "title": "Что включить в OEM RFQ на двухрежимные стаканы для сравнимых предложений?",
+          "description": "B2B-руководство по RFQ: вместимость, материал, закрытие, кастомизация пластика, макет, упаковка, количество и направление.",
+          "intro": "Сравнимое RFQ требует одинаковых входных данных: модель, вместимость в мл и oz, материал, закрытие, кастомизация, макет, упаковка, количество и направление.",
+          "category": "OEM RFQ / СРАВНЕНИЕ ЗАВОДОВ",
+          "coverAlt": "Покупатель и представитель поставщика обсуждают OEM RFQ на двухрежимные стаканы рядом с образцами и заметками по цене"
+        },
+        "tr": {
+          "title": "Karşılaştırılabilir fabrika teklifleri için OEM çift kullanımlı bardak RFQ'sunda neler olmalı?",
+          "description": "B2B OEM RFQ rehberi: kapasite, malzeme, kapak, özel plastik, tasarım, ambalaj, miktar ve varış yeri.",
+          "intro": "Karşılaştırılabilir teklif için aynı girdileri verin: model, ml ve oz kapasitesi, malzeme, kapak, özelleştirme, tasarım, ambalaj, miktar ve varış yeri.",
+          "category": "OEM RFQ / FABRİKA TEKLİFİ KARŞILAŞTIRMASI",
+          "coverAlt": "Alıcı ve tedarikçi temsilcisi numuneler ve teklif notları yanında OEM çift kullanımlı bardak RFQ'sunu inceliyor"
+        }
+      },
+      "sections": [
+        {
+          "heading": "1. Put the buying question at the top of the RFQ",
+          "paragraph": "An OEM RFQ should tell a factory what decision it must help you make. Start with the selling channel, intended user, drink scenario, target market and whether you need an existing model, a modified component or a new plastic tool. State that the quote must identify confirmed fields, assumptions and open questions. “Two-way drinking cup” is not enough by itself because suppliers may interpret the closure and opening arrangement differently. Reference V01007, V01008 and V01009 separately, then ask each factory to quote the same scope or explain the difference. A short decision statement prevents a long specification list from becoming a collection of unrelated requests that cannot be compared at the end."
+        },
+        {
+          "heading": "2. Define capacity in ml, oz and physical fit",
+          "paragraph": "Capacity is one of the most common reasons for an apparently comparable quote to become incomparable. Write the requested nominal volume in ml and add the destination market’s reviewed fl oz equivalent, while asking the factory to confirm whether the figure is nominal or measured. Add height, diameter or other physical dimensions when they affect a shelf, holder, carton or shipping plan. Do not ask for “small, medium and large” without mapping those words to a model or a range. For V01007, V01008 and V01009, keep one row per model and record which capacity, lid, color and component allocation belongs to that row. The RFQ then gives purchasing, engineering and the supplier the same reference when they discuss a sample or a revision."
+        },
+        {
+          "heading": "3. Ask material and food-contact questions without making unsupported claims",
+          "paragraph": "The material section should ask for the exact body, lid, seal and accessory materials as declared for the quoted configuration. If plastic customization is part of the project, separate the standard component from the custom request and ask whether the change affects an existing part, a modified part or a new tool. Request the documents needed for the destination market, but do not write that a material is automatically safe, certified or suitable for every drink. Official regulations can help the buyer frame the request, while the supplier’s document and the approved model answer the project-specific question. Keep a field for the material record, a field for supporting documents and a field for unresolved verification; these should not be collapsed into one marketing sentence."
+        },
+        {
+          "heading": "4. Describe the closure and drinking modes as acceptance points",
+          "paragraph": "A quote should not hide the functional part of a two-way cup behind a product nickname. Describe how the user is expected to open it, what each drinking mode means in the project, which pieces are removable, how the seal is positioned and what cleaning route is planned. Ask the factory to confirm the exact lid and component allocation for each model, then mark any difference between the catalogue sample and the quoted configuration. If you have a preferred opening force, leak boundary or handling requirement, state the test condition rather than using an unbounded adjective. This gives every factory the same question and gives quality a clear point to check when samples return. If the function is still under discussion, leave it as an RFQ question instead of inventing a final claim."
+        },
+        {
+          "heading": "5. Make color, logo and custom plastic scope measurable",
+          "paragraph": "Put the branding brief in fields that can be approved: body color, lid color, surface finish, logo artwork, size, position, decoration method and color reference. State which items may use standard options and which must be custom. Ask whether a custom plastic request changes the tooling, sample, MOQ or lead-time assumptions, and ask for a separate line when it does. A supplier should be able to answer what is included in the quoted price and what is conditional. Keep the artwork revision and color reference attached to the RFQ, because a rendering without a revision number is easy to misread. The aim is not to force every factory into one answer; it is to expose differences so the buyer can compare total project risk, not only unit price."
+        },
+        {
+          "heading": "6. Include packing, quantity and destination logistics",
+          "paragraph": "A factory quote is incomplete if it gives a unit price but leaves the receiving plan invisible. State the requested order quantity, expected SKU mix, units per inner or master carton, individual protection, carton marks, destination, shipping term to be discussed and any label or barcode requirement. Ask for carton dimensions and gross weight for the quoted configuration, not for an unrelated standard item. Separate the first sample quantity from the production quantity and ask which commercial fields are valid only after sample approval. MOQ and lead time should be tied to the model, color, decoration and packing scope. A structured logistics block lets a distributor compare landed-risk assumptions and makes the later purchase order less likely to introduce a new interpretation."
+        },
+        {
+          "heading": "7. Return a quote comparison that shows assumptions",
+          "paragraph": "When replies arrive, compare them in a matrix with one row per model and columns for capacity in ml and oz, material, closure, customization, artwork, sample, packing, quantity, MOQ, lead time, destination and open questions. Mark each value as confirmed, supplier assumption, buyer preference or pending. Do not rank a quote by unit price until the scope is aligned; a lower number may exclude the sample, custom component, carton protection or required document. Send clarification questions in one consolidated response and keep the revised quote with its date and model revision. For an OEM two-way cup project, this discipline is faster than negotiating from three different interpretations of the same product name and it leaves a clean record for future reorders."
+        }
+      ],
+      "checklist": [
+        "State the B2B channel, user, use case, destination market and required decision.",
+        "List V01007, V01008 and V01009 as separate model rows.",
+        "Write capacity in ml and add a reviewed oz conversion for the target market.",
+        "Request exact body, lid, seal and accessory materials and the supporting document scope.",
+        "Describe opening modes, removable parts, cleaning route and sample acceptance conditions.",
+        "Separate standard color from custom plastic, logo, finish and tooling requests.",
+        "Attach artwork revision, color reference and decoration method.",
+        "Include quantity, SKU mix, case packing, carton dimensions, weight and labels.",
+        "Tie MOQ and lead time to the exact model, decoration and packing scope.",
+        "Compare replies by confirmed fact, assumption, preference and pending question before choosing price."
+      ],
+      "faqs": [
+        {
+          "question": "Why do factory quotes differ so much?",
+          "answer": "The RFQs often describe different scopes. Align model, capacity, components, decoration, sample, packing, quantity, destination and documents before comparing unit prices."
+        },
+        {
+          "question": "Should capacity be written in ml and ounces?",
+          "answer": "Yes. Use the confirmed ml as the primary model value and add a reviewed fl oz equivalent for the destination market, while stating whether it is nominal or measured."
+        },
+        {
+          "question": "How do I ask about custom plastic without overpromising?",
+          "answer": "Name the exact component and ask whether it is standard, modified or new-tool work. Request the sample, MOQ, timing and document implications as separate answers."
+        },
+        {
+          "question": "What makes an RFQ easy to reuse?",
+          "answer": "A revision-controlled brief with model rows, artwork, color references, capacity, closure, packing, quantity, destination, open questions and the latest supplier reply."
+        }
+      ],
+      "related": [
+        "what-should-a-wholesale-water-bottle-rfq-include-before-you-ask-for-oem-pricing",
+        "what-should-importers-confirm-about-mixed-sku-water-bottle-case-packing-before-shipment",
+        "how-should-wholesalers-build-a-multi-capacity-water-bottle-assortment-for-retail-shelves"
+      ],
+      "evidence": {
+        "insight": "A quote comparison becomes defensible when each price is tied to the same model, component scope, sample condition and logistics assumptions.",
+        "next_step": "Send one RFQ matrix for V01007, V01008 and V01009 and ask every supplier to mark confirmed, assumed and pending fields.",
+        "sources": [
+          {
+            "label": "Regulation (EC) No 1935/2004",
+            "url": "https://eur-lex.europa.eu/eli/reg/2004/1935/oj"
+          },
+          {
+            "label": "Commission Regulation (EC) No 2023/2006",
+            "url": "https://eur-lex.europa.eu/eli/reg/2006/2023/oj"
+          },
+          {
+            "label": "GS1 GTIN identification standard",
+            "url": "https://www.gs1.org/standards/id-keys/gtin"
+          }
+        ]
+      },
+      "buyerDecisionTable": {
+        "title": "OEM RFQ comparison matrix",
+        "intro": "Make every factory answer the same commercial and technical fields before using unit price as a ranking.",
+        "head": [
+          "RFQ block",
+          "Required input",
+          "Comparable reply"
+        ],
+        "rows": [
+          [
+            "Model and capacity",
+            "SKU, ml, reviewed oz and dimensions",
+            "One row per exact model"
+          ],
+          [
+            "Material and function",
+            "Components, closure, cleaning and documents",
+            "Confirmed, assumed or pending"
+          ],
+          [
+            "Branding",
+            "Color, logo, finish, artwork and tooling",
+            "Sample and commercial impact"
+          ],
+          [
+            "Logistics",
+            "Quantity, packing, destination, MOQ and lead time",
+            "Quote scope and dated revision"
+          ]
+        ]
+      },
+      "product_notes": [
+        {
+          "sku": "V01007",
+          "section": 1,
+          "label": {
+            "en": "VV01007 two-way cup",
+            "es": "VV01007 vaso de doble uso",
+            "pt": "VV01007 copo de duas vias",
+            "ru": "VV01007 двухрежимный стакан",
+            "tr": "VV01007 çift kullanımlı bardak"
+          },
+          "text": {
+            "en": "Use {product} as a comparison sample, then confirm the live model record and closure details.",
+            "es": "Use {product} como muestra de comparación y confirme después la ficha vigente y el cierre.",
+            "pt": "Use {product} como amostra de comparação e confirme o registo atual e o fecho.",
+            "ru": "Используйте {product} как образец сравнения, затем подтвердите карточку модели и закрытие.",
+            "tr": "{product} ürününü karşılaştırma numunesi olarak kullanın; model kaydını ve kapağı doğrulayın."
+          }
+        },
+        {
+          "sku": "V01008",
+          "section": 3,
+          "label": {
+            "en": "VV01008 two-way cup",
+            "es": "VV01008 vaso de doble uso",
+            "pt": "VV01008 copo de duas vias",
+            "ru": "VV01008 двухрежимный стакан",
+            "tr": "VV01008 çift kullanımlı bardak"
+          },
+          "text": {
+            "en": "Compare {product} with the other selected model using the same capacity, use and test fields.",
+            "es": "Compare {product} con el otro modelo usando los mismos campos de capacidad, uso y prueba.",
+            "pt": "Compare {product} com o outro modelo usando os mesmos campos de capacidade, uso e ensaio.",
+            "ru": "Сравните {product} с другой моделью по одинаковым полям вместимости, сценария и проверки.",
+            "tr": "{product} ürününü diğer modelle aynı kapasite, kullanım ve test alanlarında karşılaştırın."
+          }
+        },
+        {
+          "sku": "V01009",
+          "section": 5,
+          "label": {
+            "en": "VV01009 two-way cup",
+            "es": "VV01009 vaso de doble uso",
+            "pt": "VV01009 copo de duas vias",
+            "ru": "VV01009 двухрежимный стакан",
+            "tr": "VV01009 çift kullanımlı bardak"
+          },
+          "text": {
+            "en": "Keep {product} in the approved SKU sheet so the next reorder uses the same reference.",
+            "es": "Conserve {product} en la ficha de SKU aprobada para repetir el pedido.",
+            "pt": "Mantenha {product} na ficha de SKU aprovada para repetir o pedido.",
+            "ru": "Сохраните {product} в карточке SKU, чтобы повторить заказ по той же ссылке.",
+            "tr": "Aynı referansla tekrar sipariş için {product} ürününü onaylı SKU kaydında tutun."
+          }
+        }
+      ],
+      "locales": {
+        "es": {
+          "title": "¿Qué debe incluir una RFQ OEM de vasos de doble uso para comparar cotizaciones?",
+          "description": "Guía B2B para preparar una RFQ OEM comparable: capacidad, material, cierre, plástico personalizado, arte, embalaje, cantidad y destino.",
+          "intro": "Una RFQ comparable necesita entradas comparables: modelo, capacidad en ml y oz, material, cierre, personalización, arte, embalaje, cantidad y destino.",
+          "category": "RFQ OEM / COMPARACIÓN DE FÁBRICAS",
+          "coverAlt": "Comprador y proveedor revisan una RFQ OEM de vasos de doble uso junto a muestras y notas de cotización",
+          "sections": [
+            {
+              "heading": "1. Defina el trabajo de compra",
+              "paragraph": "Para comparar cotizaciones de fábrica para un proyecto OEM de vasos de doble uso, la decisión debe comenzar con una ficha de uso y no con una fotografía. Especifique usuario, bebida, limpieza, canal, capacidad en ml y oz, función de cierre y mercado de destino. El término del producto puede cubrir construcciones diferentes, por lo que el proveedor debe explicar el modelo exacto y separar los datos confirmados de los que necesitan muestra. Una ficha clara permite que compras, calidad y fábrica comparen la misma propuesta y no una serie de interpretaciones."
+            },
+            {
+              "heading": "2. Compare capacidad y ajuste",
+              "paragraph": "La capacidad es una decisión comercial. Escriba el volumen nominal en ml y añada la conversión revisada en oz cuando el mercado la necesite. Compárela con el espacio de estantería, el uso y la caja; no presente un número de catálogo como volumen útil sin confirmación. Use V01007, V01008, V01009 como referencias separadas y solicite dimensiones, colores y variantes vigentes. La tabla final debe indicar qué cifra es nominal, medida o pendiente."
+            },
+            {
+              "heading": "3. Compruebe cierre y uso",
+              "paragraph": "Pida una muestra de cada cierre y compruebe cómo se abre, cómo se entiende el modo de beber y qué piezas se pueden limpiar. Observe goteo, movimiento de juntas, bordes, fuerza de apertura y estabilidad durante el transporte. Registre modelo y fecha, porque cuerpo, tapa y asignación de componentes pueden cambiar entre ofertas. No use “hermético” o una promesa de bebida concreta si el alcance de la prueba no lo respalda."
+            },
+            {
+              "heading": "4. Construya una matriz",
+              "paragraph": "Una primera compra no necesita todos los colores y tamaños. Ordene los modelos por capacidad, usuario, papel en la estantería, precio objetivo y riesgo de devolución; después añada color, decoración, embalaje y estado de muestra. Separe cambios de color de cambios de componente y marque las combinaciones que necesitan una nueva muestra. Esta matriz muestra por qué cada SKU entra en el surtido y evita mezclar variantes bajo un solo registro."
+            },
+            {
+              "heading": "5. Defina la personalización",
+              "paragraph": "Si se pide plástico personalizado, indique si cambia el cuerpo, tapa, asa, color, acabado o decoración. Pregunte qué es estándar, qué depende de cantidad y qué exige muestra o herramienta. El logotipo debe revisarse por tamaño, posición, color y método de aplicación. Guarde arte, referencia de color y aprobación junto al SKU; una imagen conceptual no demuestra material, certificación ni resultado de producción."
+            },
+            {
+              "heading": "6. Prepare embalaje y reposición",
+              "paragraph": "Antes de comparar precio, solicite unidades por caja, medidas, peso, protección, etiquetas y forma de separar los SKU. El coste de un artículo equivocado incluye recepción, almacenamiento, devolución y nueva preparación. Vincule el registro de reposición con modelo, capacidad, ml/oz, tapa, color, logo y embalaje. MOQ y plazo deben quedar confirmados o pendientes para el alcance exacto, nunca copiarlos como promesa general."
+            },
+            {
+              "heading": "7. Cierre con una ficha",
+              "paragraph": "La aprobación debe reunir enlace del modelo, capacidad en ml y oz, material declarado, cierre, color, decoración, muestra, embalaje, mercado y responsable. Compare producción con la muestra y cree una revisión si cambia un componente, arte o caja. Para comparar cotizaciones de fábrica para un proyecto OEM de vasos de doble uso, la mejor compra es la que otra persona puede auditar y repetir. Envíe la misma ficha a cada proveedor para comparar decisiones, no solo títulos o adjetivos."
+            }
+          ],
+          "checklist": [
+            "Confirmar el objetivo de comparar cotizaciones de fábrica para un proyecto OEM de vasos de doble uso.",
+            "Registrar por separado V01007, V01008, V01009.",
+            "Mostrar capacidad en ml y oz revisada.",
+            "Pedir material y componentes en contacto con la bebida.",
+            "Comprobar apertura, cierre, goteo y limpieza en muestras.",
+            "Separar color, acabado, logotipo y decoración.",
+            "Confirmar qué cambios requieren muestra o herramienta.",
+            "Pedir caja, medidas, peso, protección y etiquetas.",
+            "Dejar MOQ, plazo y destino confirmados o pendientes.",
+            "Firmar la ficha antes de liberar el pedido."
+          ],
+          "faqs": [
+            [
+              "¿Qué pruebas son mínimas?",
+              "Pruebe el modelo y la tapa exactos para manejo, cierre, fuga limitada, limpieza, decoración y embalaje. Registre condiciones y aceptación."
+            ],
+            [
+              "¿Una prueba de fuga cubre todos los usos?",
+              "No. Solo cubre líquido, nivel, orientación, tiempo y muestra probados. Repita si cambia el modelo, componente o uso."
+            ],
+            [
+              "¿Cómo trato una afirmación de limpieza?",
+              "Siga la instrucción prevista, registre el resultado y pida documentos del material y componentes exactos. Una prueba interna no es una certificación."
+            ],
+            [
+              "¿Cuándo libero el pedido?",
+              "Cuando muestra, arte, capacidad, material, cierre, embalaje y alcance comercial coincidan con el registro firmado."
+            ]
+          ],
+          "matrix": {
+            "title": "Matriz de decisión del comprador",
+            "intro": "Use esta matriz para comparar comparar cotizaciones de fábrica para un proyecto OEM de vasos de doble uso sin convertir una variante en una promesa no comprobada.",
+            "head": [
+              "Criterio",
+              "Qué confirmar",
+              "Evidencia"
+            ],
+            "rows": [
+              [
+                "Uso y usuario",
+                "Escenario, bebida y limpieza",
+                "Muestra y nota"
+              ],
+              [
+                "Capacidad",
+                "ml, oz y dimensiones",
+                "Ficha y tabla"
+              ],
+              [
+                "Cierre y personalización",
+                "Función, color, logo y piezas",
+                "Muestra y arte"
+              ],
+              [
+                "Reposición",
+                "SKU, caja y registro",
+                "Cotización y aprobación"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "La comparación B2B es más fiable cuando cada afirmación está vinculada a un modelo, una muestra o un requisito del mercado.",
+            "next_step": "Prepare una hoja para V01007, V01008, V01009 con capacidad en ml y oz, cierre, personalización, embalaje y preguntas pendientes antes de pedir precio.",
+            "sources": [
+              {
+                "label": "Regulation (EC) No 1935/2004",
+                "url": "https://eur-lex.europa.eu/eli/reg/2004/1935/oj"
+              },
+              {
+                "label": "Commission Regulation (EC) No 2023/2006",
+                "url": "https://eur-lex.europa.eu/eli/reg/2006/2023/oj"
+              },
+              {
+                "label": "21 CFR Part 177",
+                "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-177"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Reglamento europeo sobre materiales en contacto con alimentos",
+            "Buenas prácticas de fabricación de la Unión Europea",
+            "Requisitos de plásticos para contacto con alimentos en EE. UU."
+          ],
+          "related": [
+            {
+              "slug": "what-should-a-wholesale-water-bottle-rfq-include-before-you-ask-for-oem-pricing",
+              "title": "¿Qué debe incluir una RFQ de botellas al por mayor antes del precio OEM?",
+              "description": "Checklist de modelo, capacidad, material, logo, embalaje, destino y muestras."
+            },
+            {
+              "slug": "what-should-importers-confirm-about-mixed-sku-water-bottle-case-packing-before-shipment",
+              "title": "¿Qué confirmar sobre el embalaje de cajas con SKU mixtos antes del envío?",
+              "description": "Guía para separar variantes, etiquetas, cantidades y riesgos de recepción."
+            },
+            {
+              "slug": "how-should-wholesalers-build-a-multi-capacity-water-bottle-assortment-for-retail-shelves",
+              "title": "¿Cómo puede un mayorista crear un surtido de botellas de varias capacidades para el comercio minorista?",
+              "description": "Guía para planificar capacidades, colores, MOQ y reposiciones."
+            }
+          ]
+        },
+        "pt": {
+          "title": "O que deve incluir um RFQ OEM de copos de duas vias para comparar propostas?",
+          "description": "Guia B2B para preparar um RFQ OEM comparável: capacidade, material, fecho, plástico personalizado, arte, embalagem, quantidade e destino.",
+          "intro": "Um RFQ comparável precisa de entradas comparáveis: modelo, capacidade em ml e oz, material, fecho, personalização, arte, embalagem, quantidade e destino.",
+          "category": "RFQ OEM / COMPARAÇÃO DE FÁBRICAS",
+          "coverAlt": "Comprador e fornecedor analisam um RFQ OEM de copos de duas vias junto a amostras e notas de cotação",
+          "sections": [
+            {
+              "heading": "1. Clarifique o objetivo da compra",
+              "paragraph": "Para comparar cotações de fábrica para um projeto OEM de copos de duas vias, a decisão deve começar por uma ficha de utilização e não por uma fotografia. Registe utilizador, bebida, lavagem, canal, capacidade em ml e oz, função do fecho e mercado de destino. O nome do produto pode cobrir construções diferentes, por isso o fornecedor deve explicar o modelo exato e separar dados confirmados dos pontos que exigem amostra. Uma ficha clara permite que compras, qualidade e fábrica comparem o mesmo âmbito."
+            },
+            {
+              "heading": "2. Compare capacidade e encaixe",
+              "paragraph": "A capacidade é uma decisão comercial. Escreva o volume nominal em ml e acrescente a conversão revista em oz quando o mercado a exigir. Compare-a com espaço de prateleira, uso e caixa; não apresente um número de catálogo como volume útil sem confirmação. Use V01007, V01008, V01009 como referências separadas e peça dimensões, cores e variantes atuais. A tabela final deve mostrar o que é nominal, medido ou pendente."
+            },
+            {
+              "heading": "3. Verifique fecho e utilização",
+              "paragraph": "Peça uma amostra de cada fecho e verifique como abre, se o modo de beber é compreensível e que peças podem ser lavadas. Observe pingos, movimento dos vedantes, arestas, força de abertura e estabilidade no transporte. Registe modelo e data, porque corpo, tampa e componentes podem mudar entre propostas. Não use “à prova de fugas” ou uma promessa de bebida sem que o ensaio cubra exatamente essa afirmação."
+            },
+            {
+              "heading": "4. Construa uma matriz",
+              "paragraph": "A primeira compra não precisa de todas as cores e capacidades. Ordene os modelos por capacidade, utilizador, função na prateleira, preço objetivo e risco de devolução; acrescente cor, decoração, embalagem e estado da amostra. Separe alterações de cor de alterações de componente e marque as combinações que exigem nova amostra. A matriz mostra por que cada SKU entra no sortido e evita misturar variantes num só registo."
+            },
+            {
+              "heading": "5. Defina a personalização",
+              "paragraph": "Se for necessário plástico personalizado, indique se muda corpo, tampa, pega, cor, acabamento ou decoração. Pergunte o que é padrão, o que depende de quantidade e o que exige amostra ou ferramenta. O logótipo deve ser revisto por tamanho, posição, cor e método de aplicação. Guarde arte, referência de cor e aprovação junto do SKU; uma imagem conceptual não prova material, certificação ou resultado de produção."
+            },
+            {
+              "heading": "6. Prepare embalagem e reposição",
+              "paragraph": "Antes de comparar preço, peça unidades por caixa, medidas, peso, proteção, etiquetas e forma de separar SKU. O custo de um artigo errado inclui receção, armazenamento, devolução e nova preparação. Ligue o registo de reposição a modelo, capacidade, ml/oz, tampa, cor, logótipo e embalagem. MOQ e prazo devem ficar confirmados ou pendentes para o âmbito exato, nunca copiados como promessa geral."
+            },
+            {
+              "heading": "7. Feche com uma ficha",
+              "paragraph": "A aprovação deve reunir ligação do modelo, capacidade em ml e oz, material declarado, fecho, cor, decoração, amostra, embalagem, mercado e responsável. Compare a produção com a amostra e crie uma revisão se mudar componente, arte ou caixa. Para comparar cotações de fábrica para um projeto OEM de copos de duas vias, a melhor compra é a que outra pessoa consegue auditar e repetir. Envie a mesma ficha a cada fornecedor para comparar decisões, não apenas títulos."
+            }
+          ],
+          "checklist": [
+            "Confirmar o objetivo de comparar cotações de fábrica para um projeto OEM de copos de duas vias.",
+            "Registar separadamente V01007, V01008, V01009.",
+            "Mostrar capacidade em ml e oz revista.",
+            "Pedir material e componentes em contacto com a bebida.",
+            "Verificar abertura, fecho, pingos e lavagem nas amostras.",
+            "Separar cor, acabamento, logótipo e decoração.",
+            "Confirmar que alterações exigem amostra ou ferramenta.",
+            "Pedir caixa, medidas, peso, proteção e etiquetas.",
+            "Deixar MOQ, prazo e destino confirmados ou pendentes.",
+            "Assinar a ficha antes de libertar o pedido."
+          ],
+          "faqs": [
+            [
+              "Que testes são mínimos?",
+              "Teste o modelo e a tampa exatos quanto a manuseamento, fecho, fuga limitada, lavagem, decoração e embalagem. Registe condições e aceitação."
+            ],
+            [
+              "Um teste de fuga cobre todos os usos?",
+              "Não. Cobre apenas líquido, nível, orientação, tempo e amostra testados. Repita se mudar modelo, componente ou uso."
+            ],
+            [
+              "Como trato uma afirmação de lavagem?",
+              "Siga a instrução prevista, registe o resultado e peça documentos dos materiais e componentes exatos. Um ensaio interno não é certificação."
+            ],
+            [
+              "Quando libero o pedido?",
+              "Quando amostra, arte, capacidade, material, fecho, embalagem e âmbito comercial coincidirem com o registo assinado."
+            ]
+          ],
+          "matrix": {
+            "title": "Matriz de decisão do comprador",
+            "intro": "Use esta matriz para comparar comparar cotações de fábrica para um projeto OEM de copos de duas vias sem transformar uma variante numa promessa não verificada.",
+            "head": [
+              "Critério",
+              "O que confirmar",
+              "Evidência"
+            ],
+            "rows": [
+              [
+                "Uso e utilizador",
+                "Cenário, bebida e lavagem",
+                "Amostra e nota"
+              ],
+              [
+                "Capacidade",
+                "ml, oz e dimensões",
+                "Ficha e tabela"
+              ],
+              [
+                "Fecho e personalização",
+                "Função, cor, logótipo e peças",
+                "Amostra e arte"
+              ],
+              [
+                "Reposição",
+                "SKU, caixa e registo",
+                "Cotação e aprovação"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "A comparação B2B é mais fiável quando cada afirmação está ligada a um modelo, a uma amostra ou a um requisito do mercado.",
+            "next_step": "Prepare uma folha para V01007, V01008, V01009 com capacidade em ml e oz, fecho, personalização, embalagem e questões pendentes antes de pedir preço.",
+            "sources": [
+              {
+                "label": "Regulation (EC) No 1935/2004",
+                "url": "https://eur-lex.europa.eu/eli/reg/2004/1935/oj"
+              },
+              {
+                "label": "Commission Regulation (EC) No 2023/2006",
+                "url": "https://eur-lex.europa.eu/eli/reg/2006/2023/oj"
+              },
+              {
+                "label": "21 CFR Part 177",
+                "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-177"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Regulamento europeu sobre materiais em contacto com alimentos",
+            "Boas práticas de fabrico da União Europeia",
+            "Requisitos norte-americanos para plásticos em contacto com alimentos"
+          ],
+          "related": [
+            {
+              "slug": "what-should-a-wholesale-water-bottle-rfq-include-before-you-ask-for-oem-pricing",
+              "title": "O que deve incluir um RFQ de garrafas por atacado antes do preço OEM?",
+              "description": "Checklist de modelo, capacidade, material, logótipo, embalagem, destino e amostras."
+            },
+            {
+              "slug": "what-should-importers-confirm-about-mixed-sku-water-bottle-case-packing-before-shipment",
+              "title": "O que confirmar na embalagem de caixas com SKU mistos antes do envio?",
+              "description": "Guia para separar variantes, etiquetas, quantidades e riscos de receção."
+            },
+            {
+              "slug": "how-should-wholesalers-build-a-multi-capacity-water-bottle-assortment-for-retail-shelves",
+              "title": "Como um grossista pode montar um sortido de garrafas com várias capacidades para o retalho?",
+              "description": "Guia para planear capacidades, cores, MOQ e reposições."
+            }
+          ]
+        },
+        "ru": {
+          "title": "Что включить в OEM RFQ на двухрежимные стаканы для сравнимых предложений?",
+          "description": "B2B-руководство по RFQ: вместимость, материал, закрытие, кастомизация пластика, макет, упаковка, количество и направление.",
+          "intro": "Сравнимое RFQ требует одинаковых входных данных: модель, вместимость в мл и oz, материал, закрытие, кастомизация, макет, упаковка, количество и направление.",
+          "category": "OEM RFQ / СРАВНЕНИЕ ЗАВОДОВ",
+          "coverAlt": "Покупатель и представитель поставщика обсуждают OEM RFQ на двухрежимные стаканы рядом с образцами и заметками по цене",
+          "sections": [
+            {
+              "heading": "1. Определите задачу закупки",
+              "paragraph": "Для задачи «сопоставить заводские предложения по OEM-проекту двухрежимных стаканов» решение нужно начинать с карточки применения, а не с фотографии. Зафиксируйте пользователя, напиток, очистку, канал, вместимость в мл и oz, функцию закрытия и рынок назначения. Название товара может скрывать разные конструкции, поэтому поставщик должен объяснить точную модель и отделить подтверждённые сведения от пунктов, требующих образца. Такая карточка позволяет закупкам, качеству и заводу сравнивать один и тот же объём."
+            },
+            {
+              "heading": "2. Сопоставьте вместимость и посадку",
+              "paragraph": "Вместимость — коммерческое решение. Укажите номинальный объём в мл и добавьте проверенную конверсию в oz, если она нужна рынку. Сопоставьте его с местом на полке, сценарием и коробом; цифра каталога не доказывает полезный объём без подтверждения. Используйте V01007, V01008, V01009 как отдельные ссылки и запросите актуальные размеры, цвета и варианты. В итоговой таблице укажите, что является номинальным, измеренным или ожидающим подтверждения."
+            },
+            {
+              "heading": "3. Проверьте закрытие и использование",
+              "paragraph": "Запросите образец каждой крышки и проверьте открывание, понятность режима питья и доступность деталей для очистки. Наблюдайте капли, движение уплотнений, края, усилие открытия и устойчивость при перевозке. Запишите модель и дату, поскольку корпус, крышка и состав деталей могут отличаться в предложениях. Не называйте товар герметичным и не обещайте конкретный напиток, если проверка не охватывает это утверждение."
+            },
+            {
+              "heading": "4. Составьте матрицу",
+              "paragraph": "Первая закупка не требует всех цветов и объёмов. Разложите модели по вместимости, пользователю, роли на полке, целевой цене и риску возврата, затем добавьте цвет, декор, упаковку и статус образца. Отделите изменение цвета от изменения компонента и отметьте сочетания, которым нужен новый образец. Матрица показывает причину включения каждого SKU и не позволяет смешать варианты в одной записи."
+            },
+            {
+              "heading": "5. Зафиксируйте кастомизацию",
+              "paragraph": "Если нужен кастомный пластик, укажите, меняются ли корпус, крышка, ручка, цвет, покрытие или декор. Уточните, что является стандартом, зависит от количества или требует образца и оснастки. Логотип проверяют по размеру, положению, цвету и способу нанесения. Храните макет, цветовую ссылку и согласование рядом с SKU; визуализация не доказывает материал, сертификат или результат производства."
+            },
+            {
+              "heading": "6. Подготовьте упаковку и повторный заказ",
+              "paragraph": "До сравнения цены запросите количество в коробе, размеры, вес, защиту, этикетки и способ разделения SKU. Ошибка в товаре означает приёмку, хранение, возврат и новую комплектацию. Свяжите повторный заказ с моделью, вместимостью, мл/oz, крышкой, цветом, логотипом и упаковкой. MOQ и срок должны быть подтверждены или оставлены открытыми для точного объёма, а не скопированы как общее обещание."
+            },
+            {
+              "heading": "7. Закройте одной карточкой",
+              "paragraph": "Согласование должно содержать ссылку на модель, вместимость в мл и oz, заявленный материал, закрытие, цвет, декор, образец, упаковку, рынок и ответственного. Сравните производство с образцом и создайте новую редакцию при изменении детали, макета или короба. Для задачи «сопоставить заводские предложения по OEM-проекту двухрежимных стаканов» лучшая закупка — та, которую другой сотрудник может проверить и повторить. Отправляйте каждому поставщику одну и ту же карточку."
+            }
+          ],
+          "checklist": [
+            "Подтвердить задачу: сопоставить заводские предложения по OEM-проекту двухрежимных стаканов.",
+            "Записать отдельно V01007, V01008, V01009.",
+            "Указать вместимость в мл и проверенных oz.",
+            "Запросить материал и детали, контактирующие с напитком.",
+            "Проверить открытие, закрытие, капли и очистку на образцах.",
+            "Разделить цвет, покрытие, логотип и декор.",
+            "Уточнить, какие изменения требуют образца или оснастки.",
+            "Запросить короб, размеры, вес, защиту и этикетки.",
+            "Оставить MOQ, срок и направление подтверждёнными или открытыми.",
+            "Подписать карточку до выпуска заказа."
+          ],
+          "faqs": [
+            [
+              "Какие проверки минимальны?",
+              "Проверьте точную модель и крышку по обращению, закрытию, ограниченной проверке протечки, очистке, декору и упаковке. Запишите условия и приёмку."
+            ],
+            [
+              "Охватывает ли один тест протечки все сценарии?",
+              "Нет. Он охватывает только проверенные жидкость, уровень, положение, время и образец. Повторите при изменении модели, детали или использования."
+            ],
+            [
+              "Как обращаться с заявлением об очистке?",
+              "Следуйте инструкции, запишите результат и запросите документы для точных материалов и деталей. Внутренняя проверка не является сертификацией."
+            ],
+            [
+              "Когда выпускать заказ?",
+              "Когда образец, макет, вместимость, материал, закрытие, упаковка и коммерческий объём совпадают с подписанной записью."
+            ]
+          ],
+          "matrix": {
+            "title": "Матрица решения покупателя",
+            "intro": "Используйте матрицу для сравнения задачи «сопоставить заводские предложения по OEM-проекту двухрежимных стаканов», не превращая вариант в неподтверждённое обещание.",
+            "head": [
+              "Критерий",
+              "Что подтвердить",
+              "Доказательство"
+            ],
+            "rows": [
+              [
+                "Сценарий",
+                "Напиток, пользователь и очистка",
+                "Образец и запись"
+              ],
+              [
+                "Вместимость",
+                "мл, oz и размеры",
+                "Карточка и таблица"
+              ],
+              [
+                "Закрытие и декор",
+                "Функция, цвет, логотип и детали",
+                "Образец и макет"
+              ],
+              [
+                "Повторный заказ",
+                "SKU, короб и запись",
+                "Предложение и согласование"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "B2B-сравнение надёжнее, когда каждое утверждение привязано к модели, образцу или требованию рынка.",
+            "next_step": "До запроса цены подготовьте лист по V01007, V01008, V01009 с вместимостью в мл и oz, крышкой, кастомизацией, упаковкой и открытыми вопросами.",
+            "sources": [
+              {
+                "label": "Regulation (EC) No 1935/2004",
+                "url": "https://eur-lex.europa.eu/eli/reg/2004/1935/oj"
+              },
+              {
+                "label": "Commission Regulation (EC) No 2023/2006",
+                "url": "https://eur-lex.europa.eu/eli/reg/2006/2023/oj"
+              },
+              {
+                "label": "21 CFR Part 177",
+                "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-177"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Европейские правила для материалов, контактирующих с пищей",
+            "Правила надлежащей производственной практики ЕС",
+            "Требования США к пластикам для контакта с пищей"
+          ],
+          "related": [
+            {
+              "slug": "what-should-a-wholesale-water-bottle-rfq-include-before-you-ask-for-oem-pricing",
+              "title": "Что включить в RFQ на оптовые бутылки до запроса OEM-цены?",
+              "description": "Чек-лист модели, вместимости, материала, логотипа, упаковки и образцов."
+            },
+            {
+              "slug": "what-should-importers-confirm-about-mixed-sku-water-bottle-case-packing-before-shipment",
+              "title": "Что подтвердить по коробам со смешанными SKU до отгрузки?",
+              "description": "Руководство по вариантам, этикеткам, количествам и приёмке."
+            },
+            {
+              "slug": "how-should-wholesalers-build-a-multi-capacity-water-bottle-assortment-for-retail-shelves",
+              "title": "Как оптовику собрать ассортимент бутылок разной вместимости для розницы?",
+              "description": "Руководство по вместимости, цветам, MOQ и повторным заказам."
+            }
+          ]
+        },
+        "tr": {
+          "title": "Karşılaştırılabilir fabrika teklifleri için OEM çift kullanımlı bardak RFQ'sunda neler olmalı?",
+          "description": "B2B OEM RFQ rehberi: kapasite, malzeme, kapak, özel plastik, tasarım, ambalaj, miktar ve varış yeri.",
+          "intro": "Karşılaştırılabilir teklif için aynı girdileri verin: model, ml ve oz kapasitesi, malzeme, kapak, özelleştirme, tasarım, ambalaj, miktar ve varış yeri.",
+          "category": "OEM RFQ / FABRİKA TEKLİFİ KARŞILAŞTIRMASI",
+          "coverAlt": "Alıcı ve tedarikçi temsilcisi numuneler ve teklif notları yanında OEM çift kullanımlı bardak RFQ'sunu inceliyor",
+          "sections": [
+            {
+              "heading": "1. Satın alma amacını netleştirin",
+              "paragraph": "OEM çift kullanımlı bardak projesi için fabrika tekliflerini karşılaştırmak için karar bir fotoğrafla değil kullanım kaydıyla başlamalıdır. Kullanıcıyı, içeceği, temizliği, kanalı, ml ve oz kapasitesini, kapak işlevini ve hedef pazarı yazın. Ürün adı farklı yapıları kapsayabilir; bu nedenle tedarikçi kesin modeli açıklamalı ve doğrulanan bilgileri numune gerektiren maddelerden ayırmalıdır. Bu kayıt satın alma, kalite ve fabrikanın aynı kapsamı karşılaştırmasını sağlar."
+            },
+            {
+              "heading": "2. Kapasiteyi ve uyumu karşılaştırın",
+              "paragraph": "Kapasite ticari bir karardır. Nominal hacmi ml olarak yazın ve pazar gerekiyorsa kontrol edilmiş oz karşılığını ekleyin. Raf alanı, kullanım ve koliyle karşılaştırın; katalog sayısı yazılı doğrulama olmadan kullanılabilir hacmi kanıtlamaz. V01007, V01008, V01009 modellerini ayrı referans olarak kullanın ve güncel ölçü, renk ve varyantları isteyin. Son tabloda hangi verinin nominal, ölçülmüş veya beklemede olduğunu gösterin."
+            },
+            {
+              "heading": "3. Kapağı ve kullanımı kontrol edin",
+              "paragraph": "Her kapak için numune isteyin; açılma biçimini, içme modunun anlaşılmasını ve temizlenebilen parçaları kontrol edin. Damlamayı, contaların hareketini, kenarları, açma kuvvetini ve taşıma sırasında dengeyi gözleyin. Model ve tarihi kaydedin; gövde, kapak ve parça dağılımı tekliften teklife değişebilir. Test kapsamı desteklemiyorsa ürünü sızdırmaz veya belirli içeceğe uygun ilan etmeyin."
+            },
+            {
+              "heading": "4. Bir matris oluşturun",
+              "paragraph": "İlk siparişte tüm renk ve kapasiteler gerekmez. Modelleri kapasite, kullanıcı, raf görevi, hedef fiyat ve iade riskiyle sıralayın; sonra renk, dekorasyon, ambalaj ve numune durumunu ekleyin. Renk değişikliğini parça değişikliğinden ayırın ve yeni numune gerektiren kombinasyonları işaretleyin. Matris her SKU'nun neden seçildiğini gösterir ve varyantların tek kayıtta karışmasını önler."
+            },
+            {
+              "heading": "5. Özelleştirmeyi tanımlayın",
+              "paragraph": "Özel plastik gerekiyorsa gövde, kapak, taşıma parçası, renk, yüzey veya dekorasyondan hangisinin değişeceğini yazın. Standart olanı, miktara bağlı olanı ve numune ya da kalıp gerektireni sorun. Logo boyut, konum, renk ve uygulama yöntemiyle kontrol edilmelidir. Tasarım dosyasını, renk referansını ve onayı SKU ile saklayın; görsel malzeme, sertifika veya üretim sonucunu kanıtlamaz."
+            },
+            {
+              "heading": "6. Ambalaj ve tekrar siparişini hazırlayın",
+              "paragraph": "Fiyat karşılaştırmadan önce koli adedi, ölçü, ağırlık, koruma, etiket ve SKU ayırma yöntemini isteyin. Yanlış ürün kabul, depolama, iade ve yeniden hazırlama maliyeti getirir. Tekrar siparişi model, kapasite, ml/oz, kapak, renk, logo ve ambalajla ilişkilendirin. MOQ ve süre kesin kapsam için doğrulanmış ya da açık bırakılmalı, genel bir vaat gibi kopyalanmamalıdır."
+            },
+            {
+              "heading": "7. Tek kayıtla onaylayın",
+              "paragraph": "Onay kaydı model bağlantısını, ml ve oz kapasitesini, beyan edilen malzemeyi, kapağı, rengi, dekorasyonu, numuneyi, ambalajı, pazarı ve sorumluyu içermelidir. Parça, tasarım veya koli değişirse üretimi numuneyle karşılaştırın ve yeni sürüm oluşturun. OEM çift kullanımlı bardak projesi için fabrika tekliflerini karşılaştırmak için en iyi satın alma başka bir çalışanın denetleyip tekrarlayabileceği kaydı bırakan seçenektir. Her tedarikçiye aynı formu gönderin."
+            }
+          ],
+          "checklist": [
+            "OEM çift kullanımlı bardak projesi için fabrika tekliflerini karşılaştırmak için amacı doğrulayın.",
+            " V01007, V01008, V01009 modellerini ayrı kaydedin.",
+            "Kapasiteyi kontrol edilmiş ml ve oz olarak gösterin.",
+            "Malzemeyi ve içecekle temas eden parçaları isteyin.",
+            "Numunelerde açılma, kapanma, damlama ve temizliği kontrol edin.",
+            "Renk, yüzey, logo ve dekorasyonu ayrı kaydedin.",
+            "Hangi değişikliklerin numune veya kalıp gerektirdiğini doğrulayın.",
+            "Koli, ölçü, ağırlık, koruma ve etiketleri isteyin.",
+            "MOQ, süre ve varış yerini doğrulanmış ya da açık bırakın.",
+            "Siparişi serbest bırakmadan önce formu imzalayın."
+          ],
+          "faqs": [
+            [
+              "Hangi testler minimumdur?",
+              "Kesin model ve kapağı kullanım, kapanma, sınırlı sızıntı, temizlik, dekorasyon ve ambalaj açısından test edin. Şartları ve kabulü kaydedin."
+            ],
+            [
+              "Bir sızıntı testi her kullanımı kapsar mı?",
+              "Hayır. Yalnızca test edilen sıvı, seviye, yön, süre ve numuneyi kapsar. Model, parça veya kullanım değişirse tekrarlayın."
+            ],
+            [
+              "Temizlik iddiası nasıl ele alınmalı?",
+              "Planlanan talimatı izleyin, sonucu kaydedin ve kesin malzeme ile parçaların belgelerini isteyin. İç test sertifika değildir."
+            ],
+            [
+              "Sipariş ne zaman serbest bırakılır?",
+              "Numune, tasarım, kapasite, malzeme, kapak, ambalaj ve ticari kapsam imzalı kayıtla eşleştiğinde."
+            ]
+          ],
+          "matrix": {
+            "title": "Alıcı karar matrisi",
+            "intro": "Bu matrisi OEM çift kullanımlı bardak projesi için fabrika tekliflerini karşılaştırmak konusunu karşılaştırmak için kullanın; bir varyantı doğrulanmamış vaade dönüştürmeyin.",
+            "head": [
+              "Kriter",
+              "Doğrulanacak",
+              "Kanıt"
+            ],
+            "rows": [
+              [
+                "Kullanım",
+                "Senaryo, içecek ve temizlik",
+                "Numune ve not"
+              ],
+              [
+                "Kapasite",
+                "ml, oz ve ölçüler",
+                "Model kaydı ve tablo"
+              ],
+              [
+                "Kapak ve dekorasyon",
+                "İşlev, renk, logo ve parçalar",
+                "Numune ve tasarım"
+              ],
+              [
+                "Tekrar siparişi",
+                "SKU, koli ve kayıt",
+                "Teklif ve onay"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "B2B karşılaştırması, her iddia bir model, numune veya pazar şartıyla ilişkilendirildiğinde daha güvenilirdir.",
+            "next_step": "Teklif istemeden önce V01007, V01008, V01009 için ml ve oz kapasitesi, kapak, özelleştirme, ambalaj ve açık soruları içeren bir sayfa hazırlayın.",
+            "sources": [
+              {
+                "label": "Regulation (EC) No 1935/2004",
+                "url": "https://eur-lex.europa.eu/eli/reg/2004/1935/oj"
+              },
+              {
+                "label": "Commission Regulation (EC) No 2023/2006",
+                "url": "https://eur-lex.europa.eu/eli/reg/2006/2023/oj"
+              },
+              {
+                "label": "21 CFR Part 177",
+                "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-177"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Gıda ile temas eden malzemeler için Avrupa düzenlemesi",
+            "Avrupa Birliği iyi üretim uygulamaları",
+            "Gıda temaslı plastikler için ABD şartları"
+          ],
+          "related": [
+            {
+              "slug": "what-should-a-wholesale-water-bottle-rfq-include-before-you-ask-for-oem-pricing",
+              "title": "OEM fiyatı istemeden önce toptan şişe RFQ'sunda neler olmalı?",
+              "description": "Model, kapasite, malzeme, logo, ambalaj, varış yeri ve numune listesi."
+            },
+            {
+              "slug": "what-should-importers-confirm-about-mixed-sku-water-bottle-case-packing-before-shipment",
+              "title": "Sevkiyattan önce karışık SKU kolileri hakkında ne doğrulanmalı?",
+              "description": "Varyant, etiket, miktar ve teslim alma riskleri rehberi."
+            },
+            {
+              "slug": "how-should-wholesalers-build-a-multi-capacity-water-bottle-assortment-for-retail-shelves",
+              "title": "Toptancı perakende rafları için farklı kapasitelerde şişe serisini nasıl kurmalı?",
+              "description": "Kapasite, renk, MOQ ve yeniden sipariş rehberi."
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "media": [
+    {
+      "path": "/media/blog/two-way-cup-retail-range-20261208.webp",
+      "contentType": "image/webp",
+      "sourcePath": "data/reviewed/media/two-way-cup-retail-range-20261208.webp"
+    },
+    {
+      "path": "/media/blog/two-way-cup-bulk-quality-check-20261208.webp",
+      "contentType": "image/webp",
+      "sourcePath": "data/reviewed/media/two-way-cup-bulk-quality-check-20261208.webp"
+    },
+    {
+      "path": "/media/blog/two-way-cup-oem-rfq-meeting-20261208.webp",
+      "contentType": "image/webp",
+      "sourcePath": "data/reviewed/media/two-way-cup-oem-rfq-meeting-20261208.webp"
+    }
+  ]
+}

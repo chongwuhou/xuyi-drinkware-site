@@ -49,7 +49,7 @@ def main_html(post, locale, data, prefixes, source_locale):
     )
     body += (
         '<section class="section blog-editorial"><div class="shell"><div class="blog-detail__cover"><img src="'
-        + esc(post["cover"]) + '" alt="' + esc(post["coverAlt"])
+        + esc(post["cover"]) + '" alt="' + esc(data.get("coverAlt") or post["coverAlt"])
         + '" width="1200" height="800" loading="eager" decoding="async"></div>'
         '<div class="blog-editorial__layout"><aside class="blog-editorial__aside"><div class="blog-toc"><span class="eyebrow">'
         + esc(ui(data, "inThisGuide", "IN THIS GUIDE"))
