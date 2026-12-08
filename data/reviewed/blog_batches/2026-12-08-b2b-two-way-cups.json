@@ -171,14 +171,14 @@
       },
       "product_notes": [
         {
-          "sku": "V01001",
+          "sku": "v01001",
           "section": 1,
           "label": {
-            "en": "VV01001 two-way cup",
-            "es": "VV01001 vaso de doble uso",
-            "pt": "VV01001 copo de duas vias",
-            "ru": "VV01001 двухрежимный стакан",
-            "tr": "VV01001 çift kullanımlı bardak"
+            "en": "V01001 two-way cup",
+            "es": "V01001 vaso de doble uso",
+            "pt": "V01001 copo de duas vias",
+            "ru": "V01001 двухрежимный стакан",
+            "tr": "V01001 çift kullanımlı bardak"
           },
           "text": {
             "en": "Use {product} as a comparison sample, then confirm the live model record and closure details.",
@@ -189,14 +189,14 @@
           }
         },
         {
-          "sku": "V01002",
+          "sku": "v01002",
           "section": 3,
           "label": {
-            "en": "VV01002 two-way cup",
-            "es": "VV01002 vaso de doble uso",
-            "pt": "VV01002 copo de duas vias",
-            "ru": "VV01002 двухрежимный стакан",
-            "tr": "VV01002 çift kullanımlı bardak"
+            "en": "V01002 two-way cup",
+            "es": "V01002 vaso de doble uso",
+            "pt": "V01002 copo de duas vias",
+            "ru": "V01002 двухрежимный стакан",
+            "tr": "V01002 çift kullanımlı bardak"
           },
           "text": {
             "en": "Compare {product} with the other selected model using the same capacity, use and test fields.",
@@ -207,14 +207,14 @@
           }
         },
         {
-          "sku": "V01003",
+          "sku": "v01003",
           "section": 5,
           "label": {
-            "en": "VV01003 two-way cup",
-            "es": "VV01003 vaso de doble uso",
-            "pt": "VV01003 copo de duas vias",
-            "ru": "VV01003 двухрежимный стакан",
-            "tr": "VV01003 çift kullanımlı bardak"
+            "en": "V01003 two-way cup",
+            "es": "V01003 vaso de doble uso",
+            "pt": "V01003 copo de duas vias",
+            "ru": "V01003 двухрежимный стакан",
+            "tr": "V01003 çift kullanımlı bardak"
           },
           "text": {
             "en": "Keep {product} in the approved SKU sheet so the next reorder uses the same reference.",
@@ -275,22 +275,22 @@
             "Firmar la ficha antes de liberar el pedido."
           ],
           "faqs": [
-            [
-              "¿Debo empezar con un solo modelo?",
-              "No necesariamente. Empiece con una combinación que cubra el uso principal y añada variantes solo cuando demanda, espacio y reposición estén confirmados."
-            ],
-            [
-              "¿Cómo comparo ml y oz?",
-              "Use ml como base y añada la conversión revisada en oz para el mercado. No mezcle volumen nominal y útil sin confirmación escrita."
-            ],
-            [
-              "¿Puedo personalizar cualquier pieza plástica?",
-              "No lo dé por hecho. Pregunte qué piezas, colores, acabados y métodos están disponibles para el SKU y qué cambio requiere muestra."
-            ],
-            [
-              "¿Qué guardo para repetir el pedido?",
-              "Guarde SKU, enlace, capacidad, material declarado, tapa, color, arte, muestra, embalaje, cantidad y mercado."
-            ]
+            {
+              "question": "¿Debo empezar con un solo modelo?",
+              "answer": "No necesariamente. Empiece con una combinación que cubra el uso principal y añada variantes solo cuando demanda, espacio y reposición estén confirmados."
+            },
+            {
+              "question": "¿Cómo comparo ml y oz?",
+              "answer": "Use ml como base y añada la conversión revisada en oz para el mercado. No mezcle volumen nominal y útil sin confirmación escrita."
+            },
+            {
+              "question": "¿Puedo personalizar cualquier pieza plástica?",
+              "answer": "No lo dé por hecho. Pregunte qué piezas, colores, acabados y métodos están disponibles para el SKU y qué cambio requiere muestra."
+            },
+            {
+              "question": "¿Qué guardo para repetir el pedido?",
+              "answer": "Guarde SKU, enlace, capacidad, material declarado, tapa, color, arte, muestra, embalaje, cantidad y mercado."
+            }
           ],
           "matrix": {
             "title": "Matriz de decisión del comprador",
@@ -413,22 +413,22 @@
             "Assinar a ficha antes de libertar o pedido."
           ],
           "faqs": [
-            [
-              "Devo começar com um único modelo?",
-              "Não necessariamente. Comece com a combinação que cobre o uso principal e acrescente variantes quando procura, espaço e reposição estiverem confirmados."
-            ],
-            [
-              "Como comparo ml e oz?",
-              "Use ml como base e acrescente a conversão revista em oz para o mercado. Não misture volume nominal e útil sem confirmação escrita."
-            ],
-            [
-              "Posso personalizar qualquer peça de plástico?",
-              "Não assuma isso. Pergunte que peças, cores, acabamentos e métodos existem para o SKU e que alteração exige amostra."
-            ],
-            [
-              "O que guardo para repetir o pedido?",
-              "Guarde SKU, ligação, capacidade, material declarado, tampa, cor, arte, amostra, embalagem, quantidade e mercado."
-            ]
+            {
+              "question": "Devo começar com um único modelo?",
+              "answer": "Não necessariamente. Comece com a combinação que cobre o uso principal e acrescente variantes quando procura, espaço e reposição estiverem confirmados."
+            },
+            {
+              "question": "Como comparo ml e oz?",
+              "answer": "Use ml como base e acrescente a conversão revista em oz para o mercado. Não misture volume nominal e útil sem confirmação escrita."
+            },
+            {
+              "question": "Posso personalizar qualquer peça de plástico?",
+              "answer": "Não assuma isso. Pergunte que peças, cores, acabamentos e métodos existem para o SKU e que alteração exige amostra."
+            },
+            {
+              "question": "O que guardo para repetir o pedido?",
+              "answer": "Guarde SKU, ligação, capacidade, material declarado, tampa, cor, arte, amostra, embalagem, quantidade e mercado."
+            }
           ],
           "matrix": {
             "title": "Matriz de decisão do comprador",
@@ -551,22 +551,22 @@
             "Подписать карточку до выпуска заказа."
           ],
           "faqs": [
-            [
-              "Нужно ли начинать с одной модели?",
-              "Не обязательно. Начните с варианта для основного сценария и добавляйте варианты после подтверждения спроса, места и повторной поставки."
-            ],
-            [
-              "Как сравнивать мл и oz?",
-              "Используйте мл как основу и добавьте проверенную конверсию в oz. Не смешивайте номинальный и полезный объём без подтверждения."
-            ],
-            [
-              "Можно ли кастомизировать любую пластиковую деталь?",
-              "Не предполагайте этого. Уточните детали, цвета, покрытия и способы декора для SKU и изменения, требующие образца."
-            ],
-            [
-              "Что сохранить для повторного заказа?",
-              "Сохраните SKU, ссылку, вместимость, материал, крышку, цвет, макет, образец, упаковку, количество и рынок."
-            ]
+            {
+              "question": "Нужно ли начинать с одной модели?",
+              "answer": "Не обязательно. Начните с варианта для основного сценария и добавляйте варианты после подтверждения спроса, места и повторной поставки."
+            },
+            {
+              "question": "Как сравнивать мл и oz?",
+              "answer": "Используйте мл как основу и добавьте проверенную конверсию в oz. Не смешивайте номинальный и полезный объём без подтверждения."
+            },
+            {
+              "question": "Можно ли кастомизировать любую пластиковую деталь?",
+              "answer": "Не предполагайте этого. Уточните детали, цвета, покрытия и способы декора для SKU и изменения, требующие образца."
+            },
+            {
+              "question": "Что сохранить для повторного заказа?",
+              "answer": "Сохраните SKU, ссылку, вместимость, материал, крышку, цвет, макет, образец, упаковку, количество и рынок."
+            }
           ],
           "matrix": {
             "title": "Матрица решения покупателя",
@@ -689,22 +689,22 @@
             "Siparişi serbest bırakmadan önce formu imzalayın."
           ],
           "faqs": [
-            [
-              "Tek modelle mi başlamalıyım?",
-              "Şart değil. Ana kullanımı karşılayan kombinasyonla başlayın; varyantları talep, alan ve tekrar siparişi doğrulanınca ekleyin."
-            ],
-            [
-              "ml ve oz nasıl karşılaştırılır?",
-              "ml'yi temel alın ve pazar için kontrol edilmiş oz karşılığını ekleyin. Yazılı doğrulama olmadan nominal ve kullanılabilir hacmi karıştırmayın."
-            ],
-            [
-              "Her plastik parça özelleştirilebilir mi?",
-              "Bunu varsaymayın. SKU için parça, renk, yüzey ve dekorasyon seçeneklerini ve numune gereğini sorun."
-            ],
-            [
-              "Tekrar siparişi için ne saklamalıyım?",
-              "SKU, bağlantı, kapasite, malzeme, kapak, renk, tasarım, numune, ambalaj, miktar ve pazarı saklayın."
-            ]
+            {
+              "question": "Tek modelle mi başlamalıyım?",
+              "answer": "Şart değil. Ana kullanımı karşılayan kombinasyonla başlayın; varyantları talep, alan ve tekrar siparişi doğrulanınca ekleyin."
+            },
+            {
+              "question": "ml ve oz nasıl karşılaştırılır?",
+              "answer": "ml'yi temel alın ve pazar için kontrol edilmiş oz karşılığını ekleyin. Yazılı doğrulama olmadan nominal ve kullanılabilir hacmi karıştırmayın."
+            },
+            {
+              "question": "Her plastik parça özelleştirilebilir mi?",
+              "answer": "Bunu varsaymayın. SKU için parça, renk, yüzey ve dekorasyon seçeneklerini ve numune gereğini sorun."
+            },
+            {
+              "question": "Tekrar siparişi için ne saklamalıyım?",
+              "answer": "SKU, bağlantı, kapasite, malzeme, kapak, renk, tasarım, numune, ambalaj, miktar ve pazarı saklayın."
+            }
           ],
           "matrix": {
             "title": "Alıcı karar matrisi",
@@ -948,14 +948,14 @@
       },
       "product_notes": [
         {
-          "sku": "V01004",
+          "sku": "v01004",
           "section": 1,
           "label": {
-            "en": "VV01004 two-way cup",
-            "es": "VV01004 vaso de doble uso",
-            "pt": "VV01004 copo de duas vias",
-            "ru": "VV01004 двухрежимный стакан",
-            "tr": "VV01004 çift kullanımlı bardak"
+            "en": "V01004 two-way cup",
+            "es": "V01004 vaso de doble uso",
+            "pt": "V01004 copo de duas vias",
+            "ru": "V01004 двухрежимный стакан",
+            "tr": "V01004 çift kullanımlı bardak"
           },
           "text": {
             "en": "Use {product} as a comparison sample, then confirm the live model record and closure details.",
@@ -966,14 +966,14 @@
           }
         },
         {
-          "sku": "V01005",
+          "sku": "v01005",
           "section": 3,
           "label": {
-            "en": "VV01005 two-way cup",
-            "es": "VV01005 vaso de doble uso",
-            "pt": "VV01005 copo de duas vias",
-            "ru": "VV01005 двухрежимный стакан",
-            "tr": "VV01005 çift kullanımlı bardak"
+            "en": "V01005 two-way cup",
+            "es": "V01005 vaso de doble uso",
+            "pt": "V01005 copo de duas vias",
+            "ru": "V01005 двухрежимный стакан",
+            "tr": "V01005 çift kullanımlı bardak"
           },
           "text": {
             "en": "Compare {product} with the other selected model using the same capacity, use and test fields.",
@@ -984,14 +984,14 @@
           }
         },
         {
-          "sku": "V01006",
+          "sku": "v01006",
           "section": 5,
           "label": {
-            "en": "VV01006 two-way cup",
-            "es": "VV01006 vaso de doble uso",
-            "pt": "VV01006 copo de duas vias",
-            "ru": "VV01006 двухрежимный стакан",
-            "tr": "VV01006 çift kullanımlı bardak"
+            "en": "V01006 two-way cup",
+            "es": "V01006 vaso de doble uso",
+            "pt": "V01006 copo de duas vias",
+            "ru": "V01006 двухрежимный стакан",
+            "tr": "V01006 çift kullanımlı bardak"
           },
           "text": {
             "en": "Keep {product} in the approved SKU sheet so the next reorder uses the same reference.",
@@ -1052,22 +1052,22 @@
             "Firmar la ficha antes de liberar el pedido."
           ],
           "faqs": [
-            [
-              "¿Qué pruebas son mínimas?",
-              "Pruebe el modelo y la tapa exactos para manejo, cierre, fuga limitada, limpieza, decoración y embalaje. Registre condiciones y aceptación."
-            ],
-            [
-              "¿Una prueba de fuga cubre todos los usos?",
-              "No. Solo cubre líquido, nivel, orientación, tiempo y muestra probados. Repita si cambia el modelo, componente o uso."
-            ],
-            [
-              "¿Cómo trato una afirmación de limpieza?",
-              "Siga la instrucción prevista, registre el resultado y pida documentos del material y componentes exactos. Una prueba interna no es una certificación."
-            ],
-            [
-              "¿Cuándo libero el pedido?",
-              "Cuando muestra, arte, capacidad, material, cierre, embalaje y alcance comercial coincidan con el registro firmado."
-            ]
+            {
+              "question": "¿Qué pruebas son mínimas?",
+              "answer": "Pruebe el modelo y la tapa exactos para manejo, cierre, fuga limitada, limpieza, decoración y embalaje. Registre condiciones y aceptación."
+            },
+            {
+              "question": "¿Una prueba de fuga cubre todos los usos?",
+              "answer": "No. Solo cubre líquido, nivel, orientación, tiempo y muestra probados. Repita si cambia el modelo, componente o uso."
+            },
+            {
+              "question": "¿Cómo trato una afirmación de limpieza?",
+              "answer": "Siga la instrucción prevista, registre el resultado y pida documentos del material y componentes exactos. Una prueba interna no es una certificación."
+            },
+            {
+              "question": "¿Cuándo libero el pedido?",
+              "answer": "Cuando muestra, arte, capacidad, material, cierre, embalaje y alcance comercial coincidan con el registro firmado."
+            }
           ],
           "matrix": {
             "title": "Matriz de decisión del comprador",
@@ -1190,22 +1190,22 @@
             "Assinar a ficha antes de libertar o pedido."
           ],
           "faqs": [
-            [
-              "Que testes são mínimos?",
-              "Teste o modelo e a tampa exatos quanto a manuseamento, fecho, fuga limitada, lavagem, decoração e embalagem. Registe condições e aceitação."
-            ],
-            [
-              "Um teste de fuga cobre todos os usos?",
-              "Não. Cobre apenas líquido, nível, orientação, tempo e amostra testados. Repita se mudar modelo, componente ou uso."
-            ],
-            [
-              "Como trato uma afirmação de lavagem?",
-              "Siga a instrução prevista, registe o resultado e peça documentos dos materiais e componentes exatos. Um ensaio interno não é certificação."
-            ],
-            [
-              "Quando libero o pedido?",
-              "Quando amostra, arte, capacidade, material, fecho, embalagem e âmbito comercial coincidirem com o registo assinado."
-            ]
+            {
+              "question": "Que testes são mínimos?",
+              "answer": "Teste o modelo e a tampa exatos quanto a manuseamento, fecho, fuga limitada, lavagem, decoração e embalagem. Registe condições e aceitação."
+            },
+            {
+              "question": "Um teste de fuga cobre todos os usos?",
+              "answer": "Não. Cobre apenas líquido, nível, orientação, tempo e amostra testados. Repita se mudar modelo, componente ou uso."
+            },
+            {
+              "question": "Como trato uma afirmação de lavagem?",
+              "answer": "Siga a instrução prevista, registe o resultado e peça documentos dos materiais e componentes exatos. Um ensaio interno não é certificação."
+            },
+            {
+              "question": "Quando libero o pedido?",
+              "answer": "Quando amostra, arte, capacidade, material, fecho, embalagem e âmbito comercial coincidirem com o registo assinado."
+            }
           ],
           "matrix": {
             "title": "Matriz de decisão do comprador",
@@ -1328,22 +1328,22 @@
             "Подписать карточку до выпуска заказа."
           ],
           "faqs": [
-            [
-              "Какие проверки минимальны?",
-              "Проверьте точную модель и крышку по обращению, закрытию, ограниченной проверке протечки, очистке, декору и упаковке. Запишите условия и приёмку."
-            ],
-            [
-              "Охватывает ли один тест протечки все сценарии?",
-              "Нет. Он охватывает только проверенные жидкость, уровень, положение, время и образец. Повторите при изменении модели, детали или использования."
-            ],
-            [
-              "Как обращаться с заявлением об очистке?",
-              "Следуйте инструкции, запишите результат и запросите документы для точных материалов и деталей. Внутренняя проверка не является сертификацией."
-            ],
-            [
-              "Когда выпускать заказ?",
-              "Когда образец, макет, вместимость, материал, закрытие, упаковка и коммерческий объём совпадают с подписанной записью."
-            ]
+            {
+              "question": "Какие проверки минимальны?",
+              "answer": "Проверьте точную модель и крышку по обращению, закрытию, ограниченной проверке протечки, очистке, декору и упаковке. Запишите условия и приёмку."
+            },
+            {
+              "question": "Охватывает ли один тест протечки все сценарии?",
+              "answer": "Нет. Он охватывает только проверенные жидкость, уровень, положение, время и образец. Повторите при изменении модели, детали или использования."
+            },
+            {
+              "question": "Как обращаться с заявлением об очистке?",
+              "answer": "Следуйте инструкции, запишите результат и запросите документы для точных материалов и деталей. Внутренняя проверка не является сертификацией."
+            },
+            {
+              "question": "Когда выпускать заказ?",
+              "answer": "Когда образец, макет, вместимость, материал, закрытие, упаковка и коммерческий объём совпадают с подписанной записью."
+            }
           ],
           "matrix": {
             "title": "Матрица решения покупателя",
@@ -1466,22 +1466,22 @@
             "Siparişi serbest bırakmadan önce formu imzalayın."
           ],
           "faqs": [
-            [
-              "Hangi testler minimumdur?",
-              "Kesin model ve kapağı kullanım, kapanma, sınırlı sızıntı, temizlik, dekorasyon ve ambalaj açısından test edin. Şartları ve kabulü kaydedin."
-            ],
-            [
-              "Bir sızıntı testi her kullanımı kapsar mı?",
-              "Hayır. Yalnızca test edilen sıvı, seviye, yön, süre ve numuneyi kapsar. Model, parça veya kullanım değişirse tekrarlayın."
-            ],
-            [
-              "Temizlik iddiası nasıl ele alınmalı?",
-              "Planlanan talimatı izleyin, sonucu kaydedin ve kesin malzeme ile parçaların belgelerini isteyin. İç test sertifika değildir."
-            ],
-            [
-              "Sipariş ne zaman serbest bırakılır?",
-              "Numune, tasarım, kapasite, malzeme, kapak, ambalaj ve ticari kapsam imzalı kayıtla eşleştiğinde."
-            ]
+            {
+              "question": "Hangi testler minimumdur?",
+              "answer": "Kesin model ve kapağı kullanım, kapanma, sınırlı sızıntı, temizlik, dekorasyon ve ambalaj açısından test edin. Şartları ve kabulü kaydedin."
+            },
+            {
+              "question": "Bir sızıntı testi her kullanımı kapsar mı?",
+              "answer": "Hayır. Yalnızca test edilen sıvı, seviye, yön, süre ve numuneyi kapsar. Model, parça veya kullanım değişirse tekrarlayın."
+            },
+            {
+              "question": "Temizlik iddiası nasıl ele alınmalı?",
+              "answer": "Planlanan talimatı izleyin, sonucu kaydedin ve kesin malzeme ile parçaların belgelerini isteyin. İç test sertifika değildir."
+            },
+            {
+              "question": "Sipariş ne zaman serbest bırakılır?",
+              "answer": "Numune, tasarım, kapasite, malzeme, kapak, ambalaj ve ticari kapsam imzalı kayıtla eşleştiğinde."
+            }
           ],
           "matrix": {
             "title": "Alıcı karar matrisi",
@@ -1725,14 +1725,14 @@
       },
       "product_notes": [
         {
-          "sku": "V01007",
+          "sku": "v01007",
           "section": 1,
           "label": {
-            "en": "VV01007 two-way cup",
-            "es": "VV01007 vaso de doble uso",
-            "pt": "VV01007 copo de duas vias",
-            "ru": "VV01007 двухрежимный стакан",
-            "tr": "VV01007 çift kullanımlı bardak"
+            "en": "V01007 two-way cup",
+            "es": "V01007 vaso de doble uso",
+            "pt": "V01007 copo de duas vias",
+            "ru": "V01007 двухрежимный стакан",
+            "tr": "V01007 çift kullanımlı bardak"
           },
           "text": {
             "en": "Use {product} as a comparison sample, then confirm the live model record and closure details.",
@@ -1743,14 +1743,14 @@
           }
         },
         {
-          "sku": "V01008",
+          "sku": "v01008",
           "section": 3,
           "label": {
-            "en": "VV01008 two-way cup",
-            "es": "VV01008 vaso de doble uso",
-            "pt": "VV01008 copo de duas vias",
-            "ru": "VV01008 двухрежимный стакан",
-            "tr": "VV01008 çift kullanımlı bardak"
+            "en": "V01008 two-way cup",
+            "es": "V01008 vaso de doble uso",
+            "pt": "V01008 copo de duas vias",
+            "ru": "V01008 двухрежимный стакан",
+            "tr": "V01008 çift kullanımlı bardak"
           },
           "text": {
             "en": "Compare {product} with the other selected model using the same capacity, use and test fields.",
@@ -1761,14 +1761,14 @@
           }
         },
         {
-          "sku": "V01009",
+          "sku": "v01009",
           "section": 5,
           "label": {
-            "en": "VV01009 two-way cup",
-            "es": "VV01009 vaso de doble uso",
-            "pt": "VV01009 copo de duas vias",
-            "ru": "VV01009 двухрежимный стакан",
-            "tr": "VV01009 çift kullanımlı bardak"
+            "en": "V01009 two-way cup",
+            "es": "V01009 vaso de doble uso",
+            "pt": "V01009 copo de duas vias",
+            "ru": "V01009 двухрежимный стакан",
+            "tr": "V01009 çift kullanımlı bardak"
           },
           "text": {
             "en": "Keep {product} in the approved SKU sheet so the next reorder uses the same reference.",
@@ -1829,22 +1829,22 @@
             "Firmar la ficha antes de liberar el pedido."
           ],
           "faqs": [
-            [
-              "¿Qué pruebas son mínimas?",
-              "Pruebe el modelo y la tapa exactos para manejo, cierre, fuga limitada, limpieza, decoración y embalaje. Registre condiciones y aceptación."
-            ],
-            [
-              "¿Una prueba de fuga cubre todos los usos?",
-              "No. Solo cubre líquido, nivel, orientación, tiempo y muestra probados. Repita si cambia el modelo, componente o uso."
-            ],
-            [
-              "¿Cómo trato una afirmación de limpieza?",
-              "Siga la instrucción prevista, registre el resultado y pida documentos del material y componentes exactos. Una prueba interna no es una certificación."
-            ],
-            [
-              "¿Cuándo libero el pedido?",
-              "Cuando muestra, arte, capacidad, material, cierre, embalaje y alcance comercial coincidan con el registro firmado."
-            ]
+            {
+              "question": "¿Qué pruebas son mínimas?",
+              "answer": "Pruebe el modelo y la tapa exactos para manejo, cierre, fuga limitada, limpieza, decoración y embalaje. Registre condiciones y aceptación."
+            },
+            {
+              "question": "¿Una prueba de fuga cubre todos los usos?",
+              "answer": "No. Solo cubre líquido, nivel, orientación, tiempo y muestra probados. Repita si cambia el modelo, componente o uso."
+            },
+            {
+              "question": "¿Cómo trato una afirmación de limpieza?",
+              "answer": "Siga la instrucción prevista, registre el resultado y pida documentos del material y componentes exactos. Una prueba interna no es una certificación."
+            },
+            {
+              "question": "¿Cuándo libero el pedido?",
+              "answer": "Cuando muestra, arte, capacidad, material, cierre, embalaje y alcance comercial coincidan con el registro firmado."
+            }
           ],
           "matrix": {
             "title": "Matriz de decisión del comprador",
@@ -1967,22 +1967,22 @@
             "Assinar a ficha antes de libertar o pedido."
           ],
           "faqs": [
-            [
-              "Que testes são mínimos?",
-              "Teste o modelo e a tampa exatos quanto a manuseamento, fecho, fuga limitada, lavagem, decoração e embalagem. Registe condições e aceitação."
-            ],
-            [
-              "Um teste de fuga cobre todos os usos?",
-              "Não. Cobre apenas líquido, nível, orientação, tempo e amostra testados. Repita se mudar modelo, componente ou uso."
-            ],
-            [
-              "Como trato uma afirmação de lavagem?",
-              "Siga a instrução prevista, registe o resultado e peça documentos dos materiais e componentes exatos. Um ensaio interno não é certificação."
-            ],
-            [
-              "Quando libero o pedido?",
-              "Quando amostra, arte, capacidade, material, fecho, embalagem e âmbito comercial coincidirem com o registo assinado."
-            ]
+            {
+              "question": "Que testes são mínimos?",
+              "answer": "Teste o modelo e a tampa exatos quanto a manuseamento, fecho, fuga limitada, lavagem, decoração e embalagem. Registe condições e aceitação."
+            },
+            {
+              "question": "Um teste de fuga cobre todos os usos?",
+              "answer": "Não. Cobre apenas líquido, nível, orientação, tempo e amostra testados. Repita se mudar modelo, componente ou uso."
+            },
+            {
+              "question": "Como trato uma afirmação de lavagem?",
+              "answer": "Siga a instrução prevista, registe o resultado e peça documentos dos materiais e componentes exatos. Um ensaio interno não é certificação."
+            },
+            {
+              "question": "Quando libero o pedido?",
+              "answer": "Quando amostra, arte, capacidade, material, fecho, embalagem e âmbito comercial coincidirem com o registo assinado."
+            }
           ],
           "matrix": {
             "title": "Matriz de decisão do comprador",
@@ -2105,22 +2105,22 @@
             "Подписать карточку до выпуска заказа."
           ],
           "faqs": [
-            [
-              "Какие проверки минимальны?",
-              "Проверьте точную модель и крышку по обращению, закрытию, ограниченной проверке протечки, очистке, декору и упаковке. Запишите условия и приёмку."
-            ],
-            [
-              "Охватывает ли один тест протечки все сценарии?",
-              "Нет. Он охватывает только проверенные жидкость, уровень, положение, время и образец. Повторите при изменении модели, детали или использования."
-            ],
-            [
-              "Как обращаться с заявлением об очистке?",
-              "Следуйте инструкции, запишите результат и запросите документы для точных материалов и деталей. Внутренняя проверка не является сертификацией."
-            ],
-            [
-              "Когда выпускать заказ?",
-              "Когда образец, макет, вместимость, материал, закрытие, упаковка и коммерческий объём совпадают с подписанной записью."
-            ]
+            {
+              "question": "Какие проверки минимальны?",
+              "answer": "Проверьте точную модель и крышку по обращению, закрытию, ограниченной проверке протечки, очистке, декору и упаковке. Запишите условия и приёмку."
+            },
+            {
+              "question": "Охватывает ли один тест протечки все сценарии?",
+              "answer": "Нет. Он охватывает только проверенные жидкость, уровень, положение, время и образец. Повторите при изменении модели, детали или использования."
+            },
+            {
+              "question": "Как обращаться с заявлением об очистке?",
+              "answer": "Следуйте инструкции, запишите результат и запросите документы для точных материалов и деталей. Внутренняя проверка не является сертификацией."
+            },
+            {
+              "question": "Когда выпускать заказ?",
+              "answer": "Когда образец, макет, вместимость, материал, закрытие, упаковка и коммерческий объём совпадают с подписанной записью."
+            }
           ],
           "matrix": {
             "title": "Матрица решения покупателя",
@@ -2243,22 +2243,22 @@
             "Siparişi serbest bırakmadan önce formu imzalayın."
           ],
           "faqs": [
-            [
-              "Hangi testler minimumdur?",
-              "Kesin model ve kapağı kullanım, kapanma, sınırlı sızıntı, temizlik, dekorasyon ve ambalaj açısından test edin. Şartları ve kabulü kaydedin."
-            ],
-            [
-              "Bir sızıntı testi her kullanımı kapsar mı?",
-              "Hayır. Yalnızca test edilen sıvı, seviye, yön, süre ve numuneyi kapsar. Model, parça veya kullanım değişirse tekrarlayın."
-            ],
-            [
-              "Temizlik iddiası nasıl ele alınmalı?",
-              "Planlanan talimatı izleyin, sonucu kaydedin ve kesin malzeme ile parçaların belgelerini isteyin. İç test sertifika değildir."
-            ],
-            [
-              "Sipariş ne zaman serbest bırakılır?",
-              "Numune, tasarım, kapasite, malzeme, kapak, ambalaj ve ticari kapsam imzalı kayıtla eşleştiğinde."
-            ]
+            {
+              "question": "Hangi testler minimumdur?",
+              "answer": "Kesin model ve kapağı kullanım, kapanma, sınırlı sızıntı, temizlik, dekorasyon ve ambalaj açısından test edin. Şartları ve kabulü kaydedin."
+            },
+            {
+              "question": "Bir sızıntı testi her kullanımı kapsar mı?",
+              "answer": "Hayır. Yalnızca test edilen sıvı, seviye, yön, süre ve numuneyi kapsar. Model, parça veya kullanım değişirse tekrarlayın."
+            },
+            {
+              "question": "Temizlik iddiası nasıl ele alınmalı?",
+              "answer": "Planlanan talimatı izleyin, sonucu kaydedin ve kesin malzeme ile parçaların belgelerini isteyin. İç test sertifika değildir."
+            },
+            {
+              "question": "Sipariş ne zaman serbest bırakılır?",
+              "answer": "Numune, tasarım, kapasite, malzeme, kapak, ambalaj ve ticari kapsam imzalı kayıtla eşleştiğinde."
+            }
           ],
           "matrix": {
             "title": "Alıcı karar matrisi",
