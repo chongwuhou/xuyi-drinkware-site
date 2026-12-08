@@ -205,8 +205,19 @@ def build_batch_payload(document, source_locale, prefixes, targets, batch_path, 
                     raise ValueError(source["slug"] + " missing related translation " + locale + " " + related_slug)
                 data["related"].append({"slug": related_slug, "title": item["title"], "description": item["description"]})
             main, card = render_post(source, locale, data, prefixes, source_locale)
-            if main.count('class="blog-section"') != 7 or main.count('class="blog-editorial__product-link"') != 3 or main.count('class="blog-related__item"') != 3 or main.count('class="blog-buyer-matrix"') != 1 or main.count("<details>") != len(data.get("faqs", [])):
-                raise ValueError(source["slug"] + " " + locale + " HTML contract failed")
+            expected_faqs = len(data.get("faqs", []))
+            expected_byline = '<p class="blog-author-byline"><a rel="author" href="' + prefixes.get(locale, "/" + locale) + '/about/">'
+            if (
+                main.count('class="blog-section"') != 7
+                or main.count('class="blog-editorial__product-link"') != 3
+                or main.count('class="blog-related__item"') != 3
+                or main.count('class="blog-buyer-matrix"') != 1
+                or main.count("<details>") != expected_faqs
+                or "<summary></summary><p></p>" in main
+                or main.count('class="blog-author-byline"') != 1
+                or expected_byline not in main
+            ):
+                raise ValueError(source["slug"] + " " + locale + " HTML contract failed: FAQ/byline/content")
             translations.append({"route": "/blog/" + source["slug"] + "/", "locale": locale, "title": data["title"], "description": data["description"], "mainHtml": main})
             cards.append({"slug": source["slug"], "locale": locale, "html": card})
     return {
