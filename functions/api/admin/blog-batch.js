@@ -84,7 +84,7 @@ function validatePayload(payload, locales, localePaths) {
         html.includes("<summary></summary><p></p>") ||
         count(html, 'class="blog-author-byline"') !== 1 ||
         !html.includes('<p class="blog-author-byline"><a rel="author" href="' + expectedAuthorHref + '">') ||
-        /href="[^"]*\\/products\\/[A-Z][A-Z0-9_-]*\\//.test(html)) {
+        /href="[^"]*\/products\/[A-Z][A-Z0-9_-]*\//.test(html)) {
       throw Error("Reviewed translation failed validation: " + key);
     }
     seenTranslations.add(key);
@@ -197,7 +197,7 @@ export async function onRequestPost(context) {
             body.includes("<summary></summary><p></p>") ||
             count(body, 'class="blog-author-byline"') !== 1 ||
             !body.includes('<p class="blog-author-byline"><a rel="author" href="' + expectedAuthorHref + '">') ||
-            /href="[^"]*\\/products\\/[A-Z][A-Z0-9_-]*\\//.test(body)) return reply({ error: "Final article translation is incomplete: " + slug + "|" + locale }, 409);
+            /href="[^"]*\/products\/[A-Z][A-Z0-9_-]*\//.test(body)) return reply({ error: "Final article translation is incomplete: " + slug + "|" + locale }, 409);
       }
     }
 
