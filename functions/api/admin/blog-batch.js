@@ -22,7 +22,13 @@ function configuredLocales(config) {
   return publicLanguages(config).filter(item => item.code !== config.sourceLocale).map(item => item.code);
 }
 
-function validatePayload(payload, locales) {
+function configuredLocalePaths(config) {
+  return Object.fromEntries(publicLanguages(config)
+    .filter(item => item.code !== config.sourceLocale)
+    .map(item => [item.code, String(item.pathPrefix || item.code).replace(/^\\/+|\\/+$/g, "")]));
+}
+
+function validatePayload(payload, locales, localePaths) {
   if (!payload || !Array.isArray(payload.posts) || payload.posts.length < 1 || payload.posts.length > 12 ||
       !Array.isArray(payload.translations) || !Array.isArray(payload.indexCards)) {
     throw Error("A reviewed Blog batch must contain posts, translations and index cards.");
@@ -68,12 +74,17 @@ function validatePayload(payload, locales) {
       'class="blog-meta"',
       'class="blog-editorial__cta"'
     ];
+    const expectedAuthorHref = "/" + (localePaths[locale] || locale) + "/about/";
     if (!match || !expected.has(match[1]) || !locales.includes(locale) || seenTranslations.has(key) ||
         String(item?.title || "").length < 12 || String(item?.description || "").length < 25 ||
         html.length < 5000 || html.length > 250000 || unsafeHtml.test(html) ||
         (!requiredPageMarkers.every(marker => marker.startsWith("class=") ? hasClass(html, marker.slice(7, -1)) : html.includes(marker))) ||
         count(html, 'id="primary-sources"') !== 1 || count(html, 'class="blog-editorial__product-link"') !== 3 ||
-        count(html, 'class="blog-related__item"') !== 3 || count(html, 'class="blog-buyer-matrix"') !== 1 || count(html, "<details>") !== 4) {
+        count(html, 'class="blog-related__item"') !== 3 || count(html, 'class="blog-buyer-matrix"') !== 1 || count(html, "<details>") !== 4 ||
+        html.includes("<summary></summary><p></p>") ||
+        count(html, 'class="blog-author-byline"') !== 1 ||
+        !html.includes('<p class="blog-author-byline"><a rel="author" href="' + expectedAuthorHref + '">') ||
+        /href="[^"]*\\/products\\/[A-Z][A-Z0-9_-]*\\//.test(html)) {
       throw Error("Reviewed translation failed validation: " + key);
     }
     seenTranslations.add(key);
@@ -120,7 +131,8 @@ export async function onRequestPost(context) {
     }
     const languageConfig = await loadLanguageConfig(db);
     const locales = configuredLocales(languageConfig);
-    const slugs = validatePayload(payload, locales);
+    const localePaths = configuredLocalePaths(languageConfig);
+    const slugs = validatePayload(payload, locales, localePaths);
     const now = new Date().toISOString();
 
     // Preflight conflicts before any write. A rerun is idempotent only when
@@ -180,7 +192,12 @@ export async function onRequestPost(context) {
         const detail = await db.prepare("SELECT translated_json FROM xuyi_translation_overrides WHERE resource_id=? AND locale=?").bind("page:/blog/" + slug + "/", locale).first();
         let detailJson; try { detailJson = JSON.parse(detail?.translated_json || "{}"); } catch { return reply({ error: "Final article translation JSON invalid: " + slug + "|" + locale }, 409); }
         const body = String(detailJson.mainHtml || "");
-        if (body.length < 5000 || count(body, 'class="blog-section"') !== 7 || count(body, 'class="blog-editorial__product-link"') !== 3 || count(body, 'class="blog-related__item"') !== 3 || count(body, 'class="blog-buyer-matrix"') !== 1 || count(body, "<details>") !== 4) return reply({ error: "Final article translation is incomplete: " + slug + "|" + locale }, 409);
+        const expectedAuthorHref = "/" + (localePaths[locale] || locale) + "/about/";
+        if (body.length < 5000 || count(body, 'class="blog-section"') !== 7 || count(body, 'class="blog-editorial__product-link"') !== 3 || count(body, 'class="blog-related__item"') !== 3 || count(body, 'class="blog-buyer-matrix"') !== 1 || count(body, "<details>") !== 4 ||
+            body.includes("<summary></summary><p></p>") ||
+            count(body, 'class="blog-author-byline"') !== 1 ||
+            !body.includes('<p class="blog-author-byline"><a rel="author" href="' + expectedAuthorHref + '">') ||
+            /href="[^"]*\\/products\\/[A-Z][A-Z0-9_-]*\\//.test(body)) return reply({ error: "Final article translation is incomplete: " + slug + "|" + locale }, 409);
       }
     }
 
