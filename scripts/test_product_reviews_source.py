@@ -112,8 +112,16 @@ for loc in ("en","es","pt","ru","tr"):
         assert generated_real.count('class="product-review"')==2,(loc,"D1 reviews not injected")
 
     # A real CMS owner-authored module is authoritative; never duplicate it.
-    modified=original.replace("</main>",'<section id="xuyi-customer-reviews">Owner-edited feedback</section></main>',1)
-    assert at_product_source(modified,"2305",loc,source)==modified
+    if 'id="xuyi-customer-reviews"' in original:
+        # The page already owns its review module.  A rebuild may reconcile
+        # Product JSON-LD to those visible cards, but must not add a second
+        # card or replace the owner copy.
+        reconciled=at_product_source(original,"2305",loc,source)
+        assert reconciled.count('class="product-review"')==len(owner or []),(loc,"owner review duplicated")
+        assert all(html.escape(item["author"]) in reconciled for item in (owner or [])),(loc,"owner review lost")
+    else:
+        modified=original.replace("</main>",'<section id="xuyi-customer-reviews">Owner-edited feedback</section></main>',1)
+        assert at_product_source(modified,"2305",loc,source)==modified
     # Other models can never inherit testimonials via the global site cache.
     assert at_product_source(original,"2095",loc,source)==original
 
