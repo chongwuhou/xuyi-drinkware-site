@@ -1,6 +1,13 @@
 """Verify the release workflow's source/build/artifact/online ordering."""
 
 from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+import json
+import os
+import subprocess
+
+from release_context import ReleaseContext
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,4 +41,52 @@ assert "python scripts/run_release_gate.py primary" in build
 assert "python scripts/run_release_gate.py rebuild" in build
 assert "python scripts/run_release_gate.py post-migration" in deploy
 
+def assert_release_revision_contract():
+    import build_release
+
+    with TemporaryDirectory() as test_dir:
+        root = Path(test_dir)
+        (root / "deployment").mkdir()
+        (root / "_local_ops").mkdir()
+        (root / "deployment/site.config.json").write_bytes(
+            (ROOT / "deployment/site.config.json").read_bytes()
+        )
+        snapshot = root / "_local_ops/build-snapshot.json"
+        dist = root / "dist"
+        dist.mkdir()
+        marker = dist / "previous.txt"
+        marker.write_text("preserve", encoding="utf-8")
+        state = {"site": "xuyi-drinkware-site", "schemaVersion": 1,
+                 "pages": {}, "products": [], "blogPosts": [], "languages": []}
+
+        for malformed in ({}, {"publishRevision": None}, {"publishRevision": True},
+                          {"publishRevision": -1}, {"publishRevision": "1103"},
+                          {"publishRevision": 1.5}):
+            snapshot.write_text(json.dumps(state | malformed), encoding="utf-8")
+            with patch.object(build_release, "ROOT", root), patch.object(
+                build_release, "prepare_static_tree"
+            ) as generate:
+                try:
+                    build_release.main()
+                except SystemExit as exc:
+                    assert "non-negative integer publishRevision" in str(exc)
+                else:
+                    raise AssertionError(f"bad snapshot accepted: {malformed}")
+                generate.assert_not_called()
+                assert marker.read_text(encoding="utf-8") == "preserve"
+
+        with patch.dict(os.environ, {"XUYI_BUILD_SNAPSHOT": "stale", "XUYI_PUBLISH_REVISION": "1"}):
+            for explicit in (0, 1103):
+                snapshot.write_text(json.dumps(state | {"publishRevision": explicit}), encoding="utf-8")
+                release = ReleaseContext.load(root)
+                release.validate_identity()
+                env = release.build_environment()
+                assert env["XUYI_BUILD_SNAPSHOT"] == str(snapshot)
+                assert env["XUYI_PUBLISH_REVISION"] == str(explicit)
+                assert env["XUYI_REQUIRE_D1_CATALOG"] == "1"
+                assert os.environ["XUYI_PUBLISH_REVISION"] == "1"
+
+
+assert_release_revision_contract()
+subprocess.run(["node", "scripts/test_build_snapshot_revision.mjs"], cwd=ROOT, check=True)
 print("XUYI_RELEASE_STAGE_CONTRACT_PASSED")

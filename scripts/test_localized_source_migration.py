@@ -97,6 +97,27 @@ assert 'class="home-bpa-verification"' in add_home_bpa_note(hero_note, "es")
 single_quote_hero = "<section><p class='hero__note'>Owner-edited localized note</p></section>"
 assert 'class="home-bpa-verification"' in add_home_bpa_note(single_quote_hero, "pt")
 
+# Owner-authored lookalikes are not migration markers or approved insertion anchors.
+for owner in (
+    '<div class="home-bpa-verification-shadow">Keep exactly.</div>',
+    '<aside data-class="home-bpa-verification">Keep exactly.</aside>',
+    """<aside title='editor class="home-bpa-verification"'>Keep exactly.</aside>""",
+):
+    assert dedupe_home_bpa_note(owner) == owner
+    assert add_home_bpa_note(owner, "es") == owner
+    original = owner + marker + owner + span_marker + owner
+    expected = owner + marker + owner + owner
+    assert add_home_bpa_note(original, "es") == expected
+    assert add_home_bpa_note(expected, "es") == expected
+
+for owner in ('<p data-class="hero__note">Keep.</p>', '<p class="hero__note-shadow">Keep.</p>'):
+    assert add_home_bpa_note(owner, "pt") == owner
+
+mixed = """<div data-class="home-bpa-verification" CLASS='editor home-bpa-verification reviewed'>one</div>"""
+normalized = '<div data-class="home-bpa-verification" class="home-bpa-verification">one</div>'
+assert dedupe_home_bpa_note(mixed) == normalized
+assert dedupe_home_bpa_note(normalized) == normalized
+
 print("XUYI_LOCALIZED_SOURCE_MIGRATION_CONTRACT_PASSED")
 
 

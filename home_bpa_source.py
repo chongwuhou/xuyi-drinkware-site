@@ -15,33 +15,32 @@ _SOURCE={
 "tr":("Taizhou, Çin · Plastik içecek ürünleri · OEM/ODM talepleri","BPA İÇERMEZ Mİ?","Modele özel malzeme ve test doğrulaması isteyin")
 }
 
-_MARKER_RE = re.compile(
-    r'''<(?P<tag>[a-z][\w:-]*)\b(?=[^>]*\bclass\s*=\s*["'][^"']*\bhome-bpa-verification\b[^"']*["'])[^>]*>[\s\S]*?</(?P=tag)>''',
-    re.IGNORECASE,
-)
+def _class_block_pattern(tag, token):
+    # Consume entire quoted values; class-like text inside other attributes is not a class.
+    attr = r"""(?:[^<>"']|"[^"]*"|'[^']*')"""
+    space = r"[ \t\r\n\f]"
+    value = rf"""(?P<quote>["'])(?:[^"']*?{space})?{re.escape(token)}(?={space}|(?P=quote))[^"']*(?P=quote)"""
+    return re.compile(
+        rf"<(?P<tag>{tag})(?=[\s>]){attr}*?{space}+(?P<marker_class>class\s*=\s*{value}){attr}*>[\s\S]*?</(?P=tag)>",
+        re.IGNORECASE,
+    )
 
-_HERO_NOTE_RE = re.compile(
-    r'''<p\b(?=[^>]*\bclass\s*=\s*["'][^"']*\bhero__note\b[^"']*["'])[^>]*>[\s\S]*?</p>''',
-    re.IGNORECASE,
-)
+
+_MARKER_RE = _class_block_pattern(r"[a-z][\w:-]*", "home-bpa-verification")
+_HERO_NOTE_RE = _class_block_pattern("p", "hero__note")
 
 
 def _canonicalize_marker(body, match):
-    block = re.sub(
-        r'''\bclass\s*=\s*["'][^"']*\bhome-bpa-verification\b[^"']*["']''',
-        'class="home-bpa-verification"',
-        match.group(0),
-        count=1,
-    )
-    return body[: match.start()] + block + body[match.end() :]
+    start, end = match.span("marker_class")
+    return body[:start] + 'class="home-bpa-verification"' + body[end:]
 
 
 def dedupe_home_bpa_note(body):
     """Keep the first reviewed homepage verification note only.
 
     This is used by the guarded source migration and its one bootstrap build.
-    It never rewrites a homepage without at least two exact verification
-    blocks, so an owner-authored single block remains untouched.
+    Only exact class tokens mark managed blocks. A single managed block has
+    its class normalized; owner-authored lookalikes remain untouched.
     """
     matches = list(_MARKER_RE.finditer(body))
     if not matches:

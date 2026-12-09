@@ -51,20 +51,32 @@ class ReleaseContext:
                 "Refusing release without an authenticated D1 snapshot; "
                 "run scripts/fetch_build_snapshot.py first"
             )
-        if self.state.get("site") != "xuyi-drinkware-site" or self.state.get("schemaVersion") != 1:
+        if (not isinstance(self.state, dict)
+                or self.state.get("site") != "xuyi-drinkware-site"
+                or self.state.get("schemaVersion") != 1):
             raise RuntimeError("Refusing non-XUYI build snapshot")
         for key in ("pages", "products", "blogPosts", "languages"):
             if not isinstance(self.state.get(key), (list, dict)):
                 raise RuntimeError("D1 build snapshot is missing " + key)
+
+        self.publish_revision
+
+    @property
+    def publish_revision(self) -> int:
+        """The explicit D1 revision; a missing value is not revision zero."""
+        value = self.state.get("publishRevision")
+        if type(value) is not int or value < 0:
+            raise RuntimeError("D1 build snapshot requires a non-negative integer publishRevision")
+        return value
 
     def build_environment(self) -> dict[str, str]:
         env = {
             **os.environ,
             "XUYI_OUTPUT_DIR": "dist",
             "PYTHONDONTWRITEBYTECODE": "1",
+            "XUYI_REQUIRE_D1_CATALOG": "1",
         }
-        if self.snapshot.is_file():
-            env["XUYI_BUILD_SNAPSHOT"] = str(self.snapshot)
-            env["XUYI_PUBLISH_REVISION"] = str(int(self.state.get("publishRevision", 0)))
+        env["XUYI_BUILD_SNAPSHOT"] = str(self.snapshot)
+        env["XUYI_PUBLISH_REVISION"] = str(self.publish_revision)
         return env
 
