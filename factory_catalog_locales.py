@@ -642,4 +642,3 @@ def catalog_cards(body: str, locale: str, route: str, translated_routes=None, se
 
 
 
-

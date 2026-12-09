@@ -242,4 +242,3 @@ def render(locale="en", catalog=None):
         output.append('</div></div></section>')
     output.append(render_links(locale, catalog))
     return ''.join(output)
-

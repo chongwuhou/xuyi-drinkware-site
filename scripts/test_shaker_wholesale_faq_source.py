@@ -175,4 +175,3 @@ if (ROOT/"dist/faq/index.html").is_file():
         assert unescape(faq[question][0]) in unescape(release)
 print("XUYI_SHAKER_900_WORDS_AND_16_FAQ_40_TO_65_WORDS_CMS_OWNER_FIRST_PASSED",
       "shaker_source_words",word_count(actual),"updated_answers",len(REVIEWED_16))
-

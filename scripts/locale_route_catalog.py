@@ -52,4 +52,3 @@ def prepare_catalog_route_body(
     )
 
 
-
