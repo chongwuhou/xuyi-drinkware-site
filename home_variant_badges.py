@@ -1,4 +1,6 @@
 """Source label helpers for the homepage catalogue. Preserve owner-edited alternatives."""
+import json
+from pathlib import Path
 import re
 
 from product_locale_seo import TRANSPARENT
@@ -45,6 +47,36 @@ def repair_home_badges(markup, locale):
         def local(badge):
             return badge[1] + badge_value(card["slug"], badge[2], locale) + badge[3]
         return card[1] + _BADGE.sub(local, card["body"]) + "</a>"
+    return _CARD.sub(fix, markup)
+
+
+_DATA = Path(__file__).resolve().parent / "data"
+_LOCALIZED_ALT = json.loads((_DATA / "home-shaker-photo-alt-signatures.json").read_text(encoding="utf-8"))
+_REVIEWED_SHAKER_PATHS = {
+    model: (row["old"], row["new"])
+    for row in json.loads((_DATA / "gpt-reviewed-shaker-hd-20261013.json").read_text(encoding="utf-8"))["approved"]
+    for model in row["skuIds"]
+}
+
+
+def repair_localized_home_photo_labels(markup, locale):
+    """Replace only exact historical labels on their reviewed card/photo pair."""
+    reviewed = _LOCALIZED_ALT.get(locale)
+    if reviewed is None:
+        return markup
+    def fix(card):
+        model = card["slug"]
+        old = reviewed["legacy"].get(model)
+        if not old or card["lang"] not in (None, locale):
+            return card[0]
+        body = card["body"]
+        for src in _REVIEWED_SHAKER_PATHS.get(model, ()):
+            prefix = f'<span class="kreat-collections__photo"><img src="{src}" alt="'
+            expected = prefix + old + '"'
+            if expected in body:
+                updated = prefix + reviewed["label"].format(model=model) + '"'
+                return card[1] + body.replace(expected, updated, 1) + "</a>"
+        return card[0]
     return _CARD.sub(fix, markup)
 
 
