@@ -535,6 +535,7 @@ def catalog_cards(body: str, locale: str, route: str, translated_routes=None, se
                              else str(product.get("model") or slug))
             numbers = catalog_volume_numbers(product)
             volume = volume_terms(numbers, locale) if numbers else ""
+            capacity_text = str(product.get("capacity") or "").strip()
             material = verified_source_material(product)
             title = _card_title(product, locale)
             search_parts = (
