@@ -6,6 +6,7 @@ Does not mutate dist/ or D1. D1 owner edits must replace fallback source bodies.
 import json
 import re
 import sys
+from copy import deepcopy
 from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
@@ -117,6 +118,29 @@ refreshed = catalog_cards(
 assert "MODELO 501" in refreshed
 assert "500ml (clase 16.9 oz)" in refreshed
 assert "16.9 oz class" not in refreshed
+# A pre-existing V01001 card comes FIRST: no earlier product can initialize
+# its capacity accidentally. Use the reviewed import record rather than inventing a size.
+two_way_import = json.loads((ROOT / "scripts/fixtures/factory-catalog-import-2026-11-03.json").read_text(encoding="utf8"))
+two_way = dict(next(p["content"] for p in two_way_import["records"] if p["model"] == "v01001"), slug="v01001")
+approved_two_way = deepcopy(two_way)
+two_way_source = (
+    '<div class="grid grid--4 product-grid">'
+    '<a class="product-card" data-product-card data-search="owner-keyword" href="/es/products/v01001/">'
+    '<div class="product-card__body"><span class="product-card__small">MODEL V01001</span>'
+    '<h3>V01001</h3><span class="product-card__capacity">Old size badge</span>'
+    '<p data-owner="yes">Keep approved notes.</p></div></a></div>'
+)
+two_way_output = catalog_cards(
+    two_way_source, "es", "/collections/two-way-drinking-cups/",
+    translated_routes={"/es/products/v01001/"}, series={"v01001": two_way}, catalog=catalog_view,
+)
+assert two_way == approved_two_way
+assert "600ml" in two_way_output and two_way["capacity"] == "600ml"
+assert two_way_output.count('href="/es/products/v01001/"') == 1
+assert '<span class="product-card__small">MODELO V01001</span>' in two_way_output
+assert 'product-card__capacity' not in two_way_output and 'Old size badge' not in two_way_output
+assert 'owner-keyword' in two_way_output and '<p data-owner="yes">Keep approved notes.</p>' in two_way_output
+
 assert "Compare Protein Shaker Bottle Models Before Requesting Bulk Pricing" not in build.catalog("Plastic Sports Water Bottles")
 faq_source=faq_page()
 for question in REVIEWED_16:
