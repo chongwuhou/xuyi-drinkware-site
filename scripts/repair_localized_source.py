@@ -136,6 +136,20 @@ def migration_changes():
 
 
 def main() -> None:
+    # This article is NOT part of automatic build/post-deploy migrations.
+    # Stage 1 reads only. Stage 2 requires the current plan fingerprint.
+    args = sys.argv[1:]
+    if args and args != ["--allow-bootstrap"]:
+        from handover_matrix_migration import run as run_handover
+        if args == ["--handover-matrix-plan"]:
+            run_handover(request)
+            return
+        if len(args) == 2 and args[0] == "--handover-matrix-apply":
+            import re
+            if re.fullmatch(r"[0-9a-f]{64}", args[1]):
+                run_handover(request, approved_digest=args[1])
+                return
+        raise SystemExit("Use --handover-matrix-plan or --handover-matrix-apply PLAN_SHA256, without bootstrap.")
     changes = migration_changes()
     changed = 0
     already = 0
