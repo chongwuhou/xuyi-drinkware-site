@@ -13,7 +13,8 @@ import sys
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from catalog_repository import SERIES
-from product_content import capacity_en, material_en
+from product_content import material_en
+from scripts.catalog_capacity import catalog_volume_numbers
 
 LOCALES = ("en", "es", "pt", "ru", "tr")
 SOURCE_LABELS={
@@ -119,9 +120,18 @@ def capacity_number(row):
         return None
     return min(numbers)
 
-def capacity_text(row, words):
+def _prior_capacity_text(row, words):
     num = capacity_number(row)
     return (f"{num:g} mL" if num is not None else words["capacityUnknown"])
+
+def capacity_text(row, words):
+    # The minimum capacity is a sorting key for nearby products, not a complete
+    # product specification. Show the same reviewed mL values as the SKU header.
+    if str(row.get("model")) == "2506":
+        return words["capacityUnknown"]
+    values = catalog_volume_numbers(row)
+    return " / ".join(f"{n:g} mL" for n in values) or words["capacityUnknown"]
+
 
 def material_text(row, words):
     vals=[material_en(x) for x in raw_value(row,"material")]
@@ -140,10 +150,10 @@ def peers(row, models):
         return sorted(same,key=lambda r:(capacity_number(r),str(r["model"])))[:3]
     return sorted(same,key=lambda r:(abs(capacity_number(r)-baseline),capacity_number(r),str(r["model"])))[:3]
 
-def html_for(row, selection, lang):
+def html_for(row, selection, lang, *, format_capacity=capacity_text):
     words=LANG[lang]
     prefix="" if lang=="en" else lang+"/"
-    info=[(words["capacityLabel"],capacity_text(row,words)),
+    info=[(words["capacityLabel"],format_capacity(row,words)),
           (words["materialLabel"],material_text(row,words)),
           (words["qty"],quantity_text(row,words))]
     known=[f"{label}: {value}" for label,value in info if value not in (words["unknown"],words["capacityUnknown"])]
@@ -163,7 +173,7 @@ def html_for(row, selection, lang):
     for other in selection:
         route="/"+prefix+"products/"+escape(str(other["slug"]),quote=True)+"/"
         table+=('<tr><th scope="row"><a href="'+route+'">'+escape(str(other["model"]))+'</a></th>'+
-                '<td>'+escape(capacity_text(other,words))+'</td><td>'+escape(material_text(other,words))+
+                '<td>'+escape(format_capacity(other,words))+'</td><td>'+escape(material_text(other,words))+
                 '</td><td>'+escape(quantity_text(other,words))+'</td></tr>')
     table+='</tbody></table></div>'
     intro=(words["intro"] if capacity_number(row) is not None
@@ -181,11 +191,11 @@ def html_for(row, selection, lang):
 # Only source-catalog rows with a numeric, reviewed capacity can be compared.
 SOURCE_MODELS=[r for r in SERIES.values() if not r.get("manualNew") and capacity_number(r) is not None]
 
-def render_for_product(row,lang):
+def render_for_product(row,lang, *, prior=False):
     """Return a comparison section for one eligible source-owned product page."""
     if row.get("manualNew") or capacity_number(row) is None:
         return ""
     nearby=peers(row,SOURCE_MODELS)
     if len(nearby)!=3:
         return ""
-    return html_for(row,nearby,lang)
+    return html_for(row,nearby,lang,format_capacity=_prior_capacity_text if prior else capacity_text)

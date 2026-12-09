@@ -78,6 +78,12 @@ def source_body_enrichment(body,locale,row):
         comparison=""
     if comparison and 'id="catalog-comparison"' not in body:
         body+=comparison
+    elif comparison and body.count('id="catalog-comparison"') == 1 and comparison not in body:
+        # Full historical source signature only; preserve independently authored
+        # rows, text, attributes, choices of peers, and links byte-for-byte.
+        prior = render_for_product(row,locale,prior=True)
+        if prior and prior != comparison and prior in body:
+            body = body.replace(prior, comparison, 1)
     return body
 
 CARD_LINK=re.compile(r'(<a\b(?=[^>]*class="product-card\b)[^>]*\bhref="(?P<href>/(?:en/|es/|pt/|ru/|tr/)?products/[^"]+/)"[^>]*>)(?P<body>.*?)</a>',re.S)
