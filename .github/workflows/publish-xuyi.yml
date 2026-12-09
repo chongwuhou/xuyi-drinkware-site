@@ -225,8 +225,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          current="$(curl --fail --silent --show-error --retry 2 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$SITE_ORIGIN/api/publish-state" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{let v=JSON.parse(s);process.stdout.write(String(Number(v.publishRevision||0)))})")"
-          deployed="$(curl --fail --silent --show-error --retry 2 "$SITE_ORIGIN/build-meta.json?ci_poll=${{ github.run_id }}" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{let v=JSON.parse(s);process.stdout.write(String(Number(v.publishRevision||0)))})")"
+          current="$(curl --fail --silent --show-error --retry 2 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$SITE_ORIGIN/api/publish-state" | node scripts/read_release_revision.mjs read)"
+          deployed="$(curl --fail --silent --show-error --retry 2 "$SITE_ORIGIN/build-meta.json?ci_poll=${{ github.run_id }}" | node scripts/read_release_revision.mjs read)"
           echo "revision=$current" >> "$GITHUB_OUTPUT"
           echo "deployed=$deployed" >> "$GITHUB_OUTPUT"
           echo "XUYI_PUBLISH_REVISION=$current" >> "$GITHUB_ENV"
@@ -313,7 +313,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          revision="$(python -c 'import json; print(int(json.load(open("_local_ops/build-snapshot.json", encoding="utf-8")).get("publishRevision", 0)))')"
+          revision="$(node scripts/read_release_revision.mjs read < _local_ops/build-snapshot.json)"
           echo "revision=$revision" >> "$GITHUB_OUTPUT"
       - name: Artifact / Upload validated static release
         if: steps.plan.outputs.needed == 'true'
@@ -401,7 +401,7 @@ jobs:
           set -euo pipefail
           curl --fail --silent --show-error --retry 2 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$SITE_ORIGIN/api/admin/home-banners" -o /dev/null
           for n in 1 2 3 4 5 6; do
-            if curl --fail --silent --show-error --retry 2 "$SITE_ORIGIN/build-meta.json?xuyi_check=$n&sha=$GITHUB_SHA" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const v=JSON.parse(s);process.exit(v.pagesProject==='xuyi-drinkware-site'&&v.sourceRevision===process.env.GITHUB_SHA&&Number(v.publishRevision)>=Number(process.env.XUYI_PUBLISH_REVISION||0)?0:1)})"; then
+            if curl --fail --silent --show-error --retry 2 "$SITE_ORIGIN/build-meta.json?xuyi_check=$n&sha=$GITHUB_SHA" | node scripts/read_release_revision.mjs verify-live; then
               echo "XUYI production revision verified"
               exit 0
             fi
@@ -458,7 +458,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          current="$(curl --fail --silent --show-error --retry 2 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$SITE_ORIGIN/api/publish-state" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{let v=JSON.parse(s);process.stdout.write(String(Number(v.publishRevision||0)))})")"
+          current="$(curl --fail --silent --show-error --retry 2 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$SITE_ORIGIN/api/publish-state" | node scripts/read_release_revision.mjs read)"
           echo "XUYI_PUBLISH_REVISION=$current" >> "$GITHUB_ENV"
           python scripts/fetch_build_snapshot.py
           python scripts/build_release.py
@@ -471,7 +471,7 @@ jobs:
         run: |
           set -euo pipefail
           for n in 1 2 3 4 5 6; do
-            if curl --fail --silent --show-error --retry 2 "$SITE_ORIGIN/build-meta.json?xuyi_final_check=$n&sha=$GITHUB_SHA" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const v=JSON.parse(s);process.exit(v.pagesProject==='xuyi-drinkware-site'&&v.sourceRevision===process.env.GITHUB_SHA&&Number(v.publishRevision)>=Number(process.env.XUYI_PUBLISH_REVISION||0)?0:1)})"; then
+            if curl --fail --silent --show-error --retry 2 "$SITE_ORIGIN/build-meta.json?xuyi_final_check=$n&sha=$GITHUB_SHA" | node scripts/read_release_revision.mjs verify-live; then
               echo "XUYI final production revision verified"
               exit 0
             fi
