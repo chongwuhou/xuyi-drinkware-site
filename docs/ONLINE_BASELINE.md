@@ -1,33 +1,30 @@
 # XUYI 线上基线记录
 
-更新时间：2026-12-07（本次验收记录；当前值始终以线上 `build-meta.json` 实时回读为准）
+更新时间：2026-12-09（当次验收记录；当前值始终以线上 `build-meta.json` 实时回读为准）。
 
-这份文件只记录线上实际版本。任何本地构建、旧 snapshot 或未部署提交都不能替代这里的线上证据。
+这份文件只记录线上实际版本。任何本地构建、旧 snapshot 或未部署提交都不能替代线上证据。
 
 ## 本次线上回读
 
 | 项目 | 实际值 |
 | --- | --- |
 | Pages 项目 | xuyi-drinkware-site |
-| sourceRevision | `b7720d4e45d672970378c4b4d095caf1fd71a52a`（本次线上回读；文档后续提交不会改变该 Pages 代码产物） |
-| publishRevision | 1081 |
-| generatedAt | 2026-12-07T13:58:06.887892+08:00（北京时间 2026-12-07 13:58:06） |
+| sourceRevision | `7905e8c0bec093cd2f51819c709205b5dc4737b8` |
+| publishRevision | 1107 |
+| generatedAt | 2026-12-09T04:44:07.003187+00:00（北京时间 12:44:07） |
 | 发布语言 | en, es, pt, ru, tr |
 | 产品页存储 | static |
-| 线上静态产品页 | 254 |
-| build-meta 产品文件数 | 255 |
-| build-meta Blog 文件数 | 149 |
-| 产品内容记录 | 238 |
+| 线上静态型号 | 254；溢出 0 |
+| build-meta 文件数量 | 全站 2721；产品 255；博客 152 |
 | 线上产品目录与内容来源 | cloudflare-d1:xuyi_product_catalog+xuyi_product_content |
-| 线上目录分类 | 7 |
 
 ## 发布与回读证据
 
-- GitHub Actions run `47759796870`（run #1257）的 `build-and-validate` 与 `deploy-and-verify` 均成功；源码门禁、产物校验、第二次干净构建、Pages 部署和线上版本校验均通过。动态 Blog hreflang/robots/D1-only 契约、新语种 fail-closed 框架、真实页面 POST 契约和三类条件迁移均通过；未写入文章、产品或媒体业务数据。最终线上回读 sourceRevision 为 `b7720d4e45d672970378c4b4d095caf1fd71a52a`，publishRevision 为 `1081`。
-- 主门禁、二次干净构建、Pages 部署和线上验证均通过；生产发布没有绕过门禁。
-- 生产 D1 目录投影已包含 254 个已发布型号、7 个分类以及 16 个 LO/G 身份记录。
-- `/`、`/products/`、`/products/2095/`、`/es/blog/` 和 `/sitemap.xml` 均返回 HTTP 200；本次回读未发现服务器错误页。
-- 生产静态模型数量仍为 254，发布语言仍为 `en, es, pt, ru, tr`，产品页存储模式仍为 `static`。
+- [正式 #1288（第二次执行）](https://github.com/chongwuhou/xuyi-drinkware-site/actions/runs/48229907333) 两个发布 Job 成功，同一份认证 D1 快照通过两次干净构建。真实产物逐页校对 10 个双容量比较区、2 个英文限定尺寸单元格、20 个本语参考尺寸单元格。自定义域对 7 款 × 5 语共 35 页逐页复核，确认 200、唯一 H1、本语 canonical/hreflang 和这些修复值。5247/5248 两种容量全列；700 mL 未被赋予未经核实的尺寸。
+- 首次 #1288 被同组定时 #1289 抢占；[#1289](https://github.com/chongwuhou/xuyi-drinkware-site/actions/runs/48230281912) 仅检查版本并跳过构建及部署，**不是上线证据**。重跑原 push 才触发实际产物门禁和部署。
+- [#1287](https://github.com/chongwuhou/xuyi-drinkware-site/actions/runs/48228364488) 上线后核对复购交接篇 EN/ES/PT/RU/TR。四语采购表五行和说明逐项匹配、同页 FAQ／链接／封面 ALT／canonical／hreflang 不变。此处唯一业务写入是 [正式四语 CAS](https://github.com/chongwuhou/xuyi-drinkware-site/actions/runs/48228269606)，逐条复读版本 1104–1107；代码批次没有改动产品资料、R2 或人工 CMS 其他字段。
+- [#1284](https://github.com/chongwuhou/xuyi-drinkware-site/actions/runs/48224594197) 对应的首页透明款标注已按五语检查，原型号及链接保持。#1285 另外在四语目录各确认三条导读、六个推荐链接与 19 个本语容量徽标，博客封面 ALT 保持与同一素材匹配。
+- 先前 2026-12-07 的 [#1257](https://github.com/chongwuhou/xuyi-drinkware-site/actions/runs/47759796870) 是 1081 的历史记录，不能替代现在的线上基线。
 
 ## 生产数据源边界
 
@@ -56,9 +53,3 @@
 - 页面外壳的正式 owner 是 `site_shell_navigation.py`、`site_shell_contact.py`、`site_shell_document.py`；`site_page_shell.py` 只保留兼容导出。
 - 产品编辑规则统一由 `product_editorial_registry.py` 暴露；文档/多语言规则统一由 `document_rule_registry.py` 暴露，历史规则文件不再被正式路由直接调用。
 - Blog 静态与动态入口共同遵守 `blog_d1_contract.py` 与 `functions/_shared/blog-d1-contract.js`；历史 JSON 只允许迁移和离线审计读取。
-
-
-
-
-
-
