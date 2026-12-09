@@ -68,7 +68,11 @@ class D1Mock{
      if([...db.ledger.values()].some(x=>x.review_id===review_id||x.source_fingerprint===source_fingerprint||(x.source_file===source_file&&x.source_row===source_row)))throw Error("Duplicate ledger identity");
      db.ledger.set(review_id,{review_id,model,source_file,source_row,source_model,source_fingerprint,published_date});return {meta:{changes:1}};
     }
-    if(sql.startsWith("INSERT INTO site_state")){if(this.params[0].match(/^\d+$/))db.revision=Number(this.params[0]);return {meta:{changes:1}};}
+    if(sql.startsWith("INSERT INTO site_state")&&sql.includes("'publish_revision'")&&sql.includes("RETURNING value")){
+      assert.equal(this.params[0],Number.MAX_SAFE_INTEGER-1);
+      return {results:[{value:String(++db.revision)}],meta:{changes:1}};
+    }
+    if(sql.startsWith("INSERT INTO site_state")&&sql.includes("'publish_requested_at'"))return {meta:{changes:1}};
     throw Error("Unexpected statement "+sql);
    }
   };

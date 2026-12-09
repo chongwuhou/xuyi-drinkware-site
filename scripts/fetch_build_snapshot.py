@@ -39,9 +39,6 @@ def main():
             pause=(5,10,15,20)[attempt]
             print("XUYI_SNAPSHOT_NETWORK_RETRY",attempt+1,flush=True)
             time.sleep(pause)
-    # First rollout may read the old live Function revision before the new
-    # build-snapshot endpoint is deployed. The follow-up build consumes D1 blogPosts.
-    payload.setdefault("blogPosts",[])
     if payload.get("site")!="xuyi-drinkware-site" or payload.get("schemaVersion")!=1:
         raise RuntimeError("Build snapshot did not identify XUYI")
     if (not isinstance(payload.get("pages"),list)

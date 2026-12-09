@@ -1,5 +1,6 @@
 import { brandPublicPayload, loadBrandConfigFromD1, normalizeBrandConfig } from "../../_shared/brand-config.js";
 import { authorizedBuildRequest } from "../../_shared/build-auth.js";
+import { bumpPublishRevision } from "../../_shared/site-settings.js";
 
 const clean = (value) => String(value ?? "").trim();
 
@@ -19,11 +20,6 @@ async function ensureState(db) {
     value TEXT NOT NULL DEFAULT '',
     updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
   )`).run();
-}
-
-async function nextRevision(db) {
-  const row = await db.prepare("SELECT value FROM site_state WHERE key='publish_revision'").first();
-  return Number(row?.value || 0) + 1;
 }
 
 export async function onRequestGet(context) {
@@ -54,15 +50,10 @@ export async function onRequestPost(context) {
   try {
     const previous = await loadBrandConfigFromD1(db);
     const config = normalizeBrandConfig(payload.config);
-    const revision = await nextRevision(db);
-    const now = new Date().toISOString();
-    await db.batch([
+    // Keep the brand change and its publish version in the same transaction.
+    const { revision, requestedAt } = await bumpPublishRevision(db, [
       db.prepare(`INSERT INTO site_state(key,value,updated_at) VALUES('brand_config',?,CURRENT_TIMESTAMP)
-        ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_at=CURRENT_TIMESTAMP`).bind(JSON.stringify(config)),
-      db.prepare(`INSERT INTO site_state(key,value,updated_at) VALUES('publish_revision',?,CURRENT_TIMESTAMP)
-        ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_at=CURRENT_TIMESTAMP`).bind(String(revision)),
-      db.prepare(`INSERT INTO site_state(key,value,updated_at) VALUES('publish_requested_at',?,CURRENT_TIMESTAMP)
-        ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_at=CURRENT_TIMESTAMP`).bind(now)
+        ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_at=CURRENT_TIMESTAMP`).bind(JSON.stringify(config))
     ]);
     try {
       const previousDefault = previous?.config?.email?.defaultFromName || "";
@@ -74,7 +65,7 @@ export async function onRequestPost(context) {
     } catch {
       // The form schema may not be initialized on a brand-new site yet.
     }
-    return response({ saved: true, revision, requestedAt: now, config });
+    return response({ saved: true, revision, requestedAt, config });
   } catch (error) {
     return response({ error: clean(error?.message || error) }, 400);
   }
