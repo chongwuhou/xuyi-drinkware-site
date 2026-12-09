@@ -31,8 +31,9 @@ def prepare_catalog_route_body(
         series=context.catalog.SERIES, catalog=context.catalog,
     )
     if route == "/collections/plastic-shaker-bottles/":
-        from shaker_category_editorial import replace_links_block
+        from shaker_category_editorial import localize_source_guides, replace_links_block
 
+        body = localize_source_guides(body, locale)
         body = replace_links_block(body, locale, context.catalog)
     body = dedupe_catalog_cards(body)
 
