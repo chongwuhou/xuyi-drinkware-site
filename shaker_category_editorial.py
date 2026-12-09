@@ -1,9 +1,12 @@
 """Source-authored protein shaker wholesale buying guidance.
 
-English collection source only; the shared collection layout remains unchanged.
-Any D1/CMS body override in site_renderer.build_url retains owner priority.
-Model links refer exclusively to real catalog product pages.
+The English source is shared with localized collection routes, but the linked
+model block is rendered from the active locale and D1 catalog. Any D1/CMS
+body override retains owner priority; this module only replaces its own
+source-authored block when that block is present.
 """
+import re
+
 from site_template_render import e
 
 SECTIONS = [
@@ -93,6 +96,15 @@ SECTIONS = [
     }
 ]
 
+MODEL_LINKS = (
+    ("/products/501/", "501"),
+    ("/products/502/", "502"),
+    ("/products/509/", "509"),
+)
+
+# Compatibility export for offline source-contract tests and older tools.
+# Runtime rendering uses ``render_links`` for localized labels and D1-derived
+# capacity text.
 LINKS = (
     ("/products/501/", "Model 501 — source-listed 500 ml shaker"),
     ("/products/502/", "Model 502 — source-listed 700 ml shaker"),
@@ -102,7 +114,118 @@ LINKS = (
     ("/faq/", "Read wholesale purchasing FAQs"),
 )
 
-def render():
+LINK_COPY = {
+    "en": {
+        "eyebrow": "NEXT STEPS",
+        "title": "Browse Real Shaker Models and Prepare Your Quote",
+        "lead": "Use individual model pages for the correct sample reference, then send quantities, logo artwork and destination details for a comparable project quotation.",
+        "model": "Model {model} — source-listed {volume} shaker",
+        "custom": "Review custom logo options",
+        "sample": "Plan a shaker bottle sample",
+        "faq": "Read wholesale purchasing FAQs",
+    },
+    "es": {
+        "eyebrow": "PRÓXIMOS PASOS",
+        "title": "Consulte modelos reales de cocteleras y prepare su cotización",
+        "lead": "Use las páginas de cada modelo para confirmar la muestra correcta y envíe las cantidades, el diseño del logotipo y el destino para comparar la cotización del proyecto.",
+        "model": "Modelo {model} — coctelera de catálogo de {volume}",
+        "custom": "Revisar opciones de logotipo personalizado",
+        "sample": "Planificar una muestra de coctelera",
+        "faq": "Leer las preguntas frecuentes de compra mayorista",
+    },
+    "pt": {
+        "eyebrow": "PRÓXIMOS PASSOS",
+        "title": "Consulte modelos reais de coqueteleiras e prepare sua cotação",
+        "lead": "Use as páginas de cada modelo para confirmar a amostra correta e envie quantidades, arte do logotipo e destino para comparar uma cotação de projeto equivalente.",
+        "model": "Modelo {model} — coqueteleira de catálogo de {volume}",
+        "custom": "Consultar opções de logotipo personalizado",
+        "sample": "Planejar uma amostra de coqueteleira",
+        "faq": "Ler as perguntas frequentes de compra no atacado",
+    },
+    "ru": {
+        "eyebrow": "СЛЕДУЮЩИЕ ШАГИ",
+        "title": "Просмотрите реальные модели шейкеров и подготовьте запрос цены",
+        "lead": "Используйте страницы отдельных моделей, чтобы выбрать правильный образец, затем укажите количество, макет логотипа и страну назначения для сопоставимого расчёта проекта.",
+        "model": "Модель {model} — шейкер из каталога, {volume}",
+        "custom": "Уточнить варианты нанесения логотипа",
+        "sample": "Запланировать образец шейкера",
+        "faq": "Читать часто задаваемые вопросы об оптовой закупке",
+    },
+    "tr": {
+        "eyebrow": "SONRAKİ ADIMLAR",
+        "title": "Gerçek shaker modellerini inceleyin ve teklifinizi hazırlayın",
+        "lead": "Doğru numune referansını doğrulamak için model sayfalarını kullanın; karşılaştırılabilir bir proje teklifi için adetleri, logo çalışmasını ve teslimat ülkesini gönderin.",
+        "model": "Model {model} — katalogdaki {volume} shaker",
+        "custom": "Özel logo seçeneklerini inceleyin",
+        "sample": "Shaker şişesi numunesi planlayın",
+        "faq": "Toptan satın alma SSS bölümünü okuyun",
+    },
+}
+
+
+def _catalog_product(catalog, slug):
+    if catalog is None:
+        return None
+    return next(
+        (product for product in catalog.SERIES.values()
+         if str(product.get("slug") or "").strip("/") == slug),
+        None,
+    )
+
+
+def _model_link_label(locale, model, catalog):
+    from scripts.catalog_capacity import catalog_volume_numbers, volume_terms
+
+    product = _catalog_product(catalog, model)
+    numbers = catalog_volume_numbers(product) if product else []
+    volume = volume_terms(numbers, locale) if numbers else ""
+    if not volume:
+        # Offline compatibility only. Production receives the complete D1
+        # catalog and therefore always uses verified numbers.
+        volume = {"501": "500ml", "502": "700ml", "509": "400ml"}[model]
+    return LINK_COPY[locale]["model"].format(model=model, volume=volume)
+
+
+def render_links(locale="en", catalog=None):
+    """Render the source-authored model/CTA block in the active language."""
+
+    copy = LINK_COPY.get(locale, LINK_COPY["en"])
+    prefix = "" if locale == "en" else "/" + locale
+    links = [
+        (prefix + href, _model_link_label(locale, model, catalog))
+        for href, model in MODEL_LINKS
+    ] + [
+        (prefix + "/capabilities/custom-logo/", copy["custom"]),
+        (prefix + "/request-sample/", copy["sample"]),
+        (prefix + "/faq/", copy["faq"]),
+    ]
+    output = (
+        '<section class="section section--soft shaker-wholesale-links"><div class="shell">'
+        '<div class="section__head"><div><span class="eyebrow">' + e(copy["eyebrow"])
+        + '</span><h2 class="section__title">' + e(copy["title"])
+        + '</h2><p class="copy-muted">' + e(copy["lead"])
+        + '</p></div></div><div class="grid grid--3">'
+    )
+    output += "".join(
+        '<a class="benefit" href="' + e(href) + '"><strong>' + e(label) + '</strong></a>'
+        for href, label in links
+    )
+    return output + "</div></div></section>"
+
+
+_LINKS_BLOCK = re.compile(
+    r'<section class="section section--soft shaker-wholesale-links">[\s\S]*?</section>',
+    re.I,
+)
+
+
+def replace_links_block(body, locale, catalog=None):
+    """Replace only this module's source block; preserve a D1 body override."""
+
+    return _LINKS_BLOCK.sub(render_links(locale, catalog), body, count=1)
+
+
+def render(locale="en", catalog=None):
     output = []
     for section in SECTIONS:
         output.append(
@@ -117,17 +240,5 @@ def render():
                 '<article class="benefit"><h3>'+e(heading)+'</h3><p>'+e(description)+'</p></article>'
             )
         output.append('</div></div></section>')
-    output.append(
-        '<section class="section section--soft shaker-wholesale-links"><div class="shell">'
-        '<div class="section__head"><div><span class="eyebrow">NEXT STEPS</span>'
-        '<h2 class="section__title">Browse Real Shaker Models and Prepare Your Quote</h2>'
-        '<p class="copy-muted">Use individual model pages for the correct sample reference, '
-        'then send quantities, logo artwork and destination details for a comparable project quotation.</p>'
-        '</div></div><div class="grid grid--3">'
-    )
-    for href, label in LINKS:
-        output.append(
-            '<a class="benefit" href="'+e(href)+'"><strong>'+e(label)+'</strong></a>'
-        )
-    output.append('</div></div></section>')
+    output.append(render_links(locale, catalog))
     return ''.join(output)
