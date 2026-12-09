@@ -64,6 +64,7 @@ SUITES: dict[str, tuple[tuple[tuple[str, ...], dict[str, str]], ...]] = {
         (py("scripts/test_home_brand_logos.py"), {}),
         (node("scripts/test_home_banners_api.mjs"), {}),
         (py("scripts/test_single_product_module.py"), {}),
+    (py("scripts/test_catalog_seo_consistency.py"), {}),
         (node("scripts/test_single_product_api.mjs"), {}),
         (py("scripts/test_product_reviews_source.py"), {}),
         (node("scripts/test_product_reviews_api.mjs"), {}),
@@ -163,6 +164,7 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
 
 
 

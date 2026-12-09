@@ -340,6 +340,12 @@ def bottle_collection_tabs(catalog=None):
     chosen.append(item);seen.add(digest)
    else:spare.append(item)
   return (chosen+spare)[:8]
+ def home_product_label(item):
+  name=str(item.get("name") or "").strip()
+  model=str(item.get("model") or "").strip()
+  if model:
+   name=re.sub(r"\s+Model\s+"+re.escape(model)+r"$", "", name, flags=re.I).strip()
+  return name or model
  content='<section class="kreat-collections" id="product-collections"><div class="shell">'
  content+='<div class="kreat-collections__heading"><span class="eyebrow">PLASTIC DRINKWARE · SOURCE CATALOG</span><h2>Explore Plastic Bottles <span>for Your Market</span></h2><p>Compare sports, kids, large-capacity and shaker bottle models. Open any model to review its catalog details and request a product-specific wholesale quote.</p></div>'
  content+='<div class="kreat-collections__tabs" role="tablist" aria-label="Browse plastic bottle collections">'
@@ -352,6 +358,9 @@ def bottle_collection_tabs(catalog=None):
   content+='<div class="kreat-collections__grid">'
   for item in products:
    content+='<a class="kreat-collections__item" href="/products/'+e(item["slug"])+'/"><span class="kreat-collections__photo">'+photo(item["images"][0],item["name"]+' Model '+item["model"])+'</span><strong>'+e(item["name"])+'</strong><span class="kreat-collections__model">Model '+e(item["model"])+'</span></a>'
+  for item in products:
+   label=home_product_label(item)
+   content=content.replace('<strong>'+e(item["name"])+'</strong>', '<strong>'+e(label)+'</strong>', 1)
   if len(products)<8:
    img=view.CAT[category][2]
    content+='<a class="kreat-collections__item kreat-collections__item--more" href="/collections/'+view.CAT[category][1]+'/"><span class="kreat-collections__photo">'+photo(img,'Explore more '+name)+'</span><strong>Explore More '+e(name)+'</strong><span class="kreat-collections__model">View all products →</span></a>'
@@ -379,6 +388,7 @@ RESOURCE_SEO={
  'request-sample':('Plastic Water Bottle Sample Request Guide | XUYI Bottles','Learn how to request plastic bottle samples, approve logo artwork, compare prototypes, review components and prepare for wholesale production.'),
  'capabilities':('Custom Plastic Water Bottle OEM & Branding | XUYI','Explore custom logo printing, lid and color options, OEM bottle development and custom packaging. Feasibility is confirmed by model and order brief.')
 }
+
 
 
 

@@ -154,6 +154,20 @@ def _card_title(product: dict, locale: str) -> str:
     buyer = TWO_WAY_BUYER[locale][(ordinal - 1) % len(TWO_WAY_BUYER[locale])]
     return f"{volume} {size} {angle} | {buyer}"
 
+def _generated_english_titles(product: dict) -> set[str]:
+    """Titles emitted by the shared catalog renderer before localization."""
+    values={
+        str(product.get("name") or "").strip(),
+        str(product.get("model") or product.get("slug") or "").strip(),
+    }
+    from scripts.catalog_seo import product_h1_text
+    values.add(product_h1_text("en", product))
+    try:
+        values.add(_card_title(product, "en"))
+    except (KeyError, ValueError):
+        pass
+    return {value for value in values if value}
+
 
 
 
@@ -406,7 +420,7 @@ def catalog_cards(body: str, locale: str, route: str, translated_routes=None, se
             capacity_text = str(product.get("capacity") or "").strip()
             if capacity_text:
                 default_titles.update(capacity_text + " " + value for value in tuple(default_titles) if value)
-            if current_title in default_titles:
+            if current_title in (default_titles | _generated_english_titles(product)):
                 card, heading_count = re.subn(
                     r"(<h3\b[^>]*>).*?(</h3>)",
                     lambda match: match.group(1) + _escape(title) + match.group(2),
@@ -545,7 +559,7 @@ def catalog_cards(body: str, locale: str, route: str, translated_routes=None, se
                 capacity_text = str(product.get("capacity") or "").strip()
                 if capacity_text:
                     default_titles.update(capacity_text + " " + value for value in tuple(default_titles) if value)
-                if current_title in default_titles:
+                if current_title in (default_titles | _generated_english_titles(product)):
                     card, heading_count = re.subn(
                         r"(<h3\b[^>]*>).*?(</h3>)",
                         lambda match: match.group(1) + _escape(title) + match.group(2),
@@ -566,5 +580,6 @@ def catalog_cards(body: str, locale: str, route: str, translated_routes=None, se
             cards.append(_render_card(product, locale, category_slug, translated, photo))
 
     return body[:content_start] + "".join(priority_cards + cards) + grid_content + body[content_end:]
+
 
 

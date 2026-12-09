@@ -65,20 +65,53 @@ def join_unique(items,field,fn=lambda x:x):
    if v not in result:result.append(v)
  return " / ".join(result[:4]) if result else "Confirm with sales"
 
-def capacity_display(items, manual_new):
+def capacity_display(items, manual_new, show_oz=None):
  """Show the verified retail size class beside numeric D1 mL values."""
  values=[]
+ if show_oz is None:
+  show_oz=manual_new
  for item in items:
   raw=str(item.get("capacity") or "").strip()
-  match=re.fullmatch(r"(\d+(?:\.\d+)?)\s*ml",raw,re.I)
-  if not match:
-   continue
-  ml=float(match.group(1))
-  ml_label=(str(int(ml)) if ml.is_integer() else f"{ml:g}")+"ml"
-  label=f"{ml_label} ({format_oz(ml)})" if manual_new else ml_label
-  if label not in values:
-   values.append(label)
+  for match in re.finditer(r"(?<!\d)(\d+(?:\.\d+)?)\s*ml\b",raw,re.I):
+   ml=float(match.group(1))
+   ml_label=(str(int(ml)) if ml.is_integer() else f"{ml:g}")+"ml"
+   label=f"{ml_label} ({format_oz(ml)})" if show_oz else ml_label
+   if label not in values:
+    values.append(label)
  return " / ".join(values) if values else ("Confirm with sales" if manual_new else "Pending confirmation")
+
+def _dimensions_from_capacity(value):
+    """Extract an explicitly stored size from a D1 capacity note."""
+    text=str(value or "").strip()
+    match=re.search(r"(?:产品尺寸|尺寸|product\s+dimensions?)\s*[:：]?\s*(.+)$",text,re.I)
+    if not match:
+        return ""
+    return re.sub(r"^\s*\d+(?:\.\d+)?\s*ml\s*", "", match.group(1), flags=re.I).strip(" ,;|/")
+
+def _effective_variants(obj):
+    """Project model-level D1 facts into the renderer's variant view.
+
+    Some migrated D1 rows keep verified facts on the model row while their
+    child variant list is empty.  Details and Product JSON-LD must consume the
+    same projection instead of showing a false pending value.
+    """
+    rows=[dict(row) for row in (obj.get("variants") or []) if isinstance(row,dict)]
+    top_capacity=str(obj.get("capacity") or "").strip()
+    top_dimensions=str(obj.get("dimensions") or "").strip() or _dimensions_from_capacity(top_capacity)
+    fields=("capacity","material","colors","packing","carton_quantity","carton_size")
+    top={field:str(obj.get(field) or "").strip() for field in fields}
+    top["dimensions"]=top_dimensions
+    if not rows and any(top.values()):
+        return [{field:value for field,value in top.items() if value}]
+    for row in rows:
+        if top_capacity and not str(row.get("capacity") or "").strip():
+            row["capacity"]=top_capacity
+        if top_dimensions and not str(row.get("dimensions") or "").strip():
+            row["dimensions"]=top_dimensions
+        for field in fields:
+            if top[field] and not str(row.get(field) or "").strip():
+                row[field]=top[field]
+    return rows
 _FACTORY_SEO_TYPES = {
  "Plastic Shaker Bottles":"Sports Shaker Bottle",
  "Plastic Sports Water Bottles":"Sports Water Bottle",
@@ -134,9 +167,10 @@ def details(obj,catalog=None):
  model=model_en(factory_model_code(obj))
  name=public_display_name(obj)
  if manual_new:name=name+" — Model "+model
- variants=obj['variants']
+ variants=_effective_variants(obj)
  if str(obj['model'])=='2506':name="Plastic Sports Water Bottle — Model 2506"
- capacity=capacity_display(variants,manual_new)
+ from scripts.catalog_capacity import catalog_volume_numbers
+ capacity=capacity_display(variants,manual_new,show_oz=manual_new or bool(catalog_volume_numbers(obj)))
  if manual_new and "oz class" in capacity and "oz class" not in name:
   name=name+" | "+capacity
  materials=join_unique(variants,'material',material_en)
@@ -144,6 +178,7 @@ def details(obj,catalog=None):
   materials='Customizable plastic materials including PP, PC, PETG, Tritan, PE and ABS; request and approve component-specific specification (not stock material confirmation)'
  def dimension_value(value):
   text=str(value).strip()
+  if re.search(r"(?:cm|mm|in)\b",text,re.I):return text
   if manual_new and not re.fullmatch(r'[\d.\s*×xX/+-]+',text):return text
   return text+" cm (source figure; confirm)"
  dims=join_unique(variants,'dimensions',dimension_value)
@@ -245,6 +280,8 @@ def add_schema(html,obj,*,site_origin=None,catalog=None):
  view=_catalog_view(catalog)
  origin=str(site_origin or SITE_ORIGIN).rstrip('/')
  from product_share_source import real_product_images
+ from scripts.catalog_capacity import catalog_volume_numbers
+ variants=_effective_variants(obj)
  model=model_en(factory_model_code(obj))
  title=public_display_name(obj)
  if obj.get("manualNew"):title=title+" — Model "+model
@@ -254,8 +291,8 @@ def add_schema(html,obj,*,site_origin=None,catalog=None):
   "brand":{"@type":"Brand","name":"XUYI Bottles"},
   "category":view.CAT[obj['category']][0],
   "url":site,
-  "additionalProperty":[{"@type":"PropertyValue","name":"Material (catalog reference)","value":join_unique(obj['variants'],'material',material_en)},
-                        {"@type":"PropertyValue","name":"Capacity (catalog reference)","value":join_unique(obj['variants'],'capacity',lambda x:str(x) if obj.get("manualNew") else capacity_en(x,obj['model']))}]
+  "additionalProperty":[{"@type":"PropertyValue","name":"Material (catalog reference)","value":join_unique(variants,'material',material_en)},
+                        {"@type":"PropertyValue","name":"Capacity (catalog reference)","value":capacity_display(variants,bool(obj.get("manualNew")),show_oz=bool(obj.get("manualNew")) or bool(catalog_volume_numbers(obj)))}]
  }
  authentic=real_product_images(obj)
  if authentic:product["image"]=[origin+src for src in authentic]
@@ -263,6 +300,7 @@ def add_schema(html,obj,*,site_origin=None,catalog=None):
  graph={"@context":"https://schema.org","@graph":[product,breadcrumb]}
  fragment='<script type="application/ld+json">'+json.dumps(graph,ensure_ascii=False).replace("</","<\\/")+'</script>'
  return html.replace("</head>",fragment+"</head>",1)
+
 
 
 
