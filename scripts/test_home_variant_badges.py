@@ -23,6 +23,27 @@ def main():
     generated=bottle_collection_tabs(SimpleNamespace(CAT=names,SERIES={r["slug"]:r for r in rows}))
     assert '<span class="kreat-collections__model">Model 2400 (Transparent Variant)</span>' in generated
     assert re.findall(r"<strong>(.*?)</strong>",generated)[:2]==["Owner Model 7","Owner"]
+    from home_variant_badges import product_photo_label
+    from media_alt_render import apply_media_alts
+    assert product_photo_label("Owner Model 7","7")=="Owner Model 7"
+    assert product_photo_label("Owner Model 70","7")=="Owner Model 70 Model 7"
+    assert product_photo_label("Model 7","7")=="Model 7"
+    assert 'alt="Owner Model 7"' in generated and "Model 7 Model 7" not in generated
+    models={"501":"091","502":"092","507":"093","509":"094","510":"095","5247":"096","5248":"096"}
+    def fixture(model, slide, label):
+        return f'<a class="kreat-collections__item" href="/products/{model}/"><span class="kreat-collections__photo"><img src="/media/ppt/slide-{slide}.webp" alt="{label}" loading="lazy"></span></a>'
+    for model, slide in models.items():
+        clean="Plastic Protein Shaker Bottle Model "+model
+        bad=clean+" Model "+model
+        old=fixture(model,slide,bad)
+        result=render_home(old,"/")
+        assert f'alt="{clean}"' in result and f'alt="{bad}"' not in result
+        assert result==render_home(result,"/")
+        assert render_home(old,"/contact/")==old
+        for other in (fixture(model,slide,"Owner caption Model "+model),fixture(model,"999",bad),fixture("999",slide,bad)):
+            assert re.search(r'alt="[^"]*"',other)[0] in render_home(other,"/")
+        state={"mediaAlts":[{"path":"/media/ppt/slide-"+slide+".webp","translations":{"en":"Owner-approved shaker photo"}}]}
+        assert 'alt="Owner-approved shaker photo"' in apply_media_alts(result,state,"en")
     for locale,label in TRANSPARENT.items():
         lead=LOCAL_MODEL[locale]
         prefix="" if locale=="en" else "/"+locale
