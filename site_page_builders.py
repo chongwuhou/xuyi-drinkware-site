@@ -160,7 +160,7 @@ def catalog(cat_name=None,catalog=None):
  if cat_name=="Plastic Shaker Bottles":
   # Source-authored, model-verified wholesale guidance; never patch dist HTML.
   from shaker_category_editorial import render as shaker_wholesale_editorial
-  pagehtml+=shaker_wholesale_editorial()
+  pagehtml+=shaker_wholesale_editorial(locale="en", catalog=view)
  pagehtml+='<section class="section section--soft"><div class="shell">'+sec("Wholesale & Custom Bottle Solutions","Ask about available colors, custom printing, branding and packing for the models that interest you.","OEM & CUSTOMIZATION")+features()+'</div></section>'
  pagehtml+='<section class="section"><div class="shell">'+sec("Wholesale Buying Questions","Contact XUYI with model number, quantity and destination.","Product FAQ")+faq_html(FAQS[:6])+'</div></section>'
  return pagehtml
@@ -388,6 +388,7 @@ RESOURCE_SEO={
  'request-sample':('Plastic Water Bottle Sample Request Guide | XUYI Bottles','Learn how to request plastic bottle samples, approve logo artwork, compare prototypes, review components and prepare for wholesale production.'),
  'capabilities':('Custom Plastic Water Bottle OEM & Branding | XUYI','Explore custom logo printing, lid and color options, OEM bottle development and custom packaging. Feasibility is confirmed by model and order brief.')
 }
+
 
 
 

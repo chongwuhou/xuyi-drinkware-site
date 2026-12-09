@@ -12,8 +12,9 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT))
-from catalog_repository import SERIES
-from shaker_category_editorial import SECTIONS, LINKS
+from catalog_repository import SERIES, load_catalog
+from shaker_category_editorial import SECTIONS, LINKS, replace_links_block
+from factory_catalog_locales import catalog_cards
 from resource_pages import DATA, faq_page, schema_add
 import build
 import site_template_render
@@ -62,6 +63,8 @@ assert len(SECTIONS)>=3 and all(len(x["items"])==3 for x in SECTIONS)
 assert {x["slug"] for x in SERIES.values() if x["category"]=="Plastic Shaker Bottles"}
 actual=build.catalog("Plastic Shaker Bottles")
 assert word_count(actual)>=900,("Shaker landing still thin",word_count(actual))
+build_context=get_build_context()
+catalog_view=load_catalog(build_context)
 for section in SECTIONS:
     assert '<h2 class="section__title">'+section["title"]+"</h2>" in actual
 for url,label in LINKS:
@@ -69,6 +72,51 @@ for url,label in LINKS:
     if url.startswith("/products/"):
         slug=url.split("/")[2]
         assert any(x["slug"]==slug and x["category"]=="Plastic Shaker Bottles" for x in SERIES.values())
+
+# The source-authored recommendation module is reused by localized routes,
+# so its model labels, capacity classes, CTAs and links must localize at render
+# time rather than being copied from the English source body.
+for locale, marker, forbidden in (
+    ("en", "Model 501 — source-listed 500ml (16.9 oz class) shaker", ""),
+    ("es", "Modelo 501 — coctelera de catálogo de 500ml (clase 16.9 oz)", "Model 501 — source-listed"),
+    ("pt", "Modelo 501 — coqueteleira de catálogo de 500ml (classe 16.9 oz)", "Model 501 — source-listed"),
+    ("ru", "Модель 501 — шейкер из каталога, 500ml (класс 16.9 oz)", "Model 501 — source-listed"),
+    ("tr", "Model 501 — katalogdaki 500ml (16.9 oz sınıfı) shaker", "Model 501 — source-listed"),
+):
+    localized = replace_links_block(actual, locale, catalog_view)
+    localized_block = re.search(
+        r'<section class="section section--soft shaker-wholesale-links">[\s\S]*?</section>',
+        localized,
+        re.I,
+    ).group(0)
+    assert marker in localized_block, (locale, "localized shaker link missing")
+    if forbidden:
+        assert forbidden not in localized_block, (locale, "English shaker link leaked")
+        assert f' href="/{locale}/products/501/"' in localized_block
+        assert f' href="/{locale}/faq/"' in localized_block
+        assert "Review custom logo options" not in localized_block
+        assert "Read wholesale purchasing FAQs" not in localized_block
+        assert "16.9 oz class" not in localized_block
+
+# Existing D1 page HTML may contain a generated English card outside the
+# source-priority set. Refresh only the known generated shape; authored copy
+# remains untouched.
+old_card = (
+    '<div class="grid grid--4 product-grid">'
+    '<a class="product-card" data-product-card href="/es/products/501/">'
+    '<div class="product-card__body"><span class="product-card__small">MODEL 501</span>'
+    '<h3>Wholesale B2B PP/PE Protein Shaker Manufacturer — Model 501</h3>'
+    '<span class="product-card__capacity">500ml (16.9 oz class)</span></div></a></div>'
+)
+refreshed = catalog_cards(
+    old_card, "es", "/collections/plastic-shaker-bottles/",
+    translated_routes={"/es/products/501/"},
+    series=catalog_view.SERIES,
+    catalog=catalog_view,
+)
+assert "MODELO 501" in refreshed
+assert "500ml (clase 16.9 oz)" in refreshed
+assert "16.9 oz class" not in refreshed
 assert "Compare Protein Shaker Bottle Models Before Requesting Bulk Pricing" not in build.catalog("Plastic Sports Water Bottles")
 faq_source=faq_page()
 for question in REVIEWED_16:
@@ -127,3 +175,4 @@ if (ROOT/"dist/faq/index.html").is_file():
         assert unescape(faq[question][0]) in unescape(release)
 print("XUYI_SHAKER_900_WORDS_AND_16_FAQ_40_TO_65_WORDS_CMS_OWNER_FIRST_PASSED",
       "shaker_source_words",word_count(actual),"updated_answers",len(REVIEWED_16))
+
