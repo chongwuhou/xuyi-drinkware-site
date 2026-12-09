@@ -1,3 +1,4 @@
+import { readPublishRevision } from "../_shared/publish-revision.js";
 // Build-time public-content snapshot from the XUYI D1 truth model.
 // Requires a verified XUYI build/admin token. Never exposes submissions, secrets
 // or other private tables; responses are no-store and not indexable.
@@ -26,13 +27,6 @@ function requirePublishedObject(raw){
   const content=JSON.parse(raw);
   if(!content||typeof content!=="object"||Array.isArray(content))throw new Error("Invalid published XUYI payload");
   return content;
-}
-function readPublishRevision(value){
-  const raw=(typeof value==="string"||typeof value==="number")?String(value).trim():"";
-  if(!/^(0|[1-9][0-9]*)$/.test(raw))throw new Error("Invalid XUYI publish_revision");
-  const revision=Number(raw);
-  if(!Number.isSafeInteger(revision))throw new Error("Invalid XUYI publish_revision");
-  return revision;
 }
 export async function onRequestGet(context){
   if(!(await authorizedBuildRequest(context.request,context.env)))return json({error:"Unauthorized"},401);

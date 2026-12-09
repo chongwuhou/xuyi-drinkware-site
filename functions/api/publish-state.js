@@ -1,3 +1,4 @@
+import { readPublishRevision } from "../_shared/publish-revision.js";
 // XUYI authenticated revision endpoint.
 // XUYI-specific bindings; no access to unrelated data.
 import { authorizedBuildRequest } from "../_shared/build-auth.js";
@@ -17,7 +18,7 @@ export async function onRequestGet(context){
     ).all();
     const state=Object.fromEntries((rows.results||[]).map(r=>[r.key,r.value]));
     return response({
-      publishRevision:Number(state.publish_revision||0),
+      publishRevision:readPublishRevision(state.publish_revision),
       publishRequestedAt:state.publish_requested_at||""
     });
   }catch(err){return response({error:"Publishing state unavailable"},503)}
