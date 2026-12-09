@@ -168,6 +168,18 @@ def _generated_english_titles(product: dict) -> set[str]:
         pass
     return {value for value in values if value}
 
+def _looks_like_generated_english_title(current: str, product: dict) -> bool:
+    """Recognize the stable English B2B card shape without touching prose."""
+    model = str(product.get("factoryModel") or product.get("model") or product.get("slug") or "").strip()
+    if not model:
+        return False
+    return bool(
+        re.search(r"^Wholesale B2B\b", current, re.I)
+        and re.search(r"\b(?:Manufacturer|Supplier)\b", current, re.I)
+        and re.search(r"\bModel\s+" + re.escape(model) + r"\b", current, re.I)
+        and re.search(r"\b\d+(?:\.\d+)?\s*ml\b", current, re.I)
+    )
+
 
 
 
@@ -420,7 +432,8 @@ def catalog_cards(body: str, locale: str, route: str, translated_routes=None, se
             capacity_text = str(product.get("capacity") or "").strip()
             if capacity_text:
                 default_titles.update(capacity_text + " " + value for value in tuple(default_titles) if value)
-            if current_title in (default_titles | _generated_english_titles(product)):
+            if (current_title in (default_titles | _generated_english_titles(product))
+                    or _looks_like_generated_english_title(current_title, product)):
                 card, heading_count = re.subn(
                     r"(<h3\b[^>]*>).*?(</h3>)",
                     lambda match: match.group(1) + _escape(title) + match.group(2),
@@ -559,7 +572,8 @@ def catalog_cards(body: str, locale: str, route: str, translated_routes=None, se
                 capacity_text = str(product.get("capacity") or "").strip()
                 if capacity_text:
                     default_titles.update(capacity_text + " " + value for value in tuple(default_titles) if value)
-                if current_title in (default_titles | _generated_english_titles(product)):
+                if (current_title in (default_titles | _generated_english_titles(product))
+                        or _looks_like_generated_english_title(current_title, product)):
                     card, heading_count = re.subn(
                         r"(<h3\b[^>]*>).*?(</h3>)",
                         lambda match: match.group(1) + _escape(title) + match.group(2),
