@@ -8,6 +8,9 @@ def render_home(main: str, route: str) -> str:
     from home_bpa_source import add_home_bpa_note
     from home_intro_source_photo import reviewed_home_intro_photo
     from home_source_image_geometry import source_image_geometry
+    from home_variant_badges import repair_home_badges
+
+    main = repair_home_badges(main, "en")
 
     main = upgrade_home_visual(main, "en")
     main = add_home_bpa_note(main, "en")

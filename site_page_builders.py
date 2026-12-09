@@ -319,6 +319,7 @@ def customization_gallery_module():
 
 
 def bottle_collection_tabs(catalog=None):
+ from home_variant_badges import badge_value
  view=_catalog_view(catalog)
  # KREAT ordering: concise heading, compact category navigation, two rows of four square cards.
  from pathlib import Path
@@ -357,10 +358,7 @@ def bottle_collection_tabs(catalog=None):
   content+='<div class="bottle-tabpanel" role="tabpanel" id="bottle-panel-'+str(i)+'" aria-labelledby="bottle-tab-'+str(i)+'"'+(' hidden' if i else '')+'>'
   content+='<div class="kreat-collections__grid">'
   for item in products:
-   content+='<a class="kreat-collections__item" href="/products/'+e(item["slug"])+'/"><span class="kreat-collections__photo">'+photo(item["images"][0],item["name"]+' Model '+item["model"])+'</span><strong>'+e(item["name"])+'</strong><span class="kreat-collections__model">Model '+e(item["model"])+'</span></a>'
-  for item in products:
-   label=home_product_label(item)
-   content=content.replace('<strong>'+e(item["name"])+'</strong>', '<strong>'+e(label)+'</strong>', 1)
+   content+='<a class="kreat-collections__item" href="/products/'+e(item["slug"])+'/"><span class="kreat-collections__photo">'+photo(item["images"][0],item["name"]+' Model '+item["model"])+'</span><strong>'+e(home_product_label(item))+'</strong><span class="kreat-collections__model">'+e(badge_value(item["slug"],"Model "+item["model"],"en"))+'</span></a>'
   if len(products)<8:
    img=view.CAT[category][2]
    content+='<a class="kreat-collections__item kreat-collections__item--more" href="/collections/'+view.CAT[category][1]+'/"><span class="kreat-collections__photo">'+photo(img,'Explore more '+name)+'</span><strong>Explore More '+e(name)+'</strong><span class="kreat-collections__model">View all products →</span></a>'
