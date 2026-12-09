@@ -67,6 +67,9 @@ try {
   assert.notEqual(cli("verify-live",{...meta,publishRevision:0},{XUYI_PUBLISH_REVISION:"1"}).status,0);
   assert.notEqual(cli("verify-live",{...meta,publishRevision:0},{XUYI_PUBLISH_REVISION:""}).status,0);
   assert.notEqual(cli("verify-live",{...meta,publishRevision:1,sourceRevision:"other"}).status,0);
+  assert.notEqual(cli("verify-live",{...meta,publishRevision:1},{GITHUB_SHA:""}).status,0);
+  assert.notEqual(cli("verify-live",{pagesProject:meta.pagesProject,publishRevision:1}).status,0);
+  assert.notEqual(cli("verify-live",{sourceRevision:meta.sourceRevision,publishRevision:1}).status,0);
   assert.notEqual(cli("verify-live",{...meta,publishRevision:1,pagesProject:"other"}).status,0);
   const workflow=readFileSync(".github/workflows/publish-xuyi.yml","utf8");
   assert.equal((workflow.match(/node scripts\/read_release_revision\.mjs read\b/g)||[]).length,4);

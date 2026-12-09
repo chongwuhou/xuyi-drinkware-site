@@ -26,7 +26,26 @@ for marker in (
 build_block, deploy_block = WORKFLOW.split("  deploy-and-verify:", 1)
 assert "wrangler@4.148.0 pages deploy" not in build_block
 assert "wrangler@4.148.0 pages deploy" in deploy_block
-assert "v.sourceRevision===process.env.GITHUB_SHA" in deploy_block
+# Both release paths must verify the live response using the strict CLI. Its
+# SHA/project/revision semantics are exercised by test_build_snapshot_revision.mjs.
+for step_name, probe in (
+    ("Verify XUYI live deployment", "xuyi_check"),
+    ("Verify final XUYI deployment after source migration", "xuyi_final_check"),
+):
+    header = f"      - name: Online / {step_name}\n"
+    assert deploy_block.count(header) == 1, step_name
+    step = deploy_block.split(header, 1)[1].split("      - name:", 1)[0]
+    assert "continue-on-error:" not in step, step_name
+    lines = [line.strip() for line in step.splitlines()]
+    probe_cmd = (
+        f'if curl --fail --silent --show-error --retry 2 '
+        f'"$SITE_ORIGIN/build-meta.json?{probe}=$n&sha=$GITHUB_SHA" '
+        '| node scripts/read_release_revision.mjs verify-live; then'
+    )
+    check = lines.index(probe_cmd)
+    assert lines.index("set -euo pipefail") < check, step_name
+    assert lines.index("exit 0") == check + 2, step_name
+    assert lines[check + 3] == "fi" and lines[-1] == "exit 1", step_name
 assert "xuyi-pages-release-${{ github.run_id }}" in build_block
 assert "xuyi-pages-release-${{ github.run_id }}" in deploy_block
 assert "Require bootstrap Blog migration to change D1" in deploy_block
