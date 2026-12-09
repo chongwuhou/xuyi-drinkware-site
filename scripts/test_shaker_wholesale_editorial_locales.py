@@ -59,6 +59,11 @@ for loc, expected in titles.items():
         assert e(prior_label) in legacy_links
         legacy_links = legacy_links.replace(e(prior_label), e(label), 1)
     assert via_route(legacy_links, loc) == render_links(loc), (loc, "prior source format")
+    prefixed_legacy = legacy_links.replace('href="/', f'href="/{loc}/')
+    assert via_route(prefixed_legacy, loc) == render_links(loc), (loc, "production legacy links with locale prefix")
+    authored_prefixed = prefixed_legacy.replace("Plan a shaker bottle sample", "OWNER-APPROVED-CTA", 1)
+    assert via_route(authored_prefixed, loc) == authored_prefixed, (loc, "authored published variant replaced")
+
     authored_links = current_links.replace("Plan a shaker bottle sample", "OWNER-APPROVED-CTA", 1)
     assert via_route(authored_links, loc) == authored_links, (loc, "owner CTA replaced")
     owned_current_locale = render_links(loc).replace('class="benefit"', 'class="benefit" data-owner="yes"', 1)

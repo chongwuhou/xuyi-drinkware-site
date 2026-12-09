@@ -391,6 +391,10 @@ def replace_links_block(body, locale, catalog=None):
         render_links("en"),
         _render_links_block(LINK_COPY["en"], LINKS),
     )
+    if locale in LINK_COPY and locale != "en":
+        # One historical CMS pass prefixed routes without translating the block.
+        prefixed_legacy = (("/" + locale + href, label) for href, label in LINKS)
+        source_blocks += (_render_links_block(LINK_COPY["en"], prefixed_legacy),)
     for source in source_blocks:
         if source in body:
             return body.replace(source, render_links(locale, catalog), 1)
