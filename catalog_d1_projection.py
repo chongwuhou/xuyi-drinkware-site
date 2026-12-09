@@ -25,6 +25,7 @@ def load_d1_catalog(state: dict[str, Any]):
         return None
 
     series = OrderedDict()
+    product_routes: dict[str, str] = {}
     for row in rows:
         if not isinstance(row, dict):
             raise RuntimeError("Invalid D1 catalog product projection")
@@ -37,6 +38,12 @@ def load_d1_catalog(state: dict[str, Any]):
         item = deepcopy(catalog)
         item["model"] = model
         item.setdefault("slug", model)
+        slug = item["slug"]
+        if not isinstance(slug, str) or not slug.strip():
+            raise RuntimeError(f"Missing D1 catalog product slug: {model}")
+        if slug in product_routes:
+            raise RuntimeError(f"Duplicate D1 catalog route /products/{slug}/: {product_routes[slug]} and {model}")
+        product_routes[slug] = model
         item.setdefault("variants", [])
         item.setdefault("images", [])
         if not item["images"]:
@@ -62,6 +69,7 @@ def load_d1_catalog(state: dict[str, Any]):
             item["images"] = [image] if image.startswith("/media/product/") else [image] + [old for old in item["images"] if old != image]
 
     category_map = {}
+    category_routes: dict[str, str] = {}
     for row in categories:
         if not isinstance(row, dict):
             raise RuntimeError("Invalid D1 catalog category projection")
@@ -70,6 +78,11 @@ def load_d1_catalog(state: dict[str, Any]):
         slug = str(row.get("slug") or "").strip()
         if not key or not label or not slug:
             raise RuntimeError("Incomplete D1 catalog category projection")
+        if key in category_map:
+            raise RuntimeError(f"Duplicate D1 catalog category key: {key}")
+        if slug in category_routes:
+            raise RuntimeError(f"Duplicate D1 catalog route /collections/{slug}/: {category_routes[slug]} and {key}")
+        category_routes[slug] = key
         category_map[key] = (label, slug, str(row.get("image") or ""), str(row.get("description") or ""))
 
     missing = sorted({str(item.get("category") or "") for item in series.values()} - set(category_map))

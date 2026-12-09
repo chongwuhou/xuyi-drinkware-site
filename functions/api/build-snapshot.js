@@ -16,6 +16,13 @@ async function list(db,sql){
 function parseJson(value,fallback){
   try{return value?JSON.parse(value):fallback}catch{return fallback}
 }
+function readPublishRevision(value){
+  const raw=(typeof value==="string"||typeof value==="number")?String(value).trim():"";
+  if(!/^(0|[1-9][0-9]*)$/.test(raw))throw new Error("Invalid XUYI publish_revision");
+  const revision=Number(raw);
+  if(!Number.isSafeInteger(revision))throw new Error("Invalid XUYI publish_revision");
+  return revision;
+}
 export async function onRequestGet(context){
   if(!(await authorizedBuildRequest(context.request,context.env)))return json({error:"Unauthorized"},401);
   const db=context.env.XUYI_DB;
@@ -52,7 +59,7 @@ export async function onRequestGet(context){
     return json({
       site:"xuyi-drinkware-site",schemaVersion:1,
       adminPath,
-      publishRevision:Number(config.publish_revision||0),
+      publishRevision:readPublishRevision(config.publish_revision),
        brand:parseJson(config.brand_config,null),
        contacts:parseJson(config.contact_config,null),
        languages:languageConfig,

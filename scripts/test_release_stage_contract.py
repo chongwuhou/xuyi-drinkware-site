@@ -5,6 +5,7 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 import json
 import os
+import subprocess
 
 from release_context import ReleaseContext
 
@@ -87,4 +88,5 @@ def assert_release_revision_contract():
 
 
 assert_release_revision_contract()
+subprocess.run(["node", "scripts/test_build_snapshot_revision.mjs"], cwd=ROOT, check=True)
 print("XUYI_RELEASE_STAGE_CONTRACT_PASSED")
