@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from build_context import get_build_context
 from catalog_repository import load_catalog
-from factory_catalog_locales import _card_title, catalog_cards
+from factory_catalog_locales import _card_title, _looks_like_generated_english_title, catalog_cards
 from product_content import add_schema, details
 from site_page_builders import bottle_collection_tabs
 
@@ -64,6 +64,15 @@ def main() -> None:
         name = str(catalog.SERIES[model].get("name") or "").strip()
         if re.search(r"\s+Model\s+" + re.escape(model) + r"$", name, re.I):
             assert '<strong>' + name + '</strong>' not in homepage, model
+
+    generated_cp = {
+        "model": "CP01001", "slug": "CP01001", "category": "Plastic Shaker Bottles",
+        "capacity": "400ml", "name": "Custom Plastic Protein Shaker Model CP01001",
+    }
+    assert _looks_like_generated_english_title(
+        "Wholesale B2B Custom Plastic Protein Shaker Manufacturer — Model CP01001 | 400ml (approx. 14 oz)",
+        generated_cp,
+    )
 
     print("XUYI_CATALOG_SEO_CONSISTENCY_PASSED", len(rows), "models", len(LOCALES), "localized card locales")
 
