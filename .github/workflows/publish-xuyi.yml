@@ -283,6 +283,7 @@ jobs:
           sha256sum --strict --check "$RUNNER_TEMP/xuyi-snapshot.sha256"
           python scripts/build_release.py
           python scripts/run_release_gate.py rebuild
+          python -B scripts/test_shaker_final_document.py --dist dist
           sha256sum --strict --check "$RUNNER_TEMP/xuyi-snapshot.sha256"
           echo "XUYI_SECOND_CLEAN_GENERIC_REBUILD_PASSED"
       - name: Artifact / Expose validated publish revision

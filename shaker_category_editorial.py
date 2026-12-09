@@ -383,7 +383,7 @@ def _render_links_block(copy, links):
     return output + "</div></div></section>"
 
 
-def replace_links_block(body, locale, catalog=None):
+def replace_links_block(body, locale, catalog=None, *, project_hrefs=None):
     """Only replace exact source recommendations, never authored CMS copy."""
 
     source_blocks = (
@@ -395,9 +395,19 @@ def replace_links_block(body, locale, catalog=None):
         # One historical CMS pass prefixed routes without translating the block.
         prefixed_legacy = (("/" + locale + href, label) for href, label in LINKS)
         source_blocks += (_render_links_block(LINK_COPY["en"], prefixed_legacy),)
+    # A production route passes the same published-link projection that has
+    # already run on the document. Compare whole reviewed blocks, not classes,
+    # individual CTA labels, or a permissively normalized owner fragment.
+    if body.count('<section class="section section--soft shaker-wholesale-links">') != 1:
+        return body
     for source in source_blocks:
+        if project_hrefs is not None:
+            source = project_hrefs(source)
         if source in body:
-            return body.replace(source, render_links(locale, catalog), 1)
+            translated = render_links(locale, catalog)
+            if project_hrefs is not None:
+                translated = project_hrefs(translated)
+            return body.replace(source, translated, 1)
     return body
 
 

@@ -129,6 +129,17 @@ def render_document(
     )
     if route == "/blog/":
         text = sort_localized_blog_index(text, blog_order)
+    if route == "/collections/plastic-shaker-bottles/" and locale in {"es", "pt", "ru", "tr"}:
+        from shaker_category_editorial import replace_links_block
+
+        # Mixed historical href prefixes converge only in this final document.
+        # Reuse the same approved route set for recognition AND for output.
+        def project_shaker_hrefs(block):
+            return localize_verified_links(
+                block, locale, live[locale].get("pathPrefix", locale), routes_by_locale[locale]
+            )
+
+        text = replace_links_block(text, locale, context.catalog, project_hrefs=project_shaker_hrefs)
     return text
 
 

@@ -25,9 +25,34 @@ def _safe_media(value: object) -> str:
     return path
 
 
-def _replace_hero(markup: str, cover: str, alt: str) -> str:
-    pattern = r'(<div class="blog-detail__cover"><img\b[^>]*\bsrc=")[^"]*("[^>]*\balt=")[^"]*(")'
-    return re.sub(pattern, lambda match: match.group(1) + html.escape(cover, quote=True) + match.group(2) + html.escape(alt, quote=True) + match.group(3), markup, count=1)
+# A visually checked rendering correction, not a replacement media library:
+# only the unchanged English fallback on this exact prior article/asset qualifies.
+_HANDOVER_ROUTE = "/blog/how-can-distributors-build-a-water-bottle-supplier-handover-pack-for-repeat-orders/"
+_HANDOVER_COVER = "/media/blog/supplier-handover-pack-repeat-order.webp"
+_HANDOVER_BASELINE = "Distributor and logistics coordinator reviewing water bottle cartons and supplier handover records"
+_HANDOVER_ALT = {
+    "es": "Dos personas revisan una botella y un documento junto a cajas etiquetadas en un almacén.",
+    "pt": "Duas pessoas conferem uma garrafa e um documento ao lado de caixas etiquetadas em um armazém.",
+    "ru": "Два человека сверяют бутылку с документом рядом с промаркированными коробками на складе.",
+    "tr": "Depoda etiketli kolilerin yanında iki kişi bir su şişesini ve belgeyi inceliyor."
+}
+
+
+def _replace_hero(markup: str, cover: str, alt: str, route: str, locale: str) -> str:
+    pattern = r'(<div class="blog-detail__cover"><img\b[^>]*?\ssrc=")([^"]*)("[^>]*?\salt=")([^"]*)(")'
+
+    def align(match):
+        if html.unescape(match[2]) == cover:
+            # Preserve the contextual ALT byte-for-byte, including deliberate
+            # emptiness and future editorial wording. Only one known historical
+            # fallback can change; approved per-locale media ALT still wins later.
+            if (route == _HANDOVER_ROUTE and cover == _HANDOVER_COVER
+                    and locale in _HANDOVER_ALT and html.unescape(match[4]) == _HANDOVER_BASELINE):
+                return match[1] + match[2] + match[3] + html.escape(_HANDOVER_ALT[locale], quote=True) + match[5]
+            return match[0]
+        return match[1] + html.escape(cover, quote=True) + match[3] + html.escape(alt, quote=True) + match[5]
+
+    return re.sub(pattern, align, markup, count=1)
 
 
 def _replace_card(markup: str, slug: str, post: dict) -> str:
@@ -56,7 +81,7 @@ def blog_cover_from_cms_source(markup: str, route: str, locale: str, post: dict 
         return source
     cover = _safe_media(post.get("cover"))
     if cover:
-        source = _replace_hero(source, cover, str(post.get("coverAlt") or post.get("title") or post.get("slug") or "Blog guide"))
+        source = _replace_hero(source, cover, str(post.get("coverAlt") or post.get("title") or post.get("slug") or "Blog guide"), route, locale)
     # Related cards are part of the localized owner body, but their media is
     # still the same published Blog row.  Reconcile every linked card here so
     # listing, article hero, related cards and social metadata cannot diverge.
