@@ -581,6 +581,51 @@ def catalog_cards(body: str, locale: str, route: str, translated_routes=None, se
                     )
                     if heading_count != 1:
                         raise ValueError("Factory product card title update failed: " + slug)
+            # Older D1 collection bodies also carry generated English model
+            # labels and capacity badges outside the H3. Localize only those
+            # known generated values; authored card copy remains untouched.
+            labels = LABELS[locale]
+            current_small_match = re.search(
+                r'<span class="product-card__small">(.*?)</span>',
+                card, re.I | re.S,
+            )
+            current_small = (
+                html.unescape(re.sub(r"<[^>]+>", " ", current_small_match.group(1))).strip()
+                if current_small_match else ""
+            )
+            generated_small = {
+                f"MODEL {factory_model}", f"Model {factory_model}",
+                f"MODELO {factory_model}", f"МОДЕЛЬ {factory_model}",
+            }
+            if current_small in generated_small:
+                small = f'{labels["model"]} {factory_model}'
+                if capacity_text and product.get("category") != "Two-Way Drinking Cups":
+                    small += f' · {labels["capacity"]}: {capacity_text}'
+                card = re.sub(
+                    r'(<span class="product-card__small">).*?(</span>)',
+                    lambda match: match.group(1) + _escape(small) + match.group(2),
+                    card, count=1, flags=re.I | re.S,
+                )
+            if product.get("category") != "Two-Way Drinking Cups" and volume:
+                current_badge_match = re.search(
+                    r'<span class="product-card__capacity">(.*?)</span>',
+                    card, re.I | re.S,
+                )
+                current_badge = (
+                    html.unescape(re.sub(r"<[^>]+>", " ", current_badge_match.group(1))).strip()
+                    if current_badge_match else ""
+                )
+                known_badges = {
+                    volume_terms(numbers, candidate)
+                    for candidate in LABELS
+                }
+                if current_badge in known_badges:
+                    badge = f'<span class="product-card__capacity">{_escape(volume)}</span>'
+                    card = re.sub(
+                        r'<span class="product-card__capacity">.*?</span>',
+                        lambda _: badge,
+                        card, count=1, flags=re.I | re.S,
+                    )
             card, search_count = re.subn(
                 r'\bdata-search="[^"]*"',
                 lambda _: 'data-search="' + _escape(search) + '"',
