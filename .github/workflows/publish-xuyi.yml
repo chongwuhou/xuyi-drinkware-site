@@ -101,6 +101,10 @@ jobs:
         run: python scripts/test_product_editorial_source.py
       - name: Source / Verify product editorial D1 authority and bootstrap boundary
         run: python scripts/test_product_editorial_d1_authority.py
+      - name: Source / Verify SKU capacity projection and CMS owner preservation
+        run: |
+          python -B scripts/test_dual_capacity_comparison.py
+          python -B scripts/test_localized_catalog_dimension_reference.py
       - name: Source / Verify architecture boundaries
         run: python scripts/test_architecture_boundaries.py
       - name: Source / Verify conditional localized source migration
@@ -286,6 +290,23 @@ jobs:
           python -B scripts/test_shaker_final_document.py --dist dist
           sha256sum --strict --check "$RUNNER_TEMP/xuyi-snapshot.sha256"
           echo "XUYI_SECOND_CLEAN_GENERIC_REBUILD_PASSED"
+      # A one-rollout check for the exact previously audited CMS revision.
+      # Later edits are governed by the two generic owner-preservation tests above.
+      - name: Build / Verify audited SKU pages on the actual final artifact (one rollout)
+        if: github.event_name == 'push' && github.event.before == 'ef74e8690cedb1700c1a0ce4f0677cb04e458fea'
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          meta = json.loads(Path("dist/build-meta.json").read_text(encoding="utf-8"))
+          if (meta.get("pagesProject") != "xuyi-drinkware-site"
+              or meta.get("sourceRevision") != os.environ["GITHUB_SHA"]
+              or type(meta.get("publishRevision")) is not int
+              or meta["publishRevision"] != 1107):
+              raise SystemExit("SKU rollout audit: checkout or approved CMS revision differs; inspect current owner data rather than rewriting it.")
+          PY
+          python -B scripts/test_dual_capacity_comparison.py --dist dist
       - name: Artifact / Expose validated publish revision
         id: release-meta
         if: steps.plan.outputs.needed == 'true'

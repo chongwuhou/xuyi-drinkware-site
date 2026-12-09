@@ -80,13 +80,22 @@ def capacity_display(items, manual_new, show_oz=None):
     values.append(label)
  return " / ".join(values) if values else ("Confirm with sales" if manual_new else "Pending confirmation")
 
-def _dimensions_from_capacity(value):
+# These two source records list two capacities but only one scoped measurement.
+_SIZE_SCOPE_MODELS = frozenset(("5247","5248"))
+
+def _dimensions_from_capacity(value, *, retain_scope=False):
     """Extract an explicitly stored size from a D1 capacity note."""
     text=str(value or "").strip()
     match=re.search(r"(?:产品尺寸|尺寸|product\s+dimensions?)\s*[:：]?\s*(.+)$",text,re.I)
     if not match:
         return ""
-    return re.sub(r"^\s*\d+(?:\.\d+)?\s*ml\s*", "", match.group(1), flags=re.I).strip(" ,;|/")
+    if not retain_scope:
+        return re.sub(r"^\s*\d+(?:\.\d+)?\s*ml\s*", "", match.group(1), flags=re.I).strip(" ,;|/")
+    size = match.group(1).strip(" ,;|/")
+    scope = re.match(r"^(\d+(?:\.\d+)?)\s*ml\s+(.+)$",size,re.I)
+    if scope:
+        return scope.group(1)+" mL: "+scope.group(2)
+    return size
 
 def _effective_variants(obj):
     """Project model-level D1 facts into the renderer's variant view.
@@ -97,7 +106,7 @@ def _effective_variants(obj):
     """
     rows=[dict(row) for row in (obj.get("variants") or []) if isinstance(row,dict)]
     top_capacity=str(obj.get("capacity") or "").strip()
-    top_dimensions=str(obj.get("dimensions") or "").strip() or _dimensions_from_capacity(top_capacity)
+    top_dimensions=str(obj.get("dimensions") or "").strip() or _dimensions_from_capacity(top_capacity, retain_scope=str(obj.get("model")) in _SIZE_SCOPE_MODELS)
     fields=("capacity","material","colors","packing","carton_quantity","carton_size")
     top={field:str(obj.get(field) or "").strip() for field in fields}
     top["dimensions"]=top_dimensions
@@ -182,6 +191,17 @@ def details(obj,catalog=None):
   if manual_new and not re.fullmatch(r'[\d.\s*×xX/+-]+',text):return text
   return text+" cm (source figure; confirm)"
  dims=join_unique(variants,'dimensions',dimension_value)
+ if str(obj.get("model")) in _SIZE_SCOPE_MODELS:
+  capacities=catalog_volume_numbers(obj)
+  if len(capacities)>1 and dims!="Confirm with sales":
+   # A size named for one variant cannot be projected onto the other. If a
+   # separate owner dimension has no capacity label, do not infer one.
+   scoped=[n for n in capacities if re.search(r"(?<![\d.])"+re.escape(f"{n:g}")+r"\s*ml\b",dims,re.I)]
+   if not scoped:
+    dims+="; confirm dimensions for the selected capacity"
+   elif len(scoped)<len(capacities):
+    other=" / ".join(f"{n:g} mL" for n in capacities if n not in scoped)
+    dims+="; confirm dimensions for "+other
  colors=join_unique(variants,'colors',localize_colors)
  packing=join_unique(variants,'packing',lambda x:str(x) if manual_new else pack_en(x))
  qty=join_unique(variants,'carton_quantity',lambda x:str(x)+" pcs/carton")

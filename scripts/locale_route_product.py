@@ -34,6 +34,8 @@ def apply_product_source_fields(
 
     body = editor_intro(body, product, locale)
     body = verified_sku_sections(body, product, locale, series)
+    from scripts.localized_catalog_dimension_reference import project_dimension_reference
+    body = project_dimension_reference(body, route, locale, product)
     override = product_overrides.get(str(product.get("model")), {})
     selected = override.get("image") if isinstance(override, dict) else None
     if not isinstance(selected, str):
