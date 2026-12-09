@@ -94,4 +94,5 @@ subprocess.run(["node", "scripts/test_publish_revision_atomic.mjs"], cwd=ROOT, c
 subprocess.run([sys.executable, "-B", "scripts/test_shaker_wholesale_editorial_locales.py"], cwd=ROOT, check=True)
 subprocess.run([sys.executable, "-B", "scripts/test_home_variant_badges.py"], cwd=ROOT, check=True)
 subprocess.run([sys.executable, "-B", "scripts/test_localized_blog_hero_owner_alt.py"], cwd=ROOT, check=True)
+subprocess.run([sys.executable, "-B", "scripts/test_shaker_final_document.py"], cwd=ROOT, check=True)
 print("XUYI_RELEASE_STAGE_CONTRACT_PASSED")

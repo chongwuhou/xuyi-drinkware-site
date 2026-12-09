@@ -58,9 +58,11 @@ for loc, expected in titles.items():
         prior_label = label.replace(compact[:-2] + " ml", compact)
         assert e(prior_label) in legacy_links
         legacy_links = legacy_links.replace(e(prior_label), e(label), 1)
-    assert via_route(legacy_links, loc) == render_links(loc), (loc, "prior source format")
+    # Recommendation ownership is decided after published href projection by
+    # the document renderer; only the three buying guides belong to this stage.
+    assert via_route(legacy_links, loc) == legacy_links, (loc, "early recommendation rewrite")
     prefixed_legacy = legacy_links.replace('href="/', f'href="/{loc}/')
-    assert via_route(prefixed_legacy, loc) == render_links(loc), (loc, "production legacy links with locale prefix")
+    assert via_route(prefixed_legacy, loc) == prefixed_legacy, (loc, "early prefixed rewrite")
     authored_prefixed = prefixed_legacy.replace("Plan a shaker bottle sample", "OWNER-APPROVED-CTA", 1)
     assert via_route(authored_prefixed, loc) == authored_prefixed, (loc, "authored published variant replaced")
 
