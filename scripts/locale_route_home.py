@@ -22,6 +22,9 @@ def apply_home_route(
 
     from home_intro_source_photo import reviewed_home_intro_photo
     from home_source_image_geometry import source_image_geometry
+    from home_variant_badges import repair_home_badges
+
+    body = repair_home_badges(body, locale)
     from media_quality_guard import upgrade_home_visual
 
     body = upgrade_home_visual(body, locale)
