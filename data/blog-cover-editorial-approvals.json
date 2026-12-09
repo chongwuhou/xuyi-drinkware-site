@@ -1409,6 +1409,87 @@
       "visualReview": "actual-image-and-article-compared",
       "provenance": "Generated with built-in ImageGen as a topic-specific editorial illustration; no external stock photo and no claim of factory, customer, order or certification evidence.",
       "usageDisclosure": "AI-generated editorial illustration for the buyer guide; it is not a claimed XUYI factory handover, customer shipment, inspection result or certification photograph."
+    },
+    {
+      "slug": "retail-checkout-barcode-scan-proof-curved-water-bottles",
+      "articleTitle": "Will the barcode on a curved water bottle scan at checkout?",
+      "cover": "/media/blog/curved-bottle-pos-barcode-proof.webp",
+      "source": "assets/blog/curved-bottle-pos-barcode-proof.webp",
+      "sha256": "fa0ce2823ed83289c6ed711041984a6b61824a5813f10c5cb236cf91b46e0977",
+      "visualScene": "Barcode scanner aimed at the label on a curved clear bottle at a packing bench.",
+      "buyerContext": "Retail checkout staff need to test the curved label, not approve a flat PDF or a logistics case label.",
+      "articleUse": "Curved-bottle barcode proof at retail checkout : Before print approval",
+      "sceneMatch": "Read the scanner and label together as an illustration of the checkout decision; the curved transparent bottle is generic, not a product specification or evidence an actual label has passed.",
+      "topicAnchors": [
+        "barcode",
+        "curved"
+      ],
+      "productVisibility": "clearly-visible",
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "actual-image-and-article-compared",
+      "scores": {
+        "sector": 4,
+        "productUse": 4,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "provenance": "Original AI-generated editorial illustration for this article. Original topic-specific scene; no external stock photograph.",
+      "usageDisclosure": "Illustration only. Not a claimed Xuyi model, customer image, test result or performance evidence."
+    },
+    {
+      "slug": "wholesale-shaker-kit-missing-component-packout-check",
+      "articleTitle": "How do you catch a missing piece in a wholesale shaker kit?",
+      "cover": "/media/blog/shaker-kit-packout-accounting.webp",
+      "source": "assets/blog/shaker-kit-packout-accounting.webp",
+      "sha256": "7046146365ea34fd4e65880edce35b11e135135b875ad84f47cb49fec3a7836e",
+      "visualScene": "Shaker cup, lid, mixing insert and lined packing tray laid out separately.",
+      "buyerContext": "A shaker kit buyer checks the component layout and learns when gross weight cannot distinguish equal-weight substitutions.",
+      "articleUse": "Detecting a missing item in a multi-part shaker kit : Packing-line and receiving sign-off",
+      "sceneMatch": "The pictured shaker, lid and loose insert illustrate a component reconciliation, not the bill of materials or included accessories for any catalog model.",
+      "topicAnchors": [
+        "shaker",
+        "component"
+      ],
+      "productVisibility": "clearly-visible",
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "actual-image-and-article-compared",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "provenance": "Original AI-generated editorial illustration for this article. Original topic-specific scene; no external stock photograph.",
+      "usageDisclosure": "Illustration only. Not a claimed Xuyi model, customer image, test result or performance evidence."
+    },
+    {
+      "slug": "shelf-ready-water-bottle-display-tray-store-opening-trial",
+      "articleTitle": "How should a retail buyer approve a shelf-ready bottle tray?",
+      "cover": "/media/blog/bottle-display-tray-store-trial.webp",
+      "source": "assets/blog/bottle-display-tray-store-trial.webp",
+      "sha256": "1e7809f15f522f9a6645571ff436b0b7e42f85ace3eae2263d5060a69bcdcf28",
+      "visualScene": "Opened corrugated tray holding upright clear bottles with removed strip in front.",
+      "buyerContext": "A store buyer reviews the tray opening and the condition of the remaining stock on the shelf.",
+      "articleUse": "Opening and using a shelf-ready bottle tray in store : Store trial before pack release",
+      "sceneMatch": "The open shelf tray, standing bottles and removed tear strip show what to look at after hand opening; this is not a customer store trial or evidence that a carton met a test.",
+      "topicAnchors": [
+        "shelf",
+        "tray"
+      ],
+      "productVisibility": "clearly-visible",
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "actual-image-and-article-compared",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "provenance": "Original AI-generated editorial illustration for this article. Original topic-specific scene; no external stock photograph.",
+      "usageDisclosure": "Illustration only. Not a claimed Xuyi model, customer image, test result or performance evidence."
     }
   ]
 }

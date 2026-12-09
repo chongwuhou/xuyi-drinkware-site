@@ -65,7 +65,7 @@ def render_article(slug):
     related = resolve_related_cards(post)
     html = intro("Blog / Buying Guide", post["title"], post["description"])
     html += '<section class="section blog-editorial"><div class="shell">'
-    html += '<div class="blog-detail__cover">' + photo(cover_path(slug), post["title"] + " | XUYI plastic drinkware buyer guide", loading="eager", aspect_ratio="3/2") + '</div>'
+    html += '<div class="blog-detail__cover">' + photo(cover_path(slug), post.get("coverAlt", post["title"] + " | XUYI plastic drinkware buyer guide"), loading="eager", aspect_ratio="3/2") + '</div>'
     html += '<div class="blog-editorial__layout"><aside class="blog-editorial__aside"><div class="blog-toc"><span class="eyebrow">IN THIS GUIDE</span><nav aria-label="Article sections">'
     html += "".join('<a href="#' + anchor(item["heading"]) + '">' + e(item["heading"]) + '</a>' for item in sections)
     html += '</nav><a class="blog-toc__quote" href="/contact/#inquiry">Discuss your project →</a></div></aside>'

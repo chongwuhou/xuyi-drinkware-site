@@ -82,6 +82,8 @@ SUITES: dict[str, tuple[tuple[tuple[str, ...], dict[str, str]], ...]] = {
         (py("scripts/test_about_company_source.py"), {}),
         (py("scripts/test_visible_catalog_schemas.py"), {}),
         (py("scripts/test_editorial_evidence.py"), {}),
+        (node("scripts/test_blog_primary_reference_origins.mjs"), {}),
+        (py("scripts/test_blog_batch_readback.py"), {}),
         (py("scripts/test_editorial_d1_overrides.py"), {}),
         (py("scripts/test_blog_source_migrations.py"), {}),
         (py("scripts/test_blog_catalog_growth.py"), {}),
