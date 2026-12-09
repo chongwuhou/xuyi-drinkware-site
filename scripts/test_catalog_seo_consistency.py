@@ -11,6 +11,7 @@ from build_context import get_build_context
 from catalog_repository import load_catalog
 from factory_catalog_locales import _card_title, _looks_like_generated_english_title, catalog_cards
 from product_content import add_schema, details
+from product_editorial_registry import inject_materials, verified_sku_sections
 from site_page_builders import bottle_collection_tabs
 
 
@@ -73,6 +74,19 @@ def main() -> None:
         "Wholesale B2B Custom Plastic Protein Shaker Manufacturer — Model CP01001 | 400ml (approx. 14 oz)",
         generated_cp,
     )
+
+    # The factual design section and the material-performance block both carry
+    # source-backed buying facts, but must not emit the same material heading
+    # twice on one product page.
+    editorial_model = catalog.SERIES["2095"]
+    editorial_body = verified_sku_sections(
+        details(editorial_model, catalog), editorial_model, "en", catalog.SERIES
+    )
+    editorial_body = inject_materials(
+        editorial_body, editorial_model, "en", "/products/2095/", catalog=catalog
+    )
+    assert editorial_body.count("<h3>Material families and visual options</h3>") <= 1
+    assert "<h3>SKU-specific buying note</h3>" in editorial_body
 
     print("XUYI_CATALOG_SEO_CONSISTENCY_PASSED", len(rows), "models", len(LOCALES), "localized card locales")
 

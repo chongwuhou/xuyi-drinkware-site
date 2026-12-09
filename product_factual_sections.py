@@ -29,7 +29,7 @@ assert all(set(item)==set(LANGS)|{"topic"} for item in FOCUS.values())
 T={
 "en":{
 "size":"Catalog size and comparable model","sizeA":"{sku} is listed at {cap}, with source dimensions {dims}. {peer} is listed at {pcap}, with source dimensions {pdims}. Compare real assembled samples; these figures are not guarantees of shared parts.",
-"materials":"Material families and visual options","matA":"For {sku}, the source lists {mat}. The recorded finish is {colors}. The catalog does not identify which plastic forms each body, lid, straw or gasket. Confirm actual colors and components for the order.",
+"materials":"Material families and visual options","matA":"For {sku}, the source lists {mat}. The recorded finish is {colors}. The catalog does not identify which plastic forms each body, lid, straw or gasket. Confirm actual colors and components for the order.","focus":"SKU-specific buying note",
 "packing":"Carton and ordering checklist","packA":"The {sku} catalog packing reference is {pack}; carton count {qty}, outer dimensions {carton}. Obtain the exact packaged sample and approved printing area before confirming freight or branding.",
 "qcap":"How does {sku} compare with {peer} for capacity and dimensions?","acap":"The source lists {sku} at {cap} ({dims}) versus {peer} at {pcap} ({pdims}). Verify the assembled measurements and intended fit on actual samples.",
 "qmat":"Which parts of {sku} use the catalog-listed {mat}?","amat":"{mat} is a combined catalog material list for {sku}, not a body/lid/straw/seal breakdown. Ask for a model-specific component bill and suitable food-contact evidence.",
@@ -40,7 +40,7 @@ T={
 },
 "es":{
 "size":"Dimensiones y modelo comparable","sizeA":"El catálogo indica {sku} con {cap} y medidas {dims}; {peer} con {pcap} y medidas {pdims}. Compare muestras reales montadas, sin deducir piezas intercambiables.",
-"materials":"Materiales y acabados de referencia","matA":"Para {sku} figuran {mat} y colores de catálogo {colors}. La lista no determina qué polímero se usa en cuerpo, tapa, pajita o junta. Confirme componentes y colores reales.",
+"materials":"Materiales y acabados de referencia","matA":"Para {sku} figuran {mat} y colores de catálogo {colors}. La lista no determina qué polímero se usa en cuerpo, tapa, pajita o junta. Confirme componentes y colores reales.","focus":"Nota de compra específica del SKU",
 "packing":"Embalaje y aprobación de compra","packA":"Referencia de embalaje de {sku}: {pack}; unidades por caja {qty} y dimensiones {carton}. Verifique el embalaje y el área de impresión antes de cotizar el transporte.",
 "qcap":"¿En qué capacidad y tamaño difieren {sku} y {peer}?","acap":"El catálogo indica {sku}: {cap}, {dims}; y {peer}: {pcap}, {pdims}. Confirme las medidas en muestras reales.",
 "qmat":"¿Qué partes de {sku} utilizan los materiales {mat}?","amat":"{mat} es una lista conjunta de materiales de {sku}, no una asignación a cuerpo, tapa, pajita o junta. Solicite documentación de cada componente.",
@@ -51,7 +51,7 @@ T={
 },
 "pt":{
 "size":"Dimensões e modelo de comparação","sizeA":"A fonte registra {sku} com {cap} e medidas {dims}; {peer} com {pcap} e medidas {pdims}. Compare amostras montadas; os números não demonstram peças compatíveis.",
-"materials":"Famílias de materiais e cores","matA":"Para {sku}, o catálogo indica {mat} e cores {colors}. A combinação não informa a resina de corpo, tampa, palhinha ou vedação. Confirme componentes e tons.",
+"materials":"Famílias de materiais e cores","matA":"Para {sku}, o catálogo indica {mat} e cores {colors}. A combinação não informa a resina de corpo, tampa, palhinha ou vedação. Confirme componentes e tons.","focus":"Nota de compra específica do SKU",
 "packing":"Embalagem e aprovação do pedido","packA":"A referência de {sku} é {pack}; unidades por caixa {qty} e dimensões {carton}. Confirme embalagem, amostra e local de impressão antes do frete.",
 "qcap":"Como comparar capacidade e dimensões de {sku} com {peer}?","acap":"O catálogo registra {sku} com {cap} ({dims}) e {peer} com {pcap} ({pdims}). Confirme no produto montado.",
 "qmat":"Quais peças de {sku} utilizam os materiais {mat}?","amat":"{mat} são famílias gerais de {sku}, não materiais comprovados para corpo, tampa, palhinha ou vedação. Peça a lista de componentes.",
@@ -62,7 +62,7 @@ T={
 },
 "ru":{
 "size":"Размеры и сопоставление моделей","sizeA":"Для {sku} указаны {cap} и размеры {dims}; для {peer} — {pcap} и размеры {pdims}. Сравните собранные образцы, не предполагая совместимость деталей.",
-"materials":"Материалы и цвета по каталогу","matA":"Для {sku} записаны {mat} и цвета {colors}. Общий список не показывает состав корпуса, крышки, трубочки и уплотнителя. Уточните материалы и реальные оттенки.",
+"materials":"Материалы и цвета по каталогу","matA":"Для {sku} записаны {mat} и цвета {colors}. Общий список не показывает состав корпуса, крышки, трубочки и уплотнителя. Уточните материалы и реальные оттенки.","focus":"Примечание по закупке для SKU",
 "packing":"Упаковка и подтверждение заказа","packA":"Упаковка {sku}: {pack}; штук в коробке {qty}, размер коробки {carton}. До расчёта доставки проверьте упаковку, образец и место печати.",
 "qcap":"Чем отличаются объём и размеры {sku} и {peer}?","acap":"По каталогу {sku}: {cap}, {dims}; {peer}: {pcap}, {pdims}. Измерьте реальные образцы перед заказом.",
 "qmat":"Из каких деталей модели {sku} состоят материалы {mat}?","amat":"{mat} — общий перечень для {sku}, а не подтверждённый состав корпуса, крышки, трубочки и уплотнителя. Запросите спецификацию деталей.",
@@ -73,7 +73,7 @@ T={
 },
 "tr":{
 "size":"Ölçüler ve model karşılaştırması","sizeA":"Katalogda {sku} kapasitesi {cap}, ölçüleri {dims}; {peer} kapasitesi {pcap}, ölçüleri {pdims}. Montajlı numuneleri karşılaştırın; ortak parçaları varsaymayın.",
-"materials":"Malzeme aileleri ve renkler","matA":"{sku} için {mat} ve kaynak renkler {colors} belirtilir. Liste gövde, kapak, pipet veya contanın ayrı malzemesini doğrulamaz. Parçaları ve renkleri teyit edin.",
+"materials":"Malzeme aileleri ve renkler","matA":"{sku} için {mat} ve kaynak renkler {colors} belirtilir. Liste gövde, kapak, pipet veya contanın ayrı malzemesini doğrulamaz. Parçaları ve renkleri teyit edin.","focus":"SKU'ya özel satın alma notu",
 "packing":"Paketleme ve satın alma kontrolü","packA":"{sku} için kaynak ambalaj {pack}; koli adedi {qty}, koli ölçüsü {carton}. Navlun ve logo onayından önce gerçek paketi inceleyin.",
 "qcap":"{sku} ve {peer} kapasite ve ölçüler bakımından nasıl ayrılır?","acap":"Kaynakta {sku}: {cap}, {dims}; {peer}: {pcap}, {pdims}. Fiziksel örnekleri ölçerek doğrulayın.",
 "qmat":"{sku} ürünündeki hangi parçalar {mat} malzemelerindendir?","amat":"{mat} birleşik kaynak listesidir; gövde, kapak, pipet ve contanın tek tek malzemesi değildir. Parça belgelerini isteyin.",
@@ -246,7 +246,7 @@ def _replacement(body,row,locale,kind,series=None):
         head=current[:cut+len('<div class="grid grid--3">')]
         cards="".join('<article class="benefit"><h3>'+_e(words[t])+'</h3><p>'+_e(words[d].format(**f))+'</p></article>'
                       for t,d in (("size","sizeA"),("materials","matA"),("packing","packA")))
-        note='<div class="sku-focus" data-sku-focus="'+_e(row["slug"])+'"><h3>'+_e(words["materials"])+'</h3><p>'+_e(FOCUS[row["slug"]][locale])+'</p></div>'
+        note='<div class="sku-focus" data-sku-focus="'+_e(row["slug"])+'"><h3>'+_e(words["focus"])+'</h3><p>'+_e(FOCUS[row["slug"]][locale])+'</p></div>'
         if row["slug"].startswith("lo-"):
             note=note[:-len("</div>")]+'<p class="sku-focus__custom-validation">'+_e(LO_CUSTOM_SAFETY[locale].format(**f))+'</p></div>'
         updated=head+cards+'</div>'+note+'</div></section>'
@@ -269,4 +269,5 @@ def apply(body,row,locale,series=None):
     if locale not in T or row.get("slug") not in PEERS:return body
     for kind in ("design","faq"):body=_replacement(body,row,locale,kind,series)
     return body
+
 
