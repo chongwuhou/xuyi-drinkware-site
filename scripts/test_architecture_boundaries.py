@@ -358,7 +358,10 @@ def assert_release_and_docs() -> None:
     assert "test_catalog_context_isolation.py" in gate_source
     assert not re.search(r"test_(?:phase\\d+|pilot_|ppt_new_)", gate_source)
     assert "Refusing release without an authenticated D1 snapshot" in context
-    assert 'os.environ["XUYI_REQUIRE_D1_CATALOG"] = "1"' in release
+    assert 'XUYI_REQUIRE_D1_CATALOG' not in release
+    assert '"XUYI_REQUIRE_D1_CATALOG": "1"' in context
+    assert not re.search(r'os\.environ\[[^]]+\]\s*=', release + stages)
+    assert "ReleaseContext.load(ROOT)" in release and release.count("ReleaseContext.load(ROOT)") == 1
     assert "source-fallback:" not in release
     assert "data/reviewed-blog-batch.json" not in source("docs/CURRENT_STATE.md")
     assert "唯一发布基线" in source("docs/CURRENT_STATE.md")

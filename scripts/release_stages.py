@@ -8,7 +8,6 @@ does not read D1, deploy Pages, or edit tracked source data.
 from __future__ import annotations
 
 import json
-import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -36,13 +35,10 @@ def prepare_static_tree(release):
     dist = release.dist
     state = release.state
     snapshot = release.snapshot
+    env = release.build_environment()
     if dist.exists():
         shutil.rmtree(dist)
     dist.mkdir(parents=True)
-    env = release.build_environment()
-    if snapshot.is_file():
-        os.environ["XUYI_BUILD_SNAPSHOT"] = str(snapshot)
-        os.environ["XUYI_PUBLISH_REVISION"] = env["XUYI_PUBLISH_REVISION"]
     from prepare_responsive_images import prepare as prepare_responsive
     image_manifest, image_stage = prepare_responsive(snapshot)
     env["XUYI_RESPONSIVE_MANIFEST"] = str(image_manifest)
@@ -53,11 +49,11 @@ def prepare_static_tree(release):
         ignore=shutil.ignore_patterns("*.md"),
         dirs_exist_ok=True,
     )
-    admin_slug = resolve_admin_path(state.get("adminPath", "admin") if snapshot.is_file() else "admin")
+    admin_slug = resolve_admin_path(state.get("adminPath", "admin"))
     shutil.copytree(ROOT / "admin", dist / admin_slug, dirs_exist_ok=True)
     subprocess.run([sys.executable, "scripts/render_locales.py"], cwd=ROOT, env=env, check=True)
     shutil.copytree(image_stage, dist / "assets" / "responsive", dirs_exist_ok=True)
-    return env, image_manifest, image_stage, admin_slug
+    return image_manifest, image_stage, admin_slug
 
 
 def write_redirects_and_assets(dist: Path, state: dict) -> None:

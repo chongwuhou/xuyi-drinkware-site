@@ -17,13 +17,6 @@ sys.path.insert(0,str(ROOT))
 from release_context import ReleaseContext
 from release_stages import plan_overflow, prepare_static_tree, write_homepage_headers, write_redirects_and_assets
 
-# Renderer modules are imported below. Resolve the same explicit release
-# context first so snapshot-dependent modules see one validated source.
-_EARLY_RELEASE=ReleaseContext.load(ROOT)
-if _EARLY_RELEASE.snapshot.is_file() and _EARLY_RELEASE.state.get("site")=="xuyi-drinkware-site":
-    os.environ["XUYI_BUILD_SNAPSHOT"]=str(_EARLY_RELEASE.snapshot)
-    os.environ["XUYI_PUBLISH_REVISION"]=str(int(_EARLY_RELEASE.state.get("publishRevision",0)))
-
 from r2_usage_index import generate as generate_r2_reference_index
 from search_submission import create_manifest as create_search_manifest, key_file as create_indexnow_key
 
@@ -34,19 +27,15 @@ def file_hash(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 def main():
-    release=ReleaseContext.load(ROOT)
     try:
+        release=ReleaseContext.load(ROOT)
         release.validate_identity()
-    except RuntimeError as error:
+    except (OSError, ValueError, RuntimeError) as error:
         fail(str(error))
     config=release.config
     dist=release.dist
     state=release.state
-    # A production release must never silently fall back to checked-in catalog
-    # files after D1 has become the catalog source of truth. Offline tests and
-    # migration tools can still use the explicit compatibility path.
-    os.environ["XUYI_REQUIRE_D1_CATALOG"] = "1"
-    env,image_manifest,_image_stage,admin_slug=prepare_static_tree(release)
+    image_manifest, _image_stage, admin_slug = prepare_static_tree(release)
     # Product SEO metadata, hreflang, structured data, editorial imagery,
     # contextual links and social previews are source-rendered before each page write.
     # The locale registry adds reciprocal alternates only for non-product routes.    # Do not run the obsolete product_share_images dist mutator.
@@ -100,7 +89,7 @@ def main():
         "pagesProject":config["cloudflare"]["pagesProjectName"],
         "generatedAt":datetime.now(timezone.utc).isoformat(),
         "sourceRevision":os.environ.get("GITHUB_SHA","local"),
-        "publishRevision":int(env.get("XUYI_PUBLISH_REVISION","0")),
+        "publishRevision":release.publish_revision,
         "templateSet":"templates/site",
         "adminPath":admin_slug,
         "templateSha256":templates,
