@@ -6,7 +6,25 @@ import sys
 ROOT=Path(__file__).resolve().parent.parent
 DIST=ROOT/"dist"
 sys.path.insert(0,str(ROOT))
+from blog_d1_contract import BLOG_PRIMARY_REFERENCE_ORIGINS
 from blog_catalog_source import load_guides
+from unittest.mock import patch
+from blog_editorial_sources import render_primary_evidence
+
+# Use an isolated owner row, not an archived topic or a mutable network source.
+with patch("blog_editorial_sources.GUIDES", {}) as approved_rows:
+    for test_origin in ("https://www.gs1us.org/", "https://www.help.gs1us.org/", "https://asq.org/", "https://www.fefco.org/"):
+        url=test_origin+"fixture"
+        ev={"title":"References","insight":"Evidence","next_step":"Verify","sources":[{"label":"Publisher","url":url}]}
+        approved_rows["fixture"]={"editorialEvidence":ev}
+        assert 'href="'+url+'"' in render_primary_evidence("fixture")
+    for rejected in ("http://asq.org/x", "https://asq.org.example.org/x", "https://asq.org@other.example/x", "//asq.org/x"):
+        ev["sources"][0]["url"]=rejected
+        try:
+            render_primary_evidence("fixture")
+        except ValueError:
+            continue
+        raise AssertionError("unreviewed primary source accepted: "+rejected)
 items=json.loads((ROOT/"data/editorial-evidence.json").read_text(encoding="utf-8"))
 assert len(items)>=6
 snapshot=json.loads((ROOT/"_local_ops/build-snapshot.json").read_text(encoding="utf8")) if (ROOT/"_local_ops/build-snapshot.json").is_file() else {}
@@ -47,7 +65,7 @@ for slug,item in items.items():
     assert f'article:modified_time" content="{date}"' in doc,slug
     for ref in d1_evidence["sources"]:
         assert ref["url"] in doc,(slug,ref["url"])
-        assert ref["url"].startswith(("https://www.fda.gov/","https://eur-lex.europa.eu/","https://support.gs1.org/","https://food.ec.europa.eu/","https://www.iso.org/","https://www.eastman.com/","https://www.uspto.gov/","https://www.pantone.com/","https://health.clevelandclinic.org/"))
+        assert ref["url"].startswith(BLOG_PRIMARY_REFERENCE_ORIGINS)
     assert 'not product certification' in doc,slug
 quality=(DIST/"quality-control/index.html").read_text(encoding="utf-8")
 factory=(DIST/"manufacturing/index.html").read_text(encoding="utf-8")

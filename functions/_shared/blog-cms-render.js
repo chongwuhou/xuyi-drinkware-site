@@ -1,3 +1,4 @@
+import { isReviewedPrimaryReference } from './blog-primary-reference.js';
 // Canonical Blog article renderer. Historical JSON is migration-only; runtime fields come from D1.
 import { esc, renderEditableParagraph } from './blog-cms-escape.js';
 import { reviewedBlogParagraphNote, reviewedBlogRelatedAtEnd, renderDepthEvidence, renderBuyerDecisionTable } from './blog-cms-editorial.js';
@@ -21,7 +22,7 @@ function verifiedEvidence(post){
   const evidence=post?.editorialEvidence&&typeof post.editorialEvidence==="object"?post.editorialEvidence:null;
  if(!evidence)return "";
  const sourceLinks=(Array.isArray(evidence.sources)?evidence.sources:[]).filter(s=>
-  /^https:\/\/(?:www\.fda\.gov|support\.gs1\.org|food\.ec\.europa\.eu|eur-lex\.europa\.eu|www\.iso\.org|www\.eastman\.com|www\.uspto\.gov|www\.pantone\.com|health\.clevelandclinic\.org)\//.test(s.url))
+  isReviewedPrimaryReference(s.url))
   .map(s=>'<li><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.label)+' ↗</a></li>').join("");
  if(sourceLinks.length===0)return "";
  return '<section class="blog-evidence" id="primary-sources" aria-labelledby="primary-sources-heading"><span class="eyebrow">SOURCE-CHECKED BUYER NOTES</span><h2 id="primary-sources-heading">'+esc(evidence.title)+'</h2><p>'+esc(evidence.insight)+'</p><p><strong>Practical next step:</strong> '+esc(evidence.next_step)+'</p><h3>Primary references</h3><ul>'+sourceLinks+'</ul><p class="blog-evidence__caveat">External regulations and standards are independent references, not product certification or proof of testing by XUYI. Confirm applicability and the latest rules for the exact product, destination and transaction date.</p></section>';

@@ -22,7 +22,7 @@ if str(REPO_ROOT) not in sys.path:
 
 from blog_batch_input import build_batch_payload, public_locale_config
 from blog_batch_render import render_post
-from blog_batch_transport import publish_d1_batch, publish_media
+from blog_batch_transport import publish_d1_batch, publish_media, verify_reviewed_catalog, verify_reviewed_media
 
 
 def validate_and_prepare(batch_path: Path):
@@ -44,8 +44,11 @@ def publish_batch(batch_path: Path, token: str):
     """Run the explicit four-stage publish flow."""
 
     payload = validate_and_prepare(batch_path)
+    doc = json.loads(batch_path.read_text(encoding="utf-8"))
+    verify_reviewed_catalog(payload, doc.get("sourceReview") if isinstance(doc, dict) else None, token)
     media = payload.pop("media")
     publish_media(token, media)
+    verify_reviewed_media(media)
     return publish_d1_batch(token, payload)
 
 

@@ -8,6 +8,7 @@ HTML after a page has been rendered.
 from __future__ import annotations
 
 import re
+from blog_d1_contract import BLOG_PRIMARY_REFERENCE_ORIGINS
 
 from blog_view_model import BLOG_POSTS as GUIDES
 from site_template_render import e
@@ -34,19 +35,9 @@ def render_primary_evidence(slug):
         + e(evidence["next_step"])
         + '</p><h3>Primary references</h3><ul>'
     )
-    allowed = (
-        "https://www.fda.gov/",
-        "https://eur-lex.europa.eu/",
-        "https://support.gs1.org/",
-        "https://food.ec.europa.eu/",
-        "https://www.iso.org/",
-        "https://www.eastman.com/",
-        "https://www.uspto.gov/",
-        "https://www.pantone.com/",
-        "https://health.clevelandclinic.org/",
-    )
     for source in evidence.get("sources", []):
-        assert source["url"].startswith(allowed)
+        if not source["url"].startswith(BLOG_PRIMARY_REFERENCE_ORIGINS):
+            raise ValueError("Unreviewed primary reference origin: " + source["url"])
         html += (
             '<li><a href="' + e(source["url"])
             + '" target="_blank" rel="noopener noreferrer">'

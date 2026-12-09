@@ -1,3 +1,4 @@
+import { isReviewedPrimaryReference } from './blog-primary-reference.js';
 // Canonical Blog CMS stage. Historical JSON is migration-only; runtime fields come from D1.
 import SITE_CONFIG from '../../deployment/site.config.json' with {type:'json'};
 import { esc } from './blog-cms-escape.js';
@@ -30,7 +31,7 @@ export function composePage(template,body,post,route){
   const graph={'@context':'https://schema.org','@type':'BlogPosting',headline:post.title,description:post.description,inLanguage:'en',dateModified:contentModifiedDate(post),mainEntityOfPage:url,author:vettedBlogPerson(post)||{'@type':'Organization',name:'XUYI Bottles',url:SITE_ORIGIN+'/about/'},publisher:{'@type':'Organization',name:'XUYI Bottles'},image:[SITE_ORIGIN+post.cover]};
   if(actualPublishedDate(post))graph.datePublished=actualPublishedDate(post);
    if(post.editorialEvidence?.sources)graph.citation=post.editorialEvidence.sources
-    .filter(s=>/^https:\/\/(?:www\.fda\.gov|support\.gs1\.org|food\.ec\.europa\.eu|eur-lex\.europa\.eu|www\.iso\.org|www\.eastman\.com|www\.uspto\.gov|www\.pantone\.com|health\.clevelandclinic\.org)\//.test(s.url))
+    .filter(s=>isReviewedPrimaryReference(s.url))
     .map(s=>({'@type':'CreativeWork',name:s.label,url:s.url}));
   const safe=JSON.stringify(graph).replace(/</g,'\\u003c');
   // Only the actual visible CMS FAQs are marked up; no Google-rich-result promise.
