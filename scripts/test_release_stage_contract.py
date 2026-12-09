@@ -89,4 +89,5 @@ def assert_release_revision_contract():
 
 assert_release_revision_contract()
 subprocess.run(["node", "scripts/test_build_snapshot_revision.mjs"], cwd=ROOT, check=True)
+subprocess.run(["node", "scripts/test_publish_revision_atomic.mjs"], cwd=ROOT, check=True)
 print("XUYI_RELEASE_STAGE_CONTRACT_PASSED")

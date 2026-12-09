@@ -16,6 +16,17 @@ async function list(db,sql){
 function parseJson(value,fallback){
   try{return value?JSON.parse(value):fallback}catch{return fallback}
 }
+const PRODUCT_MODEL=/^[a-zA-Z0-9_\-\u4e00-\u9fff]{1,80}$/;
+function requireProductModel(model){
+  if(typeof model!=="string"||!PRODUCT_MODEL.test(model))throw new Error("Invalid published XUYI model");
+  return model;
+}
+function requirePublishedObject(raw){
+  if(typeof raw!=="string"||!raw.trim())throw new Error("Missing published XUYI payload");
+  const content=JSON.parse(raw);
+  if(!content||typeof content!=="object"||Array.isArray(content))throw new Error("Invalid published XUYI payload");
+  return content;
+}
 function readPublishRevision(value){
   const raw=(typeof value==="string"||typeof value==="number")?String(value).trim():"";
   if(!/^(0|[1-9][0-9]*)$/.test(raw))throw new Error("Invalid XUYI publish_revision");
@@ -54,8 +65,16 @@ export async function onRequestGet(context){
     if(typeof adminPath!=="string"||!/^[a-z0-9][a-z0-9-]{2,47}$/.test(adminPath))
       throw new Error("Invalid XUYI admin route");
     const onlyRoutes=pages.filter(r=>(r.route==="/"||/^\/(?:[a-z0-9_-]+\/)+$/.test(r.route))&&r.route.length<=300);
-    const onlyProducts=products.filter(r=>/^[a-zA-Z0-9_\-\u4e00-\u9fff]{1,80}$/.test(r.model));
-    const onlyBlogPosts=blogPosts.flatMap(r=>{const post=parsePublishedBlogRow(r);return post?[post]:[]});
+    // An invalid published row must block the release, not disappear from it.
+    // Preserve empty tables and intentional empty objects; reject malformed rows.
+    const publishedProducts=products.map(r=>({model:requireProductModel(r.model),content:requirePublishedObject(r.content_json)}));
+    const publishedCatalog=catalogProducts.map(r=>({model:requireProductModel(r.model),catalog:requirePublishedObject(r.catalog_json),
+      sortOrder:r.sort_order,updatedAt:r.updated_at||""}));
+    const publishedBlog=blogPosts.map(r=>{
+      const post=parsePublishedBlogRow(r);
+      if(!post)throw new Error("Invalid published XUYI Blog payload");
+      return post;
+    });
     return json({
       site:"xuyi-drinkware-site",schemaVersion:1,
       adminPath,
@@ -69,15 +88,12 @@ export async function onRequestGet(context){
       navigationConfig:parseJson(config.navigation_config,null),
       pageBodies:pageBodies.filter(r=>typeof r.route==="string"&&typeof r.main_html==="string")
         .map(r=>({route:r.route,mainHtml:r.main_html})),
-       products:onlyProducts.map(r=>({model:r.model,content:parseJson(r.content_json,{})})),
-      catalogProducts:catalogProducts
-        .filter(r=>/^[a-zA-Z0-9_\-\u4e00-\u9fff]{1,80}$/.test(r.model)&&typeof r.catalog_json==="string")
-        .map(r=>({model:r.model,catalog:parseJson(r.catalog_json,null),sortOrder:r.sort_order,updatedAt:r.updated_at||""}))
-        .filter(r=>r.catalog&&typeof r.catalog==="object"&&!Array.isArray(r.catalog)),
+      products:publishedProducts,
+      catalogProducts:publishedCatalog,
       catalogCategories:catalogCategories
         .filter(r=>typeof r.category_key==="string"&&typeof r.label==="string"&&typeof r.slug==="string")
         .map(r=>({key:r.category_key,label:r.label,slug:r.slug,image:r.image||"",description:r.description||"",sortOrder:r.sort_order})),
-      blogPosts:onlyBlogPosts,
+      blogPosts:publishedBlog,
        productSeo:productSeo.filter(r=>/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(r.slug)
          && publicLocaleCodes.has(r.locale)
         && typeof r.seo_title==="string"&&r.seo_title.length<=90

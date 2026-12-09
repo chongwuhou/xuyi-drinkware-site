@@ -235,16 +235,24 @@ export async function saveSiteSetting(db, key, value) {
     ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_at=CURRENT_TIMESTAMP`).bind(key, JSON.stringify(value)).run();
 }
 
-export async function bumpPublishRevision(db) {
-  const row = await db.prepare("SELECT value FROM site_state WHERE key='publish_revision'").first();
-  const revision = Number(row?.value || 0) + 1;
+export async function bumpPublishRevision(db, changes = []) {
   const now = new Date().toISOString();
-  await db.batch([
-    db.prepare(`INSERT INTO site_state(key,value,updated_at) VALUES('publish_revision',?,CURRENT_TIMESTAMP)
-      ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_at=CURRENT_TIMESTAMP`).bind(String(revision)),
+  // Increment and read back this caller's revision inside the same D1 batch.
+  // A noncanonical or exhausted counter produces NULL, which the existing
+  // site_state.value NOT NULL constraint rejects, rolling back the whole batch.
+  const results = await db.batch([
+    ...changes,
+    db.prepare(`INSERT INTO site_state(key,value,updated_at) VALUES('publish_revision','1',CURRENT_TIMESTAMP)
+      ON CONFLICT(key) DO UPDATE SET value=CASE
+        WHEN TRIM(site_state.value) = CAST(CAST(site_state.value AS INTEGER) AS TEXT)
+         AND CAST(site_state.value AS INTEGER) BETWEEN 0 AND ?
+        THEN CAST(CAST(site_state.value AS INTEGER) + 1 AS TEXT)
+        ELSE NULL END, updated_at=CURRENT_TIMESTAMP
+      RETURNING value`).bind(Number.MAX_SAFE_INTEGER - 1),
     db.prepare(`INSERT INTO site_state(key,value,updated_at) VALUES('publish_requested_at',?,CURRENT_TIMESTAMP)
       ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_at=CURRENT_TIMESTAMP`).bind(now)
   ]);
+  const revision = Number(results[changes.length].results[0].value);
   return { revision, requestedAt: now };
 }
 
