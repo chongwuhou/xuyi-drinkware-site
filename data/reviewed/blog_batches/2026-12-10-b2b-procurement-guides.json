@@ -1175,8 +1175,8 @@
         "next_step": "Ask the supplier to confirm the applicable storage and care information for the exact model, then attach it to the stock map before the seasonal release.",
         "sources": [
           {
-            "label": "Covestro: water and polymer handling guidance",
-            "url": "https://www.covestro.com/-/media/covestro/solution-center/downloads/thermoplastic-polyurethanes/water-in-good-shape-technical-information.pdf"
+            "label": "ASQ: flowchart for tracing a stock-release decision",
+            "url": "https://asq.org/quality-resources/flowchart"
           },
           {
             "label": "ASQ: check sheet for recording inspections",
@@ -1203,8 +1203,8 @@
         "next_step": "Ask the supplier to confirm the applicable storage and care information for the exact model, then attach it to the stock map before the seasonal release.",
         "sources": [
           {
-            "label": "Covestro: water and polymer handling guidance",
-            "url": "https://www.covestro.com/-/media/covestro/solution-center/downloads/thermoplastic-polyurethanes/water-in-good-shape-technical-information.pdf"
+            "label": "ASQ: flowchart for tracing a stock-release decision",
+            "url": "https://asq.org/quality-resources/flowchart"
           },
           {
             "label": "ASQ: check sheet for recording inspections",
