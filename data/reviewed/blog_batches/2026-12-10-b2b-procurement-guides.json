@@ -271,7 +271,7 @@
       "sections": [
         {
           "heading": "Define the selling unit before designing the strip",
-          "paragraph": "Start with the item the shopper will take from the fixture, not the carton that arrived at the back door. Record the exact model, capacity, colour family, closure and decoration that the peg will carry. A display that looks balanced with one bottle can become difficult to shop when the same hook holds several capacities or when a promotional sleeve changes the usable height. Ask the retailer whether the hook sells one loose bottle, a pair, or a bottle with an accessory. Write that answer into the trial brief, then link the sample photo and product record to the same SKU. Do not use a generic bottle photograph to approve a different body diameter or cap. This simple definition prevents a common B2B mistake: approving the fixture for a visual assortment while the replenishment team is working from another selling unit and another item reference."
+          "paragraph": "Start with the item the shopper will take from the fixture, not the carton that arrived at the back door. Record the exact model, capacity, colour family, closure and decoration that the peg will carry. A display that looks balanced with one bottle can become difficult to shop when the same hook holds several capacities or when a promotional sleeve changes the usable height. Ask the retailer whether the hook sells one loose bottle, a pair, or a bottle with an accessory. Write that answer into the trial brief, then link the sample photo and product record to the same SKU. Do not use a generic bottle photograph to approve a different body diameter or cap. This simple definition prevents a common B2B mistake: approving the fixture for a visual assortment while the replenishment team is working from another selling unit and another item reference. Use [Model 501](/products/501/) as the named catalogue reference for the first hook-fit trial; record the exact model, variant and approval result in the buyer file."
         },
         {
           "heading": "Check hook clearance with the actual bottle",
@@ -279,7 +279,7 @@
         },
         {
           "heading": "Build a capacity and colour mix that can be counted",
-          "paragraph": "A buyer needs more than a row of attractive colours. Define how many facings each model receives, which capacity is the traffic driver and which colours are replenishment options. Keep the mix tied to real item records and avoid using a single label such as “large bottle” when the catalogue contains different millilitre values. For each hook, record opening stock, the number sold, the number returned to the shelf and the number of days before a refill. This lets the retailer compare a compact display with a wider one without confusing a missing colour with a slow-selling model. If the strip carries transparent, opaque and gradient bottles together, photograph the first approved arrangement and write the sequence into the trial sheet. The purpose is not to impose one permanent planogram; it is to give the buyer a repeatable starting mix and a way to change it without losing model identity."
+          "paragraph": "A buyer needs more than a row of attractive colours. Define how many facings each model receives, which capacity is the traffic driver and which colours are replenishment options. Keep the mix tied to real item records and avoid using a single label such as “large bottle” when the catalogue contains different millilitre values. For each hook, record opening stock, the number sold, the number returned to the shelf and the number of days before a refill. This lets the retailer compare a compact display with a wider one without confusing a missing colour with a slow-selling model. If the strip carries transparent, opaque and gradient bottles together, photograph the first approved arrangement and write the sequence into the trial sheet. The purpose is not to impose one permanent planogram; it is to give the buyer a repeatable starting mix and a way to change it without losing model identity. Use [Model 502](/products/502/) as the traceable sample reference for the capacity and component check; record the exact model, variant and approval result in the buyer file."
         },
         {
           "heading": "Run a store trial that captures decisions, not impressions",
@@ -287,7 +287,7 @@
         },
         {
           "heading": "Test replenishment with the person who owns the fixture",
-          "paragraph": "Invite the store associate or field merchandiser who will actually refill the display to perform the replenishment step. Give that person the approved model list and ask them to find the next unit in the back stock, identify the matching colour or capacity and load it without removing unrelated products. Observe whether the carry loop, label direction or hook spacing creates a repeatable problem. Check the carton or inner pack used for replenishment: an easy-to-open case can still create errors if several models share similar artwork. Record the time and the error that would matter to the retailer, such as loading a 750 ml bottle into the 500 ml position or leaving an empty hook because the reserve carton is not clearly marked. Use those findings to improve the pack-out note or shelf label. The goal is a fixture the store can maintain, not a display that only works during the supplier’s setup visit."
+          "paragraph": "Invite the store associate or field merchandiser who will actually refill the display to perform the replenishment step. Give that person the approved model list and ask them to find the next unit in the back stock, identify the matching colour or capacity and load it without removing unrelated products. Observe whether the carry loop, label direction or hook spacing creates a repeatable problem. Check the carton or inner pack used for replenishment: an easy-to-open case can still create errors if several models share similar artwork. Record the time and the error that would matter to the retailer, such as loading a 750 ml bottle into the 500 ml position or leaving an empty hook because the reserve carton is not clearly marked. Use those findings to improve the pack-out note or shelf label. The goal is a fixture the store can maintain, not a display that only works during the supplier’s setup visit. Use [Model 5248](/products/5248/) as the approved model reference for the final display release; record the exact model, variant and approval result in the buyer file."
         },
         {
           "heading": "Review packaging, label visibility and safe handling",
@@ -380,7 +380,8 @@
             "label": "ASQ: check sheet for structured observations",
             "url": "https://asq.org/quality-resources/check-sheet"
           }
-        ]
+        ],
+        "title": "What the store trial must prove"
       },
       "related": [
         "importers-match-wholesale-water-bottle-dimensions-retail-shelves",
@@ -407,7 +408,8 @@
             "label": "ASQ: check sheet for structured observations",
             "url": "https://asq.org/quality-resources/check-sheet"
           }
-        ]
+        ],
+        "title": "What the store trial must prove"
       },
       "related_cards": [
         {
@@ -1062,62 +1064,7 @@
           }
         }
       },
-      "product_notes": [
-        {
-          "section": 0,
-          "sku": "501",
-          "label": {
-            "en": "Model 501",
-            "es": "Modelo 501",
-            "pt": "Modelo 501",
-            "ru": "Модель 501",
-            "tr": "Model 501"
-          },
-          "text": {
-            "en": "Use {product} as a catalogue reference when the buyer compares the exact model, capacity and the named B2B requirement before requesting a quote.",
-            "es": "Use {product} como referencia de catálogo y confirme el modelo, la capacidad y la presentación antes de pedir un presupuesto.",
-            "pt": "Use {product} como referência de catálogo e confirme modelo, capacidade e apresentação antes de pedir uma cotação.",
-            "ru": "Используйте {product} как ссылку каталога и подтвердите модель, вместимость и представление перед запросом цены.",
-            "tr": "Teklif istemeden önce model, kapasite ve B2B gerekliliğini doğrulamak için {product} katalog referansını kullanın."
-          }
-        },
-        {
-          "section": 2,
-          "sku": "502",
-          "label": {
-            "en": "Model 502",
-            "es": "Modelo 502",
-            "pt": "Modelo 502",
-            "ru": "Модель 502",
-            "tr": "Model 502"
-          },
-          "text": {
-            "en": "Use {product} as a traceable sample reference; confirm its listed capacity, component set and approved presentation in the current product record.",
-            "es": "Use {product} como muestra trazable; confirme su capacidad, componentes y presentación aprobada en el registro actual.",
-            "pt": "Use {product} como referência de amostra rastreável; confirme capacidade, componentes e apresentação aprovada no registo atual.",
-            "ru": "Используйте {product} как прослеживаемый образец; проверьте вместимость, компоненты и утверждённое исполнение в текущей записи.",
-            "tr": "{product} ürününü izlenebilir numune referansı olarak kullanın; mevcut kayıtta kapasiteyi, bileşenleri ve onaylı sunumu doğrulayın."
-          }
-        },
-        {
-          "section": 4,
-          "sku": "5248",
-          "label": {
-            "en": "Model 5248",
-            "es": "Modelo 5248",
-            "pt": "Modelo 5248",
-            "ru": "Модель 5248",
-            "tr": "Model 5248"
-          },
-          "text": {
-            "en": "Use {product} only within the named approval scope, and reopen the check if the body, closure, packaging or customer requirement changes.",
-            "es": "Use {product} solo dentro del alcance aprobado y repita la revisión si cambia el cuerpo, el cierre, el embalaje o el requisito del cliente.",
-            "pt": "Use {product} apenas no âmbito aprovado e repita a análise se mudarem corpo, fecho, embalagem ou exigência do cliente.",
-            "ru": "Используйте {product} только в пределах утверждённого объёма и повторите проверку при изменении корпуса, крышки, упаковки или требования клиента.",
-            "tr": "{product} ürününü yalnızca belirtilen onay kapsamı içinde kullanın; gövde, kapak, ambalaj veya müşteri şartı değişirse kontrolü tekrarlayın."
-          }
-        }
-      ]
+      "product_notes": []
     },
     {
       "slug": "seasonal-wholesale-water-bottle-storage-release-checklist",
@@ -1130,7 +1077,7 @@
       "sections": [
         {
           "heading": "Freeze the stock identity before opening cartons",
-          "paragraph": "Start with a stock map rather than a visual walk-through. List the supplier model, capacity, colour or decoration, purchase-order reference, carton or lot marks and the warehouse location. Separate a mixed pallet into identifiable groups before sampling; otherwise a clean result from one model can be accidentally applied to another. Confirm the selling unit and the number of cartons represented by the inspection. If the record only says “water bottles,” stop and ask for the model-level identity before release. The purpose is not paperwork for its own sake. A seasonal launch may bring several similar bottles into one fulfilment area, and a buyer needs to know which evidence belongs to which item. Photograph the outer marks and retain the receiving record so any later issue can be traced back to the exact stock group."
+          "paragraph": "Start with a stock map rather than a visual walk-through. List the supplier model, capacity, colour or decoration, purchase-order reference, carton or lot marks and the warehouse location. Separate a mixed pallet into identifiable groups before sampling; otherwise a clean result from one model can be accidentally applied to another. Confirm the selling unit and the number of cartons represented by the inspection. If the record only says “water bottles,” stop and ask for the model-level identity before release. The purpose is not paperwork for its own sake. A seasonal launch may bring several similar bottles into one fulfilment area, and a buyer needs to know which evidence belongs to which item. Photograph the outer marks and retain the receiving record so any later issue can be traced back to the exact stock group. Use [Model 507](/products/507/) as the named catalogue reference for the stored-stock check; record the exact model, variant and approval result in the buyer file."
         },
         {
           "heading": "Review the storage history and exposure risks",
@@ -1138,7 +1085,7 @@
         },
         {
           "heading": "Inspect cartons, inner packs and decoration before sampling",
-          "paragraph": "Open representative cartons from the locations most likely to differ, such as the outside and centre of a pallet, top and lower layers, or a carton that was repacked. Check whether the outer case still protects the bottle, whether inner separators or bags have shifted and whether labels, sleeves or printed surfaces show rubbing, blocking, moisture marks or deformation. Record the model and capacity on every sample group. Do not use a damaged carton to make a broad claim about all stock, but do not discard it from the evidence either. A seasonal release decision should distinguish transport damage, warehouse exposure and a product issue. Keep photos at the same scale and write the sample location on the inspection sheet. This makes it possible to request replacement, rework or a limited release without mixing the decisions."
+          "paragraph": "Open representative cartons from the locations most likely to differ, such as the outside and centre of a pallet, top and lower layers, or a carton that was repacked. Check whether the outer case still protects the bottle, whether inner separators or bags have shifted and whether labels, sleeves or printed surfaces show rubbing, blocking, moisture marks or deformation. Record the model and capacity on every sample group. Do not use a damaged carton to make a broad claim about all stock, but do not discard it from the evidence either. A seasonal release decision should distinguish transport damage, warehouse exposure and a product issue. Keep photos at the same scale and write the sample location on the inspection sheet. This makes it possible to request replacement, rework or a limited release without mixing the decisions. Use [Model 509](/products/509/) as the traceable sample reference for the packaging and condition review; record the exact model, variant and approval result in the buyer file."
         },
         {
           "heading": "Check the selling unit with a traceable sample plan",
@@ -1146,7 +1093,7 @@
         },
         {
           "heading": "Separate product findings from packaging findings",
-          "paragraph": "A carton can be crushed while the bottle remains acceptable, and a bottle can have a closure problem while the outer packaging looks perfect. Record those findings in separate lines with the same sample ID. For each open issue, state whether it affects the product, the presentation, the ability to fulfil the order or the safety of releasing the stock. This prevents an easy-to-photograph packaging mark from hiding a functional check that was never done. It also gives the importer a cleaner supplier conversation: the supplier can replace an outer case, investigate a closure, or provide a care statement without treating every observation as a full-lot rejection. If the buyer releases part of the stock, mark the released and held locations physically and in the inventory record."
+          "paragraph": "A carton can be crushed while the bottle remains acceptable, and a bottle can have a closure problem while the outer packaging looks perfect. Record those findings in separate lines with the same sample ID. For each open issue, state whether it affects the product, the presentation, the ability to fulfil the order or the safety of releasing the stock. This prevents an easy-to-photograph packaging mark from hiding a functional check that was never done. It also gives the importer a cleaner supplier conversation: the supplier can replace an outer case, investigate a closure, or provide a care statement without treating every observation as a full-lot rejection. If the buyer releases part of the stock, mark the released and held locations physically and in the inventory record. Use [Model 510](/products/510/) as the approved model reference for the seasonal release decision; record the exact model, variant and approval result in the buyer file."
         },
         {
           "heading": "Make the seasonal release decision explicit",
@@ -1239,7 +1186,8 @@
             "label": "ASQ: mistake-proofing and error prevention",
             "url": "https://asq.org/quality-resources/mistake-proofing"
           }
-        ]
+        ],
+        "title": "What the stock-release record must prove"
       },
       "related": [
         "wholesale-water-bottle-receiving-inspection",
@@ -1266,7 +1214,8 @@
             "label": "ASQ: mistake-proofing and error prevention",
             "url": "https://asq.org/quality-resources/mistake-proofing"
           }
-        ]
+        ],
+        "title": "What the stock-release record must prove"
       },
       "related_cards": [
         {
@@ -1921,62 +1870,7 @@
           }
         }
       },
-      "product_notes": [
-        {
-          "section": 0,
-          "sku": "507",
-          "label": {
-            "en": "Model 507",
-            "es": "Modelo 507",
-            "pt": "Modelo 507",
-            "ru": "Модель 507",
-            "tr": "Model 507"
-          },
-          "text": {
-            "en": "Use {product} as a catalogue reference when the buyer compares the exact model, capacity and the named B2B requirement before requesting a quote.",
-            "es": "Use {product} como referencia de catálogo y confirme el modelo, la capacidad y la presentación antes de pedir un presupuesto.",
-            "pt": "Use {product} como referência de catálogo e confirme modelo, capacidade e apresentação antes de pedir uma cotação.",
-            "ru": "Используйте {product} как ссылку каталога и подтвердите модель, вместимость и представление перед запросом цены.",
-            "tr": "Teklif istemeden önce model, kapasite ve B2B gerekliliğini doğrulamak için {product} katalog referansını kullanın."
-          }
-        },
-        {
-          "section": 2,
-          "sku": "509",
-          "label": {
-            "en": "Model 509",
-            "es": "Modelo 509",
-            "pt": "Modelo 509",
-            "ru": "Модель 509",
-            "tr": "Model 509"
-          },
-          "text": {
-            "en": "Use {product} as a traceable sample reference; confirm its listed capacity, component set and approved presentation in the current product record.",
-            "es": "Use {product} como muestra trazable; confirme su capacidad, componentes y presentación aprobada en el registro actual.",
-            "pt": "Use {product} como referência de amostra rastreável; confirme capacidade, componentes e apresentação aprovada no registo atual.",
-            "ru": "Используйте {product} как прослеживаемый образец; проверьте вместимость, компоненты и утверждённое исполнение в текущей записи.",
-            "tr": "{product} ürününü izlenebilir numune referansı olarak kullanın; mevcut kayıtta kapasiteyi, bileşenleri ve onaylı sunumu doğrulayın."
-          }
-        },
-        {
-          "section": 4,
-          "sku": "510",
-          "label": {
-            "en": "Model 510",
-            "es": "Modelo 510",
-            "pt": "Modelo 510",
-            "ru": "Модель 510",
-            "tr": "Model 510"
-          },
-          "text": {
-            "en": "Use {product} only within the named approval scope, and reopen the check if the body, closure, packaging or customer requirement changes.",
-            "es": "Use {product} solo dentro del alcance aprobado y repita la revisión si cambia el cuerpo, el cierre, el embalaje o el requisito del cliente.",
-            "pt": "Use {product} apenas no âmbito aprovado e repita a análise se mudarem corpo, fecho, embalagem ou exigência do cliente.",
-            "ru": "Используйте {product} только в пределах утверждённого объёма и повторите проверку при изменении корпуса, крышки, упаковки или требования клиента.",
-            "tr": "{product} ürününü yalnızca belirtilen onay kapsamı içinde kullanın; gövde, kapak, ambalaj veya müşteri şartı değişirse kontrolü tekrarlayın."
-          }
-        }
-      ]
+      "product_notes": []
     },
     {
       "slug": "water-bottle-supplier-change-notice-repeat-order-approval",
@@ -1989,7 +1883,7 @@
       "sections": [
         {
           "heading": "Ask for a complete change notice",
-          "paragraph": "A useful notice names the supplier model, the affected component or process, the reason for the change, the proposed effective date and the orders or batches it touches. “Same as before” is not enough if the cap, seal, bottle body, colour, decoration, packaging or factory process is different. Ask the supplier to show the old and new reference where possible and to state what remains unchanged. Keep the notice linked to the buyer’s purchase order and approved sample, not only to an email subject. If the supplier cannot identify the boundary, do not guess which open order is affected. The first approval question is therefore administrative and factual: can the procurement team identify the exact product, version and first shipment in scope? Without that map, later testing cannot be applied to the right repeat order."
+          "paragraph": "A useful notice names the supplier model, the affected component or process, the reason for the change, the proposed effective date and the orders or batches it touches. “Same as before” is not enough if the cap, seal, bottle body, colour, decoration, packaging or factory process is different. Ask the supplier to show the old and new reference where possible and to state what remains unchanged. Keep the notice linked to the buyer’s purchase order and approved sample, not only to an email subject. If the supplier cannot identify the boundary, do not guess which open order is affected. The first approval question is therefore administrative and factual: can the procurement team identify the exact product, version and first shipment in scope? Without that map, later testing cannot be applied to the right repeat order. Use [Model 501](/products/501/) as the named catalogue reference for the change notice; record the exact model, variant and approval result in the buyer file."
         },
         {
           "heading": "Compare the new version with the approved sample",
@@ -1997,7 +1891,7 @@
         },
         {
           "heading": "Classify the impact before choosing a test",
-          "paragraph": "Not every change needs the same response. A label artwork change may require proof and claim review; a cap or seal change may require fit, leak-screening or cleaning checks; a colour change may require a decoration or appearance sample; a carton change may require a pack-out and transit review. Use an impact table that names the changed attribute, the customer-facing risk, the evidence required and the owner of the decision. If the change touches a claim, compliance statement or material description, ask the responsible technical or regulatory owner to confirm the wording rather than treating a sales approval as technical evidence. The aim is proportionate control: enough proof to close the affected risk, without pretending that one generic inspection covers every change. Record why a check is not needed when the buyer chooses not to repeat it."
+          "paragraph": "Not every change needs the same response. A label artwork change may require proof and claim review; a cap or seal change may require fit, leak-screening or cleaning checks; a colour change may require a decoration or appearance sample; a carton change may require a pack-out and transit review. Use an impact table that names the changed attribute, the customer-facing risk, the evidence required and the owner of the decision. If the change touches a claim, compliance statement or material description, ask the responsible technical or regulatory owner to confirm the wording rather than treating a sales approval as technical evidence. The aim is proportionate control: enough proof to close the affected risk, without pretending that one generic inspection covers every change. Record why a check is not needed when the buyer chooses not to repeat it. Use [Model 502](/products/502/) as the traceable sample reference for the impact review; record the exact model, variant and approval result in the buyer file."
         },
         {
           "heading": "Set the sample and approval boundary",
@@ -2005,7 +1899,7 @@
         },
         {
           "heading": "Define the effective order and exception path",
-          "paragraph": "The change notice should state which purchase-order lines, production dates or shipment lots use the old and new version. If an order is already in production, identify who can hold it, inspect it or accept a controlled exception. Do not allow a supplier to apply a new version to an open order simply because the notice was sent. The buyer should reply with a clear disposition: approve for named lines, request evidence, reject for the current order, or approve only after a sample condition is met. Put the disposition and open action in the order record, not just in a chat message. This is where change control creates commercial value: it prevents an unpriced rework, a mixed shipment or a customer claim from being discovered only after the goods arrive."
+          "paragraph": "The change notice should state which purchase-order lines, production dates or shipment lots use the old and new version. If an order is already in production, identify who can hold it, inspect it or accept a controlled exception. Do not allow a supplier to apply a new version to an open order simply because the notice was sent. The buyer should reply with a clear disposition: approve for named lines, request evidence, reject for the current order, or approve only after a sample condition is met. Put the disposition and open action in the order record, not just in a chat message. This is where change control creates commercial value: it prevents an unpriced rework, a mixed shipment or a customer claim from being discovered only after the goods arrive. Use [Model 5247](/products/5247/) as the approved model reference for the first changed receipt; record the exact model, variant and approval result in the buyer file."
         },
         {
           "heading": "Check the first receipt against the approved change",
@@ -2098,7 +1992,8 @@
             "label": "Packaging change-control discussion",
             "url": "https://mttpackaging.com/insights/packaging-reorder-specification-change-control"
           }
-        ]
+        ],
+        "title": "What a controlled supplier change notice should show"
       },
       "related": [
         "how-can-importers-source-replacement-lids-and-spare-parts-for-wholesale-water-bottles",
@@ -2125,7 +2020,8 @@
             "label": "Packaging change-control discussion",
             "url": "https://mttpackaging.com/insights/packaging-reorder-specification-change-control"
           }
-        ]
+        ],
+        "title": "What a controlled supplier change notice should show"
       },
       "related_cards": [
         {
@@ -2780,62 +2676,7 @@
           }
         }
       },
-      "product_notes": [
-        {
-          "section": 0,
-          "sku": "501",
-          "label": {
-            "en": "Model 501",
-            "es": "Modelo 501",
-            "pt": "Modelo 501",
-            "ru": "Модель 501",
-            "tr": "Model 501"
-          },
-          "text": {
-            "en": "Use {product} as a catalogue reference when the buyer compares the exact model, capacity and the named B2B requirement before requesting a quote.",
-            "es": "Use {product} como referencia de catálogo y confirme el modelo, la capacidad y la presentación antes de pedir un presupuesto.",
-            "pt": "Use {product} como referência de catálogo e confirme modelo, capacidade e apresentação antes de pedir uma cotação.",
-            "ru": "Используйте {product} как ссылку каталога и подтвердите модель, вместимость и представление перед запросом цены.",
-            "tr": "Teklif istemeden önce model, kapasite ve B2B gerekliliğini doğrulamak için {product} katalog referansını kullanın."
-          }
-        },
-        {
-          "section": 2,
-          "sku": "502",
-          "label": {
-            "en": "Model 502",
-            "es": "Modelo 502",
-            "pt": "Modelo 502",
-            "ru": "Модель 502",
-            "tr": "Model 502"
-          },
-          "text": {
-            "en": "Use {product} as a traceable sample reference; confirm its listed capacity, component set and approved presentation in the current product record.",
-            "es": "Use {product} como muestra trazable; confirme su capacidad, componentes y presentación aprobada en el registro actual.",
-            "pt": "Use {product} como referência de amostra rastreável; confirme capacidade, componentes e apresentação aprovada no registo atual.",
-            "ru": "Используйте {product} как прослеживаемый образец; проверьте вместимость, компоненты и утверждённое исполнение в текущей записи.",
-            "tr": "{product} ürününü izlenebilir numune referansı olarak kullanın; mevcut kayıtta kapasiteyi, bileşenleri ve onaylı sunumu doğrulayın."
-          }
-        },
-        {
-          "section": 4,
-          "sku": "5247",
-          "label": {
-            "en": "Model 5247",
-            "es": "Modelo 5247",
-            "pt": "Modelo 5247",
-            "ru": "Модель 5247",
-            "tr": "Model 5247"
-          },
-          "text": {
-            "en": "Use {product} only within the named approval scope, and reopen the check if the body, closure, packaging or customer requirement changes.",
-            "es": "Use {product} solo dentro del alcance aprobado y repita la revisión si cambia el cuerpo, el cierre, el embalaje o el requisito del cliente.",
-            "pt": "Use {product} apenas no âmbito aprovado e repita a análise se mudarem corpo, fecho, embalagem ou exigência do cliente.",
-            "ru": "Используйте {product} только в пределах утверждённого объёма и повторите проверку при изменении корпуса, крышки, упаковки или требования клиента.",
-            "tr": "{product} ürününü yalnızca belirtilen onay kapsamı içinde kullanın; gövde, kapak, ambalaj veya müşteri şartı değişirse kontrolü tekrarlayın."
-          }
-        }
-      ]
+      "product_notes": []
     }
   ],
   "media": [
