@@ -53,3 +53,11 @@
 - 页面外壳的正式 owner 是 `site_shell_navigation.py`、`site_shell_contact.py`、`site_shell_document.py`；`site_page_shell.py` 只保留兼容导出。
 - 产品编辑规则统一由 `product_editorial_registry.py` 暴露；文档/多语言规则统一由 `document_rule_registry.py` 暴露，历史规则文件不再被正式路由直接调用。
 - Blog 静态与动态入口共同遵守 `blog_d1_contract.py` 与 `functions/_shared/blog-d1-contract.js`；历史 JSON 只允许迁移和离线审计读取。
+
+
+## 2026-12-10 | Three B2B procurement guides published to D1/R2
+
+- D1 publishRevision: **1110**; three new published slugs and 12 reviewed locale overrides were committed through the generic CMS batch endpoint.
+- R2 media: `retail-water-bottle-peg-hook-display-trial.webp`, `seasonal-wholesale-water-bottle-storage-check.webp`, `water-bottle-supplier-change-notice-review.webp`; each is a visually reviewed 1200×800 WebP and was verified by SHA-256 after upload.
+- The three articles cover peg-hook store trials, seasonal storage release, and supplier change-notice approval. Existing article rows and human D1 overrides were preserved by conditional writes.
+- The main-branch documentation commit triggers the required static rebuild from the same D1 source. Final sourceRevision, generatedAt, file count and online five-language URL readback must be refreshed from build-meta before this record is treated as the current deployment baseline.
