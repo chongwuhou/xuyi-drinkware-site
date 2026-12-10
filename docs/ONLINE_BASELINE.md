@@ -57,7 +57,9 @@
 
 ## 2026-12-10 | Three B2B procurement guides published to D1/R2
 
-- D1 publishRevision: **1110**; three new published slugs and 12 reviewed locale overrides were committed through the generic CMS batch endpoint.
-- R2 media: `retail-water-bottle-peg-hook-display-trial.webp`, `seasonal-wholesale-water-bottle-storage-check.webp`, `water-bottle-supplier-change-notice-review.webp`; each is a visually reviewed 1200×800 WebP and was verified by SHA-256 after upload.
-- The three articles cover peg-hook store trials, seasonal storage release, and supplier change-notice approval. Existing article rows and human D1 overrides were preserved by conditional writes.
-- The main-branch documentation commit triggers the required static rebuild from the same D1 source. Final sourceRevision, generatedAt, file count and online five-language URL readback must be refreshed from build-meta before this record is treated as the current deployment baseline.
+- D1 publishRevision: **1110**; the three new published slugs and 12 reviewed locale overrides were written through the generic CMS batch endpoint. Existing rows were preserved by conditional writes.
+- R2 media: retail-water-bottle-peg-hook-display-trial.webp, seasonal-wholesale-water-bottle-storage-check.webp, water-bottle-supplier-change-notice-review.webp; all three were visually reviewed as 1200x800 WebP and read back as HTTP 200 with image/webp.
+- The three guides cover a peg-hook store trial, a seasonal stored-stock release decision and supplier change-notice approval. The static build uses the corrected D1 evidence fields and approved reference origins.
+- Production readback after [GitHub Actions #1302](https://github.com/chongwuhou/xuyi-drinkware-site/actions/runs/48446926131): sourceRevision=e513eb4b9db5e2e3701241064885ee24e68055ec, publishRevision=1110, generatedAt=2026-12-10T01:18:56.172277+00:00, five published locales, 254 static models, 0 overflow, 2,751 generated files and 158 blog files.
+- Online acceptance: 15/15 EN/ES/PT/RU/TR detail URLs returned HTTP 200; each had 7 article sections, 4 FAQ details, 3 product links, 3 related guides, one primary-evidence block, self-canonical and six hreflang links. All five blog lists contained all three new slugs; all 15 localized sitemap URLs were present; all three R2 covers returned HTTP 200 with the correct MIME. The 35 linked product pages for models 501, 502, 507, 509, 510, 5247 and 5248 also returned HTTP 200 in all five locales.
+- Runs #1299-#1301 failed closed on missing evidence fields or unsupported reference origins; no deployment occurred from those attempts. The problems were corrected in D1/CMS and the source batch, then #1302 passed build-and-validate and deploy-and-verify.
