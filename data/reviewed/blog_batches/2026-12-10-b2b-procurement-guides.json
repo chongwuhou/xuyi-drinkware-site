@@ -2857,5 +2857,17 @@
       "sha256": "a427cb8b6321ba558305dbad962736db7df3514b",
       "contentType": "image/webp"
     }
-  ]
+  ],
+  "publicationEvidence": {
+    "publishedAt": "2026-12-10T01:08:00Z",
+    "publishRevision": 1110,
+    "postsInserted": 3,
+    "translationsInserted": 12,
+    "indexCardsAdded": 12,
+    "localizedIndexesReordered": 4,
+    "mediaUploaded": 3,
+    "mediaReadback": "sha256+image/webp+HTTP 200",
+    "endpoint": "/api/admin/blog-batch",
+    "staticRebuildTrigger": "data/reviewed/blog_batches/2026-12-10-b2b-procurement-guides.json"
+  }
 }
