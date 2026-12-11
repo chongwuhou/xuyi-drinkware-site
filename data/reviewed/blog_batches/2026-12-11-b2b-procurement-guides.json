@@ -1071,22 +1071,58 @@
       },
       "product_notes": [
         {
-          "product": "501",
-          "label": "Model 501",
-          "href": "/products/501/",
-          "note": "Named catalogue reference; confirm the physical variant before approval."
+          "section": 0,
+          "sku": "501",
+          "label": {
+            "en": "Model 501",
+            "es": "Modelo 501",
+            "pt": "Modelo 501",
+            "ru": "Модель 501",
+            "tr": "Model 501"
+          },
+          "text": {
+            "en": "Use the verified catalogue reference {product} before sending the sample pack to a second reviewer.",
+            "es": "Use la referencia de catálogo verificada {product} antes de enviar el paquete de muestras a una segunda revisión.",
+            "pt": "Use a referência de catálogo verificada {product} antes de enviar o pacote de amostras para segunda revisão.",
+            "ru": "Начните сравнение с подтверждённой ссылки на каталог {product} до передачи набора образцов на вторую проверку.",
+            "tr": "İkinci incelemeye göndermeden önce doğrulanmış katalog referansı olarak {product} kullanın."
+          }
         },
         {
-          "product": "502",
-          "label": "Model 502",
-          "href": "/products/502/",
-          "note": "Named comparison reference; do not transfer its result to another variant."
+          "section": 2,
+          "sku": "502",
+          "label": {
+            "en": "Model 502",
+            "es": "Modelo 502",
+            "pt": "Modelo 502",
+            "ru": "Модель 502",
+            "tr": "Model 502"
+          },
+          "text": {
+            "en": "When the closure comparison is open, keep {product} beside its own body and variant record.",
+            "es": "Cuando la comparación de cierres siga abierta, mantenga {product} junto a su cuerpo y variante.",
+            "pt": "Enquanto a comparação do fecho estiver aberta, mantenha {product} junto do corpo e da variante.",
+            "ru": "Пока сравнение крышек открыто, храните {product} рядом с корпусом и вариантом.",
+            "tr": "Kapak karşılaştırması açıkken {product} kendi gövdesi ve varyantıyla birlikte tutun."
+          }
         },
         {
-          "product": "5248",
-          "label": "Model 5248",
-          "href": "/products/5248/",
-          "note": "Named catalogue route for the final traceability check."
+          "section": 4,
+          "sku": "5248",
+          "label": {
+            "en": "Model 5248",
+            "es": "Modelo 5248",
+            "pt": "Modelo 5248",
+            "ru": "Модель 5248",
+            "tr": "Model 5248"
+          },
+          "text": {
+            "en": "Copy the approved traceability reference for {product} into the purchase-order notes only after the physical variant is confirmed.",
+            "es": "Copie la referencia aprobada de {product} en el pedido sólo después de confirmar la variante física.",
+            "pt": "Copie a referência aprovada de {product} na encomenda só depois de confirmar a variante física.",
+            "ru": "Перенесите утверждённую ссылку на {product} в заказ только после проверки физического варианта.",
+            "tr": "Fiziksel varyant doğrulandıktan sonra {product} için onaylı izlenebilirlik referansını sipariş notuna yazın."
+          }
         }
       ]
     },
@@ -1980,22 +2016,58 @@
       },
       "product_notes": [
         {
-          "product": "501",
-          "label": "Model 501",
-          "href": "/products/501/",
-          "note": "Named catalogue reference; confirm the physical variant before approval."
+          "section": 0,
+          "sku": "501",
+          "label": {
+            "en": "Model 501",
+            "es": "Modelo 501",
+            "pt": "Modelo 501",
+            "ru": "Модель 501",
+            "tr": "Model 501"
+          },
+          "text": {
+            "en": "Start the service record with {product} and its confirmed closure pairing, not a colour-only description.",
+            "es": "Inicie el registro de servicio con {product} y su cierre compatible, no solo con el color.",
+            "pt": "Comece o registo de assistência com {product} e o fecho compatível confirmado, não apenas com a cor.",
+            "ru": "Начните сервисную запись с {product} и подтверждённой пары крышки, а не только с цвета.",
+            "tr": "Servis kaydına yalnızca renkle değil, {product} ve doğrulanmış kapak eşleşmesiyle başlayın."
+          }
         },
         {
-          "product": "502",
-          "label": "Model 502",
-          "href": "/products/502/",
-          "note": "Named comparison reference; do not transfer its result to another variant."
+          "section": 2,
+          "sku": "502",
+          "label": {
+            "en": "Model 502",
+            "es": "Modelo 502",
+            "pt": "Modelo 502",
+            "ru": "Модель 502",
+            "tr": "Model 502"
+          },
+          "text": {
+            "en": "Use {product} as a second named reference only after its own compatibility check is complete.",
+            "es": "Use {product} como segunda referencia nominal sólo después de completar su comprobación de compatibilidad.",
+            "pt": "Use {product} como segunda referência só depois de concluir a verificação de compatibilidade.",
+            "ru": "Используйте {product} как вторую именную ссылку только после проверки совместимости.",
+            "tr": "{product} için ikinci model referansını ancak kendi uyumluluk kontrolü tamamlandıktan sonra kullanın."
+          }
         },
         {
-          "product": "5247",
-          "label": "Model 5247",
-          "href": "/products/5247/",
-          "note": "Named catalogue route for the final traceability check."
+          "section": 4,
+          "sku": "5247",
+          "label": {
+            "en": "Model 5247",
+            "es": "Modelo 5247",
+            "pt": "Modelo 5247",
+            "ru": "Модель 5247",
+            "tr": "Model 5247"
+          },
+          "text": {
+            "en": "Release the reorder gate for {product} only when the exact variant and service part are recorded.",
+            "es": "Libere la reposición de {product} sólo cuando la variante exacta y la pieza de servicio estén registradas.",
+            "pt": "Liberte a reposição de {product} apenas quando a variante exacta e a peça de serviço estiverem registadas.",
+            "ru": "Выпускайте пополнение для {product} только после записи точного варианта и сервисной детали.",
+            "tr": "Kesin varyant ve servis parçası kaydedilmeden {product} yenileme kapısını serbest bırakmayın."
+          }
         }
       ]
     },
@@ -2889,22 +2961,58 @@
       },
       "product_notes": [
         {
-          "product": "507",
-          "label": "Model 507",
-          "href": "/products/507/",
-          "note": "Named catalogue reference; confirm the physical variant before approval."
+          "section": 0,
+          "sku": "507",
+          "label": {
+            "en": "Model 507",
+            "es": "Modelo 507",
+            "pt": "Modelo 507",
+            "ru": "Модель 507",
+            "tr": "Model 507"
+          },
+          "text": {
+            "en": "Link the packing trial to {product} and the exact variant before comparing carton versions.",
+            "es": "Vincule la prueba de embalaje a {product} y su variante exacta antes de comparar cajas.",
+            "pt": "Ligue o teste de embalagem a {product} e à variante exacta antes de comparar as caixas.",
+            "ru": "Свяжите испытание упаковки с {product} и точным вариантом до сравнения коробов.",
+            "tr": "Koli versiyonlarını karşılaştırmadan önce ambalaj denemesini {product} ve kesin varyanta bağlayın."
+          }
         },
         {
-          "product": "509",
-          "label": "Model 509",
-          "href": "/products/509/",
-          "note": "Named comparison reference; do not transfer its result to another variant."
+          "section": 2,
+          "sku": "509",
+          "label": {
+            "en": "Model 509",
+            "es": "Modelo 509",
+            "pt": "Modelo 509",
+            "ru": "Модель 509",
+            "tr": "Model 509"
+          },
+          "text": {
+            "en": "Use {product} as a product reference only when the same pack scope is confirmed.",
+            "es": "Use {product} como referencia de producto sólo cuando se confirme el mismo alcance de embalaje.",
+            "pt": "Use {product} como referência apenas quando o mesmo âmbito de embalagem estiver confirmado.",
+            "ru": "Используйте {product} как ссылку на продукт только после подтверждения одинакового объёма упаковки.",
+            "tr": "Aynı ambalaj kapsamı doğrulandığında {product} ürün referansı olarak kullanın."
+          }
         },
         {
-          "product": "510",
-          "label": "Model 510",
-          "href": "/products/510/",
-          "note": "Named catalogue route for the final traceability check."
+          "section": 4,
+          "sku": "510",
+          "label": {
+            "en": "Model 510",
+            "es": "Modelo 510",
+            "pt": "Modelo 510",
+            "ru": "Модель 510",
+            "tr": "Model 510"
+          },
+          "text": {
+            "en": "Keep the released packing version beside {product} in the buyer record before the next shipment.",
+            "es": "Mantenga la versión de embalaje liberada junto a {product} en la ficha del comprador antes del siguiente envío.",
+            "pt": "Mantenha a versão de embalagem libertada junto de {product} no registo do comprador antes da próxima remessa.",
+            "ru": "До следующей отгрузки храните выпущенную версию упаковки рядом с {product} в записи покупателя.",
+            "tr": "Sonraki sevkiyattan önce serbest bırakılmış ambalaj versiyonunu alıcı kaydında {product} yanında tutun."
+          }
         }
       ]
     }
@@ -2931,13 +3039,15 @@
   ],
   "publicationEvidence": {
     "d1": {
-      "publishRevision": 1113,
+      "publishRevision": 1116,
       "postsInserted": 3,
       "translationsInserted": 12,
       "localizedTranslationCorrectionRevision": 1113,
       "notes": "The initial generic batch inserted new D1 records; the shared multi-language batch endpoint then corrected the 12 new detail overrides through the existing bulk-update owner path after the build contract identified missing blog-section/date nodes.",
       "localizedIndexStructureCorrectionRevision": 1115,
-      "localizedDetailStructureCorrectionRevision": 1116
+      "localizedDetailStructureCorrectionRevision": 1116,
+      "sourceProductNotesCorrectionRevision": 1116,
+      "sourceProductNotesCorrection": "The three source posts were re-read from D1 after a conditional publish update; each now uses the canonical section/sku/label/text shape with one {product} placeholder per note. The verified snapshot revision remained 1116."
     },
     "r2": {
       "uploaded": [
