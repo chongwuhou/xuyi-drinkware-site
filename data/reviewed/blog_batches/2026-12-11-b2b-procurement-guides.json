@@ -2935,7 +2935,8 @@
       "postsInserted": 3,
       "translationsInserted": 12,
       "localizedTranslationCorrectionRevision": 1113,
-      "notes": "The initial generic batch inserted new D1 records; the shared multi-language batch endpoint then corrected the 12 new detail overrides through the existing bulk-update owner path after the build contract identified missing blog-section/date nodes."
+      "notes": "The initial generic batch inserted new D1 records; the shared multi-language batch endpoint then corrected the 12 new detail overrides through the existing bulk-update owner path after the build contract identified missing blog-section/date nodes.",
+      "localizedIndexStructureCorrectionRevision": 1114
     },
     "r2": {
       "uploaded": [
@@ -2951,7 +2952,8 @@
     },
     "validation": {
       "firstAttempt": "rejected before revision bump because final translation lacked the blog-section marker; no deploy followed.",
-      "secondAttempt": "build identified missing localized blog date replacement node; D1 translations corrected through bulk-update before the next standard build."
+      "secondAttempt": "build identified missing localized blog date replacement node; D1 translations corrected through bulk-update before the next standard build.",
+      "listCardFix": "The four non-source Blog index overrides were conditionally migrated through the existing D1 migration owner to add the canonical news-card__image wrapper required by the shared card contract."
     }
   }
 }
