@@ -2026,7 +2026,7 @@
         },
         {
           "heading": "Run a first-shipment gate with the receiving team",
-          "paragraph": "The first shipment under a new pack should have a defined receiving gate. Give the receiving or 3PL team the model list, case count, label example, opening instruction and escalation contact before the goods arrive. Ask them to record the number of cases checked, any count mismatch, crushed or shifted units, unreadable labels, mixed variants and time-consuming steps. Keep the actual observation separate from a general carrier comment. The goal is not to claim that one trial predicts every route; it is to decide whether the pack is usable for the named product, destination and handling path, and what issue would stop the next release."
+          "paragraph": "The first shipment under a new pack should have a defined receiving gate. Give the receiving or 3PL team the model list, case count, label example, opening instruction and escalation contact before the goods arrive. Ask them to record the number of cases checked, any count mismatch, crushed or shifted units, unreadable labels, mixed variants and time-consuming steps. Keep the actual observation separate from a general carrier comment. The goal is not to claim that one trial predicts every route; it is to decide whether the pack is usable for the named product, destination and handling path, and what issue would stop the next release. Keep this observation with the release record."
         },
         {
           "heading": "Protect the commercial scope of the approval",
