@@ -1,6 +1,6 @@
 # XUYI 线上基线记录
 
-更新时间：2026-12-09（当次验收记录；当前值始终以线上 `build-meta.json` 实时回读为准）。
+更新时间：2026-12-11（当次验收记录；当前值始终以线上 `build-meta.json` 实时回读为准）。
 
 这份文件只记录线上实际版本。任何本地构建、旧 snapshot 或未部署提交都不能替代线上证据。
 
@@ -9,13 +9,13 @@
 | 项目 | 实际值 |
 | --- | --- |
 | Pages 项目 | xuyi-drinkware-site |
-| sourceRevision | `7905e8c0bec093cd2f51819c709205b5dc4737b8` |
-| publishRevision | 1107 |
-| generatedAt | 2026-12-09T04:44:07.003187+00:00（北京时间 12:44:07） |
+| sourceRevision | `f0060c9d7b8876992507b6ad882411873a7be107` |
+| publishRevision | 1116 |
+| generatedAt | 2026-12-11T00:56:28.013020+00:00（北京时间 08:56:28） |
 | 发布语言 | en, es, pt, ru, tr |
 | 产品页存储 | static |
 | 线上静态型号 | 254；溢出 0 |
-| build-meta 文件数量 | 全站 2721；产品 255；博客 152 |
+| build-meta 文件数量 | 全站 2769；产品 255；博客 161 |
 | 线上产品目录与内容来源 | cloudflare-d1:xuyi_product_catalog+xuyi_product_content |
 
 ## 发布与回读证据
@@ -63,3 +63,13 @@
 - Production readback after [GitHub Actions #1302](https://github.com/chongwuhou/xuyi-drinkware-site/actions/runs/48446926131): sourceRevision=e513eb4b9db5e2e3701241064885ee24e68055ec, publishRevision=1110, generatedAt=2026-12-10T01:18:56.172277+00:00, five published locales, 254 static models, 0 overflow, 2,751 generated files and 158 blog files.
 - Online acceptance: 15/15 EN/ES/PT/RU/TR detail URLs returned HTTP 200; each had 7 article sections, 4 FAQ details, 3 product links, 3 related guides, one primary-evidence block, self-canonical and six hreflang links. All five blog lists contained all three new slugs; all 15 localized sitemap URLs were present; all three R2 covers returned HTTP 200 with the correct MIME. The 35 linked product pages for models 501, 502, 507, 509, 510, 5247 and 5248 also returned HTTP 200 in all five locales.
 - Runs #1299-#1301 failed closed on missing evidence fields or unsupported reference origins; no deployment occurred from those attempts. The problems were corrected in D1/CMS and the source batch, then #1302 passed build-and-validate and deploy-and-verify.
+
+
+## 2026-12-11 | Three B2B procurement guides published to D1/R2
+
+- D1 publishRevision: **1116**. The three source posts and 12 reviewed locale overrides are present in the canonical D1 snapshot; the three source `product_notes` records were corrected to the canonical section/SKU/label/text shape without changing the article URLs or publication dates.
+- R2 media: `wholesale-sample-comparison-variants-20261211.webp`, `replacement-lid-stock-planning-20261211.webp`, `packing-change-approval-20261211.webp`; all are compressed 1200x800 WebP objects and returned HTTP 200 with `image/webp`.
+- The guides cover variant-safe sample comparison, replacement-lid stock planning and packing-change approval. Each article uses a distinct buyer question, seven substantive sections, a ten-item checklist, four FAQs, a four-row buyer decision matrix, three evidence sources and three traceable product references.
+- Production readback after [GitHub Actions #1311](https://github.com/chongwuhou/xuyi-drinkware-site/actions/runs/48685621368): sourceRevision=f0060c9d7b8876992507b6ad882411873a7be107, publishRevision=1116, generatedAt=2026-12-11T00:56:28.013020+00:00, five published locales, 254 static models, 0 overflow, 2,769 generated files and 161 blog files.
+- Online acceptance: 15/15 EN/ES/PT/RU/TR detail URLs returned HTTP 200; each had one H1, self-canonical, six hreflang links, FAQPage JSON-LD, seven article sections and three product links. All five blog lists contained all three new slugs; all 15 localized sitemap URLs were present; all three R2 covers returned HTTP 200 with the correct MIME and localized ALT text.
+- Build-and-validate and deploy-and-verify both succeeded. The release also completed the standard second clean rebuild and live verification; no browser publishing or direct static HTML edits were used.
