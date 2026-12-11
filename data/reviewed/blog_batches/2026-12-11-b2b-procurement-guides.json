@@ -2929,5 +2929,29 @@
       "contentType": "image/webp"
     }
   ],
-  "publicationEvidence": null
+  "publicationEvidence": {
+    "d1": {
+      "publishRevision": 1113,
+      "postsInserted": 3,
+      "translationsInserted": 12,
+      "localizedTranslationCorrectionRevision": 1113,
+      "notes": "The initial generic batch inserted new D1 records; the shared multi-language batch endpoint then corrected the 12 new detail overrides through the existing bulk-update owner path after the build contract identified missing blog-section/date nodes."
+    },
+    "r2": {
+      "uploaded": [
+        "/media/blog/wholesale-sample-comparison-variants-20261211.webp",
+        "/media/blog/replacement-lid-stock-planning-20261211.webp",
+        "/media/blog/packing-change-approval-20261211.webp"
+      ],
+      "sha256": [
+        "8e56b6f2b6aefbde2786a5774b4b5adb3b2d0b83bf27a7891664df6e510dc6d9",
+        "5bd83264479f3973111ca979761907ae98562137d854acdf378467439a7f5622",
+        "ec52facd1e363671da09c1a63604c5f640d8894e1612f35bacba7c37b2ab5f3e"
+      ]
+    },
+    "validation": {
+      "firstAttempt": "rejected before revision bump because final translation lacked the blog-section marker; no deploy followed.",
+      "secondAttempt": "build identified missing localized blog date replacement node; D1 translations corrected through bulk-update before the next standard build."
+    }
+  }
 }
