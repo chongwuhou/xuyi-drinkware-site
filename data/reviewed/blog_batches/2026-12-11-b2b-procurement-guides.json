@@ -1,0 +1,2933 @@
+{
+  "batchId": "2026-12-11-b2b-procurement-guides",
+  "reviewedAt": "2026-12-11T06:30:00Z",
+  "editorialStandard": "project-bible-2026-12-09-b2b-editorial",
+  "sourceReview": {
+    "auditedBlogSlugs": [
+      "water-bottle-supplier-change-notice-repeat-order-approval",
+      "seasonal-wholesale-water-bottle-storage-release-checklist",
+      "wholesale-water-bottle-peg-hook-display-strip-store-trial",
+      "shelf-ready-water-bottle-display-tray-store-opening-trial",
+      "wholesale-shaker-kit-missing-component-packout-check",
+      "retail-checkout-barcode-scan-proof-curved-water-bottles",
+      "oem-two-way-drinking-cup-rfq-comparable-factory-quotes",
+      "what-should-buyers-test-before-ordering-two-way-drinking-cups-in-bulk",
+      "how-should-retailers-source-two-way-drinking-cups-for-convenience-stores",
+      "how-can-distributors-build-a-water-bottle-supplier-handover-pack-for-repeat-orders",
+      "how-should-importers-plan-a-mixed-sku-water-bottle-order-for-wholesale",
+      "what-should-buyers-check-before-approving-custom-water-bottle-color-and-logo-samples",
+      "how-should-b2b-buyers-choose-plastic-water-bottle-material-for-hot-climate-distribution",
+      "what-should-importers-confirm-about-mixed-sku-water-bottle-case-packing-before-shipment",
+      "how-can-retailers-reduce-wrong-sku-returns-on-custom-water-bottle-orders",
+      "how-should-distributors-build-a-b2b-water-bottle-sales-sample-kit-for-buyers",
+      "what-should-a-wholesale-water-bottle-supplier-handover-pack-include-before-shipment",
+      "what-should-wholesale-water-bottle-buyers-prepare-for-gtin-and-case-labels-before-retail-delivery",
+      "how-should-buyers-run-a-pilot-order-before-private-label-water-bottle-launch",
+      "how-should-distributors-measure-water-bottle-sell-through-before-reordering",
+      "what-should-a-multi-destination-wholesale-water-bottle-allocation-sheet-include",
+      "how-should-distributors-plan-water-bottle-carton-labels-for-retail-and-3pl-receiving",
+      "what-material-documents-should-buyers-request-for-plastic-water-bottles",
+      "what-should-wholesale-water-bottle-buyers-check-in-a-pre-shipment-inspection-report",
+      "what-should-a-wholesale-water-bottle-commercial-invoice-packing-list-include-before-export",
+      "how-can-distributors-write-reusable-water-bottle-defect-returns-policy-before-wholesale-order",
+      "what-should-buyers-include-in-wholesale-water-bottle-carton-drop-test-plan-before-shipment",
+      "what-should-a-wholesale-plastic-water-bottle-quality-agreement-include-before-sampling",
+      "how-can-importers-test-water-bottle-label-adhesion-and-logo-durability-before-bulk-production",
+      "what-should-buyers-request-in-a-plastic-water-bottle-coa-and-test-report-before-shipment",
+      "bulk-buyers-compare-plastic-water-bottle-wall-thickness-weight",
+      "importers-match-wholesale-water-bottle-dimensions-retail-shelves",
+      "plastic-water-bottle-finish-private-label-launch",
+      "how-can-buyers-compare-wholesale-water-bottle-closure-cleaning-routines",
+      "how-do-retailers-plan-a-reusable-water-bottle-launch-with-sample-gates",
+      "what-should-importers-record-for-wholesale-water-bottle-batch-traceability",
+      "clear-plastic-water-bottle-quality-wholesale-check",
+      "recycled-plastic-water-bottle-food-contact-wholesale",
+      "water-bottle-dimension-tolerance-sheet-wholesale",
+      "car-cup-holder-water-bottle-fit-wholesale-checklist",
+      "wholesale-water-bottle-cap-opening-force-checklist",
+      "wholesale-water-bottle-handle-strap-test",
+      "custom-water-bottle-landed-cost-checklist-importers",
+      "multi-size-water-bottle-cap-compatibility-buyer-guide",
+      "wholesale-water-bottle-artwork-proof-approval-checklist",
+      "distributor-bottle-component-change-control-checklist",
+      "retail-custom-water-bottle-color-variant-reorder-control",
+      "wholesale-water-bottle-purchase-order-approved-sample-substitution",
+      "private-label-water-bottle-care-card",
+      "retail-product-data-sheet-custom-water-bottles",
+      "wholesale-water-bottle-receiving-inspection",
+      "how-can-importers-compare-custom-water-bottle-moq-when-ordering-multiple-colors",
+      "how-should-buyers-approve-a-wholesale-water-bottle-sample-before-mass-production",
+      "what-should-ecommerce-brands-confirm-before-choosing-wholesale-water-bottle-packaging",
+      "how-can-importers-source-replacement-lids-and-spare-parts-for-wholesale-water-bottles",
+      "how-should-wholesalers-build-a-multi-capacity-water-bottle-assortment-for-retail-shelves",
+      "what-should-buyers-verify-before-using-dishwasher-safe-plastic-water-bottle-claims",
+      "how-can-importers-plan-wholesale-water-bottle-reorder-quantities",
+      "how-do-retail-buyers-approve-color-logo-and-material-on-a-custom-bottle-sample",
+      "what-should-buyers-compare-before-ordering-custom-plastic-water-bottles-in-bulk",
+      "custom-water-bottle-moq-quote-checklist-importers",
+      "hotel-welcome-kit-water-bottle-sourcing-checklist",
+      "private-label-gym-water-bottle-material-selection-guide",
+      "wholesale-500ml-750ml-water-bottle-order-planning-guide",
+      "wholesale-ecommerce-water-bottle-packaging-fulfillment-guide",
+      "wholesale-water-bottle-leak-test-sample-approval-guide",
+      "sports-retail-reusable-water-bottle-bulk-reorder-testing",
+      "wholesale-reusable-bottle-retail-assortment-checklist",
+      "wholesale-water-bottle-refill-station-fit-checklist",
+      "corporate-wellness-water-bottle-capacity-bulk-order",
+      "custom-water-bottle-logo-printing-methods-bulk-order",
+      "which-water-bottle-closure-type-best-wholesale-order",
+      "compare-custom-plastic-water-bottle-suppliers-bulk-order",
+      "custom-water-bottle-export-carton-packing-planning",
+      "wholesale-water-bottle-rfq-oem-pricing-checklist",
+      "oem-plastic-water-bottles-hospitality-event-programs",
+      "wholesale-water-bottle-quality-control-checklist",
+      "retail-ready-custom-plastic-water-bottle-assortment-playbook",
+      "custom-water-bottle-color-capacity-logo-matrix",
+      "importer-carton-pallet-planning-wholesale-water-bottles",
+      "restaurant-groups-reusable-water-bottles-multi-location-sourcing",
+      "city-sightseeing-tour-guest-water-bottle-kits-wholesale",
+      "marathon-race-participant-water-bottles-bulk-procurement",
+      "spa-wellness-retreat-guest-water-bottles-wholesale",
+      "corporate-wellness-water-bottle-bulk-sourcing",
+      "parks-recreation-water-bottle-bulk-procurement",
+      "bulk-water-bottles-for-school-student-programs",
+      "golf-club-pro-shop-reusable-water-bottles-wholesale",
+      "outdoor-gear-retailer-hiking-water-bottles-wholesale",
+      "sustainable-lifestyle-store-reusable-bottles-wholesale",
+      "functional-training-gym-member-bottles-wholesale",
+      "homeware-store-reusable-water-bottles-wholesale",
+      "tennis-club-team-water-bottles-bulk-buying",
+      "bicycle-shop-water-bottle-cage-fit-wholesale-buying",
+      "construction-site-crew-water-bottles-bulk-procurement",
+      "workplace-refill-station-reusable-bottle-bulk-sourcing",
+      "bookstore-author-signing-reusable-bottles-wholesale",
+      "corporate-training-workshop-water-bottles-wholesale",
+      "soccer-academy-team-water-bottles-bulk-buying",
+      "airport-rail-station-travel-retail-water-bottles-wholesale",
+      "coworking-space-member-welcome-kit-water-bottles-wholesale",
+      "warehouse-staff-custom-water-bottles-bulk-procurement",
+      "convenience-store-reusable-water-bottle-wholesale-assortment",
+      "cycling-race-branded-sports-water-bottles-bulk-procurement",
+      "pilates-studio-private-label-water-bottles-wholesale",
+      "apartment-resident-welcome-kit-branded-water-bottles-bulk",
+      "nonprofit-fundraiser-custom-water-bottles-wholesale",
+      "summer-camp-reusable-water-bottles-group-order",
+      "auto-dealership-branded-water-bottles-bulk",
+      "coffee-shop-branded-water-bottles-wholesale",
+      "museum-gift-shop-custom-water-bottles-wholesale",
+      "music-festival-branded-water-bottles-bulk-merchandise",
+      "subscription-box-private-label-water-bottle-fulfillment-sourcing",
+      "university-bookstore-custom-water-bottles-wholesale",
+      "outdoor-tour-operator-group-water-bottle-wholesale",
+      "supplement-brand-shaker-bottle-bundle-oem-sourcing",
+      "trade-show-promotional-water-bottle-deadline-procurement",
+      "ecommerce-private-label-water-bottle-marketplace-launch-checklist",
+      "hotel-resort-reusable-water-bottle-guest-amenity-sourcing",
+      "wholesale-water-bottle-distributor-assortment-planning",
+      "corporate-gift-water-bottles-multi-office-rollout-checklist",
+      "fitness-studio-branded-shaker-bottle-member-kit-wholesale",
+      "school-distributor-kids-water-bottle-bulk-procurement",
+      "compare-oem-water-bottle-quotes-like-for-like",
+      "custom-water-bottle-reorder-planning-lead-time-buffer",
+      "wholesale-water-bottle-carton-label-3pl-retail-checklist",
+      "custom-water-bottle-deposit-checklist",
+      "how-to-vet-plastic-water-bottle-factory-bulk-order",
+      "mixed-color-size-water-bottle-wholesale-order",
+      "are-plastic-water-bottles-dishwasher-safe",
+      "can-you-put-hot-water-in-plastic-water-bottle",
+      "why-does-reusable-water-bottle-smell-bad",
+      "custom-water-bottle-color-matching-pantone-guide",
+      "custom-water-bottle-mold-cost-lead-time",
+      "plastic-water-bottle-food-contact-compliance-checklist",
+      "replacement-water-bottle-lids-bulk",
+      "water-bottle-capacity-sizes-wholesale",
+      "water-bottle-sample-approval-checklist",
+      "bottle-factory-rfq-template",
+      "tritan-bottle-yellowing-causes-prevention",
+      "water-bottle-cap-types-bulk-guide",
+      "bpa-free-plastic-water-bottle-sourcing",
+      "custom-logo-water-bottle-checklist",
+      "custom-water-bottle-export-packaging",
+      "custom-water-bottle-moq-pricing",
+      "how-to-start-private-label-water-bottle-brand",
+      "kids-water-bottle-procurement",
+      "oem-vs-odm-plastic-water-bottles",
+      "plastic-bottle-material-selection",
+      "shaker-bottle-wholesale",
+      "sports-bottle-vs-water-jug",
+      "sports-water-bottle-customization",
+      "tritan-vs-pp-petg-pc",
+      "water-bottle-lid-leakproof-testing",
+      "water-bottle-logo-printing-methods",
+      "water-bottle-quality-control-checklist",
+      "wholesale-plastic-water-bottle-buying-guide"
+    ]
+  },
+  "topicReview": [
+    {
+      "slug": "how-can-buyers-compare-wholesale-water-bottle-samples-without-mixing-variants",
+      "primaryKeyword": "compare wholesale water bottle samples without mixing variants",
+      "searchIntent": "Importer or distributor needs a repeatable method to compare physical samples without mixing model, cap or capacity."
+    },
+    {
+      "slug": "how-should-distributors-plan-replacement-lid-stock-for-long-running-bottle-programs",
+      "primaryKeyword": "replacement lid stock planning for wholesale water bottle programs",
+      "searchIntent": "Distributor or after-sales buyer needs compatibility-led replacement lid stock planning for a continuing bottle program."
+    },
+    {
+      "slug": "what-should-buyers-verify-before-approving-a-wholesale-water-bottle-packing-change",
+      "primaryKeyword": "wholesale water bottle packing change approval checklist",
+      "searchIntent": "Wholesale buyer needs a release gate for carton and packing changes before a revised shipment."
+    }
+  ],
+  "posts": [
+    {
+      "slug": "how-can-buyers-compare-wholesale-water-bottle-samples-without-mixing-variants",
+      "title": "How Can Buyers Compare Wholesale Water Bottle Samples Without Mixing Variants?",
+      "description": "A practical B2B method for importers and distributors to compare bottle samples by model, closure, capacity, evidence and quote scope before choosing a supplier.",
+      "intro": "The safest sample comparison is an identity-and-evidence exercise: label every physical bottle, keep its closure attached, compare the same checks in the same order and do not let an attractive photo stand in for a verified model.",
+      "group": "Wholesale sample comparison and buyer QA",
+      "primary_keyword": "compare wholesale water bottle samples without mixing variants",
+      "coverAlt": "Buyer comparing identified wholesale water bottle samples, caps and procurement records at a sourcing desk",
+      "sections": [
+        {
+          "heading": "Start with a controlled sample set, not a mixed photo folder",
+          "paragraph": "When several suppliers send bottles for the same buying project, the first risk is not a bad bottle; it is a bad comparison. Create one sample record for each physical item before anyone scores appearance or price. Record the supplier reference, the model printed or supplied, the body material stated in the supplier file, the capacity claim, closure type, colour, decoration status and the date received. Give every sample a temporary comparison ID and keep the cap beside its own bottle. A photograph can support the record, but it cannot replace the physical identity check. If the sample is a private-label or unmarked item, say that it is unverified rather than assigning it a catalogue model by appearance. Use [Model 501](/products/501/) as a catalogue reference only when the buyer has confirmed that the physical sample is the same model; the link is a starting point for traceability, not proof that an unmarked sample came from that model."
+        },
+        {
+          "heading": "Separate body, closure and capacity decisions",
+          "paragraph": "A useful comparison keeps the bottle body and the closure as two related decisions. The same-looking body can be paired with a different lid, thread, seal or drinking opening, and a sample set can make those differences easy to miss when caps are placed in a shared tray. Check the fit by assembling each bottle with its own closure, then record the result in the sample sheet. Capacity should be copied from the controlled product record or measured under an agreed method; do not infer it from a photograph, a carton nickname or the height of a neighbouring sample. When a buyer asks for millilitres and US fluid-ounce class, keep the original millilitre fact and label the ounce figure as an approximate class where the site rules require it. This prevents a supplier quote from combining a 500 ml body with a closure that belongs to another variant."
+        },
+        {
+          "heading": "Use the same test order for every supplier",
+          "paragraph": "Comparison becomes fair only when the sequence is repeatable. Inspect identity first, then visible finish, closure assembly, leak-screening method, cleaning or care information, decoration area and packing evidence. Record a result as pass, fail or needs confirmation, and add the exact observation instead of writing only “good quality.” If one supplier provides a test document and another provides a sample without a document, keep those evidence types separate. A missing document is not automatically a failed product, but it is a sourcing gap that must be resolved before a buyer presents a like-for-like recommendation. Use [Model 502](/products/502/) as another named comparison reference when the buyer has verified the model and variant; never use one model’s measured result to represent the rest of the sample set."
+        },
+        {
+          "heading": "Make the comparison visible to the next buyer",
+          "paragraph": "A sourcing decision usually moves from the person who receives samples to a purchasing manager, brand owner or quality colleague. Make the handover understandable without a long verbal explanation. Keep a front, side, base and open-closure photo for each sample, but label the files with the comparison ID, not only with the supplier name. Put the decision table beside the photos and show which statements are confirmed, which are supplier-declared and which still require a controlled check. If colour, logo or surface finish is important, include an approved reference swatch or artwork version. A neat collage with unlabeled bottles is less useful than a plain sheet that lets the next reviewer identify the exact object and repeat the check."
+        },
+        {
+          "heading": "Compare commercial terms without hiding scope differences",
+          "paragraph": "Price comparison is often where mixed variants return. Put the same selling unit, decoration assumption, packing level, destination and quantity basis next to each quote. If one offer includes a plain bottle and another includes a printed bottle, do not describe the difference as a supplier price gap until the scope is aligned. Keep sample charges, tooling or setup charges, packaging changes, inspection requirements and freight assumptions as separate lines. If a supplier has not confirmed MOQ or lead time, mark it pending rather than filling the gap with an industry average. The practical buyer question is not “which quote is lowest?” but “which quote covers the same approved object and the same delivery conditions?”"
+        },
+        {
+          "heading": "Run a second-person review before recommending a winner",
+          "paragraph": "Before a recommendation is issued, ask someone who did not receive the samples to follow the record and point to the physical item used for every important conclusion. This catches common errors such as a lid placed on the wrong body, a capacity copied from the next row or a colour description attached to another supplier. The second reviewer should be able to mark a field as confirmed, supplier-declared or unresolved without rewriting the whole comparison. If the disagreement concerns a material, leak result, decoration or regulatory requirement, send it back for a targeted confirmation; do not resolve it by choosing the most convenient wording. Store the review decision and open questions with the project record."
+        },
+        {
+          "heading": "Release a comparison pack that survives the purchase order",
+          "paragraph": "The final pack should contain the comparison ID list, exact approved model or variant, closure pairing, capacity wording, colour or artwork reference, evidence status, quote scope, open questions and the person who approved the next step. Add the condition that reopens the decision: a changed body, cap, mould, material statement, decoration process, packing format or destination requirement. When the purchase order is drafted, copy the approved reference from this pack rather than using a nickname such as “clear sports bottle.” Use [Model 5248](/products/5248/) only after the buyer has checked the exact variant; it is a traceable product route, not a substitute for sample approval. This gives an importer a defensible answer to the long-tail question: samples are comparable when every conclusion points back to one identified physical item and one stated scope."
+        }
+      ],
+      "checklist": [
+        "Create one record for each physical sample.",
+        "Assign a comparison ID before scoring it.",
+        "Keep each cap with its own bottle.",
+        "Confirm model, variant and capacity separately.",
+        "Use the same test order for every supplier.",
+        "Mark facts as confirmed, supplier-declared or open.",
+        "Align selling unit and quote scope before comparing price.",
+        "Keep labelled photos with the comparison record.",
+        "Ask a second reviewer to trace key conclusions.",
+        "State the change that reopens the recommendation."
+      ],
+      "faqs": [
+        {
+          "question": "Can I compare samples from different suppliers in one tray?",
+          "answer": "You can place them together for a controlled comparison, but each bottle, cap and photograph must retain its own comparison ID. A shared tray must never become the identity record."
+        },
+        {
+          "question": "Should a catalogue photo decide which sample is the same model?",
+          "answer": "No. Use the photo to locate a possible catalogue reference, then confirm the physical body, closure, variant and source record before calling it the same model."
+        },
+        {
+          "question": "How should a buyer compare quotes when decoration differs?",
+          "answer": "Put the same selling unit, decoration scope, packing level, destination and quantity basis beside each quote. Keep setup, tooling, sample and freight assumptions as separate lines."
+        },
+        {
+          "question": "When does a sample comparison need to be repeated?",
+          "answer": "Repeat the affected check when the body, closure, material statement, mould, decoration process, packing format or destination requirement changes."
+        }
+      ],
+      "buyerDecisionTable": {
+        "title": "What does a controlled sample comparison prove?",
+        "intro": "Keep the evidence beside the decision it supports so a visual impression is not mistaken for an approved product fact.",
+        "head": [
+          "Question",
+          "Evidence to keep",
+          "Buyer decision"
+        ],
+        "rows": [
+          [
+            "Is each sample identified?",
+            "Comparison ID, supplier reference and labelled photos",
+            "Keep the sample in scope or request identification."
+          ],
+          [
+            "Are body and closure compared together?",
+            "Assembly check and closure pairing",
+            "Approve the named pairing or hold the result."
+          ],
+          [
+            "Are quotes like-for-like?",
+            "Selling unit, decoration, packing and destination scope",
+            "Recalculate or keep commercial comparison open."
+          ],
+          [
+            "Can another buyer repeat the review?",
+            "Decision sheet, observations and open questions",
+            "Release the recommendation or assign follow-up."
+          ],
+          [
+            "What change reopens approval?",
+            "Versioned list of body, cap, artwork and pack changes",
+            "Repeat only the affected checks."
+          ]
+        ]
+      },
+      "evidence": {
+        "title": "What quality methods add to a buyer comparison",
+        "insight": "ASQ describes check sheets, PDCA and flowcharts as ways to structure observations, learn from a process and make the sequence visible. They do not certify any bottle or supplier.",
+        "next_step": "Send the supplier the comparison ID list, exact model or variant, open questions and the quote scope before asking for a final recommendation.",
+        "sources": [
+          {
+            "label": "ASQ: Check Sheet",
+            "url": "https://asq.org/quality-resources/check-sheet"
+          },
+          {
+            "label": "ASQ: PDCA Cycle",
+            "url": "https://asq.org/quality-resources/pdca-cycle"
+          },
+          {
+            "label": "ASQ: Flowchart",
+            "url": "https://asq.org/quality-resources/flowchart"
+          }
+        ]
+      },
+      "related": [
+        "how-should-buyers-approve-a-wholesale-water-bottle-sample-before-mass-production",
+        "compare-oem-water-bottle-quotes-like-for-like",
+        "retail-product-data-sheet-custom-water-bottles"
+      ],
+      "cover": "/media/blog/wholesale-sample-comparison-variants-20261211.webp",
+      "updated": "2026-12-11",
+      "publishedAt": "2026-12-11T07:00:00Z",
+      "category": "Wholesale sample comparison and buyer QA",
+      "editorialEvidence": {
+        "title": "What quality methods add to a buyer comparison",
+        "insight": "ASQ describes check sheets, PDCA and flowcharts as ways to structure observations, learn from a process and make the sequence visible. They do not certify any bottle or supplier.",
+        "next_step": "Send the supplier the comparison ID list, exact model or variant, open questions and the quote scope before asking for a final recommendation.",
+        "sources": [
+          {
+            "label": "ASQ: Check Sheet",
+            "url": "https://asq.org/quality-resources/check-sheet"
+          },
+          {
+            "label": "ASQ: PDCA Cycle",
+            "url": "https://asq.org/quality-resources/pdca-cycle"
+          },
+          {
+            "label": "ASQ: Flowchart",
+            "url": "https://asq.org/quality-resources/flowchart"
+          }
+        ]
+      },
+      "related_cards": [
+        {
+          "slug": "how-should-buyers-approve-a-wholesale-water-bottle-sample-before-mass-production",
+          "title": "How Should Buyers Approve a Wholesale Water Bottle Sample Before Mass Production?",
+          "description": "B2B sample approval guide for model identity, closure fit, decoration, packing and release evidence."
+        },
+        {
+          "slug": "compare-oem-water-bottle-quotes-like-for-like",
+          "title": "How Can Buyers Compare OEM Water Bottle Quotes Like for Like?",
+          "description": "A buyer checklist for aligning bottle scope, customization, packaging, quantity and destination before comparing supplier quotes."
+        },
+        {
+          "slug": "retail-product-data-sheet-custom-water-bottles",
+          "title": "What Should a Retail Product Data Sheet for Custom Water Bottles Include?",
+          "description": "A B2B guide to keeping model, capacity, material, decoration, packaging and approval fields traceable."
+        }
+      ],
+      "localized_related": {
+        "es": {
+          "how-should-buyers-approve-a-wholesale-water-bottle-sample-before-mass-production": {
+            "title": "¿Cómo deben aprobar los compradores una muestra de botella al por mayor antes de la producción?",
+            "description": "Guía B2B para identidad, cierre, decoración, embalaje y evidencia de liberación."
+          },
+          "compare-oem-water-bottle-quotes-like-for-like": {
+            "title": "¿Cómo comparar cotizaciones OEM de botellas de agua como iguales?",
+            "description": "Checklist para alinear alcance, personalización, embalaje, cantidad y destino."
+          },
+          "retail-product-data-sheet-custom-water-bottles": {
+            "title": "¿Qué debe incluir una ficha de producto para botellas personalizadas?",
+            "description": "Guía para mantener modelo, capacidad, material, decoración, embalaje y aprobación trazables."
+          }
+        },
+        "pt": {
+          "how-should-buyers-approve-a-wholesale-water-bottle-sample-before-mass-production": {
+            "title": "¿Cómo deben aprobar los compradores una muestra de botella al por mayor antes de la producción?",
+            "description": "Guía B2B para identidad, cierre, decoración, embalaje y evidencia de liberación."
+          },
+          "compare-oem-water-bottle-quotes-like-for-like": {
+            "title": "¿Cómo comparar cotizaciones OEM de botellas de agua como iguales?",
+            "description": "Checklist para alinear alcance, personalización, embalaje, cantidad y destino."
+          },
+          "retail-product-data-sheet-custom-water-bottles": {
+            "title": "¿Qué debe incluir una ficha de producto para botellas personalizadas?",
+            "description": "Guía para mantener modelo, capacidad, material, decoración, embalaje y aprobación trazables."
+          }
+        },
+        "ru": {
+          "how-should-buyers-approve-a-wholesale-water-bottle-sample-before-mass-production": {
+            "title": "¿Cómo deben aprobar los compradores una muestra de botella al por mayor antes de la producción?",
+            "description": "Guía B2B para identidad, cierre, decoración, embalaje y evidencia de liberación."
+          },
+          "compare-oem-water-bottle-quotes-like-for-like": {
+            "title": "¿Cómo comparar cotizaciones OEM de botellas de agua como iguales?",
+            "description": "Checklist para alinear alcance, personalización, embalaje, cantidad y destino."
+          },
+          "retail-product-data-sheet-custom-water-bottles": {
+            "title": "¿Qué debe incluir una ficha de producto para botellas personalizadas?",
+            "description": "Guía para mantener modelo, capacidad, material, decoración, embalaje y aprobación trazables."
+          }
+        },
+        "tr": {
+          "how-should-buyers-approve-a-wholesale-water-bottle-sample-before-mass-production": {
+            "title": "¿Cómo deben aprobar los compradores una muestra de botella al por mayor antes de la producción?",
+            "description": "Guía B2B para identidad, cierre, decoración, embalaje y evidencia de liberación."
+          },
+          "compare-oem-water-bottle-quotes-like-for-like": {
+            "title": "¿Cómo comparar cotizaciones OEM de botellas de agua como iguales?",
+            "description": "Checklist para alinear alcance, personalización, embalaje, cantidad y destino."
+          },
+          "retail-product-data-sheet-custom-water-bottles": {
+            "title": "¿Qué debe incluir una ficha de producto para botellas personalizadas?",
+            "description": "Guía para mantener modelo, capacidad, material, decoración, embalaje y aprobación trazables."
+          }
+        }
+      },
+      "locales": {
+        "es": {
+          "title": "¿Cómo pueden los compradores comparar muestras de botellas de agua al por mayor sin mezclar variantes?",
+          "description": "Método B2B para comparar muestras por modelo, cierre, capacidad, pruebas y alcance de la cotización antes de elegir proveedor.",
+          "intro": "La comparación segura empieza por identificar cada botella física: etiquete modelo y variante, mantenga su tapa unida, repita las mismas comprobaciones y no convierta una foto atractiva en un modelo confirmado.",
+          "category": "Comparación de muestras y control de compras mayoristas",
+          "coverAlt": "Comprador comparando muestras identificadas de botellas, tapas y registros de compra",
+          "sections": [
+            {
+              "heading": "Prepare un conjunto de muestras controlado",
+              "paragraph": "Cuando llegan muestras de varios proveedores, registre cada botella antes de valorar acabado o precio. Anote referencia, modelo indicado, capacidad, cierre, color, decoración y fecha. Asigne un ID temporal y mantenga cada tapa con su cuerpo. Una foto ayuda, pero no sustituye la identidad física; si la muestra no está marcada, no le asigne un modelo por parecido. Defina qué se compara y con qué evidencia."
+            },
+            {
+              "heading": "Separe cuerpo, cierre y capacidad",
+              "paragraph": "Compare cuerpo y tapa como decisiones relacionadas pero separadas. Monte cada cierre en su propia botella y registre el resultado. Copie la capacidad desde el registro controlado o use un método acordado; no la deduzca de una foto o de una caja. Mantenga el valor en mililitros y trate la clase de onzas como aproximada cuando corresponda. Separe modelo, variante, cierre y capacidad."
+            },
+            {
+              "heading": "Use el mismo orden para todos",
+              "paragraph": "Revise primero identidad, después acabado, montaje del cierre, método de comprobación de fugas, cuidado, decoración y embalaje. Marque confirmado, declarado por proveedor o pendiente. Un documento ausente no es automáticamente un fallo, pero sí una brecha que debe cerrarse antes de recomendar. Registre una observación verificable por muestra."
+            },
+            {
+              "heading": "Haga legible la decisión para el siguiente comprador",
+              "paragraph": "Guarde fotos frontal, lateral, base y cierre abierto con el ID de comparación. Muestre qué está confirmado y qué requiere revisión. Añada muestra de color o versión de arte cuando sean importantes. Una hoja sencilla y etiquetada vale más que un collage de botellas sin nombre. No mezcle una foto de referencia con otro SKU."
+            },
+            {
+              "heading": "Compare precios con el mismo alcance",
+              "paragraph": "Alinee unidad de venta, decoración, embalaje, destino y cantidad. Separe muestra, molde, preparación, inspección y transporte. Si MOQ o plazo están pendientes, déjelos pendientes; no los rellene con un promedio del sector. Use una hoja de decisión con responsable y fecha."
+            },
+            {
+              "heading": "Haga una segunda revisión",
+              "paragraph": "Pida a una persona que no recibió las muestras que siga la ficha y señale el objeto de cada conclusión. Así se detectan tapas cambiadas, capacidades copiadas de otra fila o colores mal asignados. Las dudas técnicas deben volver al responsable, no resolverse con una frase cómoda. Repita sólo la comprobación afectada por el cambio."
+            },
+            {
+              "heading": "Cierre un paquete que llegue al pedido",
+              "paragraph": "Incluya IDs, modelo, variante, cierre, capacidad, color, estado de evidencia, alcance de cotización, preguntas y aprobador. Indique qué cambios reabren la decisión. Copie la referencia aprobada al pedido y no use nombres como «botella deportiva transparente». Cierre el pedido con una referencia rastreable."
+            }
+          ],
+          "checklist": [
+            "Registre una ficha por muestra.",
+            "Asigne un ID antes de puntuar.",
+            "Mantenga cada tapa con su botella.",
+            "Confirme modelo, variante y capacidad.",
+            "Use el mismo orden de prueba.",
+            "Marque confirmado, declarado o pendiente.",
+            "Alinee unidad y alcance de precio.",
+            "Guarde fotos etiquetadas.",
+            "Pida una segunda revisión.",
+            "Defina cuándo repetir."
+          ],
+          "faqs": [
+            {
+              "question": "¿Puedo colocar muestras de proveedores distintos en una bandeja?",
+              "answer": "Sí, para comparar, pero cada botella, tapa y foto debe conservar su ID. La bandeja no es el registro de identidad."
+            },
+            {
+              "question": "¿Basta una foto del catálogo para identificar el modelo?",
+              "answer": "No. Confirme cuerpo, cierre, variante y origen físico antes de llamarlo el mismo modelo."
+            },
+            {
+              "question": "¿Cómo comparo cotizaciones con distinta decoración?",
+              "answer": "Alinee unidad, decoración, embalaje, destino y cantidad; deje preparación, molde, muestra y transporte como líneas separadas."
+            },
+            {
+              "question": "¿Cuándo repito la comparación?",
+              "answer": "Cuando cambien cuerpo, cierre, material declarado, molde, decoración, embalaje o requisito del destino."
+            }
+          ],
+          "matrix": {
+            "title": "¿Qué demuestra una comparación controlada?",
+            "intro": "Guarde la evidencia junto a la decisión que respalda.",
+            "head": [
+              "Pregunta",
+              "Evidencia",
+              "Decisión"
+            ],
+            "rows": [
+              [
+                "¿Cada muestra está identificada?",
+                "ID, referencia y fotos etiquetadas",
+                "Mantenerla en alcance o pedir identificación."
+              ],
+              [
+                "¿Se comparan cuerpo y cierre juntos?",
+                "Comprobación de montaje",
+                "Aprobar la pareja o detenerla."
+              ],
+              [
+                "¿Las cotizaciones son comparables?",
+                "Unidad, decoración, embalaje y destino",
+                "Recalcular o mantenerla abierta."
+              ],
+              [
+                "¿Puede repetirla otro comprador?",
+                "Ficha, observaciones y preguntas",
+                "Liberar la recomendación o asignar seguimiento."
+              ]
+            ]
+          },
+          "evidence": {
+            "title": "Qué aportan los métodos de calidad",
+            "insight": "Estas referencias ayudan a ordenar observaciones y decisiones; no certifican una botella, una fábrica, una pieza ni un resultado de XUYI.",
+            "next_step": "La comparación segura empieza por identificar cada botella física: etiquete modelo y variante, mantenga su tapa unida, repita las mismas comprobaciones y no convierta una foto atractiva en un modelo confirmado.",
+            "sources": [
+              {
+                "label": "Hoja de comprobación ASQ",
+                "url": "https://asq.org/quality-resources/check-sheet"
+              },
+              {
+                "label": "Ciclo PDCA de ASQ",
+                "url": "https://asq.org/quality-resources/pdca-cycle"
+              },
+              {
+                "label": "Diagrama de flujo de ASQ",
+                "url": "https://asq.org/quality-resources/flowchart"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Hoja de comprobación ASQ",
+            "Ciclo PDCA de ASQ",
+            "Diagrama de flujo de ASQ"
+          ],
+          "ui": {
+            "home": "Inicio",
+            "blog": "Blog",
+            "buyingGuide": "Guía de compra",
+            "inThisGuide": "En esta guía",
+            "articleSections": "Secciones del artículo",
+            "discussProject": "Consultar sobre un proyecto →",
+            "authorByline": "Por XUYI Bottles · Equipo editorial de abastecimiento de productos",
+            "beforeOrder": "Antes de autorizar el pedido mayorista",
+            "sourceCheckedNotes": "Notas de compra con fuentes",
+            "practicalNextStep": "Siguiente paso:",
+            "primaryReferences": "Fuentes principales",
+            "evidenceCaveat": "Estas fuentes independientes no certifican ninguna botella, fábrica, materia prima ni ensayo de XUYI. Compruebe el modelo, el mercado de destino y los requisitos vigentes.",
+            "matrixNote": "Son criterios de decisión para el comprador, no una certificación de XUYI, una cantidad mínima de pedido publicada ni una garantía de plazo de entrega. Compruebe el modelo exacto y los requisitos del mercado.",
+            "buyerChecklist": "Lista de comprobación para compras",
+            "faqHeading": "Preguntas frecuentes",
+            "quoteHeading": "¿Necesita una cotización para un modelo concreto?",
+            "quoteBody": "Indique el modelo, la cantidad prevista, la personalización y el mercado de destino para que el equipo pueda revisar el alcance del pedido.",
+            "quoteButton": "Solicitar cotización de botellas de plástico →",
+            "continueReading": "Para seguir leyendo",
+            "relatedGuides": "Guías de compra relacionadas",
+            "readArticle": "Leer el artículo →"
+          },
+          "product_notes": [
+            {
+              "product": "501",
+              "label": "Model 501",
+              "href": "/es/products/501/",
+              "note": "Referencia de producto; confirme variante y cierre antes del pedido."
+            },
+            {
+              "product": "502",
+              "label": "Model 502",
+              "href": "/es/products/502/",
+              "note": "Referencia de producto; confirme variante y cierre antes del pedido."
+            },
+            {
+              "product": "5248",
+              "label": "Model 5248",
+              "href": "/es/products/5248/",
+              "note": "Referencia de producto; confirme variante y cierre antes del pedido."
+            }
+          ]
+        },
+        "pt": {
+          "title": "Como podem os compradores comparar amostras de garrafas de água por grosso sem misturar variantes?",
+          "description": "Método B2B para comparar amostras por modelo, fecho, capacidade, evidência e âmbito da cotação antes de escolher o fornecedor.",
+          "intro": "A comparação segura começa por identificar cada garrafa física: etiquete modelo e variante, mantenha a tampa junto, repita os mesmos controlos e não transforme uma fotografia atraente num modelo confirmado.",
+          "category": "Comparação de amostras e controlo de compras por grosso",
+          "coverAlt": "Comprador a comparar amostras identificadas de garrafas, tampas e registos de compra",
+          "sections": [
+            {
+              "heading": "Prepare um conjunto controlado",
+              "paragraph": "Quando chegam amostras de vários fornecedores, registe cada garrafa antes de avaliar acabamento ou preço. Anote referência, modelo indicado, capacidade, fecho, cor, decoração e data. Atribua um ID e mantenha cada tampa com o corpo. A fotografia ajuda, mas não substitui a identidade física; uma amostra sem marca não deve receber um modelo apenas por semelhança. Defina o que está a ser comparado e qual é a evidência."
+            },
+            {
+              "heading": "Separe corpo, fecho e capacidade",
+              "paragraph": "Compare corpo e tampa como decisões relacionadas, mas separadas. Monte cada fecho na sua garrafa e registe o resultado. Copie a capacidade do registo controlado ou use um método acordado; não a deduza da fotografia ou da caixa. Mantenha o valor em mililitros e trate a classe de onças como aproximada quando necessário. Separe modelo, variante, fecho e capacidade."
+            },
+            {
+              "heading": "Use a mesma sequência",
+              "paragraph": "Verifique identidade, acabamento, montagem, método de fugas, cuidados, decoração e embalagem pela mesma ordem. Marque confirmado, declarado pelo fornecedor ou pendente. Um documento em falta é uma lacuna a fechar antes da recomendação, não uma prova automática de falha. Registe uma observação verificável por amostra."
+            },
+            {
+              "heading": "Deixe a decisão compreensível",
+              "paragraph": "Guarde fotos frontal, lateral, base e fecho aberto com o ID. Mostre o que foi confirmado e o que precisa de revisão. Inclua referência de cor ou arte quando for importante. Uma folha etiquetada vale mais do que uma montagem sem nomes. Não misture uma fotografia de referência com outro SKU."
+            },
+            {
+              "heading": "Compare preços com o mesmo âmbito",
+              "paragraph": "Alinhe unidade de venda, decoração, embalagem, destino e quantidade. Separe amostra, molde, preparação, inspecção e transporte. Se MOQ ou prazo estiverem pendentes, mantenha-os pendentes em vez de usar médias. Use uma folha de decisão com responsável e data."
+            },
+            {
+              "heading": "Faça uma segunda revisão",
+              "paragraph": "Peça a alguém que não recebeu as amostras para seguir a ficha e apontar o objecto de cada conclusão. Isso encontra tampas trocadas, capacidades copiadas da linha seguinte e cores mal atribuídas. Dúvidas técnicas voltam ao responsável. Repita apenas a verificação afectada pela alteração."
+            },
+            {
+              "heading": "Feche o pacote para a encomenda",
+              "paragraph": "Inclua IDs, modelo, variante, fecho, capacidade, cor, estado da evidência, âmbito da cotação, perguntas e aprovador. Indique alterações que reabrem a decisão e copie a referência aprovada para a encomenda. Feche a encomenda com uma referência rastreável."
+            }
+          ],
+          "checklist": [
+            "Registe uma ficha por amostra.",
+            "Atribua um ID antes de pontuar.",
+            "Mantenha cada tampa com a garrafa.",
+            "Confirme modelo, variante e capacidade.",
+            "Use a mesma sequência.",
+            "Marque confirmado, declarado ou pendente.",
+            "Alinhe unidade e âmbito do preço.",
+            "Guarde fotos etiquetadas.",
+            "Peça segunda revisão.",
+            "Defina quando repetir."
+          ],
+          "faqs": [
+            {
+              "question": "Posso pôr amostras diferentes na mesma bandeja?",
+              "answer": "Sim, para comparar, mas cada garrafa, tampa e fotografia deve conservar o seu ID. A bandeja não é o registo de identidade."
+            },
+            {
+              "question": "Basta a fotografia do catálogo?",
+              "answer": "Não. Confirme corpo, fecho, variante e origem física antes de chamar ao item o mesmo modelo."
+            },
+            {
+              "question": "Como comparar cotações com decoração diferente?",
+              "answer": "Alinhe unidade, decoração, embalagem, destino e quantidade; mantenha preparação, molde, amostra e transporte separados."
+            },
+            {
+              "question": "Quando repetir a comparação?",
+              "answer": "Quando mudar corpo, fecho, material declarado, molde, decoração, embalagem ou requisito do destino."
+            }
+          ],
+          "matrix": {
+            "title": "O que prova uma comparação controlada?",
+            "intro": "Guarde a evidência junto da decisão que ela suporta.",
+            "head": [
+              "Pergunta",
+              "Evidência",
+              "Decisão"
+            ],
+            "rows": [
+              [
+                "Cada amostra está identificada?",
+                "ID, referência e fotografias",
+                "Manter no âmbito ou pedir identificação."
+              ],
+              [
+                "Corpo e fecho foram comparados juntos?",
+                "Verificação da montagem",
+                "Aprovar o conjunto ou parar."
+              ],
+              [
+                "As cotações são comparáveis?",
+                "Unidade, decoração, embalagem e destino",
+                "Recalcular ou manter aberta."
+              ],
+              [
+                "Outro comprador consegue repetir?",
+                "Ficha, observações e dúvidas",
+                "Libertar recomendação ou atribuir seguimento."
+              ]
+            ]
+          },
+          "evidence": {
+            "title": "O que os métodos de qualidade acrescentam",
+            "insight": "Estas referencias ayudan a ordenar observaciones y decisiones; no certifican una botella, una fábrica, una pieza ni un resultado de XUYI.",
+            "next_step": "A comparação segura começa por identificar cada garrafa física: etiquete modelo e variante, mantenha a tampa junto, repita os mesmos controlos e não transforme uma fotografia atraente num modelo confirmado.",
+            "sources": [
+              {
+                "label": "Folha de verificação ASQ",
+                "url": "https://asq.org/quality-resources/check-sheet"
+              },
+              {
+                "label": "Ciclo PDCA da ASQ",
+                "url": "https://asq.org/quality-resources/pdca-cycle"
+              },
+              {
+                "label": "Fluxograma da ASQ",
+                "url": "https://asq.org/quality-resources/flowchart"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Folha de verificação ASQ",
+            "Ciclo PDCA da ASQ",
+            "Fluxograma da ASQ"
+          ],
+          "ui": {
+            "home": "Início",
+            "blog": "Blog",
+            "buyingGuide": "Guia de compra",
+            "inThisGuide": "Neste guia",
+            "articleSections": "Secções do artigo",
+            "discussProject": "Falar sobre um projecto →",
+            "authorByline": "Por XUYI Bottles · Equipa editorial de abastecimento de produtos",
+            "beforeOrder": "Antes de aprovar a encomenda por grosso",
+            "sourceCheckedNotes": "Notas de compra com fontes",
+            "practicalNextStep": "Próximo passo:",
+            "primaryReferences": "Fontes principais",
+            "evidenceCaveat": "Estas fontes independentes não certificam nenhuma garrafa, fábrica, material ou ensaio da XUYI. Confirme o modelo exacto, o mercado de destino e os requisitos em vigor.",
+            "matrixNote": "São critérios de decisão do comprador, não uma certificação XUYI, MOQ publicado ou garantia de prazo. Confirme o modelo exacto e os requisitos do mercado.",
+            "buyerChecklist": "Lista de verificação de compra",
+            "faqHeading": "Perguntas frequentes",
+            "quoteHeading": "Precisa de uma cotação para um modelo específico?",
+            "quoteBody": "Indique o modelo, a quantidade prevista, a personalização e o mercado de destino para a equipa rever o âmbito da encomenda.",
+            "quoteButton": "Pedir cotação de garrafas de plástico →",
+            "continueReading": "Continuar a ler",
+            "relatedGuides": "Guias de compra relacionados",
+            "readArticle": "Ler o artigo →"
+          },
+          "product_notes": [
+            {
+              "product": "501",
+              "label": "Model 501",
+              "href": "/pt/products/501/",
+              "note": "Referência de produto; confirme variante e fecho antes da encomenda."
+            },
+            {
+              "product": "502",
+              "label": "Model 502",
+              "href": "/pt/products/502/",
+              "note": "Referência de produto; confirme variante e fecho antes da encomenda."
+            },
+            {
+              "product": "5248",
+              "label": "Model 5248",
+              "href": "/pt/products/5248/",
+              "note": "Referência de produto; confirme variante e fecho antes da encomenda."
+            }
+          ]
+        },
+        "ru": {
+          "title": "Как покупателю сравнить оптовые образцы бутылок для воды и не смешать варианты?",
+          "description": "Практический B2B-метод сравнения образцов по модели, крышке, вместимости, доказательствам и составу предложения.",
+          "intro": "Надёжное сравнение начинается с идентификации каждой физической бутылки: промаркируйте модель и вариант, храните крышку рядом, повторяйте проверки в одном порядке и не считайте красивое фото подтверждённой моделью.",
+          "category": "Сравнение образцов и контроль оптовой закупки",
+          "coverAlt": "Покупатель сравнивает промаркированные образцы бутылок, крышки и закупочные записи",
+          "sections": [
+            {
+              "heading": "Подготовьте контролируемый набор",
+              "paragraph": "При получении образцов от разных поставщиков сначала зарегистрируйте каждую бутылку. Запишите ссылку, заявленную модель, вместимость, крышку, цвет, декор и дату. Дайте образцу ID и храните крышку с корпусом. Фото помогает, но не заменяет физическую идентификацию; немаркированному образцу нельзя назначать модель только по сходству. Сначала определите, что именно сравнивается и каким доказательством."
+            },
+            {
+              "heading": "Разделите корпус, крышку и вместимость",
+              "paragraph": "Сравнивайте корпус и крышку как связанные, но отдельные решения. Соберите каждую крышку со своей бутылкой и запишите результат. Вместимость берите из контролируемой записи или согласованного метода, а не из фото или названия коробки. Сохраняйте миллилитры и помечайте класс унций как приблизительный, если это требуется. Разделите модель, вариант, крышку и вместимость."
+            },
+            {
+              "heading": "Используйте один порядок проверки",
+              "paragraph": "Сначала проверьте идентичность, затем отделку, сборку, метод проверки течи, уход, декор и упаковку. Отмечайте подтверждено, заявлено поставщиком или открыто. Отсутствующий документ не доказывает дефект, но остаётся закупочным вопросом. Для каждого образца запишите проверяемое наблюдение."
+            },
+            {
+              "heading": "Сделайте решение понятным следующему покупателю",
+              "paragraph": "Храните фото спереди, сбоку, снизу и открытой крышки с ID. Покажите подтверждённые и требующие проверки пункты. Для важного цвета или макета добавьте утверждённый образец. Простая маркированная таблица полезнее коллажа без названий. Не смешивайте фото одного SKU с другим образцом."
+            },
+            {
+              "heading": "Сравнивайте цену при одинаковом объёме",
+              "paragraph": "Сопоставьте единицу продажи, декор, упаковку, рынок, количество и доставку. Отдельно покажите образец, форму, подготовку, инспекцию и фрахт. Если MOQ или срок не подтверждены, оставьте их открытыми, не подставляйте среднее по отрасли. Используйте лист решения с ответственным и датой."
+            },
+            {
+              "heading": "Проведите вторую проверку",
+              "paragraph": "Попросите человека, не принимавшего образцы, пройти запись и указать физический предмет для каждого вывода. Так обнаруживаются перепутанные крышки, вместимость из соседней строки и неверный цвет. Технический спор возвращается ответственному. Повторяйте только проверку, которую затронуло изменение."
+            },
+            {
+              "heading": "Закройте пакет, который дойдёт до заказа",
+              "paragraph": "Включите ID, модель, вариант, крышку, вместимость, цвет, статус доказательств, объём предложения, вопросы и согласующего. Укажите изменения, которые открывают решение заново, и перенесите утверждённую ссылку в заказ. Закройте заказ по прослеживаемой ссылке на модель."
+            }
+          ],
+          "checklist": [
+            "Заведите запись на каждый образец.",
+            "Назначьте ID до оценки.",
+            "Храните крышку с бутылкой.",
+            "Подтвердите модель и вместимость.",
+            "Проверяйте в одном порядке.",
+            "Отметьте подтверждено или открыто.",
+            "Сопоставьте единицу и объём цены.",
+            "Храните маркированные фото.",
+            "Попросите вторую проверку.",
+            "Определите условие повтора."
+          ],
+          "faqs": [
+            {
+              "question": "Можно ли сложить образцы разных поставщиков в один лоток?",
+              "answer": "Для сравнения можно, но каждая бутылка, крышка и фотография должны сохранить свой ID. Лоток не заменяет запись идентичности."
+            },
+            {
+              "question": "Достаточно ли фото из каталога?",
+              "answer": "Нет. До назначения модели подтвердите корпус, крышку, вариант и физический источник."
+            },
+            {
+              "question": "Как сравнить предложения с разным декором?",
+              "answer": "Сопоставьте единицу, декор, упаковку, рынок и количество; подготовку, форму, образец и доставку держите отдельными строками."
+            },
+            {
+              "question": "Когда сравнение повторяют?",
+              "answer": "При изменении корпуса, крышки, заявленного материала, формы, декора, упаковки или требования рынка."
+            }
+          ],
+          "matrix": {
+            "title": "Что доказывает контролируемое сравнение?",
+            "intro": "Храните доказательство рядом с решением, которое оно поддерживает.",
+            "head": [
+              "Вопрос",
+              "Доказательство",
+              "Решение"
+            ],
+            "rows": [
+              [
+                "Идентифицирован ли образец?",
+                "ID, ссылка и фото",
+                "Оставить в области или запросить данные."
+              ],
+              [
+                "Корпус и крышка проверены вместе?",
+                "Проверка сборки",
+                "Утвердить пару или остановить."
+              ],
+              [
+                "Предложения сопоставимы?",
+                "Единица, декор, упаковка и рынок",
+                "Пересчитать или оставить открытым."
+              ],
+              [
+                "Другой покупатель повторит проверку?",
+                "Лист, наблюдения и вопросы",
+                "Выпустить рекомендацию или назначить действие."
+              ]
+            ]
+          },
+          "evidence": {
+            "title": "Что дают методы контроля качества",
+            "insight": "Estas referencias ayudan a ordenar observaciones y decisiones; no certifican una botella, una fábrica, una pieza ni un resultado de XUYI.",
+            "next_step": "Надёжное сравнение начинается с идентификации каждой физической бутылки: промаркируйте модель и вариант, храните крышку рядом, повторяйте проверки в одном порядке и не считайте красивое фото подтверждённой моделью.",
+            "sources": [
+              {
+                "label": "Контрольный лист ASQ",
+                "url": "https://asq.org/quality-resources/check-sheet"
+              },
+              {
+                "label": "Цикл PDCA ASQ",
+                "url": "https://asq.org/quality-resources/pdca-cycle"
+              },
+              {
+                "label": "Блок-схема ASQ",
+                "url": "https://asq.org/quality-resources/flowchart"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Контрольный лист ASQ",
+            "Цикл PDCA ASQ",
+            "Блок-схема ASQ"
+          ],
+          "ui": {
+            "home": "Главная",
+            "blog": "Блог",
+            "buyingGuide": "Руководство по закупке",
+            "inThisGuide": "В этом руководстве",
+            "articleSections": "Разделы статьи",
+            "discussProject": "Обсудить проект →",
+            "authorByline": "XUYI Bottles · Редакционная команда по закупкам",
+            "beforeOrder": "До утверждения оптового заказа",
+            "sourceCheckedNotes": "Закупочные заметки с источниками",
+            "practicalNextStep": "Следующий шаг:",
+            "primaryReferences": "Основные источники",
+            "evidenceCaveat": "Эти независимые источники не подтверждают конкретную бутылку, фабрику, материал или испытание XUYI. Проверьте точную модель, рынок назначения и действующие требования.",
+            "matrixNote": "Это критерии решения покупателя, а не сертификат XUYI, опубликованный MOQ или гарантия срока поставки. Проверьте точную модель и требования рынка.",
+            "buyerChecklist": "Чек-лист покупателя",
+            "faqHeading": "Частые вопросы",
+            "quoteHeading": "Нужен расчёт для конкретной модели?",
+            "quoteBody": "Укажите модель, планируемое количество, нанесение и рынок назначения, чтобы команда проверила состав заказа.",
+            "quoteButton": "Запросить цену на пластиковые бутылки →",
+            "continueReading": "Продолжить чтение",
+            "relatedGuides": "Связанные руководства по закупке",
+            "readArticle": "Читать статью →"
+          },
+          "product_notes": [
+            {
+              "product": "501",
+              "label": "Model 501",
+              "href": "/ru/products/501/",
+              "note": "Ссылка на продукт; подтвердите вариант и крышку до заказа."
+            },
+            {
+              "product": "502",
+              "label": "Model 502",
+              "href": "/ru/products/502/",
+              "note": "Ссылка на продукт; подтвердите вариант и крышку до заказа."
+            },
+            {
+              "product": "5248",
+              "label": "Model 5248",
+              "href": "/ru/products/5248/",
+              "note": "Ссылка на продукт; подтвердите вариант и крышку до заказа."
+            }
+          ]
+        },
+        "tr": {
+          "title": "Alıcılar toptan su şişesi numunelerini varyantları karıştırmadan nasıl karşılaştırmalı?",
+          "description": "Model, kapak, kapasite, kanıt ve teklif kapsamına göre numune karşılaştırmak için pratik B2B yöntem.",
+          "intro": "Güvenli numune karşılaştırması her fiziksel şişeyi tanımlamakla başlar: model ve varyantı etiketleyin, kapağı yanında tutun, aynı kontrolleri aynı sırayla yapın ve çekici bir fotoğrafı doğrulanmış model saymayın.",
+          "category": "Numune karşılaştırma ve toptan satın alma kontrolü",
+          "coverAlt": "Alıcı etiketli su şişesi numunelerini, kapakları ve satın alma kayıtlarını karşılaştırıyor",
+          "sections": [
+            {
+              "heading": "Kontrollü numune seti hazırlayın",
+              "paragraph": "Farklı tedarikçilerden numune geldiğinde görünüş veya fiyatı değerlendirmeden önce her şişeyi kaydedin. Referans, belirtilen model, kapasite, kapak, renk, dekorasyon ve tarihi yazın. Her numuneye ID verin ve kapağı gövdesiyle tutun. Fotoğraf yardımcıdır; fiziksel kimlik değildir. Önce neyin ve hangi kanıtla karşılaştırılacağını tanımlayın."
+            },
+            {
+              "heading": "Gövde, kapak ve kapasiteyi ayırın",
+              "paragraph": "Gövde ve kapağı ilişkili fakat ayrı kararlar olarak karşılaştırın. Her kapağı kendi şişesine takıp sonucu yazın. Kapasiteyi kontrollü kayıttan veya anlaşılmış yöntemden alın; fotoğraftan ya da koli adından tahmin etmeyin. Mililitre değerini koruyun, ons sınıfını gerekiyorsa yaklaşık olarak belirtin. Modeli, varyantı, kapağı ve kapasiteyi ayırın."
+            },
+            {
+              "heading": "Herkes için aynı sırayı kullanın",
+              "paragraph": "Kimlik, görünüm, montaj, sızıntı kontrol yöntemi, bakım, dekorasyon ve ambalajı aynı sırayla inceleyin. Doğrulandı, tedarikçi beyanı veya açık olarak işaretleyin. Eksik belge otomatik kusur değildir; fakat teklif öncesi çözülmesi gereken boşluktur. Her numune için doğrulanabilir bir gözlem kaydedin."
+            },
+            {
+              "heading": "Kararı sonraki alıcıya görünür kılın",
+              "paragraph": "Ön, yan, taban ve açık kapak fotoğraflarını ID ile saklayın. Doğrulanmış ve bekleyen noktaları gösterin. Renk veya artwork önemliyse onaylı referansı ekleyin. Etiketsiz fotoğraf kolajı yerine sade bir karar formu kullanın. Bir SKU fotoğrafını başka bir numuneyle karıştırmayın."
+            },
+            {
+              "heading": "Teklif kapsamını eşitleyin",
+              "paragraph": "Satış birimi, dekorasyon, ambalaj, hedef pazar ve miktarı aynılaştırın. Numune, kalıp, hazırlık, kontrol ve nakliye varsayımlarını ayrı yazın. MOQ veya süre doğrulanmadıysa sektör ortalaması eklemeyin. Sorumlu kişi ve tarih içeren karar formu kullanın."
+            },
+            {
+              "heading": "İkinci kişiyle inceleyin",
+              "paragraph": "Numuneleri almayan bir kişi kaydı izleyip her sonucun fiziksel nesnesini göstermelidir. Böylece karışan kapaklar, yanlış satırdan alınan kapasite ve hatalı renk yakalanır. Teknik anlaşmazlığı rahat bir cümleyle kapatmayın; sorumluya geri gönderin. Yalnızca değişiklikten etkilenen kontrolü tekrarlayın."
+            },
+            {
+              "heading": "Siparişe dayanıklı dosya oluşturun",
+              "paragraph": "ID, model, varyant, kapak, kapasite, renk, kanıt durumu, teklif kapsamı, açık sorular ve onaylayan kişiyi ekleyin. Hangi değişikliklerin kararı yeniden açacağını yazın ve onaylı referansı siparişe taşıyın. Siparişi izlenebilir model referansıyla kapatın."
+            }
+          ],
+          "checklist": [
+            "Her numune için kayıt açın.",
+            "Puanlamadan önce ID verin.",
+            "Her kapağı şişesiyle tutun.",
+            "Model, varyant ve kapasiteyi doğrulayın.",
+            "Aynı kontrol sırasını kullanın.",
+            "Doğrulandı veya açık olarak işaretleyin.",
+            "Birim ve teklif kapsamını eşitleyin.",
+            "Etiketli fotoğrafları saklayın.",
+            "İkinci inceleme yapın.",
+            "Tekrar koşulunu yazın."
+          ],
+          "faqs": [
+            {
+              "question": "Farklı tedarikçilerin numuneleri aynı tepside olabilir mi?",
+              "answer": "Karşılaştırma için olabilir, fakat her şişe, kapak ve fotoğraf kendi ID’sini korumalıdır. Tepsi kimlik kaydı değildir."
+            },
+            {
+              "question": "Katalog fotoğrafı modeli belirlemeye yeter mi?",
+              "answer": "Hayır. Aynı model demeden önce gövde, kapak, varyant ve fiziksel kaynağı doğrulayın."
+            },
+            {
+              "question": "Dekorasyonu farklı teklifleri nasıl karşılaştırırım?",
+              "answer": "Satış birimi, dekorasyon, ambalaj, hedef pazar ve miktarı eşitleyin; hazırlık, kalıp, numune ve nakliyeyi ayrı tutun."
+            },
+            {
+              "question": "Karşılaştırma ne zaman tekrarlanır?",
+              "answer": "Gövde, kapak, beyan edilen malzeme, kalıp, dekorasyon, ambalaj veya pazar şartı değiştiğinde."
+            }
+          ],
+          "matrix": {
+            "title": "Kontrollü karşılaştırma neyi kanıtlar?",
+            "intro": "Kanıtı desteklediği kararın yanında tutun.",
+            "head": [
+              "Soru",
+              "Kanıt",
+              "Karar"
+            ],
+            "rows": [
+              [
+                "Her numune tanımlı mı?",
+                "ID, referans ve etiketli fotoğraflar",
+                "Kapsamda tutun veya bilgi isteyin."
+              ],
+              [
+                "Gövde ve kapak birlikte test edildi mi?",
+                "Montaj kontrolü",
+                "Eşleşmeyi onaylayın veya durdurun."
+              ],
+              [
+                "Teklifler karşılaştırılabilir mi?",
+                "Birim, dekorasyon, ambalaj ve pazar",
+                "Yeniden hesaplayın veya açık bırakın."
+              ],
+              [
+                "Başka alıcı tekrar edebilir mi?",
+                "Form, gözlem ve sorular",
+                "Öneriyi yayınlayın veya takip atayın."
+              ]
+            ]
+          },
+          "evidence": {
+            "title": "Kalite yöntemleri ne ekler",
+            "insight": "Estas referencias ayudan a ordenar observaciones y decisiones; no certifican una botella, una fábrica, una pieza ni un resultado de XUYI.",
+            "next_step": "Güvenli numune karşılaştırması her fiziksel şişeyi tanımlamakla başlar: model ve varyantı etiketleyin, kapağı yanında tutun, aynı kontrolleri aynı sırayla yapın ve çekici bir fotoğrafı doğrulanmış model saymayın.",
+            "sources": [
+              {
+                "label": "ASQ kontrol formu",
+                "url": "https://asq.org/quality-resources/check-sheet"
+              },
+              {
+                "label": "ASQ PDCA döngüsü",
+                "url": "https://asq.org/quality-resources/pdca-cycle"
+              },
+              {
+                "label": "ASQ akış şeması",
+                "url": "https://asq.org/quality-resources/flowchart"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "ASQ kontrol formu",
+            "ASQ PDCA döngüsü",
+            "ASQ akış şeması"
+          ],
+          "ui": {
+            "home": "Ana sayfa",
+            "blog": "Blog",
+            "buyingGuide": "Satın alma rehberi",
+            "inThisGuide": "Bu rehberde",
+            "articleSections": "Makale bölümleri",
+            "discussProject": "Proje hakkında konuşun →",
+            "authorByline": "XUYI Bottles · Ürün tedarik editör ekibi",
+            "beforeOrder": "Toptan siparişi onaylamadan önce",
+            "sourceCheckedNotes": "Kaynakları kontrol edilmiş satın alma notları",
+            "practicalNextStep": "Pratik sonraki adım:",
+            "primaryReferences": "Temel kaynaklar",
+            "evidenceCaveat": "Bu bağımsız kaynaklar hiçbir XUYI şişesini, fabrikasını, malzemesini veya testini onaylamaz. Kesin modeli, hedef pazarı ve geçerli şartları doğrulayın.",
+            "matrixNote": "Bunlar alıcı karar kriterleridir; XUYI sertifikası, yayımlanmış MOQ veya teslimat garantisi değildir. Kesin modeli ve pazar şartlarını doğrulayın.",
+            "buyerChecklist": "Alıcı kontrol listesi",
+            "faqHeading": "Sık sorulan sorular",
+            "quoteHeading": "Belirli bir model için fiyat mı gerekiyor?",
+            "quoteBody": "Sipariş kapsamının incelenmesi için model, tahmini miktar, özelleştirme ve hedef pazarı paylaşın.",
+            "quoteButton": "Plastik şişe teklifi isteyin →",
+            "continueReading": "Okumaya devam edin",
+            "relatedGuides": "İlgili satın alma rehberleri",
+            "readArticle": "Makaleyi okuyun →"
+          },
+          "product_notes": [
+            {
+              "product": "501",
+              "label": "Model 501",
+              "href": "/tr/products/501/",
+              "note": "Ürün referansı; siparişten önce varyantı ve kapağı doğrulayın."
+            },
+            {
+              "product": "502",
+              "label": "Model 502",
+              "href": "/tr/products/502/",
+              "note": "Ürün referansı; siparişten önce varyantı ve kapağı doğrulayın."
+            },
+            {
+              "product": "5248",
+              "label": "Model 5248",
+              "href": "/tr/products/5248/",
+              "note": "Ürün referansı; siparişten önce varyantı ve kapağı doğrulayın."
+            }
+          ]
+        }
+      },
+      "product_notes": [
+        {
+          "product": "501",
+          "label": "Model 501",
+          "href": "/products/501/",
+          "note": "Named catalogue reference; confirm the physical variant before approval."
+        },
+        {
+          "product": "502",
+          "label": "Model 502",
+          "href": "/products/502/",
+          "note": "Named comparison reference; do not transfer its result to another variant."
+        },
+        {
+          "product": "5248",
+          "label": "Model 5248",
+          "href": "/products/5248/",
+          "note": "Named catalogue route for the final traceability check."
+        }
+      ]
+    },
+    {
+      "slug": "how-should-distributors-plan-replacement-lid-stock-for-long-running-bottle-programs",
+      "title": "How Should Distributors Plan Replacement Lid Stock for a Long-Running Water Bottle Program?",
+      "description": "A B2B planning guide for mapping replacement lids to bottle models, service demand, colour versions, warehouse picking and repeat-order approval.",
+      "intro": "Replacement-lid stock is a compatibility problem before it is an inventory problem: map every service item to the exact bottle reference, then let verified service demand and version control guide the reorder.",
+      "group": "Replacement parts and after-sales procurement",
+      "primary_keyword": "replacement lid stock planning for wholesale water bottle programs",
+      "coverAlt": "Warehouse coordinator matching replacement water bottle lids to identified bottle models and service records",
+      "sections": [
+        {
+          "heading": "Map the service item to the bottle before counting spare lids",
+          "paragraph": "Replacement-lid planning starts with the bottle record, not with a loose box of caps. For every active program, list the model or variant, body capacity, closure style, thread or interface description supplied by the manufacturer, colour family and the market or customer group using it. Keep a separate line for the complete bottle and the service item. A lid that looks similar can still fail because its seal, opening, hinge or thread is different. If the service team cannot identify the bottle from the customer’s photo, ask for the model reference and a clear view of the neck before promising compatibility. Use [Model 501](/products/501/) as a named catalogue reference only after the service record confirms the model; do not use a generic lid photo as a substitute for the fit record."
+        },
+        {
+          "heading": "Build demand from service history, not a guessed percentage",
+          "paragraph": "A distributor can plan better when the stock sheet distinguishes a replacement need from a new-bottle sale. Review the service records available to the business: which models generated requests, which closure parts were actually supplied, which colours are tied to a customer program and which enquiries could not be fulfilled because the original reference was missing. Keep the observation period and record size beside any planning number. If the history is small, say that the signal is weak and use a pilot quantity or a buyer-confirmed reserve instead of claiming a universal failure rate. The purpose is to make the next order explainable: a buyer can see why a service item is being held and what evidence would change the plan."
+        },
+        {
+          "heading": "Treat the closure as a controlled compatibility set",
+          "paragraph": "A service catalogue should not list “universal lid” unless compatibility has been explicitly proven for the named models and variants. Group lids by the body references they are approved for, then show the closure colour or decoration separately. If several lids share a colour but not an interface, the colour must never be the primary picking key. Ask the supplier to confirm the exact service SKU, the affected bottle references and any conditions such as a changed mould or updated seal. Use [Model 502](/products/502/) as a second reference only when its own closure pairing has been confirmed. This simple structure protects the distributor from sending a part that fits visually but leaks, binds or cannot be tightened on the customer’s bottle."
+        },
+        {
+          "heading": "Choose stock triggers that the warehouse can act on",
+          "paragraph": "A practical reorder trigger has to be visible to the person picking service items. Put the approved reference, storage location, available quantity, reserved quantity, open requests and next review date on the same record. A low-stock alert without the model and closure pairing only creates another search. For a new program, agree which event triggers a review: a confirmed launch quantity, a repeated service request, a customer’s spare-part commitment or a change notice. Do not invent a fixed safety-stock number if the customer demand and supplier pack quantity are not known. Instead, document the temporary rule and the date when it will be reviewed against real service data."
+        },
+        {
+          "heading": "Protect colour and version identity during replenishment",
+          "paragraph": "Replacement parts are especially vulnerable to look-alike errors because several colours may sit in one bin and the customer may describe a lid by colour alone. Use a two-part picking check: first match the bottle or service SKU, then match the colour or finish. Keep the previous version visible in the record when a closure changes, but mark it as superseded rather than allowing both versions to look active. Photographing a bin can help a handover, yet the image should carry the same model and version reference as the written record. If the customer’s program uses a logo or a special lid colour, retain the approved artwork or colour reference with the service item, not only in a sales email."
+        },
+        {
+          "heading": "Make the supplier handover usable for after-sales staff",
+          "paragraph": "A repeat-order handover should answer the questions that delay a service response: Which model is the part for? Which variants are included or excluded? What evidence supports the match? What changed since the last order? Who approves an exception? Keep the answers in a compact table and link the part record to the original sample or approval note. Do not copy a supplier’s general statement about a closure to every product in the program. If the supplier has not confirmed a compatibility detail, mark it as open and route it to the technical or product owner before release. This is more useful than a long catalogue with confident but untraceable labels."
+        },
+        {
+          "heading": "Set the reorder gate before the next shipment",
+          "paragraph": "Close the planning exercise with a reorder gate: the service SKU and bottle references are confirmed, the colour or decoration is approved, the available stock and open requests are reconciled, the packing and labelling are clear, and the person responsible for compatibility exceptions is named. Reopen the check when the bottle body, neck, closure mould, seal, decoration, packing unit or customer program changes. Use [Model 5247](/products/5247/) only when the exact variant and service pairing are confirmed in the buyer record. A distributor can then answer the practical sourcing question with evidence: spare-lid stock is ready when a picker can identify the correct part without relying on shape or colour alone."
+        }
+      ],
+      "checklist": [
+        "List every active bottle model and variant.",
+        "Separate complete bottles from service items.",
+        "Record the closure and interface reference.",
+        "Keep service demand and new sales separate.",
+        "Use model plus closure, not colour alone, as the pick key.",
+        "Mark stock, reserved stock and open requests.",
+        "Set a dated review trigger for new programs.",
+        "Keep superseded lid versions visible but inactive.",
+        "Give after-sales staff a compatibility handover.",
+        "State the change that reopens the reorder gate."
+      ],
+      "faqs": [
+        {
+          "question": "Can distributors stock one universal replacement lid?",
+          "answer": "Only when compatibility has been explicitly confirmed for the named models and variants. Similar appearance or colour is not proof of a common interface."
+        },
+        {
+          "question": "How much replacement stock should a new program hold?",
+          "answer": "Do not invent a universal percentage. Start with the confirmed program scope and an agreed pilot or reserve rule, then review it against documented service demand."
+        },
+        {
+          "question": "What should be the primary picking key?",
+          "answer": "Use the bottle or service SKU and confirmed closure pairing first. Add colour or decoration as a second check, never as the only identifier."
+        },
+        {
+          "question": "When should a replacement-lid plan be reopened?",
+          "answer": "Reopen it when the bottle body, neck, closure mould, seal, decoration, packing unit or customer program changes, or when a compatibility question cannot be answered from the record."
+        }
+      ],
+      "buyerDecisionTable": {
+        "title": "What should a replacement-lid plan prove?",
+        "intro": "The service record should let a picker identify the correct part without relying on a loose photo, a colour name or memory.",
+        "head": [
+          "Question",
+          "Evidence to keep",
+          "Buyer decision"
+        ],
+        "rows": [
+          [
+            "Does the part map to a bottle?",
+            "Model, variant, closure and compatibility record",
+            "Release the service SKU or hold it for confirmation."
+          ],
+          [
+            "Is demand visible?",
+            "Service requests, period and open fulfilment gaps",
+            "Set a review rule rather than a guessed stock ratio."
+          ],
+          [
+            "Can the warehouse pick it?",
+            "Location, available, reserved and version status",
+            "Approve the bin label and picking check."
+          ],
+          [
+            "Can after-sales explain exceptions?",
+            "Handover table and named compatibility owner",
+            "Release the service response or escalate."
+          ],
+          [
+            "What change reopens stock planning?",
+            "Versioned list of body, neck, seal, pack and program changes",
+            "Repeat the affected compatibility check."
+          ]
+        ]
+      },
+      "evidence": {
+        "title": "What process control adds to spare-part planning",
+        "insight": "ASQ’s check-sheet, PDCA and flowchart methods help a team capture service observations, review a working process and make decision paths explicit. They do not prove lid compatibility for a particular model.",
+        "next_step": "Give the supplier a model-and-closure matrix with open compatibility questions before requesting a repeat-order or service-part quote.",
+        "sources": [
+          {
+            "label": "ASQ: Check Sheet",
+            "url": "https://asq.org/quality-resources/check-sheet"
+          },
+          {
+            "label": "ASQ: PDCA Cycle",
+            "url": "https://asq.org/quality-resources/pdca-cycle"
+          },
+          {
+            "label": "ASQ: Flowchart",
+            "url": "https://asq.org/quality-resources/flowchart"
+          }
+        ]
+      },
+      "related": [
+        "how-can-importers-source-replacement-lids-and-spare-parts-for-wholesale-water-bottles",
+        "replacement-water-bottle-lids-bulk",
+        "how-can-distributors-build-a-water-bottle-supplier-handover-pack-for-repeat-orders"
+      ],
+      "cover": "/media/blog/replacement-lid-stock-planning-20261211.webp",
+      "updated": "2026-12-11",
+      "publishedAt": "2026-12-11T07:01:00Z",
+      "category": "Replacement parts and after-sales procurement",
+      "editorialEvidence": {
+        "title": "What process control adds to spare-part planning",
+        "insight": "ASQ’s check-sheet, PDCA and flowchart methods help a team capture service observations, review a working process and make decision paths explicit. They do not prove lid compatibility for a particular model.",
+        "next_step": "Give the supplier a model-and-closure matrix with open compatibility questions before requesting a repeat-order or service-part quote.",
+        "sources": [
+          {
+            "label": "ASQ: Check Sheet",
+            "url": "https://asq.org/quality-resources/check-sheet"
+          },
+          {
+            "label": "ASQ: PDCA Cycle",
+            "url": "https://asq.org/quality-resources/pdca-cycle"
+          },
+          {
+            "label": "ASQ: Flowchart",
+            "url": "https://asq.org/quality-resources/flowchart"
+          }
+        ]
+      },
+      "related_cards": [
+        {
+          "slug": "how-can-importers-source-replacement-lids-and-spare-parts-for-wholesale-water-bottles",
+          "title": "How Can Importers Source Replacement Lids and Spare Parts for Wholesale Water Bottles?",
+          "description": "A practical checklist for mapping replacement parts to the exact bottle model and service need."
+        },
+        {
+          "slug": "replacement-water-bottle-lids-bulk",
+          "title": "How Should Distributors Build a Water Bottle Supplier Handover Pack for Repeat Orders?",
+          "description": "A repeat-order handover guide for approved models, open points, packing and service records."
+        },
+        {
+          "slug": "how-can-distributors-build-a-water-bottle-supplier-handover-pack-for-repeat-orders",
+          "title": "How Should Buyers Plan Replacement Water Bottle Lids in Bulk?",
+          "description": "A procurement guide for compatibility, colour control, reserve stock and repeat service orders."
+        }
+      ],
+      "localized_related": {
+        "es": {
+          "how-can-importers-source-replacement-lids-and-spare-parts-for-wholesale-water-bottles": {
+            "title": "¿Cómo pueden los importadores conseguir tapas y repuestos para botellas al por mayor?",
+            "description": "Lista para relacionar piezas con el modelo y la necesidad de servicio."
+          },
+          "replacement-water-bottle-lids-bulk": {
+            "title": "¿Cómo preparar una entrega del proveedor para pedidos repetidos?",
+            "description": "Guía de modelos aprobados, pendientes, embalaje y servicio."
+          },
+          "how-can-distributors-build-a-water-bottle-supplier-handover-pack-for-repeat-orders": {
+            "title": "¿Cómo planificar tapas de repuesto de botellas al por mayor?",
+            "description": "Guía de compatibilidad, colores, reserva y servicio."
+          }
+        },
+        "pt": {
+          "how-can-importers-source-replacement-lids-and-spare-parts-for-wholesale-water-bottles": {
+            "title": "¿Cómo pueden los importadores conseguir tapas y repuestos para botellas al por mayor?",
+            "description": "Lista para relacionar piezas con el modelo y la necesidad de servicio."
+          },
+          "replacement-water-bottle-lids-bulk": {
+            "title": "¿Cómo preparar una entrega del proveedor para pedidos repetidos?",
+            "description": "Guía de modelos aprobados, pendientes, embalaje y servicio."
+          },
+          "how-can-distributors-build-a-water-bottle-supplier-handover-pack-for-repeat-orders": {
+            "title": "¿Cómo planificar tapas de repuesto de botellas al por mayor?",
+            "description": "Guía de compatibilidad, colores, reserva y servicio."
+          }
+        },
+        "ru": {
+          "how-can-importers-source-replacement-lids-and-spare-parts-for-wholesale-water-bottles": {
+            "title": "¿Cómo pueden los importadores conseguir tapas y repuestos para botellas al por mayor?",
+            "description": "Lista para relacionar piezas con el modelo y la necesidad de servicio."
+          },
+          "replacement-water-bottle-lids-bulk": {
+            "title": "¿Cómo preparar una entrega del proveedor para pedidos repetidos?",
+            "description": "Guía de modelos aprobados, pendientes, embalaje y servicio."
+          },
+          "how-can-distributors-build-a-water-bottle-supplier-handover-pack-for-repeat-orders": {
+            "title": "¿Cómo planificar tapas de repuesto de botellas al por mayor?",
+            "description": "Guía de compatibilidad, colores, reserva y servicio."
+          }
+        },
+        "tr": {
+          "how-can-importers-source-replacement-lids-and-spare-parts-for-wholesale-water-bottles": {
+            "title": "¿Cómo pueden los importadores conseguir tapas y repuestos para botellas al por mayor?",
+            "description": "Lista para relacionar piezas con el modelo y la necesidad de servicio."
+          },
+          "replacement-water-bottle-lids-bulk": {
+            "title": "¿Cómo preparar una entrega del proveedor para pedidos repetidos?",
+            "description": "Guía de modelos aprobados, pendientes, embalaje y servicio."
+          },
+          "how-can-distributors-build-a-water-bottle-supplier-handover-pack-for-repeat-orders": {
+            "title": "¿Cómo planificar tapas de repuesto de botellas al por mayor?",
+            "description": "Guía de compatibilidad, colores, reserva y servicio."
+          }
+        }
+      },
+      "locales": {
+        "es": {
+          "title": "¿Cómo deben planificar los distribuidores el stock de tapas de repuesto para un programa de botellas de larga duración?",
+          "description": "Guía B2B para relacionar tapas de repuesto con modelos, demanda de servicio, colores, almacén y aprobación de pedidos repetidos.",
+          "intro": "El stock de tapas es primero un problema de compatibilidad: relacione cada repuesto con el modelo exacto y deje que la demanda de servicio y el control de versiones guíen la reposición.",
+          "category": "Repuestos y compras posventa",
+          "coverAlt": "Coordinadora de almacén relacionando tapas de repuesto con modelos y registros de servicio",
+          "sections": [
+            {
+              "heading": "Relacione el repuesto con la botella",
+              "paragraph": "Liste modelo, variante, capacidad, cierre, interfaz, color y grupo de cliente. Separe botella completa y repuesto. Una tapa parecida puede fallar por junta, abertura, bisagra o rosca. Si no se identifica la botella, pida referencia y foto del cuello antes de prometer compatibilidad. Defina qué se compara y con qué evidencia."
+            },
+            {
+              "heading": "Use historial de servicio",
+              "paragraph": "Separe solicitudes de repuesto de ventas nuevas. Registre periodo, modelos solicitados, colores y consultas no atendidas por falta de referencia. Si el historial es pequeño, use una reserva piloto y diga que la señal es débil, en lugar de afirmar una tasa universal. Separe modelo, variante, cierre y capacidad."
+            },
+            {
+              "heading": "Controle la pareja de cierre",
+              "paragraph": "No use «tapa universal» sin confirmación para modelos y variantes nombrados. Agrupe por referencias compatibles y use color como segunda comprobación. Pida al proveedor SKU de servicio, botellas afectadas y cambios de molde o junta. Registre una observación verificable por muestra."
+            },
+            {
+              "heading": "Defina un disparador de reposición",
+              "paragraph": "El registro debe mostrar referencia, ubicación, disponible, reservado, solicitudes abiertas y fecha de revisión. No invente un porcentaje de seguridad sin conocer demanda y embalaje; documente la regla temporal y cuándo se revisará. No mezcle una foto de referencia con otro SKU."
+            },
+            {
+              "heading": "Proteja color y versión",
+              "paragraph": "Primero coincida SKU y después color o acabado. Mantenga la versión anterior visible pero inactiva cuando se sustituya. Guarde arte o referencia de color con el repuesto, no únicamente en un correo. Use una hoja de decisión con responsable y fecha."
+            },
+            {
+              "heading": "Haga útil la entrega a posventa",
+              "paragraph": "La ficha debe responder para qué modelo es, qué variantes incluye, qué evidencia existe, qué cambió y quién aprueba excepciones. Marque como pendiente lo que el proveedor aún no confirma. Repita sólo la comprobación afectada por el cambio."
+            },
+            {
+              "heading": "Cierre el control antes del siguiente envío",
+              "paragraph": "Confirme SKU, pareja de cierre, color, stock, etiquetas y responsable. Reabra ante cambios de cuerpo, cuello, molde, junta, decoración, embalaje o programa. El picker debe identificar el repuesto sin depender de forma o color. Cierre el pedido con una referencia rastreable."
+            }
+          ],
+          "checklist": [
+            "Liste modelos y variantes.",
+            "Separe venta y repuesto.",
+            "Registre cierre e interfaz.",
+            "Separe servicio de ventas.",
+            "Use SKU y cierre, no color solo.",
+            "Anote disponible y reservado.",
+            "Fije una revisión fechada.",
+            "Marque versiones sustituidas.",
+            "Entregue una matriz posventa.",
+            "Defina cuándo reabrir."
+          ],
+          "faqs": [
+            {
+              "question": "¿Puedo tener una tapa universal?",
+              "answer": "Sólo con compatibilidad confirmada para modelos y variantes nombrados. El parecido o color no prueba la interfaz."
+            },
+            {
+              "question": "¿Qué cantidad guardar para un programa nuevo?",
+              "answer": "No hay un porcentaje universal. Use alcance confirmado, reserva piloto y revisión con demanda real."
+            },
+            {
+              "question": "¿Cuál es la clave de picking?",
+              "answer": "SKU de botella o servicio y pareja de cierre; el color es una segunda comprobación."
+            },
+            {
+              "question": "¿Cuándo reabrir el plan?",
+              "answer": "Ante cambios de cuerpo, cuello, molde, junta, decoración, embalaje o programa, o si falta evidencia de compatibilidad."
+            }
+          ],
+          "matrix": {
+            "title": "¿Qué debe demostrar el plan de tapas?",
+            "intro": "El picker debe identificar el repuesto sin depender de una foto suelta.",
+            "head": [
+              "Pregunta",
+              "Evidencia",
+              "Decisión"
+            ],
+            "rows": [
+              [
+                "¿Se relaciona con una botella?",
+                "Modelo, variante, cierre y compatibilidad",
+                "Liberar o pedir confirmación."
+              ],
+              [
+                "¿La demanda es visible?",
+                "Solicitudes, periodo y faltantes",
+                "Definir revisión, no una tasa inventada."
+              ],
+              [
+                "¿El almacén puede prepararlo?",
+                "Ubicación, disponible y versión",
+                "Aprobar etiqueta y control."
+              ],
+              [
+                "¿Posventa conoce excepciones?",
+                "Matriz y responsable",
+                "Responder o escalar."
+              ]
+            ]
+          },
+          "evidence": {
+            "title": "Qué aportan los métodos de calidad",
+            "insight": "Estas referencias ayudan a ordenar observaciones y decisiones; no certifican una botella, una fábrica, una pieza ni un resultado de XUYI.",
+            "next_step": "El stock de tapas es primero un problema de compatibilidad: relacione cada repuesto con el modelo exacto y deje que la demanda de servicio y el control de versiones guíen la reposición.",
+            "sources": [
+              {
+                "label": "Hoja de comprobación ASQ",
+                "url": "https://asq.org/quality-resources/check-sheet"
+              },
+              {
+                "label": "Ciclo PDCA de ASQ",
+                "url": "https://asq.org/quality-resources/pdca-cycle"
+              },
+              {
+                "label": "Diagrama de flujo de ASQ",
+                "url": "https://asq.org/quality-resources/flowchart"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Hoja de comprobación ASQ",
+            "Ciclo PDCA de ASQ",
+            "Diagrama de flujo de ASQ"
+          ],
+          "ui": {
+            "home": "Inicio",
+            "blog": "Blog",
+            "buyingGuide": "Guía de compra",
+            "inThisGuide": "En esta guía",
+            "articleSections": "Secciones del artículo",
+            "discussProject": "Consultar sobre un proyecto →",
+            "authorByline": "Por XUYI Bottles · Equipo editorial de abastecimiento de productos",
+            "beforeOrder": "Antes de autorizar el pedido mayorista",
+            "sourceCheckedNotes": "Notas de compra con fuentes",
+            "practicalNextStep": "Siguiente paso:",
+            "primaryReferences": "Fuentes principales",
+            "evidenceCaveat": "Estas fuentes independientes no certifican ninguna botella, fábrica, materia prima ni ensayo de XUYI. Compruebe el modelo, el mercado de destino y los requisitos vigentes.",
+            "matrixNote": "Son criterios de decisión para el comprador, no una certificación de XUYI, una cantidad mínima de pedido publicada ni una garantía de plazo de entrega. Compruebe el modelo exacto y los requisitos del mercado.",
+            "buyerChecklist": "Lista de comprobación para compras",
+            "faqHeading": "Preguntas frecuentes",
+            "quoteHeading": "¿Necesita una cotización para un modelo concreto?",
+            "quoteBody": "Indique el modelo, la cantidad prevista, la personalización y el mercado de destino para que el equipo pueda revisar el alcance del pedido.",
+            "quoteButton": "Solicitar cotización de botellas de plástico →",
+            "continueReading": "Para seguir leyendo",
+            "relatedGuides": "Guías de compra relacionadas",
+            "readArticle": "Leer el artículo →"
+          },
+          "product_notes": [
+            {
+              "product": "501",
+              "label": "Model 501",
+              "href": "/es/products/501/",
+              "note": "Referencia de producto; confirme variante y cierre antes del pedido."
+            },
+            {
+              "product": "502",
+              "label": "Model 502",
+              "href": "/es/products/502/",
+              "note": "Referencia de producto; confirme variante y cierre antes del pedido."
+            },
+            {
+              "product": "5247",
+              "label": "Model 5247",
+              "href": "/es/products/5247/",
+              "note": "Referencia de producto; confirme variante y cierre antes del pedido."
+            }
+          ]
+        },
+        "pt": {
+          "title": "Como devem os distribuidores planear stock de tampas de substituição para um programa de garrafas de longa duração?",
+          "description": "Guia B2B para relacionar tampas de substituição com modelos, procura de assistência, cores, armazém e aprovação de encomendas repetidas.",
+          "intro": "O stock de tampas é primeiro um problema de compatibilidade: relacione cada peça com a referência exacta da garrafa e deixe a procura comprovada e o controlo de versões orientar a reposição.",
+          "category": "Peças de substituição e compras pós-venda",
+          "coverAlt": "Coordenadora de armazém a relacionar tampas de substituição com modelos e registos de assistência",
+          "sections": [
+            {
+              "heading": "Relacione a peça com a garrafa",
+              "paragraph": "Liste modelo, variante, capacidade, fecho, interface, cor e grupo de cliente. Separe garrafa completa e peça de serviço. Uma tampa parecida pode falhar por junta, abertura, dobradiça ou rosca. Peça referência e fotografia do gargalo antes de prometer compatibilidade. Defina o que está a ser comparado e qual é a evidência."
+            },
+            {
+              "heading": "Use o histórico de assistência",
+              "paragraph": "Separe pedidos de peça de vendas novas. Registe período, modelos, cores e pedidos sem resposta por falta de referência. Se o histórico for pequeno, use uma reserva-piloto e declare a incerteza em vez de inventar uma taxa universal. Separe modelo, variante, fecho e capacidade."
+            },
+            {
+              "heading": "Controle o conjunto de fecho",
+              "paragraph": "Não use «tampa universal» sem confirmação para modelos e variantes nomeados. Agrupe por referências compatíveis e use a cor como segunda verificação. Peça SKU, garrafas afectadas e mudanças de molde ou junta. Registe uma observação verificável por amostra."
+            },
+            {
+              "heading": "Defina o gatilho de reposição",
+              "paragraph": "O registo deve mostrar referência, localização, disponível, reservado, pedidos abertos e data de revisão. Não invente uma percentagem de segurança sem conhecer procura e embalagem; escreva a regra provisória e a data de revisão. Não misture uma fotografia de referência com outro SKU."
+            },
+            {
+              "heading": "Proteja cor e versão",
+              "paragraph": "Compare primeiro SKU e depois cor ou acabamento. Mantenha a versão anterior visível mas inactiva quando for substituída. Guarde a referência de cor ou arte com a peça, não só num e-mail. Use uma folha de decisão com responsável e data."
+            },
+            {
+              "heading": "Entregue uma ficha útil à pós-venda",
+              "paragraph": "A ficha deve explicar para que modelo serve, variantes incluídas, evidência, alterações e responsável por excepções. Marque como pendente aquilo que o fornecedor ainda não confirmou. Repita apenas a verificação afectada pela alteração."
+            },
+            {
+              "heading": "Feche antes do próximo envio",
+              "paragraph": "Confirme SKU, conjunto de fecho, cor, stock, etiquetas e responsável. Reabra quando mudar corpo, gargalo, molde, junta, decoração, embalagem ou programa. O operador deve identificar a peça sem depender de forma ou cor. Feche a encomenda com uma referência rastreável."
+            }
+          ],
+          "checklist": [
+            "Liste modelos e variantes.",
+            "Separe venda e peça.",
+            "Registe fecho e interface.",
+            "Separe assistência de vendas.",
+            "Use SKU e fecho, não só cor.",
+            "Anote disponível e reservado.",
+            "Defina revisão com data.",
+            "Marque versões substituídas.",
+            "Entregue matriz à pós-venda.",
+            "Defina quando reabrir."
+          ],
+          "faqs": [
+            {
+              "question": "Posso guardar uma tampa universal?",
+              "answer": "Só com compatibilidade confirmada para os modelos e variantes nomeados. A semelhança ou cor não prova a interface."
+            },
+            {
+              "question": "Que quantidade guardar num programa novo?",
+              "answer": "Não existe percentagem universal. Use âmbito confirmado, reserva-piloto e revisão com procura real."
+            },
+            {
+              "question": "Qual é a chave de picking?",
+              "answer": "SKU da garrafa ou serviço e conjunto de fecho; a cor é uma segunda verificação."
+            },
+            {
+              "question": "Quando reabrir o plano?",
+              "answer": "Com mudanças de corpo, gargalo, molde, junta, decoração, embalagem ou programa, ou quando faltar evidência."
+            }
+          ],
+          "matrix": {
+            "title": "O que deve provar o plano de tampas?",
+            "intro": "O operador deve identificar a peça sem depender de uma fotografia solta.",
+            "head": [
+              "Pergunta",
+              "Evidência",
+              "Decisão"
+            ],
+            "rows": [
+              [
+                "A peça está ligada à garrafa?",
+                "Modelo, variante, fecho e compatibilidade",
+                "Libertar ou pedir confirmação."
+              ],
+              [
+                "A procura está visível?",
+                "Pedidos, período e faltas",
+                "Definir revisão, não uma taxa inventada."
+              ],
+              [
+                "O armazém consegue preparar?",
+                "Localização, disponível e versão",
+                "Aprovar etiqueta e controlo."
+              ],
+              [
+                "A pós-venda conhece excepções?",
+                "Matriz e responsável",
+                "Responder ou escalar."
+              ]
+            ]
+          },
+          "evidence": {
+            "title": "O que os métodos de qualidade acrescentam",
+            "insight": "Estas referencias ayudan a ordenar observaciones y decisiones; no certifican una botella, una fábrica, una pieza ni un resultado de XUYI.",
+            "next_step": "O stock de tampas é primeiro um problema de compatibilidade: relacione cada peça com a referência exacta da garrafa e deixe a procura comprovada e o controlo de versões orientar a reposição.",
+            "sources": [
+              {
+                "label": "Folha de verificação ASQ",
+                "url": "https://asq.org/quality-resources/check-sheet"
+              },
+              {
+                "label": "Ciclo PDCA da ASQ",
+                "url": "https://asq.org/quality-resources/pdca-cycle"
+              },
+              {
+                "label": "Fluxograma da ASQ",
+                "url": "https://asq.org/quality-resources/flowchart"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Folha de verificação ASQ",
+            "Ciclo PDCA da ASQ",
+            "Fluxograma da ASQ"
+          ],
+          "ui": {
+            "home": "Início",
+            "blog": "Blog",
+            "buyingGuide": "Guia de compra",
+            "inThisGuide": "Neste guia",
+            "articleSections": "Secções do artigo",
+            "discussProject": "Falar sobre um projecto →",
+            "authorByline": "Por XUYI Bottles · Equipa editorial de abastecimento de produtos",
+            "beforeOrder": "Antes de aprovar a encomenda por grosso",
+            "sourceCheckedNotes": "Notas de compra com fontes",
+            "practicalNextStep": "Próximo passo:",
+            "primaryReferences": "Fontes principais",
+            "evidenceCaveat": "Estas fontes independentes não certificam nenhuma garrafa, fábrica, material ou ensaio da XUYI. Confirme o modelo exacto, o mercado de destino e os requisitos em vigor.",
+            "matrixNote": "São critérios de decisão do comprador, não uma certificação XUYI, MOQ publicado ou garantia de prazo. Confirme o modelo exacto e os requisitos do mercado.",
+            "buyerChecklist": "Lista de verificação de compra",
+            "faqHeading": "Perguntas frequentes",
+            "quoteHeading": "Precisa de uma cotação para um modelo específico?",
+            "quoteBody": "Indique o modelo, a quantidade prevista, a personalização e o mercado de destino para a equipa rever o âmbito da encomenda.",
+            "quoteButton": "Pedir cotação de garrafas de plástico →",
+            "continueReading": "Continuar a ler",
+            "relatedGuides": "Guias de compra relacionados",
+            "readArticle": "Ler o artigo →"
+          },
+          "product_notes": [
+            {
+              "product": "501",
+              "label": "Model 501",
+              "href": "/pt/products/501/",
+              "note": "Referência de produto; confirme variante e fecho antes da encomenda."
+            },
+            {
+              "product": "502",
+              "label": "Model 502",
+              "href": "/pt/products/502/",
+              "note": "Referência de produto; confirme variante e fecho antes da encomenda."
+            },
+            {
+              "product": "5247",
+              "label": "Model 5247",
+              "href": "/pt/products/5247/",
+              "note": "Referência de produto; confirme variante e fecho antes da encomenda."
+            }
+          ]
+        },
+        "ru": {
+          "title": "Как дистрибьютору планировать запас сменных крышек для долгой программы бутылок?",
+          "description": "B2B-руководство по связи сменных крышек с моделями бутылок, сервисным спросом, цветами, складским подбором и повторным заказом.",
+          "intro": "Запас крышек сначала является задачей совместимости: свяжите каждую деталь с точной моделью бутылки, а затем используйте подтверждённый сервисный спрос и контроль версий для пополнения.",
+          "category": "Запасные части и послепродажная закупка",
+          "coverAlt": "Складской координатор сопоставляет сменные крышки с моделями бутылок и сервисными записями",
+          "sections": [
+            {
+              "heading": "Свяжите деталь с бутылкой",
+              "paragraph": "Перечислите модель, вариант, вместимость, крышку, интерфейс, цвет и группу клиента. Отделите целую бутылку от сервисной детали. Похожая крышка может не подойти из-за прокладки, отверстия, петли или резьбы. До обещания совместимости запросите ссылку на модель и фото горлышка. Сначала определите, что именно сравнивается и каким доказательством."
+            },
+            {
+              "heading": "Используйте историю сервиса",
+              "paragraph": "Отделите запросы деталей от новых продаж. Зафиксируйте период, модели, цвета и обращения без результата из-за отсутствия ссылки. При малом объёме используйте пилотный резерв и укажите слабый сигнал вместо универсального процента. Разделите модель, вариант, крышку и вместимость."
+            },
+            {
+              "heading": "Контролируйте пару крышки",
+              "paragraph": "Не называйте крышку универсальной без подтверждения для названных моделей и вариантов. Группируйте по совместимым ссылкам, цвет оставляйте вторым признаком. Запросите SKU детали, затронутые бутылки и изменения формы или прокладки. Для каждого образца запишите проверяемое наблюдение."
+            },
+            {
+              "heading": "Задайте складской триггер",
+              "paragraph": "В записи должны быть ссылка, место, доступно, зарезервировано, открытые запросы и дата пересмотра. Не придумывайте запас безопасности без данных о спросе и упаковке; запишите временное правило и дату проверки. Не смешивайте фото одного SKU с другим образцом."
+            },
+            {
+              "heading": "Защитите цвет и версию",
+              "paragraph": "Сначала сопоставьте SKU, затем цвет или отделку. Старую версию оставьте видимой, но неактивной после замены. Сохраняйте согласованный цвет или макет вместе с сервисной деталью. Используйте лист решения с ответственным и датой."
+            },
+            {
+              "heading": "Сделайте передачу послепродажной команде полезной",
+              "paragraph": "Запись должна отвечать, для какой модели деталь, какие варианты входят, какие есть доказательства, что изменилось и кто утверждает исключение. Не подтверждённое поставщиком помечайте открытым. Повторяйте только проверку, которую затронуло изменение."
+            },
+            {
+              "heading": "Закройте контроль до следующей отгрузки",
+              "paragraph": "Подтвердите SKU, пару крышки, цвет, запас, этикетки и ответственного. Открывайте план заново при изменении корпуса, горлышка, формы, прокладки, декора, упаковки или программы. Закройте заказ по прослеживаемой ссылке на модель."
+            }
+          ],
+          "checklist": [
+            "Перечислите модели и варианты.",
+            "Отделите продажу и деталь.",
+            "Запишите крышку и интерфейс.",
+            "Отделите сервисный спрос.",
+            "Используйте SKU и крышку.",
+            "Запишите доступно и резерв.",
+            "Назначьте дату пересмотра.",
+            "Пометьте заменённые версии.",
+            "Передайте сервисную матрицу.",
+            "Определите повторную проверку."
+          ],
+          "faqs": [
+            {
+              "question": "Можно ли хранить универсальную крышку?",
+              "answer": "Только при подтверждённой совместимости с названными моделями и вариантами. Сходство и цвет не доказывают интерфейс."
+            },
+            {
+              "question": "Какой запас нужен новой программе?",
+              "answer": "Универсального процента нет. Используйте подтверждённый объём, пилотный резерв и пересмотр по реальному спросу."
+            },
+            {
+              "question": "Какой ключ подбора в складе?",
+              "answer": "SKU бутылки или сервиса и подтверждённая пара крышки; цвет является второй проверкой."
+            },
+            {
+              "question": "Когда открыть план заново?",
+              "answer": "При изменении корпуса, горлышка, формы, прокладки, декора, упаковки или программы, либо при отсутствии доказательства совместимости."
+            }
+          ],
+          "matrix": {
+            "title": "Что должен доказать план крышек?",
+            "intro": "Кладовщик должен выбрать деталь без отдельного фото или памяти.",
+            "head": [
+              "Вопрос",
+              "Доказательство",
+              "Решение"
+            ],
+            "rows": [
+              [
+                "Деталь связана с бутылкой?",
+                "Модель, вариант, крышка и совместимость",
+                "Выпустить или запросить подтверждение."
+              ],
+              [
+                "Спрос виден?",
+                "Запросы, период и пробелы",
+                "Задать пересмотр, не процент."
+              ],
+              [
+                "Склад сможет подобрать?",
+                "Место, доступно и версия",
+                "Утвердить этикетку."
+              ],
+              [
+                "Сервис знает исключения?",
+                "Матрица и ответственный",
+                "Ответить или передать вопрос."
+              ]
+            ]
+          },
+          "evidence": {
+            "title": "Что дают методы контроля качества",
+            "insight": "Estas referencias ayudan a ordenar observaciones y decisiones; no certifican una botella, una fábrica, una pieza ni un resultado de XUYI.",
+            "next_step": "Запас крышек сначала является задачей совместимости: свяжите каждую деталь с точной моделью бутылки, а затем используйте подтверждённый сервисный спрос и контроль версий для пополнения.",
+            "sources": [
+              {
+                "label": "Контрольный лист ASQ",
+                "url": "https://asq.org/quality-resources/check-sheet"
+              },
+              {
+                "label": "Цикл PDCA ASQ",
+                "url": "https://asq.org/quality-resources/pdca-cycle"
+              },
+              {
+                "label": "Блок-схема ASQ",
+                "url": "https://asq.org/quality-resources/flowchart"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Контрольный лист ASQ",
+            "Цикл PDCA ASQ",
+            "Блок-схема ASQ"
+          ],
+          "ui": {
+            "home": "Главная",
+            "blog": "Блог",
+            "buyingGuide": "Руководство по закупке",
+            "inThisGuide": "В этом руководстве",
+            "articleSections": "Разделы статьи",
+            "discussProject": "Обсудить проект →",
+            "authorByline": "XUYI Bottles · Редакционная команда по закупкам",
+            "beforeOrder": "До утверждения оптового заказа",
+            "sourceCheckedNotes": "Закупочные заметки с источниками",
+            "practicalNextStep": "Следующий шаг:",
+            "primaryReferences": "Основные источники",
+            "evidenceCaveat": "Эти независимые источники не подтверждают конкретную бутылку, фабрику, материал или испытание XUYI. Проверьте точную модель, рынок назначения и действующие требования.",
+            "matrixNote": "Это критерии решения покупателя, а не сертификат XUYI, опубликованный MOQ или гарантия срока поставки. Проверьте точную модель и требования рынка.",
+            "buyerChecklist": "Чек-лист покупателя",
+            "faqHeading": "Частые вопросы",
+            "quoteHeading": "Нужен расчёт для конкретной модели?",
+            "quoteBody": "Укажите модель, планируемое количество, нанесение и рынок назначения, чтобы команда проверила состав заказа.",
+            "quoteButton": "Запросить цену на пластиковые бутылки →",
+            "continueReading": "Продолжить чтение",
+            "relatedGuides": "Связанные руководства по закупке",
+            "readArticle": "Читать статью →"
+          },
+          "product_notes": [
+            {
+              "product": "501",
+              "label": "Model 501",
+              "href": "/ru/products/501/",
+              "note": "Ссылка на продукт; подтвердите вариант и крышку до заказа."
+            },
+            {
+              "product": "502",
+              "label": "Model 502",
+              "href": "/ru/products/502/",
+              "note": "Ссылка на продукт; подтвердите вариант и крышку до заказа."
+            },
+            {
+              "product": "5247",
+              "label": "Model 5247",
+              "href": "/ru/products/5247/",
+              "note": "Ссылка на продукт; подтвердите вариант и крышку до заказа."
+            }
+          ]
+        },
+        "tr": {
+          "title": "Distribütörler uzun süreli su şişesi programı için yedek kapak stokunu nasıl planlamalı?",
+          "description": "Yedek kapakları şişe modelleri, servis talebi, renk varyantları, depo toplama ve tekrar siparişiyle eşleştiren B2B rehber.",
+          "intro": "Yedek kapak stoku önce uyumluluk problemidir: her parçayı kesin şişe referansına bağlayın, sonra doğrulanmış servis talebi ve versiyon kontrolüyle yenileme planlayın.",
+          "category": "Yedek parçalar ve satış sonrası satın alma",
+          "coverAlt": "Depo koordinatörü yedek kapakları şişe modelleri ve servis kayıtlarıyla eşleştiriyor",
+          "sections": [
+            {
+              "heading": "Parçayı şişeye bağlayın",
+              "paragraph": "Model, varyant, kapasite, kapak, arayüz, renk ve müşteri grubunu listeleyin. Tam şişeyi servis parçasından ayırın. Benzer kapak conta, açıklık, menteşe veya diş nedeniyle uymayabilir. Uyumluluk sözü vermeden önce model referansı ve boyun fotoğrafı isteyin. Önce neyin ve hangi kanıtla karşılaştırılacağını tanımlayın."
+            },
+            {
+              "heading": "Servis geçmişini kullanın",
+              "paragraph": "Yedek parça taleplerini yeni satışlardan ayırın. Dönemi, modelleri, renkleri ve referans eksikliği nedeniyle çözülemeyen talepleri yazın. Veri küçükse evrensel oran uydurmak yerine pilot rezerv kullanın ve sinyalin zayıf olduğunu belirtin. Modeli, varyantı, kapağı ve kapasiteyi ayırın."
+            },
+            {
+              "heading": "Kapak eşleşmesini kontrol edin",
+              "paragraph": "Adı geçen model ve varyantlar doğrulanmadan “üniversal kapak” demeyin. Uyumluluğa göre gruplayın, rengi ikinci kontrol olarak kullanın. Servis SKU’sunu, etkilenen şişeleri ve kalıp veya conta değişikliklerini isteyin. Her numune için doğrulanabilir bir gözlem kaydedin."
+            },
+            {
+              "heading": "Depo tetikleyicisi belirleyin",
+              "paragraph": "Kayıtta referans, konum, mevcut, ayrılmış, açık talepler ve inceleme tarihi olsun. Talep ve paket bilgisi yoksa güvenlik stoğu yüzdesi uydurmayın; geçici kuralı ve inceleme tarihini yazın. Bir SKU fotoğrafını başka bir numuneyle karıştırmayın."
+            },
+            {
+              "heading": "Renk ve versiyonu koruyun",
+              "paragraph": "Önce SKU’yu, sonra renk veya yüzeyi eşleştirin. Değiştirilen eski versiyonu görünür ama pasif tutun. Onaylı renk veya artwork referansını servis parçasıyla saklayın. Sorumlu kişi ve tarih içeren karar formu kullanın."
+            },
+            {
+              "heading": "Satış sonrasına kullanılabilir devir verin",
+              "paragraph": "Kayıt hangi modele ait olduğunu, hangi varyantları kapsadığını, kanıtı, değişikliği ve istisnayı kimin onaylayacağını açıklamalıdır. Tedarikçi doğrulamadıysa açık olarak işaretleyin. Yalnızca değişiklikten etkilenen kontrolü tekrarlayın."
+            },
+            {
+              "heading": "Sevkiyat öncesi kapatın",
+              "paragraph": "SKU, kapak eşleşmesi, renk, stok, etiket ve sorumluyu doğrulayın. Gövde, boyun, kalıp, conta, dekorasyon, ambalaj veya program değişirse planı yeniden açın. Siparişi izlenebilir model referansıyla kapatın."
+            }
+          ],
+          "checklist": [
+            "Model ve varyantları listeleyin.",
+            "Satış ve parçayı ayırın.",
+            "Kapak ve arayüzü yazın.",
+            "Servis talebini ayırın.",
+            "SKU ve kapağı kullanın.",
+            "Mevcut ve ayrılmış stoğu yazın.",
+            "Tarihli inceleme belirleyin.",
+            "Değişen versiyonları işaretleyin.",
+            "Satış sonrası matrisi verin.",
+            "Tekrar koşulunu yazın."
+          ],
+          "faqs": [
+            {
+              "question": "Tek bir üniversal kapak stoklayabilir miyim?",
+              "answer": "Yalnızca adı geçen model ve varyantlarla uyumluluk doğrulandıysa. Benzerlik veya renk arayüz kanıtı değildir."
+            },
+            {
+              "question": "Yeni programda ne kadar stok gerekir?",
+              "answer": "Evrensel oran yoktur. Onaylı kapsam, pilot rezerv ve gerçek taleple yapılacak incelemeyi kullanın."
+            },
+            {
+              "question": "Depoda toplama anahtarı nedir?",
+              "answer": "Şişe veya servis SKU’su ve onaylı kapak eşleşmesi; renk ikinci kontroldür."
+            },
+            {
+              "question": "Plan ne zaman yeniden açılır?",
+              "answer": "Gövde, boyun, kalıp, conta, dekorasyon, ambalaj veya program değiştiğinde ya da uyumluluk kanıtı eksik olduğunda."
+            }
+          ],
+          "matrix": {
+            "title": "Kapak planı neyi kanıtlamalı?",
+            "intro": "Depo çalışanı parçayı ayrı fotoğraf veya hafıza olmadan seçebilmelidir.",
+            "head": [
+              "Soru",
+              "Kanıt",
+              "Karar"
+            ],
+            "rows": [
+              [
+                "Parça şişeye bağlı mı?",
+                "Model, varyant, kapak ve uyumluluk",
+                "Serbest bırakın veya doğrulama isteyin."
+              ],
+              [
+                "Talep görünür mü?",
+                "Talepler, dönem ve eksikler",
+                "Oran değil inceleme kuralı belirleyin."
+              ],
+              [
+                "Depo seçebilir mi?",
+                "Konum, mevcut ve versiyon",
+                "Etiketi ve kontrolü onaylayın."
+              ],
+              [
+                "Satış sonrası istisnayı biliyor mu?",
+                "Matris ve sorumlu",
+                "Yanıtlayın veya yükseltin."
+              ]
+            ]
+          },
+          "evidence": {
+            "title": "Kalite yöntemleri ne ekler",
+            "insight": "Estas referencias ayudan a ordenar observaciones y decisiones; no certifican una botella, una fábrica, una pieza ni un resultado de XUYI.",
+            "next_step": "Yedek kapak stoku önce uyumluluk problemidir: her parçayı kesin şişe referansına bağlayın, sonra doğrulanmış servis talebi ve versiyon kontrolüyle yenileme planlayın.",
+            "sources": [
+              {
+                "label": "ASQ kontrol formu",
+                "url": "https://asq.org/quality-resources/check-sheet"
+              },
+              {
+                "label": "ASQ PDCA döngüsü",
+                "url": "https://asq.org/quality-resources/pdca-cycle"
+              },
+              {
+                "label": "ASQ akış şeması",
+                "url": "https://asq.org/quality-resources/flowchart"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "ASQ kontrol formu",
+            "ASQ PDCA döngüsü",
+            "ASQ akış şeması"
+          ],
+          "ui": {
+            "home": "Ana sayfa",
+            "blog": "Blog",
+            "buyingGuide": "Satın alma rehberi",
+            "inThisGuide": "Bu rehberde",
+            "articleSections": "Makale bölümleri",
+            "discussProject": "Proje hakkında konuşun →",
+            "authorByline": "XUYI Bottles · Ürün tedarik editör ekibi",
+            "beforeOrder": "Toptan siparişi onaylamadan önce",
+            "sourceCheckedNotes": "Kaynakları kontrol edilmiş satın alma notları",
+            "practicalNextStep": "Pratik sonraki adım:",
+            "primaryReferences": "Temel kaynaklar",
+            "evidenceCaveat": "Bu bağımsız kaynaklar hiçbir XUYI şişesini, fabrikasını, malzemesini veya testini onaylamaz. Kesin modeli, hedef pazarı ve geçerli şartları doğrulayın.",
+            "matrixNote": "Bunlar alıcı karar kriterleridir; XUYI sertifikası, yayımlanmış MOQ veya teslimat garantisi değildir. Kesin modeli ve pazar şartlarını doğrulayın.",
+            "buyerChecklist": "Alıcı kontrol listesi",
+            "faqHeading": "Sık sorulan sorular",
+            "quoteHeading": "Belirli bir model için fiyat mı gerekiyor?",
+            "quoteBody": "Sipariş kapsamının incelenmesi için model, tahmini miktar, özelleştirme ve hedef pazarı paylaşın.",
+            "quoteButton": "Plastik şişe teklifi isteyin →",
+            "continueReading": "Okumaya devam edin",
+            "relatedGuides": "İlgili satın alma rehberleri",
+            "readArticle": "Makaleyi okuyun →"
+          },
+          "product_notes": [
+            {
+              "product": "501",
+              "label": "Model 501",
+              "href": "/tr/products/501/",
+              "note": "Ürün referansı; siparişten önce varyantı ve kapağı doğrulayın."
+            },
+            {
+              "product": "502",
+              "label": "Model 502",
+              "href": "/tr/products/502/",
+              "note": "Ürün referansı; siparişten önce varyantı ve kapağı doğrulayın."
+            },
+            {
+              "product": "5247",
+              "label": "Model 5247",
+              "href": "/tr/products/5247/",
+              "note": "Ürün referansı; siparişten önce varyantı ve kapağı doğrulayın."
+            }
+          ]
+        }
+      },
+      "product_notes": [
+        {
+          "product": "501",
+          "label": "Model 501",
+          "href": "/products/501/",
+          "note": "Named catalogue reference; confirm the physical variant before approval."
+        },
+        {
+          "product": "502",
+          "label": "Model 502",
+          "href": "/products/502/",
+          "note": "Named comparison reference; do not transfer its result to another variant."
+        },
+        {
+          "product": "5247",
+          "label": "Model 5247",
+          "href": "/products/5247/",
+          "note": "Named catalogue route for the final traceability check."
+        }
+      ]
+    },
+    {
+      "slug": "what-should-buyers-verify-before-approving-a-wholesale-water-bottle-packing-change",
+      "title": "What Should Buyers Verify Before Approving a Wholesale Water Bottle Packing Change?",
+      "description": "A B2B change-control checklist for carton count, dividers, labels, stacking, receiving and the first shipment before a revised bottle pack is released.",
+      "intro": "Approve a packing change as a released version, not as a nicer-looking carton: reconcile the unit count, protection, labels, warehouse action, destination scope and first-shipment observations before the next order.",
+      "group": "Packaging change control and wholesale logistics",
+      "primary_keyword": "wholesale water bottle packing change approval checklist",
+      "coverAlt": "B2B buyer and warehouse coordinator comparing old and revised water bottle cartons, dividers and bottle counts",
+      "sections": [
+        {
+          "heading": "Define what changed before asking for approval",
+          "paragraph": "A packing change is not one decision. It may change the inner count, divider, carton dimensions, label, stacking pattern, protective material, pallet layout or the way a receiving team opens the case. Start with a versioned change note that names the old pack, the proposed pack, the reason for the change and the products or variants affected. Keep the bottle identity separate from the carton identity; a new case design must not silently change the approved bottle, lid or decoration. Use [Model 507](/products/507/) as a named product reference only after the buyer has linked the packing trial to the exact model and variant. The first approval question is therefore “what is different?” rather than “does the new carton look better?”"
+        },
+        {
+          "heading": "Reconcile count, protection and unit identity",
+          "paragraph": "The revised case should make it possible to count the selling units without guessing. Record the planned unit count, the physical count observed in a sealed or opened sample, the divider or insert arrangement and the label that identifies the model, colour or capacity. Check that the protection used for one unit does not hide a missing unit or encourage a substitution. If a carton contains more than one variant, the split must be explicit and visible on the pack record. Do not copy a case quantity from a similar bottle program when the body, closure or packing method is different. A packing approval is useful only when the receiving team can reconcile what arrived with what was ordered."
+        },
+        {
+          "heading": "Check the case as a warehouse and 3PL operation",
+          "paragraph": "Review the proposed pack from the perspective of the people who unload, store, pick and dispatch it. Ask whether the label can be read on the pallet, whether cartons can be stacked in the intended orientation, whether the inner packs stay stable when a case is opened and whether a partial case can be resealed without losing identity. If a 3PL uses a barcode or item code, record the exact version that was tested and the location where it appears. A clean studio photo cannot prove that a label is readable on a pallet or that the carton survives normal handling. Use a simple observation sheet and retain photos of the closed, opened and partially used states."
+        },
+        {
+          "heading": "Compare old and revised packs side by side",
+          "paragraph": "Do not approve a change from the revised carton alone. Place the previous approved pack and the proposed pack beside each other and compare the questions that matter to receiving and fulfilment: count, unit identification, protection, opening, resealing, stacking and disposal or recycling instructions where required. Mark each difference as confirmed, changed or still open. If the old pack is unavailable, say so and identify which conclusions are based on the written release record rather than a physical comparison. Use [Model 509](/products/509/) as a second product reference only after confirming that the same pack scope applies. This keeps an apparently small packaging change from becoming an unrecorded product change."
+        },
+        {
+          "heading": "Run a first-shipment gate with the receiving team",
+          "paragraph": "The first shipment under a new pack should have a defined receiving gate. Give the receiving or 3PL team the model list, case count, label example, opening instruction and escalation contact before the goods arrive. Ask them to record the number of cases checked, any count mismatch, crushed or shifted units, unreadable labels, mixed variants and time-consuming steps. Keep the actual observation separate from a general carrier comment. The goal is not to claim that one trial predicts every route; it is to decide whether the pack is usable for the named product, destination and handling path, and what issue would stop the next release."
+        },
+        {
+          "heading": "Protect the commercial scope of the approval",
+          "paragraph": "Packaging changes can alter quoted dimensions, carton quantity, freight assumptions, warehouse space and retail receiving instructions. Keep those commercial effects beside the technical change record. If the supplier quote has not been updated, mark the logistics fields pending instead of carrying forward old carton dimensions or case quantities. A buyer should be able to tell whether the price covers the old pack or the revised pack, and whether the sample was plain, decorated or bundled. This is where a clear change log prevents a later dispute: the approval names the exact pack version and does not quietly promise a freight or delivery result that was never confirmed."
+        },
+        {
+          "heading": "Release the revised pack with a rollback condition",
+          "paragraph": "Finish with a release record containing the pack version, affected models, unit and case counts, divider or protection arrangement, labels or codes, photos, receiving result, open actions and approver. State the condition that reopens approval: a changed count, carton size, insert, label, pallet pattern, bottle variant or destination requirement. Use [Model 510](/products/510/) only when the buyer has checked its exact packing scope. If the first-shipment gate finds an issue, hold the affected version and correct the record before the next order; do not silently return to an older carton while leaving the new version active. That gives buyers a defensible answer to the long-tail question: a packing change is approved when the physical pack, warehouse action and commercial scope all point to one released version."
+        }
+      ],
+      "checklist": [
+        "Name the old and proposed packing versions.",
+        "List every affected model and variant.",
+        "Verify unit and case counts physically.",
+        "Record divider and protection arrangement.",
+        "Check pallet, carton and label visibility.",
+        "Test closed, opened and partial cases.",
+        "Give receiving staff the release record.",
+        "Separate technical, logistics and quote scope.",
+        "Record first-shipment observations and actions.",
+        "State the condition that reopens approval."
+      ],
+      "faqs": [
+        {
+          "question": "Is a new carton size only a logistics change?",
+          "answer": "Not necessarily. It can change unit count, protection, labels, pallet pattern, warehouse handling and quoted freight scope. Treat those as separate checks in one versioned record."
+        },
+        {
+          "question": "Can an old packing approval be copied to a new bottle variant?",
+          "answer": "No. A new body, closure, capacity, decoration or mixed-SKU arrangement can affect count and protection. Link the approval to the exact product and packing version."
+        },
+        {
+          "question": "What should a 3PL receive before the first shipment?",
+          "answer": "Provide the model list, case count, label example, opening instruction, expected mixed-variant split if any and the escalation contact before the goods arrive."
+        },
+        {
+          "question": "When should a revised pack be held?",
+          "answer": "Hold it when count, label identity, protection, stacking, receiving or commercial scope is still unresolved, or when the first-shipment gate records a mismatch that needs correction."
+        }
+      ],
+      "buyerDecisionTable": {
+        "title": "What does a packing-change approval prove?",
+        "intro": "Keep the physical pack, warehouse operation and commercial scope tied to the same released version.",
+        "head": [
+          "Question",
+          "Evidence to keep",
+          "Buyer decision"
+        ],
+        "rows": [
+          [
+            "Does the case contain the ordered units?",
+            "Physical count, divider record and case label",
+            "Release the case or correct the pack-out."
+          ],
+          [
+            "Can receiving identify the contents?",
+            "Pallet/carton label and opened-case photo",
+            "Approve receiving instructions or revise labels."
+          ],
+          [
+            "Does protection survive the intended operation?",
+            "Closed, opened and partial-case observations",
+            "Release for the named handling path or hold."
+          ],
+          [
+            "Does the quote match the revised scope?",
+            "Carton dimensions, count, pack level and destination",
+            "Update the quote or keep approval open."
+          ],
+          [
+            "What change reopens release?",
+            "Versioned change note and first-shipment result",
+            "Repeat the affected checks before the next order."
+          ]
+        ]
+      },
+      "evidence": {
+        "title": "What structured quality methods add to packaging change control",
+        "insight": "ASQ’s check sheets, PDCA cycle and flowcharts help teams record observations, learn from a trial and make a release path visible. They do not certify a carton, bottle or logistics result.",
+        "next_step": "Send the supplier and receiving team the released pack version, model list, case count, label proof and first-shipment acceptance fields before the next PO.",
+        "sources": [
+          {
+            "label": "ASQ: Check Sheet",
+            "url": "https://asq.org/quality-resources/check-sheet"
+          },
+          {
+            "label": "ASQ: PDCA Cycle",
+            "url": "https://asq.org/quality-resources/pdca-cycle"
+          },
+          {
+            "label": "ASQ: Flowchart",
+            "url": "https://asq.org/quality-resources/flowchart"
+          }
+        ]
+      },
+      "related": [
+        "custom-water-bottle-export-carton-packing-planning",
+        "what-should-importers-confirm-about-mixed-sku-water-bottle-case-packing-before-shipment",
+        "wholesale-water-bottle-carton-label-3pl-retail-checklist"
+      ],
+      "cover": "/media/blog/packing-change-approval-20261211.webp",
+      "updated": "2026-12-11",
+      "publishedAt": "2026-12-11T07:02:00Z",
+      "category": "Packaging change control and wholesale logistics",
+      "editorialEvidence": {
+        "title": "What structured quality methods add to packaging change control",
+        "insight": "ASQ’s check sheets, PDCA cycle and flowcharts help teams record observations, learn from a trial and make a release path visible. They do not certify a carton, bottle or logistics result.",
+        "next_step": "Send the supplier and receiving team the released pack version, model list, case count, label proof and first-shipment acceptance fields before the next PO.",
+        "sources": [
+          {
+            "label": "ASQ: Check Sheet",
+            "url": "https://asq.org/quality-resources/check-sheet"
+          },
+          {
+            "label": "ASQ: PDCA Cycle",
+            "url": "https://asq.org/quality-resources/pdca-cycle"
+          },
+          {
+            "label": "ASQ: Flowchart",
+            "url": "https://asq.org/quality-resources/flowchart"
+          }
+        ]
+      },
+      "related_cards": [
+        {
+          "slug": "custom-water-bottle-export-carton-packing-planning",
+          "title": "How Should Buyers Plan Custom Water Bottle Export Carton Packing?",
+          "description": "A B2B carton planning guide for unit count, protection, labels and destination handling."
+        },
+        {
+          "slug": "what-should-importers-confirm-about-mixed-sku-water-bottle-case-packing-before-shipment",
+          "title": "What Should Importers Confirm About Mixed-SKU Water Bottle Case Packing Before Shipment?",
+          "description": "A checklist for mixed-SKU counts, dividers, labels and receiving before dispatch."
+        },
+        {
+          "slug": "wholesale-water-bottle-carton-label-3pl-retail-checklist",
+          "title": "What Should Buyers Include on a Wholesale Water Bottle Carton Label for 3PL and Retail?",
+          "description": "A practical guide to carton identity, model data, quantity, handling and receiving instructions."
+        }
+      ],
+      "localized_related": {
+        "es": {
+          "custom-water-bottle-export-carton-packing-planning": {
+            "title": "¿Cómo planificar cajas de exportación para botellas personalizadas?",
+            "description": "Guía de unidades, protección, etiquetas y destino."
+          },
+          "what-should-importers-confirm-about-mixed-sku-water-bottle-case-packing-before-shipment": {
+            "title": "¿Qué confirmar sobre cajas con varios SKU antes del envío?",
+            "description": "Lista para conteo, separadores, etiquetas y recepción."
+          },
+          "wholesale-water-bottle-carton-label-3pl-retail-checklist": {
+            "title": "¿Qué debe llevar una etiqueta de caja para 3PL y retail?",
+            "description": "Guía de identidad, modelo, cantidad, manipulación y recepción."
+          }
+        },
+        "pt": {
+          "custom-water-bottle-export-carton-packing-planning": {
+            "title": "¿Cómo planificar cajas de exportación para botellas personalizadas?",
+            "description": "Guía de unidades, protección, etiquetas y destino."
+          },
+          "what-should-importers-confirm-about-mixed-sku-water-bottle-case-packing-before-shipment": {
+            "title": "¿Qué confirmar sobre cajas con varios SKU antes del envío?",
+            "description": "Lista para conteo, separadores, etiquetas y recepción."
+          },
+          "wholesale-water-bottle-carton-label-3pl-retail-checklist": {
+            "title": "¿Qué debe llevar una etiqueta de caja para 3PL y retail?",
+            "description": "Guía de identidad, modelo, cantidad, manipulación y recepción."
+          }
+        },
+        "ru": {
+          "custom-water-bottle-export-carton-packing-planning": {
+            "title": "¿Cómo planificar cajas de exportación para botellas personalizadas?",
+            "description": "Guía de unidades, protección, etiquetas y destino."
+          },
+          "what-should-importers-confirm-about-mixed-sku-water-bottle-case-packing-before-shipment": {
+            "title": "¿Qué confirmar sobre cajas con varios SKU antes del envío?",
+            "description": "Lista para conteo, separadores, etiquetas y recepción."
+          },
+          "wholesale-water-bottle-carton-label-3pl-retail-checklist": {
+            "title": "¿Qué debe llevar una etiqueta de caja para 3PL y retail?",
+            "description": "Guía de identidad, modelo, cantidad, manipulación y recepción."
+          }
+        },
+        "tr": {
+          "custom-water-bottle-export-carton-packing-planning": {
+            "title": "¿Cómo planificar cajas de exportación para botellas personalizadas?",
+            "description": "Guía de unidades, protección, etiquetas y destino."
+          },
+          "what-should-importers-confirm-about-mixed-sku-water-bottle-case-packing-before-shipment": {
+            "title": "¿Qué confirmar sobre cajas con varios SKU antes del envío?",
+            "description": "Lista para conteo, separadores, etiquetas y recepción."
+          },
+          "wholesale-water-bottle-carton-label-3pl-retail-checklist": {
+            "title": "¿Qué debe llevar una etiqueta de caja para 3PL y retail?",
+            "description": "Guía de identidad, modelo, cantidad, manipulación y recepción."
+          }
+        }
+      },
+      "locales": {
+        "es": {
+          "title": "¿Qué deben verificar los compradores antes de aprobar un cambio de embalaje de botellas de agua al por mayor?",
+          "description": "Checklist B2B para unidades por caja, separadores, etiquetas, apilado, recepción y primer envío antes de liberar un embalaje revisado.",
+          "intro": "Apruebe el cambio como una versión liberada, no como una caja más bonita: reconcilie unidades, protección, etiquetas, operación de almacén, destino y primera recepción.",
+          "category": "Control de cambios de embalaje y logística mayorista",
+          "coverAlt": "Comprador y coordinador de almacén comparando cajas, separadores y botellas de agua",
+          "sections": [
+            {
+              "heading": "Defina qué ha cambiado",
+              "paragraph": "Un cambio puede afectar unidades, separadores, medidas, etiquetas, palet, protección o apertura. Registre embalaje anterior, propuesto, motivo y modelos afectados. No mezcle identidad de botella con identidad de caja. Defina qué se compara y con qué evidencia."
+            },
+            {
+              "heading": "Reconcilie unidades y protección",
+              "paragraph": "Anote cantidad planificada y conteo físico, separadores, inserto y etiqueta. Compruebe que la protección no oculte faltantes o sustituciones. Si hay variantes mezcladas, la división debe estar visible. Separe modelo, variante, cierre y capacidad."
+            },
+            {
+              "heading": "Revise la operación de almacén",
+              "paragraph": "Pregunte si la etiqueta se lee en el palé, si la caja se apila, si el inserto se mantiene y si una caja parcial puede cerrarse sin perder identidad. Pruebe cerrada, abierta y parcial. Registre una observación verificable por muestra."
+            },
+            {
+              "heading": "Compare caja anterior y nueva",
+              "paragraph": "Ponga ambas versiones juntas y revise conteo, identificación, protección, apertura, cierre, apilado y recepción. Marque confirmado, cambiado o pendiente. No mezcle una foto de referencia con otro SKU."
+            },
+            {
+              "heading": "Prepare una puerta de primer envío",
+              "paragraph": "Entregue a recepción modelo, conteo, etiqueta, apertura, mezcla esperada y contacto de escalado. Registre discrepancias, unidades dañadas, etiquetas ilegibles y pasos lentos. Use una hoja de decisión con responsable y fecha."
+            },
+            {
+              "heading": "Proteja el alcance comercial",
+              "paragraph": "Un cambio puede alterar dimensiones, flete, espacio y recepción. Separe esos efectos y no arrastre dimensiones o cantidades antiguas si la cotización aún no se actualizó. Repita sólo la comprobación afectada por el cambio."
+            },
+            {
+              "heading": "Libere con condición de retorno",
+              "paragraph": "Registre versión, modelos, unidades, separadores, códigos, fotos, resultado de recepción y acciones. Reabra por cambio de cantidad, caja, etiqueta, palet, variante o destino. Cierre el pedido con una referencia rastreable."
+            }
+          ],
+          "checklist": [
+            "Nombre ambas versiones.",
+            "Liste modelos afectados.",
+            "Cuente unidades físicamente.",
+            "Registre separadores y protección.",
+            "Revise palé y etiquetas.",
+            "Pruebe caja cerrada, abierta y parcial.",
+            "Entregue instrucciones a recepción.",
+            "Separe técnica, logística y cotización.",
+            "Registre el primer envío.",
+            "Defina cuándo detener o repetir."
+          ],
+          "faqs": [
+            {
+              "question": "¿Un nuevo tamaño de caja es sólo logística?",
+              "answer": "No necesariamente. Puede cambiar unidades, protección, etiqueta, palet, almacén y alcance del flete."
+            },
+            {
+              "question": "¿Puedo copiar la aprobación a otra variante?",
+              "answer": "No. Cuerpo, cierre, capacidad, decoración o mezcla pueden cambiar conteo y protección."
+            },
+            {
+              "question": "¿Qué recibe el 3PL antes del primer envío?",
+              "answer": "Modelo, conteo, ejemplo de etiqueta, apertura, mezcla esperada y contacto de escalado."
+            },
+            {
+              "question": "¿Cuándo se debe detener la versión nueva?",
+              "answer": "Cuando conteo, identificación, protección, apilado, recepción o alcance comercial siga abierto o haya una discrepancia."
+            }
+          ],
+          "matrix": {
+            "title": "¿Qué demuestra la aprobación del cambio?",
+            "intro": "Una la caja física, la operación de almacén y el alcance comercial a la misma versión.",
+            "head": [
+              "Pregunta",
+              "Evidencia",
+              "Decisión"
+            ],
+            "rows": [
+              [
+                "¿Contiene las unidades pedidas?",
+                "Conteo, separador y etiqueta",
+                "Liberar o corregir pack-out."
+              ],
+              [
+                "¿Recepción identifica el contenido?",
+                "Etiqueta y foto de caja abierta",
+                "Aprobar instrucciones o corregir."
+              ],
+              [
+                "¿La protección sirve?",
+                "Observaciones cerrada, abierta y parcial",
+                "Liberar para la ruta o detener."
+              ],
+              [
+                "¿La cotización coincide?",
+                "Medidas, conteo, embalaje y destino",
+                "Actualizar o mantener abierta."
+              ]
+            ]
+          },
+          "evidence": {
+            "title": "Qué aportan los métodos de calidad",
+            "insight": "Estas referencias ayudan a ordenar observaciones y decisiones; no certifican una botella, una fábrica, una pieza ni un resultado de XUYI.",
+            "next_step": "Apruebe el cambio como una versión liberada, no como una caja más bonita: reconcilie unidades, protección, etiquetas, operación de almacén, destino y primera recepción.",
+            "sources": [
+              {
+                "label": "Hoja de comprobación ASQ",
+                "url": "https://asq.org/quality-resources/check-sheet"
+              },
+              {
+                "label": "Ciclo PDCA de ASQ",
+                "url": "https://asq.org/quality-resources/pdca-cycle"
+              },
+              {
+                "label": "Diagrama de flujo de ASQ",
+                "url": "https://asq.org/quality-resources/flowchart"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Hoja de comprobación ASQ",
+            "Ciclo PDCA de ASQ",
+            "Diagrama de flujo de ASQ"
+          ],
+          "ui": {
+            "home": "Inicio",
+            "blog": "Blog",
+            "buyingGuide": "Guía de compra",
+            "inThisGuide": "En esta guía",
+            "articleSections": "Secciones del artículo",
+            "discussProject": "Consultar sobre un proyecto →",
+            "authorByline": "Por XUYI Bottles · Equipo editorial de abastecimiento de productos",
+            "beforeOrder": "Antes de autorizar el pedido mayorista",
+            "sourceCheckedNotes": "Notas de compra con fuentes",
+            "practicalNextStep": "Siguiente paso:",
+            "primaryReferences": "Fuentes principales",
+            "evidenceCaveat": "Estas fuentes independientes no certifican ninguna botella, fábrica, materia prima ni ensayo de XUYI. Compruebe el modelo, el mercado de destino y los requisitos vigentes.",
+            "matrixNote": "Son criterios de decisión para el comprador, no una certificación de XUYI, una cantidad mínima de pedido publicada ni una garantía de plazo de entrega. Compruebe el modelo exacto y los requisitos del mercado.",
+            "buyerChecklist": "Lista de comprobación para compras",
+            "faqHeading": "Preguntas frecuentes",
+            "quoteHeading": "¿Necesita una cotización para un modelo concreto?",
+            "quoteBody": "Indique el modelo, la cantidad prevista, la personalización y el mercado de destino para que el equipo pueda revisar el alcance del pedido.",
+            "quoteButton": "Solicitar cotización de botellas de plástico →",
+            "continueReading": "Para seguir leyendo",
+            "relatedGuides": "Guías de compra relacionadas",
+            "readArticle": "Leer el artículo →"
+          },
+          "product_notes": [
+            {
+              "product": "507",
+              "label": "Model 507",
+              "href": "/es/products/507/",
+              "note": "Referencia de producto; confirme variante y cierre antes del pedido."
+            },
+            {
+              "product": "509",
+              "label": "Model 509",
+              "href": "/es/products/509/",
+              "note": "Referencia de producto; confirme variante y cierre antes del pedido."
+            },
+            {
+              "product": "510",
+              "label": "Model 510",
+              "href": "/es/products/510/",
+              "note": "Referencia de producto; confirme variante y cierre antes del pedido."
+            }
+          ]
+        },
+        "pt": {
+          "title": "O que devem os compradores verificar antes de aprovar uma alteração de embalagem de garrafas de água por grosso?",
+          "description": "Checklist B2B para unidades por caixa, separadores, etiquetas, empilhamento, recepção e primeira remessa antes de libertar uma embalagem revista.",
+          "intro": "Aprove a alteração como uma versão libertada, não como uma caixa mais bonita: reconcilie unidades, protecção, etiquetas, operação de armazém, destino e primeira recepção.",
+          "category": "Controlo de alterações de embalagem e logística por grosso",
+          "coverAlt": "Comprador e coordenador de armazém a comparar caixas, separadores e garrafas",
+          "sections": [
+            {
+              "heading": "Defina a alteração",
+              "paragraph": "Pode mudar unidades, separadores, medidas, etiquetas, palete, protecção ou abertura. Registe embalagem anterior, proposta, motivo e modelos afectados. Não misture identidade da garrafa e da caixa. Defina o que está a ser comparado e qual é a evidência."
+            },
+            {
+              "heading": "Reconcilie unidades e protecção",
+              "paragraph": "Registe quantidade prevista e contagem física, separadores, inserto e etiqueta. Verifique que a protecção não esconde faltas ou substituições. Se houver variantes mistas, deixe a divisão visível. Separe modelo, variante, fecho e capacidade."
+            },
+            {
+              "heading": "Reveja a operação de armazém",
+              "paragraph": "Verifique leitura da etiqueta na palete, empilhamento, estabilidade do inserto e fecho de uma caixa parcial. Teste estados fechada, aberta e parcial. Registe uma observação verificável por amostra."
+            },
+            {
+              "heading": "Compare as duas versões",
+              "paragraph": "Coloque embalagem anterior e nova lado a lado e reveja contagem, identidade, protecção, abertura, fecho, empilhamento e recepção. Marque confirmado, alterado ou pendente. Não misture uma fotografia de referência com outro SKU."
+            },
+            {
+              "heading": "Prepare a porta da primeira remessa",
+              "paragraph": "Entregue à recepção modelo, contagem, etiqueta, abertura, mistura prevista e contacto. Registe divergências, danos, etiquetas ilegíveis e passos lentos. Use uma folha de decisão com responsável e data."
+            },
+            {
+              "heading": "Proteja o âmbito comercial",
+              "paragraph": "A alteração pode afectar dimensões, frete, espaço e recepção. Separe estes efeitos e não transporte dimensões antigas se a cotação não foi actualizada. Repita apenas a verificação afectada pela alteração."
+            },
+            {
+              "heading": "Liberte com condição de retorno",
+              "paragraph": "Registe versão, modelos, unidades, separadores, códigos, fotos, resultado e acções. Reabra por alteração de quantidade, caixa, etiqueta, palete, variante ou destino. Feche a encomenda com uma referência rastreável."
+            }
+          ],
+          "checklist": [
+            "Nomeie as duas versões.",
+            "Liste modelos afectados.",
+            "Conte unidades fisicamente.",
+            "Registe separadores e protecção.",
+            "Reveja palete e etiquetas.",
+            "Teste caixa fechada, aberta e parcial.",
+            "Entregue instruções à recepção.",
+            "Separe técnica, logística e cotação.",
+            "Registe a primeira remessa.",
+            "Defina quando parar ou repetir."
+          ],
+          "faqs": [
+            {
+              "question": "Um novo tamanho de caixa é só logística?",
+              "answer": "Não necessariamente. Pode mudar unidades, protecção, etiqueta, palete, armazém e âmbito do frete."
+            },
+            {
+              "question": "Posso copiar a aprovação para outra variante?",
+              "answer": "Não. Corpo, fecho, capacidade, decoração ou mistura podem alterar contagem e protecção."
+            },
+            {
+              "question": "O que deve receber o 3PL?",
+              "answer": "Modelo, contagem, exemplo de etiqueta, abertura, mistura prevista e contacto de escalada."
+            },
+            {
+              "question": "Quando parar a versão nova?",
+              "answer": "Quando contagem, identificação, protecção, empilhamento, recepção ou âmbito comercial estiver em aberto ou houver divergência."
+            }
+          ],
+          "matrix": {
+            "title": "O que prova a aprovação da alteração?",
+            "intro": "Una a caixa física, a operação de armazém e o âmbito comercial à mesma versão.",
+            "head": [
+              "Pergunta",
+              "Evidência",
+              "Decisão"
+            ],
+            "rows": [
+              [
+                "Contém as unidades pedidas?",
+                "Contagem, separador e etiqueta",
+                "Libertar ou corrigir pack-out."
+              ],
+              [
+                "A recepção identifica o conteúdo?",
+                "Etiqueta e foto da caixa aberta",
+                "Aprovar instruções ou corrigir."
+              ],
+              [
+                "A protecção funciona?",
+                "Observações fechada, aberta e parcial",
+                "Libertar para a rota ou parar."
+              ],
+              [
+                "A cotação coincide?",
+                "Medidas, contagem, embalagem e destino",
+                "Actualizar ou manter aberta."
+              ]
+            ]
+          },
+          "evidence": {
+            "title": "O que os métodos de qualidade acrescentam",
+            "insight": "Estas referencias ayudan a ordenar observaciones y decisiones; no certifican una botella, una fábrica, una pieza ni un resultado de XUYI.",
+            "next_step": "Aprove a alteração como uma versão libertada, não como uma caixa mais bonita: reconcilie unidades, protecção, etiquetas, operação de armazém, destino e primeira recepção.",
+            "sources": [
+              {
+                "label": "Folha de verificação ASQ",
+                "url": "https://asq.org/quality-resources/check-sheet"
+              },
+              {
+                "label": "Ciclo PDCA da ASQ",
+                "url": "https://asq.org/quality-resources/pdca-cycle"
+              },
+              {
+                "label": "Fluxograma da ASQ",
+                "url": "https://asq.org/quality-resources/flowchart"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Folha de verificação ASQ",
+            "Ciclo PDCA da ASQ",
+            "Fluxograma da ASQ"
+          ],
+          "ui": {
+            "home": "Início",
+            "blog": "Blog",
+            "buyingGuide": "Guia de compra",
+            "inThisGuide": "Neste guia",
+            "articleSections": "Secções do artigo",
+            "discussProject": "Falar sobre um projecto →",
+            "authorByline": "Por XUYI Bottles · Equipa editorial de abastecimento de produtos",
+            "beforeOrder": "Antes de aprovar a encomenda por grosso",
+            "sourceCheckedNotes": "Notas de compra com fontes",
+            "practicalNextStep": "Próximo passo:",
+            "primaryReferences": "Fontes principais",
+            "evidenceCaveat": "Estas fontes independentes não certificam nenhuma garrafa, fábrica, material ou ensaio da XUYI. Confirme o modelo exacto, o mercado de destino e os requisitos em vigor.",
+            "matrixNote": "São critérios de decisão do comprador, não uma certificação XUYI, MOQ publicado ou garantia de prazo. Confirme o modelo exacto e os requisitos do mercado.",
+            "buyerChecklist": "Lista de verificação de compra",
+            "faqHeading": "Perguntas frequentes",
+            "quoteHeading": "Precisa de uma cotação para um modelo específico?",
+            "quoteBody": "Indique o modelo, a quantidade prevista, a personalização e o mercado de destino para a equipa rever o âmbito da encomenda.",
+            "quoteButton": "Pedir cotação de garrafas de plástico →",
+            "continueReading": "Continuar a ler",
+            "relatedGuides": "Guias de compra relacionados",
+            "readArticle": "Ler o artigo →"
+          },
+          "product_notes": [
+            {
+              "product": "507",
+              "label": "Model 507",
+              "href": "/pt/products/507/",
+              "note": "Referência de produto; confirme variante e fecho antes da encomenda."
+            },
+            {
+              "product": "509",
+              "label": "Model 509",
+              "href": "/pt/products/509/",
+              "note": "Referência de produto; confirme variante e fecho antes da encomenda."
+            },
+            {
+              "product": "510",
+              "label": "Model 510",
+              "href": "/pt/products/510/",
+              "note": "Referência de produto; confirme variante e fecho antes da encomenda."
+            }
+          ]
+        },
+        "ru": {
+          "title": "Что проверить перед утверждением изменения упаковки оптовых бутылок для воды?",
+          "description": "B2B-чеклист количества в коробе, разделителей, этикеток, штабелирования, приёмки и первой отгрузки перед выпуском новой упаковки.",
+          "intro": "Утверждайте изменение как выпущенную версию, а не как более красивую коробку: сверяйте количество, защиту, этикетки, складскую работу, рынок и первую приёмку.",
+          "category": "Контроль изменений упаковки и оптовой логистики",
+          "coverAlt": "Покупатель и складской координатор сравнивают короба, разделители и бутылки",
+          "sections": [
+            {
+              "heading": "Опишите изменение",
+              "paragraph": "Изменение может затронуть количество, разделители, размеры, этикетку, палету, защиту или открывание. Запишите старую и новую упаковку, причину и модели. Не смешивайте идентичность бутылки и короба. Сначала определите, что именно сравнивается и каким доказательством."
+            },
+            {
+              "heading": "Сверьте количество и защиту",
+              "paragraph": "Запишите плановое и физическое количество, разделители, вкладыш и этикетку. Убедитесь, что защита не скрывает недостачу или замену. Для смешанных вариантов оставьте распределение видимым. Разделите модель, вариант, крышку и вместимость."
+            },
+            {
+              "heading": "Проверьте складскую операцию",
+              "paragraph": "Проверьте чтение этикетки на палете, штабелирование, устойчивость вкладыша и возможность закрыть частичный короб. Сохраните наблюдения для закрытого, открытого и частичного состояния. Для каждого образца запишите проверяемое наблюдение."
+            },
+            {
+              "heading": "Сравните старую и новую упаковку",
+              "paragraph": "Положите версии рядом и проверьте количество, идентификацию, защиту, открытие, закрытие, штабель и приёмку. Отметьте подтверждено, изменено или открыто. Не смешивайте фото одного SKU с другим образцом."
+            },
+            {
+              "heading": "Подготовьте ворота первой отгрузки",
+              "paragraph": "Передайте приёмке модель, количество, пример этикетки, способ открытия, ожидаемую смесь и контакт эскалации. Запишите расхождения, повреждения, нечитаемые этикетки и медленные шаги. Используйте лист решения с ответственным и датой."
+            },
+            {
+              "heading": "Защитите коммерческий объём",
+              "paragraph": "Изменение может повлиять на размеры, фрахт, место и приёмку. Отделите эти эффекты и не переносите старые размеры, если предложение не обновлено. Повторяйте только проверку, которую затронуло изменение."
+            },
+            {
+              "heading": "Выпустите с условием возврата",
+              "paragraph": "Запишите версию, модели, количество, разделители, коды, фото, результат и действия. Откройте заново при изменении количества, короба, этикетки, палеты, варианта или рынка. Закройте заказ по прослеживаемой ссылке на модель."
+            }
+          ],
+          "checklist": [
+            "Назовите обе версии.",
+            "Перечислите модели.",
+            "Посчитайте единицы физически.",
+            "Запишите защиту и разделители.",
+            "Проверьте палету и этикетки.",
+            "Проверьте закрытый, открытый и частичный короб.",
+            "Передайте инструкции приёмке.",
+            "Разделите технику, логистику и цену.",
+            "Запишите первую отгрузку.",
+            "Определите остановку или повтор."
+          ],
+          "faqs": [
+            {
+              "question": "Новый размер короба — это только логистика?",
+              "answer": "Не обязательно. Он может изменить количество, защиту, этикетку, палету, склад и объём фрахта."
+            },
+            {
+              "question": "Можно ли перенести одобрение на другой вариант?",
+              "answer": "Нет. Корпус, крышка, вместимость, декор или смесь могут изменить количество и защиту."
+            },
+            {
+              "question": "Что дать 3PL до первой отгрузки?",
+              "answer": "Модель, количество, пример этикетки, способ открытия, ожидаемую смесь и контакт эскалации."
+            },
+            {
+              "question": "Когда новую версию нужно остановить?",
+              "answer": "Когда количество, идентификация, защита, штабель, приёмка или коммерческий объём не решены либо есть расхождение."
+            }
+          ],
+          "matrix": {
+            "title": "Что доказывает утверждение изменения?",
+            "intro": "Свяжите физический короб, складскую работу и коммерческий объём с одной версией.",
+            "head": [
+              "Вопрос",
+              "Доказательство",
+              "Решение"
+            ],
+            "rows": [
+              [
+                "В коробе заказанное количество?",
+                "Количество, разделитель и этикетка",
+                "Выпустить или исправить упаковку."
+              ],
+              [
+                "Приёмка видит содержимое?",
+                "Этикетка и фото открытого короба",
+                "Утвердить инструкцию или исправить."
+              ],
+              [
+                "Защита подходит?",
+                "Наблюдения закрытого, открытого и частичного состояния",
+                "Выпустить для маршрута или остановить."
+              ],
+              [
+                "Предложение совпадает?",
+                "Размеры, количество, упаковка и рынок",
+                "Обновить или оставить открытым."
+              ]
+            ]
+          },
+          "evidence": {
+            "title": "Что дают методы контроля качества",
+            "insight": "Estas referencias ayudan a ordenar observaciones y decisiones; no certifican una botella, una fábrica, una pieza ni un resultado de XUYI.",
+            "next_step": "Утверждайте изменение как выпущенную версию, а не как более красивую коробку: сверяйте количество, защиту, этикетки, складскую работу, рынок и первую приёмку.",
+            "sources": [
+              {
+                "label": "Контрольный лист ASQ",
+                "url": "https://asq.org/quality-resources/check-sheet"
+              },
+              {
+                "label": "Цикл PDCA ASQ",
+                "url": "https://asq.org/quality-resources/pdca-cycle"
+              },
+              {
+                "label": "Блок-схема ASQ",
+                "url": "https://asq.org/quality-resources/flowchart"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Контрольный лист ASQ",
+            "Цикл PDCA ASQ",
+            "Блок-схема ASQ"
+          ],
+          "ui": {
+            "home": "Главная",
+            "blog": "Блог",
+            "buyingGuide": "Руководство по закупке",
+            "inThisGuide": "В этом руководстве",
+            "articleSections": "Разделы статьи",
+            "discussProject": "Обсудить проект →",
+            "authorByline": "XUYI Bottles · Редакционная команда по закупкам",
+            "beforeOrder": "До утверждения оптового заказа",
+            "sourceCheckedNotes": "Закупочные заметки с источниками",
+            "practicalNextStep": "Следующий шаг:",
+            "primaryReferences": "Основные источники",
+            "evidenceCaveat": "Эти независимые источники не подтверждают конкретную бутылку, фабрику, материал или испытание XUYI. Проверьте точную модель, рынок назначения и действующие требования.",
+            "matrixNote": "Это критерии решения покупателя, а не сертификат XUYI, опубликованный MOQ или гарантия срока поставки. Проверьте точную модель и требования рынка.",
+            "buyerChecklist": "Чек-лист покупателя",
+            "faqHeading": "Частые вопросы",
+            "quoteHeading": "Нужен расчёт для конкретной модели?",
+            "quoteBody": "Укажите модель, планируемое количество, нанесение и рынок назначения, чтобы команда проверила состав заказа.",
+            "quoteButton": "Запросить цену на пластиковые бутылки →",
+            "continueReading": "Продолжить чтение",
+            "relatedGuides": "Связанные руководства по закупке",
+            "readArticle": "Читать статью →"
+          },
+          "product_notes": [
+            {
+              "product": "507",
+              "label": "Model 507",
+              "href": "/ru/products/507/",
+              "note": "Ссылка на продукт; подтвердите вариант и крышку до заказа."
+            },
+            {
+              "product": "509",
+              "label": "Model 509",
+              "href": "/ru/products/509/",
+              "note": "Ссылка на продукт; подтвердите вариант и крышку до заказа."
+            },
+            {
+              "product": "510",
+              "label": "Model 510",
+              "href": "/ru/products/510/",
+              "note": "Ссылка на продукт; подтвердите вариант и крышку до заказа."
+            }
+          ]
+        },
+        "tr": {
+          "title": "Toptan su şişesi ambalaj değişikliğini onaylamadan önce alıcılar neyi doğrulamalı?",
+          "description": "Yeni ambalajı serbest bırakmadan önce koli adedi, bölücüler, etiketler, istif, kabul ve ilk sevkiyat için B2B kontrol listesi.",
+          "intro": "Değişikliği daha güzel bir koli olarak değil, serbest bırakılmış bir versiyon olarak onaylayın: adet, koruma, etiket, depo işi, pazar ve ilk kabulü birlikte doğrulayın.",
+          "category": "Ambalaj değişiklik kontrolü ve toptan lojistik",
+          "coverAlt": "Alıcı ve depo koordinatörü koli, bölücü ve su şişelerini karşılaştırıyor",
+          "sections": [
+            {
+              "heading": "Değişeni tanımlayın",
+              "paragraph": "Değişiklik adet, bölücü, ölçü, etiket, palet, koruma veya açma biçimini etkileyebilir. Eski ve önerilen ambalajı, nedeni ve modelleri kaydedin. Şişe kimliğiyle koli kimliğini karıştırmayın. Önce neyin ve hangi kanıtla karşılaştırılacağını tanımlayın."
+            },
+            {
+              "heading": "Adedi ve korumayı eşleştirin",
+              "paragraph": "Planlanan ve fiziksel adedi, bölücüleri, iç parçayı ve etiketi yazın. Korumanın eksik veya ikame ürünü gizlemediğini kontrol edin. Karışık varyant varsa dağılım görünür olsun. Modeli, varyantı, kapağı ve kapasiteyi ayırın."
+            },
+            {
+              "heading": "Depo operasyonunu test edin",
+              "paragraph": "Palet üzerindeki etiketi, istifi, iç parçanın dengesini ve kısmi kolinin yeniden kapanmasını kontrol edin. Kapalı, açık ve kısmi durum fotoğraflarını saklayın. Her numune için doğrulanabilir bir gözlem kaydedin."
+            },
+            {
+              "heading": "Eski ve yeni koliyi yan yana inceleyin",
+              "paragraph": "Adet, kimlik, koruma, açma, kapama, istif ve kabul sorularını iki versiyonda karşılaştırın. Doğrulandı, değişti veya açık olarak işaretleyin. Bir SKU fotoğrafını başka bir numuneyle karıştırmayın."
+            },
+            {
+              "heading": "İlk sevkiyat kapısını hazırlayın",
+              "paragraph": "Kabul ekibine model, adet, etiket örneği, açma talimatı, beklenen karışım ve iletişim kişisini verin. Farkları, hasarı, okunmayan etiketi ve yavaş adımları yazın. Sorumlu kişi ve tarih içeren karar formu kullanın."
+            },
+            {
+              "heading": "Ticari kapsamı koruyun",
+              "paragraph": "Değişiklik ölçü, navlun, alan ve kabulü etkileyebilir. Bu etkileri ayırın; teklif güncellenmediyse eski ölçüyü taşımayın. Yalnızca değişiklikten etkilenen kontrolü tekrarlayın."
+            },
+            {
+              "heading": "Geri dönüş şartıyla serbest bırakın",
+              "paragraph": "Versiyon, modeller, adet, bölücü, kod, fotoğraf, kabul sonucu ve aksiyonları yazın. Adet, koli, etiket, palet, varyant veya pazar değişirse onayı yeniden açın. Siparişi izlenebilir model referansıyla kapatın."
+            }
+          ],
+          "checklist": [
+            "İki versiyonu adlandırın.",
+            "Etkilenen modelleri listeleyin.",
+            "Adedi fiziksel sayın.",
+            "Bölücü ve korumayı yazın.",
+            "Palet ve etiketi kontrol edin.",
+            "Kapalı, açık ve kısmi koliyi test edin.",
+            "Kabul ekibine talimat verin.",
+            "Teknik, lojistik ve teklifi ayırın.",
+            "İlk sevkiyatı kaydedin.",
+            "Durdurma veya tekrar koşulunu yazın."
+          ],
+          "faqs": [
+            {
+              "question": "Yeni koli ölçüsü yalnızca lojistik midir?",
+              "answer": "Her zaman değil. Adet, koruma, etiket, palet, depo ve navlun kapsamını değiştirebilir."
+            },
+            {
+              "question": "Onayı başka varyanta kopyalayabilir miyim?",
+              "answer": "Hayır. Gövde, kapak, kapasite, dekorasyon veya karışım adet ve korumayı değiştirebilir."
+            },
+            {
+              "question": "İlk sevkiyattan önce 3PL’ye ne verilmeli?",
+              "answer": "Model, adet, etiket örneği, açma yöntemi, beklenen karışım ve iletişim kişisi."
+            },
+            {
+              "question": "Yeni versiyon ne zaman durdurulmalı?",
+              "answer": "Adet, kimlik, koruma, istif, kabul veya ticari kapsam açık kaldığında ya da fark bulunduğunda."
+            }
+          ],
+          "matrix": {
+            "title": "Ambalaj değişikliği onayı neyi kanıtlar?",
+            "intro": "Fiziksel koli, depo operasyonu ve ticari kapsamı aynı versiyona bağlayın.",
+            "head": [
+              "Soru",
+              "Kanıt",
+              "Karar"
+            ],
+            "rows": [
+              [
+                "Koli istenen adette mi?",
+                "Adet, bölücü ve etiket",
+                "Serbest bırakın veya pack-out’u düzeltin."
+              ],
+              [
+                "Kabul içeriği tanıyor mu?",
+                "Etiket ve açık koli fotoğrafı",
+                "Talimatı onaylayın veya düzeltin."
+              ],
+              [
+                "Koruma çalışıyor mu?",
+                "Kapalı, açık ve kısmi gözlem",
+                "Rota için serbest bırakın veya durdurun."
+              ],
+              [
+                "Teklif aynı mı?",
+                "Ölçü, adet, ambalaj ve pazar",
+                "Güncelleyin veya açık bırakın."
+              ]
+            ]
+          },
+          "evidence": {
+            "title": "Kalite yöntemleri ne ekler",
+            "insight": "Estas referencias ayudan a ordenar observaciones y decisiones; no certifican una botella, una fábrica, una pieza ni un resultado de XUYI.",
+            "next_step": "Değişikliği daha güzel bir koli olarak değil, serbest bırakılmış bir versiyon olarak onaylayın: adet, koruma, etiket, depo işi, pazar ve ilk kabulü birlikte doğrulayın.",
+            "sources": [
+              {
+                "label": "ASQ kontrol formu",
+                "url": "https://asq.org/quality-resources/check-sheet"
+              },
+              {
+                "label": "ASQ PDCA döngüsü",
+                "url": "https://asq.org/quality-resources/pdca-cycle"
+              },
+              {
+                "label": "ASQ akış şeması",
+                "url": "https://asq.org/quality-resources/flowchart"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "ASQ kontrol formu",
+            "ASQ PDCA döngüsü",
+            "ASQ akış şeması"
+          ],
+          "ui": {
+            "home": "Ana sayfa",
+            "blog": "Blog",
+            "buyingGuide": "Satın alma rehberi",
+            "inThisGuide": "Bu rehberde",
+            "articleSections": "Makale bölümleri",
+            "discussProject": "Proje hakkında konuşun →",
+            "authorByline": "XUYI Bottles · Ürün tedarik editör ekibi",
+            "beforeOrder": "Toptan siparişi onaylamadan önce",
+            "sourceCheckedNotes": "Kaynakları kontrol edilmiş satın alma notları",
+            "practicalNextStep": "Pratik sonraki adım:",
+            "primaryReferences": "Temel kaynaklar",
+            "evidenceCaveat": "Bu bağımsız kaynaklar hiçbir XUYI şişesini, fabrikasını, malzemesini veya testini onaylamaz. Kesin modeli, hedef pazarı ve geçerli şartları doğrulayın.",
+            "matrixNote": "Bunlar alıcı karar kriterleridir; XUYI sertifikası, yayımlanmış MOQ veya teslimat garantisi değildir. Kesin modeli ve pazar şartlarını doğrulayın.",
+            "buyerChecklist": "Alıcı kontrol listesi",
+            "faqHeading": "Sık sorulan sorular",
+            "quoteHeading": "Belirli bir model için fiyat mı gerekiyor?",
+            "quoteBody": "Sipariş kapsamının incelenmesi için model, tahmini miktar, özelleştirme ve hedef pazarı paylaşın.",
+            "quoteButton": "Plastik şişe teklifi isteyin →",
+            "continueReading": "Okumaya devam edin",
+            "relatedGuides": "İlgili satın alma rehberleri",
+            "readArticle": "Makaleyi okuyun →"
+          },
+          "product_notes": [
+            {
+              "product": "507",
+              "label": "Model 507",
+              "href": "/tr/products/507/",
+              "note": "Ürün referansı; siparişten önce varyantı ve kapağı doğrulayın."
+            },
+            {
+              "product": "509",
+              "label": "Model 509",
+              "href": "/tr/products/509/",
+              "note": "Ürün referansı; siparişten önce varyantı ve kapağı doğrulayın."
+            },
+            {
+              "product": "510",
+              "label": "Model 510",
+              "href": "/tr/products/510/",
+              "note": "Ürün referansı; siparişten önce varyantı ve kapağı doğrulayın."
+            }
+          ]
+        }
+      },
+      "product_notes": [
+        {
+          "product": "507",
+          "label": "Model 507",
+          "href": "/products/507/",
+          "note": "Named catalogue reference; confirm the physical variant before approval."
+        },
+        {
+          "product": "509",
+          "label": "Model 509",
+          "href": "/products/509/",
+          "note": "Named comparison reference; do not transfer its result to another variant."
+        },
+        {
+          "product": "510",
+          "label": "Model 510",
+          "href": "/products/510/",
+          "note": "Named catalogue route for the final traceability check."
+        }
+      ]
+    }
+  ],
+  "media": [
+    {
+      "path": "/media/blog/wholesale-sample-comparison-variants-20261211.webp",
+      "sourcePath": "blog-source-images-20261211/wholesale-sample-comparison-variants-20261211.webp",
+      "sha256": "8e56b6f2b6aefbde2786a5774b4b5adb3b2d0b83bf27a7891664df6e510dc6d9",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "/media/blog/replacement-lid-stock-planning-20261211.webp",
+      "sourcePath": "blog-source-images-20261211/replacement-lid-stock-planning-20261211.webp",
+      "sha256": "5bd83264479f3973111ca979761907ae98562137d854acdf378467439a7f5622",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "/media/blog/packing-change-approval-20261211.webp",
+      "sourcePath": "blog-source-images-20261211/packing-change-approval-20261211.webp",
+      "sha256": "ec52facd1e363671da09c1a63604c5f640d8894e1612f35bacba7c37b2ab5f3e",
+      "contentType": "image/webp"
+    }
+  ],
+  "publicationEvidence": null
+}

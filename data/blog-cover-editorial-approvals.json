@@ -1490,6 +1490,87 @@
       },
       "provenance": "Original AI-generated editorial illustration for this article. Original topic-specific scene; no external stock photograph.",
       "usageDisclosure": "Illustration only. Not a claimed Xuyi model, customer image, test result or performance evidence."
+    },
+    {
+      "slug": "how-can-buyers-compare-wholesale-water-bottle-samples-without-mixing-variants",
+      "articleTitle": "How Can Buyers Compare Wholesale Water Bottle Samples Without Mixing Variants?",
+      "cover": "/media/blog/wholesale-sample-comparison-variants-20261211.webp",
+      "source": "assets/blog/wholesale-sample-comparison-variants-20261211.webp",
+      "sha256": "8e56b6f2b6aefbde2786a5774b4b5adb3b2d0b83bf27a7891664df6e510dc6d9",
+      "visualScene": "A sourcing buyer compares identified reusable water bottle samples and separate caps at a warehouse office table beside labelled procurement sheets.",
+      "buyerContext": "Importers and distributor QA teams need to compare physical samples without mixing models, closures or capacity claims.",
+      "articleUse": "Wholesale sample comparison, supplier evaluation and purchase-order traceability.",
+      "sceneMatch": "The image visibly shows the sample identification and side-by-side comparison activity described in the guide; it is a contextual editorial illustration, not proof of a particular XUYI model or supplier result.",
+      "topicAnchors": [
+        "sample",
+        "comparison"
+      ],
+      "productVisibility": "clearly-visible",
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "final-compressed-image-inspected",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "provenance": "Original AI-generated editorial scene illustration for this article; no external stock photograph.",
+      "usageDisclosure": "Illustration only. Not a claimed XUYI model, customer image, factory image, test result, certification or order evidence."
+    },
+    {
+      "slug": "how-should-distributors-plan-replacement-lid-stock-for-long-running-bottle-programs",
+      "articleTitle": "How Should Distributors Plan Replacement Lid Stock for a Long-Running Water Bottle Program?",
+      "cover": "/media/blog/replacement-lid-stock-planning-20261211.webp",
+      "source": "assets/blog/replacement-lid-stock-planning-20261211.webp",
+      "sha256": "5bd83264479f3973111ca979761907ae98562137d854acdf378467439a7f5622",
+      "visualScene": "A warehouse service coordinator matches a replacement lid to an identified reusable bottle while organized spare-part bins and service records sit nearby.",
+      "buyerContext": "Distributors and after-sales teams need a visible compatibility and picking process for replacement lids.",
+      "articleUse": "Replacement-part stock planning, service handover and repeat-order control.",
+      "sceneMatch": "The bottle, loose lid, spare-part bins and service desk directly represent the compatibility and stock-planning decision in the guide; the illustration does not claim a specific XUYI part or service result.",
+      "topicAnchors": [
+        "replacement",
+        "lid"
+      ],
+      "productVisibility": "clearly-visible",
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "final-compressed-image-inspected",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "provenance": "Original AI-generated editorial scene illustration for this article; no external stock photograph.",
+      "usageDisclosure": "Illustration only. Not a claimed XUYI model, customer image, factory image, compatibility test, certification or order evidence."
+    },
+    {
+      "slug": "what-should-buyers-verify-before-approving-a-wholesale-water-bottle-packing-change",
+      "articleTitle": "What Should Buyers Verify Before Approving a Wholesale Water Bottle Packing Change?",
+      "cover": "/media/blog/packing-change-approval-20261211.webp",
+      "source": "assets/blog/packing-change-approval-20261211.webp",
+      "sha256": "ec52facd1e363671da09c1a63604c5f640d8894e1612f35bacba7c37b2ab5f3e",
+      "visualScene": "A buyer and warehouse coordinator compare old and revised cartons, dividers and reusable bottles at a loading dock before a shipment.",
+      "buyerContext": "Wholesale buyers, warehouse and 3PL teams need to approve a packing version that can be counted, handled and received.",
+      "articleUse": "Carton change control, pack-out approval and first-shipment receiving checks.",
+      "sceneMatch": "The two carton versions, dividers, bottles and receiving discussion visibly match the packaging-change approval workflow; the illustration is contextual and not a photographed XUYI shipment or test.",
+      "topicAnchors": [
+        "packing",
+        "approval"
+      ],
+      "productVisibility": "clearly-visible",
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "final-compressed-image-inspected",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "provenance": "Original AI-generated editorial scene illustration for this article; no external stock photograph.",
+      "usageDisclosure": "Illustration only. Not a claimed XUYI model, customer image, factory image, shipment result, certification or order evidence."
     }
   ]
 }
