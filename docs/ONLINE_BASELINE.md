@@ -1,6 +1,6 @@
 # XUYI 线上基线记录
 
-更新时间：2026-12-11（当次验收记录；当前值始终以线上 `build-meta.json` 实时回读为准）。
+更新时间：2026-12-12（当次验收记录；当前值始终以线上 `build-meta.json` 实时回读为准）。
 
 这份文件只记录线上实际版本。任何本地构建、旧 snapshot 或未部署提交都不能替代线上证据。
 
@@ -9,16 +9,23 @@
 | 项目 | 实际值 |
 | --- | --- |
 | Pages 项目 | xuyi-drinkware-site |
-| sourceRevision | `f0060c9d7b8876992507b6ad882411873a7be107` |
-| publishRevision | 1116 |
-| generatedAt | 2026-12-11T00:56:28.013020+00:00（北京时间 08:56:28） |
+| sourceRevision | `523660b392d3c7a65ed04ca720f99aff83f45d55` |
+| publishRevision | 1118 |
+| generatedAt | 2026-12-12T04:38:25.906491+00:00（北京时间 12:38:25） |
 | 发布语言 | en, es, pt, ru, tr |
 | 产品页存储 | static |
 | 线上静态型号 | 254；溢出 0 |
-| build-meta 文件数量 | 全站 2769；产品 255；博客 161 |
+| build-meta 文件数量 | 全站 2787；产品 255；博客 164 |
 | 线上产品目录与内容来源 | cloudflare-d1:xuyi_product_catalog+xuyi_product_content |
 
 ## 发布与回读证据
+
+- [正式 #1315](https://github.com/chongwuhou/xuyi-drinkware-site/actions/runs/48931627650) 的 `build-and-validate` 与 `deploy-and-verify` 均成功；标准双干净构建、Pages 部署和线上校验完成。
+- 线上 `build-meta.json` 回读确认 sourceRevision=523660b392d3c7a65ed04ca720f99aff83f45d55、publishRevision=1118、五语、254 个静态型号、0 溢出。
+- 本批 3 篇文章的 EN/ES/PT/RU/TR 共 15 个详情页均 HTTP 200；每页唯一 H1、自 canonical、6 个 hreflang、FAQPage JSON-LD、7 个正文分节、3 个产品内链、3 个相关文章卡片。FAQ 可见内容与结构化数据由同一 D1 翻译内容生成。
+- 五个博客列表均包含这 3 篇，顺序一致且按最新发布在前；sitemap 含 15 个新语种 URL，并为本批写入 2026-12-12 的 lastmod。
+- 三张 R2 封面均 HTTP 200、MIME 为 image/webp，实际线上字节数分别为 121966、102180、125614；源图和封面审计记录已随同一提交保存。
+- 未使用浏览器发布、未直接修改静态 HTML；写入顺序为 R2 媒体成功后 D1 批量写入，已保留已存在内容和发布日期。
 
 - [正式 #1288（第二次执行）](https://github.com/chongwuhou/xuyi-drinkware-site/actions/runs/48229907333) 两个发布 Job 成功，同一份认证 D1 快照通过两次干净构建。真实产物逐页校对 10 个双容量比较区、2 个英文限定尺寸单元格、20 个本语参考尺寸单元格。自定义域对 7 款 × 5 语共 35 页逐页复核，确认 200、唯一 H1、本语 canonical/hreflang 和这些修复值。5247/5248 两种容量全列；700 mL 未被赋予未经核实的尺寸。
 - 首次 #1288 被同组定时 #1289 抢占；[#1289](https://github.com/chongwuhou/xuyi-drinkware-site/actions/runs/48230281912) 仅检查版本并跳过构建及部署，**不是上线证据**。重跑原 push 才触发实际产物门禁和部署。
@@ -54,6 +61,15 @@
 - 产品编辑规则统一由 `product_editorial_registry.py` 暴露；文档/多语言规则统一由 `document_rule_registry.py` 暴露，历史规则文件不再被正式路由直接调用。
 - Blog 静态与动态入口共同遵守 `blog_d1_contract.py` 与 `functions/_shared/blog-d1-contract.js`；历史 JSON 只允许迁移和离线审计读取。
 
+
+## 2026-12-12 | Three B2B procurement guides published to D1/R2
+
+- D1 publishRevision: **1118**; 3 new reviewed source posts and 12 target-locale overrides were written through the generic batch endpoint. Existing rows were preserved by conditional writes; the four non-English indexes were reordered from the same D1 order.
+- The guides are [after-sales service policy](https://xuyibottles.com/blog/how-can-distributors-set-a-wholesale-water-bottle-after-sales-service-policy/), [marketplace product data](https://xuyibottles.com/blog/what-should-importers-prepare-before-listing-custom-water-bottles-on-an-online-marketplace/) and [small retail colour-range testing](https://xuyibottles.com/blog/how-should-retailers-test-a-small-water-bottle-color-range-before-reordering/). Each has a distinct B2B buyer question and avoids the immediately preceding sample-comparison, replacement-lid-stock and packing-change themes.
+- R2 media: `after-sales-service-policy-20261212.webp`, `marketplace-product-data-20261212.webp`, `retail-color-range-test-20261212.webp`; each is 1200×800 WebP, visually inspected after compression and recorded in `data/blog-cover-editorial-approvals.json` with contextual-image disclosure.
+- Each article uses seven substantive English sections, ten checklist items, four FAQ answers, a five-row buyer matrix, three method references and three product links. ES/PT/RU/TR have complete localized titles, descriptions, sections, checklist, FAQ, matrix, evidence labels and product notes; no English fallback was used for these new pages.
+- Production readback after [GitHub Actions #1315](https://github.com/chongwuhou/xuyi-drinkware-site/actions/runs/48931627650): sourceRevision=523660b392d3c7a65ed04ca720f99aff83f45d55, publishRevision=1118, generatedAt=2026-12-12T04:38:25.906491+00:00, five published locales, 254 static models, 0 overflow, 2,787 generated files and 164 blog files.
+- Online acceptance: 15/15 localized detail URLs returned HTTP 200; each had the required SEO and editorial markers. All five blog lists contained the three new slugs in the same newest-first order; all 15 localized sitemap URLs were present; all three R2 covers returned HTTP 200 with `image/webp`.
 
 ## 2026-12-10 | Three B2B procurement guides published to D1/R2
 
