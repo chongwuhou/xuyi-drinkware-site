@@ -1571,6 +1571,90 @@
       },
       "provenance": "Original AI-generated editorial scene illustration for this article; no external stock photograph.",
       "usageDisclosure": "Illustration only. Not a claimed XUYI model, customer image, factory image, shipment result, certification or order evidence."
+    },
+    {
+      "slug": "how-can-distributors-set-a-wholesale-water-bottle-after-sales-service-policy",
+      "visualScene": "A warehouse service desk with reusable bottles, spare caps and a buyer's service record.",
+      "buyerContext": "distributors managing wholesale after-sales cases",
+      "articleUse": "model-level service policy and claim evidence",
+      "sceneMatch": "The service desk, spare components and record sheet match the article's after-sales workflow.",
+      "topicAnchors": [
+        "after-sales",
+        "service records",
+        "wholesale"
+      ],
+      "productVisibility": "context-only",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "articleTitle": "How Can Distributors Set a Wholesale Water Bottle After-Sales Service Policy?",
+      "cover": "/media/blog/after-sales-service-policy-20261212.webp",
+      "source": "generated editorial photograph; not an exact XUYI product or factory inspection record",
+      "sha256": "ec5c8de8d1476e5fe979c2dd62d26bcfa48460489504d2975df6bd73da177ac0",
+      "reviewDecision": "owner-selected-contextual-cover-2026-12-12",
+      "visualReview": "actual rendered WebP inspected after compression",
+      "provenance": "AI-generated contextual editorial image; no logo, customer, factory or test claim",
+      "usageDisclosure": "Contextual illustration; no claim of a pictured XUYI customer, XUYI factory, exact SKU or certification"
+    },
+    {
+      "slug": "what-should-importers-prepare-before-listing-custom-water-bottles-on-an-online-marketplace",
+      "visualScene": "An ecommerce merchandising desk with reusable bottles, a camera, product sheets and a shipping carton.",
+      "buyerContext": "importers preparing custom bottle marketplace data",
+      "articleUse": "product-data, variation and listing launch workflow",
+      "sceneMatch": "The product sheets, camera and carton match the article's structured marketplace preparation process.",
+      "topicAnchors": [
+        "marketplace",
+        "product data",
+        "variation mapping"
+      ],
+      "productVisibility": "context-only",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "articleTitle": "What Should Importers Prepare Before Listing Custom Water Bottles on an Online Marketplace?",
+      "cover": "/media/blog/marketplace-product-data-20261212.webp",
+      "source": "generated editorial photograph; not an exact XUYI product or factory inspection record",
+      "sha256": "1dab6968b2c66ff2683bc7f3dbdfb94d85ba92ee7aa8beb26e49b47eafd3c9fb",
+      "reviewDecision": "owner-selected-contextual-cover-2026-12-12",
+      "visualReview": "actual rendered WebP inspected after compression",
+      "provenance": "AI-generated contextual editorial image; no logo, customer, factory or test claim",
+      "usageDisclosure": "Contextual illustration; no claim of a pictured XUYI customer, XUYI factory, exact SKU or certification"
+    },
+    {
+      "slug": "how-should-retailers-test-a-small-water-bottle-color-range-before-reordering",
+      "visualScene": "A small retail shelf where a buyer arranges reusable water bottles in a controlled colour range.",
+      "buyerContext": "retail buyers testing a small bottle assortment before reorder",
+      "articleUse": "colour pilot, shelf constraints and replenishment decision",
+      "sceneMatch": "The retail shelf and arranged colour range match the article's small-pilot reorder workflow.",
+      "topicAnchors": [
+        "retail assortment",
+        "colour pilot",
+        "reorder"
+      ],
+      "productVisibility": "context-only",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "articleTitle": "How Should Retailers Test a Small Water Bottle Color Range Before Reordering?",
+      "cover": "/media/blog/retail-color-range-test-20261212.webp",
+      "source": "generated editorial photograph; not an exact XUYI product or factory inspection record",
+      "sha256": "c9ca4acbc25a95e1a05e4bfa70417aecf70afaefa409a8d38620482a5693be18",
+      "reviewDecision": "owner-selected-contextual-cover-2026-12-12",
+      "visualReview": "actual rendered WebP inspected after compression",
+      "provenance": "AI-generated contextual editorial image; no logo, customer, factory or test claim",
+      "usageDisclosure": "Contextual illustration; no claim of a pictured XUYI customer, XUYI factory, exact SKU or certification"
     }
   ]
 }
