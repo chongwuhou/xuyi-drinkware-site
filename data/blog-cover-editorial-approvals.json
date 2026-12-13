@@ -1655,6 +1655,90 @@
       "visualReview": "actual rendered WebP inspected after compression",
       "provenance": "AI-generated contextual editorial image; no logo, customer, factory or test claim",
       "usageDisclosure": "Contextual illustration; no claim of a pictured XUYI customer, XUYI factory, exact SKU or certification"
+    },
+    {
+      "slug": "what-should-buyers-check-before-ordering-measurement-marked-water-bottles-in-bulk",
+      "visualScene": "Buyer inspecting printed volume graduations on a reusable bottle beside approved sample paperwork.",
+      "buyerContext": "wholesale buyers approving measurement-marked bottle variants",
+      "articleUse": "ml and approximate oz wording, sample approval and receiving checks",
+      "sceneMatch": "The close inspection of bottle graduations and sample records matches the article's measurement-marked procurement decision.",
+      "topicAnchors": [
+        "graduations",
+        "measurement",
+        "bulk"
+      ],
+      "productVisibility": "context-only",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "articleTitle": "What Should Buyers Check Before Ordering Measurement-Marked Water Bottles in Bulk?",
+      "cover": "/media/blog/measurement-marked-bottle-bulk-check-20261213.webp",
+      "source": "assets/blog/measurement-marked-bottle-bulk-check-20261213.webp",
+      "sha256": "72409a7ced6a415ac5d4216e47cc5ada5f696dd5c4f34bfc2548788a63c4eb44",
+      "reviewDecision": "owner-selected-contextual-cover-2026-12-13",
+      "visualReview": "Actual rendered 1200x800 WebP inspected after compression; natural warehouse scene; no logo, customer, factory or test claim.",
+      "provenance": "AI-generated contextual editorial image; not a pictured XUYI product, customer, factory, measurement result or certification.",
+      "usageDisclosure": "Contextual illustration; no claim of a pictured XUYI customer, exact SKU, factory test or certification"
+    },
+    {
+      "slug": "how-should-importers-test-water-bottle-carry-handles-before-a-wholesale-order",
+      "visualScene": "Buyer testing a reusable bottle carry handle beside sample bottles and a backpack in a stockroom.",
+      "buyerContext": "importers comparing carry-handle configurations for wholesale orders",
+      "articleUse": "handle attachment, movement, cleaning access, snagging and packing review",
+      "sceneMatch": "The buyer's hands-on handle test beside samples and a bag matches the article's use-case approval workflow.",
+      "topicAnchors": [
+        "carry handle",
+        "sample test",
+        "wholesale"
+      ],
+      "productVisibility": "context-only",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "articleTitle": "How Should Importers Test Water Bottle Carry Handles Before a Wholesale Order?",
+      "cover": "/media/blog/bottle-carry-handle-wholesale-test-20261213.webp",
+      "source": "assets/blog/bottle-carry-handle-wholesale-test-20261213.webp",
+      "sha256": "f591b8ce2b7511acd74b41af0a41e4e70e0937c57e1bf538cdb94bbdbf3655ad",
+      "reviewDecision": "owner-selected-contextual-cover-2026-12-13",
+      "visualReview": "Actual rendered 1200x800 WebP inspected after compression; natural stockroom handling scene; no logo, customer, factory or load claim.",
+      "provenance": "AI-generated contextual editorial image; not a pictured XUYI product, customer, factory, durability result or certification.",
+      "usageDisclosure": "Contextual illustration; no claim of a pictured XUYI customer, exact SKU, factory test or certification"
+    },
+    {
+      "slug": "what-should-distributors-confirm-before-using-multilingual-water-bottle-packaging-labels",
+      "visualScene": "Packaging coordinator reviewing multilingual label proofs and carton samples at an importer worktable.",
+      "buyerContext": "distributors coordinating multilingual bottle packaging across markets",
+      "articleUse": "language ownership, identity fields, identifiers, proof revisions and receiving",
+      "sceneMatch": "The packaging review scene with label proofs and cartons matches the article's multilingual handoff and revision-control decision.",
+      "topicAnchors": [
+        "multilingual labels",
+        "packaging",
+        "revision control"
+      ],
+      "productVisibility": "context-only",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "articleTitle": "What Should Distributors Confirm Before Using Multilingual Water Bottle Packaging Labels?",
+      "cover": "/media/blog/multilingual-bottle-label-handoff-20261213.webp",
+      "source": "assets/blog/multilingual-bottle-label-handoff-20261213.webp",
+      "sha256": "33f37dd208df097376f4f8bb77e0d7ca8839a59f93aa5ccab3d6e876b6826d10",
+      "reviewDecision": "owner-selected-contextual-cover-2026-12-13",
+      "visualReview": "Actual rendered 1200x800 WebP inspected after compression; natural importer packaging review scene; no readable brand, customer, compliance or product claim.",
+      "provenance": "AI-generated contextual editorial image; not a pictured XUYI product, customer, factory, label approval or certification.",
+      "usageDisclosure": "Contextual illustration; no claim of a pictured XUYI customer, exact SKU, factory test or certification"
     }
   ]
 }
