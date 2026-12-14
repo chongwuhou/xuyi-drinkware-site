@@ -1739,6 +1739,90 @@
       "visualReview": "Actual rendered 1200x800 WebP inspected after compression; natural importer packaging review scene; no readable brand, customer, compliance or product claim.",
       "provenance": "AI-generated contextual editorial image; not a pictured XUYI product, customer, factory, label approval or certification.",
       "usageDisclosure": "Contextual illustration; no claim of a pictured XUYI customer, exact SKU, factory test or certification"
+    },
+    {
+      "slug": "what-should-buyers-confirm-about-water-bottle-neck-finish-and-cap-thread-before-a-bulk-order",
+      "visualScene": "Importer sample table with unbranded reusable bottles, loose caps, a caliper and a buyer comparing neck and cap thread fit.",
+      "buyerContext": "importers, distributors and quality buyers comparing closure configurations before bulk purchase",
+      "articleUse": "neck finish, cap thread, gasket fit and RFQ evidence review",
+      "sceneMatch": "The sample-table inspection and paired bottle-and-cap review directly match the closure-fit procurement decision in the guide.",
+      "topicAnchors": [
+        "neck finish",
+        "cap thread",
+        "RFQ"
+      ],
+      "articleTitle": "What Should Buyers Confirm About Water Bottle Neck Finish and Cap Thread Before a Bulk Order?",
+      "cover": "/media/blog/neck-finish-cap-thread-wholesale-check-20261214.webp",
+      "source": "assets/blog/neck-finish-cap-thread-wholesale-check-20261214.webp",
+      "sha256": "11114bea8ddba045c0f06ef89ab2be1079b9c71819dcea41707d0d0029def581",
+      "productVisibility": "context-only",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "reviewDecision": "owner-selected-contextual-cover-2026-12-14",
+      "visualReview": "Actual rendered 1200x800 WebP inspected after compression; natural documentary procurement scene; no logo, customer, factory or test claim.",
+      "provenance": "AI-generated contextual editorial image; not a pictured XUYI product, customer, factory, test result or certification.",
+      "usageDisclosure": "Contextual illustration; no claim of a pictured XUYI customer, exact SKU, factory result or certification."
+    },
+    {
+      "slug": "how-should-distributors-test-reusable-water-bottle-stability-before-a-wholesale-order",
+      "visualScene": "Distributor receiving table with plain reusable bottles, a tray and a buyer checking upright stability.",
+      "buyerContext": "distributors and warehouse teams checking bottle stability in display, handling and receiving situations",
+      "articleUse": "base contact, dry and wet surface observation, display and receiving evidence",
+      "sceneMatch": "The warehouse receiving scene and hand check of upright bottles directly match the distributor stability-testing decision in the guide.",
+      "topicAnchors": [
+        "stability",
+        "receiving",
+        "display"
+      ],
+      "articleTitle": "How Should Distributors Test Reusable Water Bottle Stability Before a Wholesale Order?",
+      "cover": "/media/blog/water-bottle-stability-wholesale-test-20261214.webp",
+      "source": "assets/blog/water-bottle-stability-wholesale-test-20261214.webp",
+      "sha256": "5a4f55bda69418f4fd390df9556a6947b76614d2b5d1d2cee3853e65ba210f3d",
+      "productVisibility": "context-only",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "reviewDecision": "owner-selected-contextual-cover-2026-12-14",
+      "visualReview": "Actual rendered 1200x800 WebP inspected after compression; natural documentary procurement scene; no logo, customer, factory or test claim.",
+      "provenance": "AI-generated contextual editorial image; not a pictured XUYI product, customer, factory, test result or certification.",
+      "usageDisclosure": "Contextual illustration; no claim of a pictured XUYI customer, exact SKU, factory result or certification."
+    },
+    {
+      "slug": "what-should-importers-define-for-water-bottle-surface-finish-and-scratch-acceptance-before-production",
+      "visualScene": "Importer and quality inspector comparing matte, semi-gloss and translucent unbranded bottle samples under soft side light.",
+      "buyerContext": "importers and quality teams defining surface appearance, mark acceptance and change control before production",
+      "articleUse": "surface finish language, scratch examples, viewing conditions, decoration and packaging review",
+      "sceneMatch": "The sample-room review of different surfaces with a cloth and inspection sheet directly matches the appearance-acceptance decision in the guide.",
+      "topicAnchors": [
+        "surface finish",
+        "scratch acceptance",
+        "importer QC"
+      ],
+      "articleTitle": "What Should Importers Define for Water Bottle Surface Finish and Scratch Acceptance Before Production?",
+      "cover": "/media/blog/water-bottle-surface-finish-scratch-acceptance-20261214.webp",
+      "source": "assets/blog/water-bottle-surface-finish-scratch-acceptance-20261214.webp",
+      "sha256": "76403ec37cf5544d5636f84f3129fea2c554310a7e70abeed903449daf8592a3",
+      "productVisibility": "context-only",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "reviewDecision": "owner-selected-contextual-cover-2026-12-14",
+      "visualReview": "Actual rendered 1200x800 WebP inspected after compression; natural documentary procurement scene; no logo, customer, factory or test claim.",
+      "provenance": "AI-generated contextual editorial image; not a pictured XUYI product, customer, factory, test result or certification.",
+      "usageDisclosure": "Contextual illustration; no claim of a pictured XUYI customer, exact SKU, factory result or certification."
     }
   ]
 }
