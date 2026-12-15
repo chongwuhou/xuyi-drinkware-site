@@ -1823,6 +1823,90 @@
       "visualReview": "Actual rendered 1200x800 WebP inspected after compression; natural documentary procurement scene; no logo, customer, factory or test claim.",
       "provenance": "AI-generated contextual editorial image; not a pictured XUYI product, customer, factory, test result or certification.",
       "usageDisclosure": "Contextual illustration; no claim of a pictured XUYI customer, exact SKU, factory result or certification."
+    },
+    {
+      "slug": "what-should-buyers-put-in-a-wholesale-water-bottle-technical-specification-sheet-before-requesting-quotes",
+      "visualScene": "Natural importer procurement desk with unbranded reusable bottle samples, a measuring tool, blank specification sheet and laptop.",
+      "buyerContext": "wholesale and OEM water bottle buyers comparing supplier quotes",
+      "articleUse": "technical specification sheet and like-for-like quote preparation",
+      "sceneMatch": "The procurement desk, bottle samples and measurement tools directly match the article's specification-sheet workflow.",
+      "topicAnchors": [
+        "specification sheet",
+        "quote comparison",
+        "capacity"
+      ],
+      "productVisibility": "context-only",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "articleTitle": "What Should Buyers Put in a Wholesale Water Bottle Technical Specification Sheet Before Requesting Quotes?",
+      "cover": "/media/blog/wholesale-water-bottle-spec-sheet-oem-quote-20261215.webp",
+      "source": "assets/blog/wholesale-water-bottle-spec-sheet-oem-quote-20261215.webp",
+      "sha256": "7338121c8e4d20994424249560137cb6d0ea8d63e481e06efe28b4c1ba6a9030",
+      "reviewDecision": "owner-selected-contextual-cover-2026-12-15",
+      "visualReview": "Actual rendered 1200x800 WebP inspected after compression; natural documentary procurement scene; no logo or readable claim.",
+      "provenance": "AI-generated contextual editorial image; not a pictured XUYI product, customer, factory, test result or certification.",
+      "usageDisclosure": "Contextual illustration; no claim of a pictured XUYI customer, exact SKU, factory result or certification"
+    },
+    {
+      "slug": "how-should-importers-use-a-water-bottle-supplier-capability-questionnaire-before-an-oem-order",
+      "visualScene": "Natural factory-office review with an importer and supplier comparing unbranded bottle samples, caps, carton and a blank capability questionnaire.",
+      "buyerContext": "importers qualifying water bottle suppliers for OEM programmes",
+      "articleUse": "supplier capability questionnaire and evidence review",
+      "sceneMatch": "The sample review and blank questionnaire match the article's process-owner, evidence and readiness-scoring workflow.",
+      "topicAnchors": [
+        "supplier questionnaire",
+        "process ownership",
+        "OEM readiness"
+      ],
+      "productVisibility": "context-only",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "articleTitle": "How Should Importers Use a Water Bottle Supplier Capability Questionnaire Before an OEM Order?",
+      "cover": "/media/blog/water-bottle-supplier-capability-questionnaire-20261215.webp",
+      "source": "assets/blog/water-bottle-supplier-capability-questionnaire-20261215.webp",
+      "sha256": "27329bc1c7a055d5ec1b77b403e3fa29c58f3deff2f23beaceb01fdc924ee735",
+      "reviewDecision": "owner-selected-contextual-cover-2026-12-15",
+      "visualReview": "Actual rendered 1200x800 WebP inspected after compression; natural documentary supplier-review scene; no logo or readable claim.",
+      "provenance": "AI-generated contextual editorial image; not a pictured XUYI product, customer, factory, test result or certification.",
+      "usageDisclosure": "Contextual illustration; no claim of a pictured XUYI customer, exact SKU, factory result or certification"
+    },
+    {
+      "slug": "what-should-conference-organizers-confirm-before-ordering-custom-water-bottles-for-delegate-kits",
+      "visualScene": "Natural conference-room procurement scene with a planner comparing reusable bottles, blank delegate kit packaging, lanyards and an acceptance checklist.",
+      "buyerContext": "conference and event procurement teams ordering delegate kits",
+      "articleUse": "custom bottle, artwork, packed-kit and venue receiving decisions",
+      "sceneMatch": "The planner, bottle comparison and kit components directly match the article's complete event-kit sourcing workflow.",
+      "topicAnchors": [
+        "delegate kit",
+        "custom bottle",
+        "receiving check"
+      ],
+      "productVisibility": "context-only",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "articleTitle": "What Should Conference Organizers Confirm Before Ordering Custom Water Bottles for Delegate Kits?",
+      "cover": "/media/blog/conference-delegate-water-bottle-kit-sourcing-20261215.webp",
+      "source": "assets/blog/conference-delegate-water-bottle-kit-sourcing-20261215.webp",
+      "sha256": "978efae1e95f4724ceaeea2dcd3648b45eff0b5a41d172e7b979f780733de195",
+      "reviewDecision": "owner-selected-contextual-cover-2026-12-15",
+      "visualReview": "Actual rendered 1200x800 WebP inspected after compression; natural documentary event-procurement scene; no logo or readable claim.",
+      "provenance": "AI-generated contextual editorial image; not a pictured XUYI product, customer, factory, test result or certification.",
+      "usageDisclosure": "Contextual illustration; no claim of a pictured XUYI customer, exact SKU, factory result or certification"
     }
   ]
 }
