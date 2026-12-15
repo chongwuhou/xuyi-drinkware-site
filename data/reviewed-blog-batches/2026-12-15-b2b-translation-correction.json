@@ -2,7 +2,7 @@
   "batchDate": "2026-12-15",
   "type": "reviewed-blog-translation-correction",
   "sourceBatch": "data/reviewed-blog-batches/2026-12-15-b2b-procurement-guides.json",
-  "scope": "Only the FAQ and buyer-decision-matrix blocks of the 12 non-English detail pages were corrected through /api/admin/page-translations bulk-update; English正文、发布日期、封面、正文、产品内链、相关阅读和发布列表均保持不变。",
+  "scope": "Only FAQ and buyer-decision-matrix blocks of the 12 non-English detail pages were corrected through the authenticated page-translations bulk-update endpoint; English正文、发布日期、封面、正文、产品内链、相关阅读和发布列表均保持不变。",
   "locales": [
     "es",
     "pt",
@@ -26,5 +26,7 @@
     "no Google translation API",
     "no direct static HTML or D1 SQL"
   ],
-  "d1PublishRevisionBefore": 1124
+  "d1PublishRevisionBefore": 1124,
+  "d1PublishRevisionAfter": 1125,
+  "productionRun": 49436610925
 }

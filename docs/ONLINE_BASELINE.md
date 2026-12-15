@@ -1,21 +1,21 @@
 # XUYI 线上基线记录
 
-更新时间：2026-12-12（当次验收记录；当前值始终以线上 `build-meta.json` 实时回读为准）。
+更新时间：2026-12-15（当次验收记录；当前值始终以线上 `build-meta.json` 实时回读为准）。
 
 这份文件只记录线上实际版本。任何本地构建、旧 snapshot 或未部署提交都不能替代线上证据。
 
-## 本次线上回读
+## 2026-12-12 历史线上回读
 
 | 项目 | 实际值 |
 | --- | --- |
 | Pages 项目 | xuyi-drinkware-site |
-| sourceRevision | `523660b392d3c7a65ed04ca720f99aff83f45d55` |
-| publishRevision | 1118 |
-| generatedAt | 2026-12-12T04:38:25.906491+00:00（北京时间 12:38:25） |
+| sourceRevision | `884c8564c7ced64386225e121322675af1027521` |
+| publishRevision | 1125 |
+| generatedAt | 2026-12-15T01:17:51.738124+00:00（北京时间 09:17:51） |
 | 发布语言 | en, es, pt, ru, tr |
 | 产品页存储 | static |
 | 线上静态型号 | 254；溢出 0 |
-| build-meta 文件数量 | 全站 2787；产品 255；博客 164 |
+| build-meta 文件数量 | 全站 2841；产品 255；Blog 文件数以同一 build-meta / D1 快照实时回读为准 |
 | 线上产品目录与内容来源 | cloudflare-d1:xuyi_product_catalog+xuyi_product_content |
 
 ## 发布与回读证据
@@ -109,4 +109,15 @@
 - **Media:** 1200×800 WebP covers, 91,412 / 106,390 / 104,730 bytes; SHA-256: `11114bea8ddba045c0f06ef89ab2be1079b9c71819dcea41707d0d0029def581`, `5a4f55bda69418f4fd390df9556a6947b76614d2b5d1d2cee3853e65ba210f3d`, `76403ec37cf5544d5636f84f3129fea2c554310a7e70abeed903449daf8592a3`.
 - **Independent online readback:** 15/15 locale detail URLs HTTP 200 with one H1, self-canonical, six hreflang values, FAQPage JSON-LD, seven article sections, three product links, three related links and four visible FAQs; all five Blog lists show newest-first order; 15/15 sitemap URLs have `2026-12-14` lastmod; all three public R2 covers return `image/webp` with matching SHA.
 - **Build meta at verification:** `publishRevision=1122`, `staticModelCount=254`, `fileCount=2823`. Search-engine indexing or ranking is not claimed.
+
+## 2026-12-15 | Three B2B procurement guides and multilingual correction
+
+- **Production workflow:** GitHub Actions [run #1328](https://github.com/chongwuhou/xuyi-drinkware-site/actions/runs/49436610925); `build-and-validate` and `deploy-and-verify` both succeeded, including the second clean rebuild, Pages deployment and live revision fence.
+- **Source/deployment revision at this release:** `884c8564c7ced64386225e121322675af1027521`; the reviewed correction record is `data/reviewed-blog-batches/2026-12-15-b2b-translation-correction.json`.
+- **D1:** Three new English articles plus 12 configured-locale translations were published at revision 1124. A guarded CMS `bulk-update` then corrected only the FAQ and buyer-decision-matrix blocks for the 12 ES/PT/RU/TR pages, advancing D1 to **1125**. Existing titles, descriptions, publication dates,正文、封面、产品内链、相关阅读和列表顺序 were preserved.
+- **Published English guides:** [wholesale water bottle specification sheet](https://xuyibottles.com/blog/what-should-buyers-put-in-a-wholesale-water-bottle-technical-specification-sheet-before-requesting-quotes/), [supplier capability questionnaire](https://xuyibottles.com/blog/how-should-importers-use-a-water-bottle-supplier-capability-questionnaire-before-an-oem-order/) and [conference delegate kit sourcing](https://xuyibottles.com/blog/what-should-conference-organizers-confirm-before-ordering-custom-water-bottles-for-delegate-kits/).
+- **Content scope:** Each article has seven substantive English sections, ten buyer checks, four FAQs, a five-row decision matrix, three evidence references, three contextual product links and three related guides. The four target locales received localized FAQ questions/answers and localized decision-matrix titles, headings and rows; no English fallback remains in those blocks.
+- **Media:** `wholesale-water-bottle-spec-sheet-oem-quote-20261215.webp` 95,474 bytes, SHA-256 `7338121c8e4d20994424249560137cb6d0ea8d63e481e06efe28b4c1ba6a9030`; `water-bottle-supplier-capability-questionnaire-20261215.webp` 120,802 bytes, SHA-256 `27329bc1c7a055d5ec1b77b403e3fa29c58f3deff2f23beaceb01fdc924ee735`; `conference-delegate-water-bottle-kit-sourcing-20261215.webp` 109,646 bytes, SHA-256 `978efae1e95f4724ceaeea2dcd3648b45eff0b5a41d172e7b979f780733de195`.
+- **Final online readback:** sourceRevision=`884c8564c7ced64386225e121322675af1027521`, publishRevision=`1125`, five locales, 254 static models, 0 overflow and 2,841 generated files. 15/15 detail pages, 5/5 Blog lists and 15/15 sitemap URLs passed; every detail had one H1, self-canonical, six hreflang links, FAQPage JSON-LD, seven article sections, four visible FAQs, three product links and three related-guide cards. All three R2 covers returned HTTP 200, `image/webp`, and exact reviewed SHA-256 bytes. Search-engine indexing or ranking is not claimed.
+- **Publishing boundary:** no browser publishing, Google translation API, direct static HTML edit, direct D1 SQL or duplicate R2 upload was used. The multilingual correction used the existing authenticated CMS page-translation endpoint with pre-write readback and guarded scope.
 
