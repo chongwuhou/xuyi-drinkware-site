@@ -1,6 +1,6 @@
 # XUYI 线上基线记录
 
-更新时间：2026-12-15（当次验收记录；当前值始终以线上 `build-meta.json` 实时回读为准）。
+更新时间：2026-12-16（当次验收记录；当前值始终以线上 `build-meta.json` 实时回读为准）。
 
 这份文件只记录线上实际版本。任何本地构建、旧 snapshot 或未部署提交都不能替代线上证据。
 
@@ -9,14 +9,23 @@
 | 项目 | 实际值 |
 | --- | --- |
 | Pages 项目 | xuyi-drinkware-site |
-| sourceRevision | `f1fcd0d649630654fb51829965ee9b213127f6c0` |
-| publishRevision | 1125 |
-| generatedAt | 2026-12-15T01:25:23.549559+00:00（北京时间 09:25:23） |
+| sourceRevision | `1838373af620c07d0dbdf8ad51c98503cf724cba` |
+| publishRevision | 1127 |
+| generatedAt | 2026-12-16T01:32:35.088912+00:00（北京时间 09:32:35） |
 | 发布语言 | en, es, pt, ru, tr |
 | 产品页存储 | static |
 | 线上静态型号 | 254；溢出 0 |
-| build-meta 文件数量 | 全站 2841；产品 255；Blog 文件数以同一 build-meta / D1 快照实时回读为准 |
+| build-meta 文件数量 | 全站 2856；产品 254；Blog 文件数以同一 build-meta / D1 快照实时回读为准 |
 | 线上产品目录与内容来源 | cloudflare-d1:xuyi_product_catalog+xuyi_product_content |
+
+## 2026-12-16 | Three B2B procurement guides published to D1/R2
+
+- **Production workflow:** [run #1333](https://github.com/chongwuhou/xuyi-drinkware-site/actions/runs/49693175258) passed both `build-and-validate` and `deploy-and-verify`, including the second clean source rebuild, Pages deployment and online revision fence.
+- **Source/deployment revision:** `1838373af620c07d0dbdf8ad51c98503cf724cba`; D1 publishRevision **1127**; five configured public locales; 254 static product models; 2,856 generated files.
+- **Published guides:** [sample retention file for repeat orders](https://xuyibottles.com/blog/how-should-b2b-buyers-build-a-water-bottle-sample-retention-file-for-repeat-orders/), [multi-market artwork changes](https://xuyibottles.com/blog/what-should-importers-confirm-when-water-bottle-artwork-changes-between-markets/) and [ERP unit-of-measure and case-pack approval](https://xuyibottles.com/blog/how-can-retailers-approve-water-bottle-unit-of-measure-and-case-pack-data-before-erp-upload/). Each has seven substantive English sections, ten buyer checks, four FAQs, a decision matrix, three cited sources, three product links and three related guides; ES/PT/RU/TR have localized content blocks and UI labels.
+- **Online readback:** 15/15 detail pages returned HTTP 200 with one H1, seven article sections, four FAQ questions in visible/structured content, three product links, three related cards, self canonical and six hreflang links. All five Blog lists contain all three slugs; sitemap contains each new slug in five locale URLs.
+- **Media:** all three reviewed R2 covers returned HTTP 200, `image/webp`, exact SHA-256 bytes and sizes 72,370 / 80,968 / 108,452 bytes. The visual approval ledger and machine metadata are committed in `data/blog-cover-editorial-approvals.json` and `data/blog-images-reviewed-20261216.json`.
+- **Release safety:** #1332 was correctly blocked by the production revision fence because its artifact was built for 1126 while D1 had advanced to 1127; no partial static deployment was accepted. #1333 rebuilt from the fresh 1127 snapshot and passed. No browser publishing, Google translation API, direct static HTML edit or direct D1 SQL was used.
 
 ## 发布与回读证据
 
