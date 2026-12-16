@@ -230,5 +230,7 @@
     "all D1 configured public locales receive localized content",
     "three covers visually reviewed, WebP 1200x800 and 30-350KB",
     "no Google translation API and no direct static HTML edit"
-  ]
+  ],
+  "d1PublishRevisionBefore": 1126,
+  "d1PublishRevisionAfter": 1127
 }
