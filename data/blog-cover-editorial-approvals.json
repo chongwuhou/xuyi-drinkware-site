@@ -816,6 +816,90 @@
       },
       "reviewDecision": "visually-reviewed-approved",
       "visualReview": "actual-image-and-article-compared"
+    },
+    {
+      "slug": "how-should-buyers-source-wholesale-water-bottles-with-straws-for-gym-and-outdoor-retail",
+      "articleTitle": "How Should Buyers Source Wholesale Water Bottles With Straws for Gym and Outdoor Retail?",
+      "cover": "/media/blog/straw-bottle-buyer-20261217.webp",
+      "source": "_local_ops/publish-20261217/straw-bottle-buyer-20261217.webp",
+      "sha256": "b520a0ceb705a3d210da9d6b4f8d00e60cf0e6f7f3e01feda5cd3df87513acac",
+      "visualScene": "Natural warehouse sourcing scene: buyer compares reusable straw bottles, labels and component notes on a packing table, with no logos or overlay text.",
+      "buyerContext": "Gym and outdoor retail buyers comparing straw-bottle configurations before a wholesale order.",
+      "articleUse": "Straw-lid, capacity, sample, packaging and variant approval.",
+      "sceneMatch": "The buyer, bottles and component notes support a sourcing workflow without claiming an XUYI factory test.",
+      "topicAnchors": [
+        "wholesale water bottles with straws",
+        "gym retail",
+        "outdoor retail"
+      ],
+      "productVisibility": "clearly-visible",
+      "provenance": "AI-generated natural editorial illustration reviewed for this article; not an exact final SKU, customer or factory-line claim.",
+      "usageDisclosure": "Natural editorial cover; bottles and paperwork are illustrative, and final SKU, artwork and production evidence require confirmation.",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "actual-image-and-article-compared"
+    },
+    {
+      "slug": "what-should-buyers-check-on-a-curved-plastic-water-bottle-before-approving-a-printed-logo",
+      "articleTitle": "What Should Buyers Check on a Curved Plastic Water Bottle Before Approving a Printed Logo?",
+      "cover": "/media/blog/curved-logo-print-area-20261217.webp",
+      "source": "_local_ops/publish-20261217/curved-logo-print-area-20261217.webp",
+      "sha256": "b6a9d1cca473b08b656c39bedb185bd9db3389f5193f9627483c270d3ce3217b",
+      "visualScene": "Natural workshop scene: buyer and print technician inspect a blank curved bottle panel with a ruler and colour references, with no logos or readable overlay text.",
+      "buyerContext": "OEM buyers approving a printed logo on a curved plastic bottle.",
+      "articleUse": "Print panel, colour proof, orientation, durability and packaging approval.",
+      "sceneMatch": "The blank panel, ruler and proof review match the article approval workflow without claiming a production result.",
+      "topicAnchors": [
+        "custom water bottles with logo",
+        "curved plastic bottle",
+        "printed logo approval"
+      ],
+      "productVisibility": "clearly-visible",
+      "provenance": "AI-generated natural editorial illustration reviewed for this article; not an exact final SKU, customer or factory-line claim.",
+      "usageDisclosure": "Natural editorial cover; the panel and colour references are illustrative, and final artwork requires a confirmed sample.",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "actual-image-and-article-compared"
+    },
+    {
+      "slug": "how-should-importers-confirm-straw-lid-handle-and-bottle-body-compatibility-before-bulk-order",
+      "articleTitle": "How Should Importers Confirm Straw-Lid, Handle and Bottle-Body Compatibility Before a Bulk Order?",
+      "cover": "/media/blog/straw-lid-component-compatibility-20261217.webp",
+      "source": "_local_ops/publish-20261217/straw-lid-component-compatibility-20261217.webp",
+      "sha256": "eb87696b5bcece098884ba794c72fcdaa777a2f8266d60bb88a5d9cb8b6da2b5",
+      "visualScene": "Natural procurement workbench: buyer checks a bottle body, straw lid, sealing ring and carry handle together, with no logos or readable overlay text.",
+      "buyerContext": "Importers validating bottle-component compatibility before a bulk order.",
+      "articleUse": "Interface mapping, assembled sample, variant matrix and change control.",
+      "sceneMatch": "The component check supports a compatibility workflow without claiming a pictured XUYI sample or test result.",
+      "topicAnchors": [
+        "straw lid compatibility",
+        "bottle handle",
+        "bulk order inspection"
+      ],
+      "productVisibility": "clearly-visible",
+      "provenance": "AI-generated natural editorial illustration reviewed for this article; not an exact SKU, customer or factory-line claim.",
+      "usageDisclosure": "Natural editorial cover; components are illustrative, and compatibility requires an exact model-linked sample.",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "actual-image-and-article-compared"
     }
   ]
 }
