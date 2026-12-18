@@ -1,8 +1,8 @@
 {
   "batchId": "2026-12-19-b2b-procurement-guides",
-  "status": "publishing",
+  "status": "ready_for_publish_attempt",
   "type": "b2b-procurement-guides",
-  "sourceRevision": "b1e9b4097517474cad886923ee1a4aa8a7ba2297",
+  "sourceRevision": "7108ab614bcfa923fc9a915239076f06a6fa3315",
   "sourceLocale": "en",
   "slugs": [
     "how-should-employers-source-custom-reusable-water-bottles-for-new-hire-onboarding-kits",
@@ -12,14 +12,17 @@
   "media": [
     {
       "path": "/media/blog/employee-onboarding-reusable-water-bottles-20261219.webp",
+      "sourcePath": "../assets/blog/employee-onboarding-reusable-water-bottles-20261219.webp",
       "sha256": "77eb87a1989b73779c4463465362074a0e2ed0c24aca7ffcdc37ae2a9577ed7b"
     },
     {
       "path": "/media/blog/restaurant-catering-reusable-water-bottles-20261219.webp",
+      "sourcePath": "../assets/blog/restaurant-catering-reusable-water-bottles-20261219.webp",
       "sha256": "dc6ac68de693bb0fbbcb8ca19fe9f2eaf0e8e1255597854f3a953c7a7928af07"
     },
     {
       "path": "/media/blog/event-rental-reusable-water-bottles-20261219.webp",
+      "sourcePath": "../assets/blog/event-rental-reusable-water-bottles-20261219.webp",
       "sha256": "03b1ce14ee6c4974446955793688b24f48a187b4a243aae0e1841387be430c85"
     }
   ],
@@ -27,7 +30,12 @@
   "qualityGates": {
     "topicDeduplication": "passed",
     "localSourceQuality": "passed",
+    "minimumEnglishSectionCharacters": 791,
     "localizedDrafts": "12/12",
-    "coverReview": "passed"
-  }
+    "coverReview": "passed",
+    "mediaSourcePath": "repository-root-assets"
+  },
+  "notes": [
+    "Not published yet; production revision must be read back after the guarded D1/R2 batch step."
+  ]
 }
