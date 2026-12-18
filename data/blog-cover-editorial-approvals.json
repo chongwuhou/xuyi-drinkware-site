@@ -900,6 +900,90 @@
       },
       "reviewDecision": "visually-reviewed-approved",
       "visualReview": "actual-image-and-article-compared"
+    },
+    {
+      "slug": "how-should-yoga-studios-source-custom-wholesale-water-bottles-for-members-and-retail",
+      "articleTitle": "How Should Yoga Studios Source Custom Wholesale Water Bottles for Members and Retail?",
+      "cover": "/media/blog/yoga-studio-wholesale-water-bottles-20261218.webp",
+      "source": "_local_ops/publish-20261218/yoga-cover.webp",
+      "sha256": "2a0daa91c13a7e97de090be4dbc9045f3fbc50bf7fdd9338e89930b8af222994",
+      "visualScene": "Sunlit yoga-studio reception table with a manager and buyer comparing unbranded reusable plastic bottle samples and an open sample box.",
+      "buyerContext": "Yoga studio owners, membership-kit buyers and front-desk retail buyers.",
+      "articleUse": "Member welcome kits, reception retail and retreat bottle sourcing.",
+      "sceneMatch": "The scene supports a yoga-studio sourcing workflow without claiming a pictured XUYI product, customer or factory test.",
+      "topicAnchors": [
+        "yoga studio",
+        "member kit",
+        "retail"
+      ],
+      "productVisibility": "clearly-visible",
+      "provenance": "AI-generated natural editorial illustration reviewed for this article; no logos or readable overlay text; not an exact SKU, customer or factory-line claim.",
+      "usageDisclosure": "Contextual editorial illustration, not a verified XUYI product, customer, factory, order or performance test.",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "actual-image-and-article-compared"
+    },
+    {
+      "slug": "what-should-retailers-check-before-ordering-reusable-water-bottles-for-farmers-market-merchandise",
+      "articleTitle": "What Should Retailers Check Before Ordering Reusable Water Bottles for Farmers’ Market Merchandise?",
+      "cover": "/media/blog/farmers-market-reusable-water-bottles-20261218.webp",
+      "source": "_local_ops/publish-20261218/farmers-cover.webp",
+      "sha256": "464bf60430281867176ae4466df98256a1a9066c4ca1d0f795f86e55a72e907e",
+      "visualScene": "Outdoor farmers-market stall with a buyer comparing colourful reusable bottle samples beside produce crates, a sample box and a clipboard with no readable text.",
+      "buyerContext": "Retail buyers, farmers-market vendors and local merchandise buyers.",
+      "articleUse": "Market-stall merchandise, logo gifts, small assortment pilots and replenishment.",
+      "sceneMatch": "The outdoor stall and sample comparison match a farmers-market merchandise workflow without claiming a pictured XUYI product, venue or sales result.",
+      "topicAnchors": [
+        "farmers market",
+        "retail assortment",
+        "sample display"
+      ],
+      "productVisibility": "clearly-visible",
+      "provenance": "AI-generated natural editorial illustration reviewed for this article; no logos or readable overlay text; not an exact SKU, customer or factory-line claim.",
+      "usageDisclosure": "Contextual editorial illustration, not a verified XUYI product, customer, market, order or sales result.",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "actual-image-and-article-compared"
+    },
+    {
+      "slug": "how-should-salons-source-custom-reusable-water-bottles-for-client-welcome-kits",
+      "articleTitle": "How Should Salons Source Custom Reusable Water Bottles for Client Welcome Kits?",
+      "cover": "/media/blog/salon-client-welcome-kit-water-bottles-20261218.webp",
+      "source": "_local_ops/publish-20261218/salon-cover.webp",
+      "sha256": "9ce1d078d5d306872dca126c0277fb711890bcb00be000ec8a3dabb3f3f8028",
+      "visualScene": "Salon reception with a salon owner and buyer comparing reusable bottle samples, a care-card mockup without readable text and a packing box.",
+      "buyerContext": "Salon owners, barber-shop buyers and multi-location kit planners.",
+      "articleUse": "Client welcome gifts, reception retail, loyalty kits and repeat orders.",
+      "sceneMatch": "The reception scene supports a salon welcome-kit sourcing workflow without claiming a pictured XUYI product, customer, salon or order result.",
+      "topicAnchors": [
+        "salon welcome kit",
+        "care card",
+        "multi-location reorder"
+      ],
+      "productVisibility": "clearly-visible",
+      "provenance": "AI-generated natural editorial illustration reviewed for this article; no logos or readable overlay text; not an exact SKU, customer or factory-line claim.",
+      "usageDisclosure": "Contextual editorial illustration, not a verified XUYI product, customer, salon, order or client-result claim.",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "actual-image-and-article-compared"
     }
   ]
 }
