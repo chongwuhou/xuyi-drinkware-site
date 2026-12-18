@@ -984,6 +984,90 @@
       },
       "reviewDecision": "visually-reviewed-approved",
       "visualReview": "actual-image-and-article-compared"
+    },
+    {
+      "slug": "how-should-employers-source-custom-reusable-water-bottles-for-new-hire-onboarding-kits",
+      "visualScene": "Office reception where HR and procurement buyers compare blank reusable bottle samples beside open employee welcome-kit boxes.",
+      "buyerContext": "HR teams, procurement buyers and multi-office onboarding planners.",
+      "articleUse": "New-hire welcome kits, employee gifts and repeat office rollouts.",
+      "sceneMatch": "The office reception, bottle samples and open welcome-kit boxes directly match the onboarding procurement scenario without claiming an actual XUYI customer or order.",
+      "topicAnchors": [
+        "employee onboarding",
+        "welcome kit",
+        "multi-office"
+      ],
+      "productVisibility": "clearly-visible",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "articleTitle": "How Should Employers Source Custom Reusable Water Bottles for New-Hire Onboarding Kits?",
+      "cover": "/media/blog/employee-onboarding-reusable-water-bottles-20261219.webp",
+      "source": "_local_ops/publish-20261219/onboarding-bottle-welcome-kits.webp",
+      "sha256": "77eb87a1989b73779c4463465362074a0e2ed0c24aca7ffcdc37ae2a9577ed7b",
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "actual-image-and-article-compared",
+      "provenance": "AI-generated natural editorial illustration reviewed for this article; no logos or readable overlay text; not an exact SKU, customer or factory-line claim.",
+      "usageDisclosure": "Contextual editorial illustration, not a verified XUYI product, customer, factory, order or performance test."
+    },
+    {
+      "slug": "what-should-restaurant-buyers-check-before-ordering-reusable-water-bottles-for-catering-teams",
+      "visualScene": "Restaurant catering preparation table where a procurement buyer checks blank reusable bottle samples beside service trays and packing cartons.",
+      "buyerContext": "Restaurant procurement managers, catering teams and hospitality buyers.",
+      "articleUse": "Staff hydration, table service, catering handoff and retail add-ons.",
+      "sceneMatch": "The restaurant preparation table, buyer, samples, trays and cartons directly match the catering procurement scenario without claiming an actual XUYI service operation.",
+      "topicAnchors": [
+        "restaurant procurement",
+        "catering team",
+        "service packing"
+      ],
+      "productVisibility": "clearly-visible",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "articleTitle": "What Should Restaurant Buyers Check Before Ordering Reusable Water Bottles for Catering Teams?",
+      "cover": "/media/blog/restaurant-catering-reusable-water-bottles-20261219.webp",
+      "source": "_local_ops/publish-20261219/restaurant-catering-bottle-procurement.webp",
+      "sha256": "dc6ac68de693bb0fbbcb8ca19fe9f2eaf0e8e1255597854f3a953c7a7928af07",
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "actual-image-and-article-compared",
+      "provenance": "AI-generated natural editorial illustration reviewed for this article; no logos or readable overlay text; not an exact SKU, customer or factory-line claim.",
+      "usageDisclosure": "Contextual editorial illustration, not a verified XUYI product, customer, factory, order or performance test."
+    },
+    {
+      "slug": "how-should-event-rental-companies-source-reusable-water-bottles-for-weddings-and-conferences",
+      "visualScene": "Event venue load-in where a rental coordinator and buyer check reusable bottle samples beside returnable crates and event equipment cases.",
+      "buyerContext": "Event rental companies, conference organisers and venue logistics buyers.",
+      "articleUse": "Conference delegate kits, wedding favours and returnable event bottle pools.",
+      "sceneMatch": "The venue load-in, coordinator, samples, returnable crates and equipment cases directly match event-rental handoff planning without claiming a pictured XUYI venue or client.",
+      "topicAnchors": [
+        "event rental",
+        "returnable bottles",
+        "venue handoff"
+      ],
+      "productVisibility": "clearly-visible",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "articleTitle": "How Should Event Rental Companies Source Reusable Water Bottles for Weddings and Conferences?",
+      "cover": "/media/blog/event-rental-reusable-water-bottles-20261219.webp",
+      "source": "_local_ops/publish-20261219/event-rental-reusable-bottle-logistics.webp",
+      "sha256": "03b1ce14ee6c4974446955793688b24f48a187b4a243aae0e1841387be430c85",
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "actual-image-and-article-compared",
+      "provenance": "AI-generated natural editorial illustration reviewed for this article; no logos or readable overlay text; not an exact SKU, customer or factory-line claim.",
+      "usageDisclosure": "Contextual editorial illustration, not a verified XUYI product, customer, factory, order or performance test."
     }
   ]
 }
