@@ -1068,6 +1068,87 @@
       "visualReview": "actual-image-and-article-compared",
       "provenance": "AI-generated natural editorial illustration reviewed for this article; no logos or readable overlay text; not an exact SKU, customer or factory-line claim.",
       "usageDisclosure": "Contextual editorial illustration, not a verified XUYI product, customer, factory, order or performance test."
+    },
+    {
+      "slug": "how-should-real-estate-brokerages-source-branded-reusable-water-bottles-for-open-houses",
+      "articleTitle": "How Should Real Estate Brokerages Source Branded Reusable Water Bottles for Open Houses?",
+      "cover": "/media/blog/exterior-brokerage-open-house-reusable-water-bottles.webp",
+      "source": "assets/blog/exterior-brokerage-open-house-reusable-water-bottles.webp",
+      "sha256": "2db1311e3369c8a5f15718e5c8fff183c7d64589c9bc86fe2f1b2b0a5b774a2c",
+      "visualScene": "A real-estate open-house welcome table with buyers comparing reusable bottle samples beside a clipboard and property materials.",
+      "buyerContext": "real estate brokerage procurement and open-house coordinators",
+      "articleUse": "open-house, showing-day and closing-gift bottle sourcing",
+      "sceneMatch": "The generated scene directly shows the named procurement setting and reusable bottle samples; it is contextual editorial photography, not an XUYI customer, exact SKU, factory or test.",
+      "topicAnchors": [
+        "real-estate",
+        "open-house"
+      ],
+      "productVisibility": "clearly-visible",
+      "provenance": "Built-in image generation, photorealistic-natural editorial scene; generated for this article batch and resized to 1200x800 WebP. No logos or readable text.",
+      "usageDisclosure": "Contextual generated editorial image; not a pictured XUYI product, customer, factory, certification or performance test.",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "generated-image-and-article-compared"
+    },
+    {
+      "slug": "what-should-universities-check-before-ordering-custom-water-bottles-for-orientation",
+      "articleTitle": "What Should Universities Check Before Ordering Custom Water Bottles for Orientation?",
+      "cover": "/media/blog/university-orientation-custom-reusable-water-bottles.webp",
+      "source": "assets/blog/university-orientation-custom-reusable-water-bottles.webp",
+      "sha256": "c3303a05dcea142cc63a6c609252956b0a82f97683f2114844e715fa09dff247",
+      "visualScene": "A university orientation handoff with a coordinator and student volunteer checking reusable bottles beside cartons and a refill station.",
+      "buyerContext": "university orientation, procurement and campus receiving teams",
+      "articleUse": "orientation bags, campus walking tours and student distribution",
+      "sceneMatch": "The generated scene directly shows the named procurement setting and reusable bottle samples; it is contextual editorial photography, not an XUYI customer, exact SKU, factory or test.",
+      "topicAnchors": [
+        "university",
+        "orientation"
+      ],
+      "productVisibility": "clearly-visible",
+      "provenance": "Built-in image generation, photorealistic-natural editorial scene; generated for this article batch and resized to 1200x800 WebP. No logos or readable text.",
+      "usageDisclosure": "Contextual generated editorial image; not a pictured XUYI product, customer, factory, certification or performance test.",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "generated-image-and-article-compared"
+    },
+    {
+      "slug": "how-should-healthcare-conference-organizers-source-branded-reusable-water-bottles-in-bulk",
+      "articleTitle": "How Should Healthcare Conference Organizers Source Branded Reusable Water Bottles in Bulk?",
+      "cover": "/media/blog/healthcare-conference-branded-reusable-water-bottles.webp",
+      "source": "assets/blog/healthcare-conference-branded-reusable-water-bottles.webp",
+      "sha256": "2e7b5996889624c68762d304f537d214b8f4b82515d68a5486b4aab84925fcbc",
+      "visualScene": "A healthcare conference registration table with coordinators comparing reusable bottle samples beside cartons and a refill station.",
+      "buyerContext": "healthcare conference organizers, exhibitors and event procurement teams",
+      "articleUse": "delegate, sponsor, volunteer and refill-program bottle sourcing",
+      "sceneMatch": "The generated scene directly shows the named procurement setting and reusable bottle samples; it is contextual editorial photography, not an XUYI customer, exact SKU, factory or test.",
+      "topicAnchors": [
+        "healthcare",
+        "conference"
+      ],
+      "productVisibility": "clearly-visible",
+      "provenance": "Built-in image generation, photorealistic-natural editorial scene; generated for this article batch and resized to 1200x800 WebP. No logos or readable text.",
+      "usageDisclosure": "Contextual generated editorial image; not a pictured XUYI product, customer, factory, certification or performance test.",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "generated-image-and-article-compared"
     }
   ]
 }
