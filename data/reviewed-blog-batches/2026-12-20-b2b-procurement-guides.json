@@ -1,0 +1,68 @@
+{
+  "batchId": "2026-12-20-b2b-procurement-guides",
+  "status": "published",
+  "type": "b2b-procurement-guides",
+  "contentCommit": "32b9092655ac9a9055f42f72046449d8d0f3d5a2",
+  "cleanupCommit": "e67968ca73719e9586d7b4779be2ea2b8aa181c5",
+  "workflowRun": 50558108675,
+  "cleanupWorkflowRun": 50558644099,
+  "sourceLocale": "en",
+  "locales": [
+    "en",
+    "es",
+    "pt",
+    "ru",
+    "tr"
+  ],
+  "slugs": [
+    "how-should-real-estate-brokerages-source-branded-reusable-water-bottles-for-open-houses",
+    "what-should-universities-check-before-ordering-custom-water-bottles-for-orientation",
+    "how-should-healthcare-conference-organizers-source-branded-reusable-water-bottles-in-bulk"
+  ],
+  "media": [
+    {
+      "path": "assets/blog/exterior-brokerage-open-house-reusable-water-bottles.webp",
+      "sha256": "2db1311e3369c8a5f15718e5c8fff183c7d64589c9bc86fe2f1b2b0a5b774a2c"
+    },
+    {
+      "path": "assets/blog/university-orientation-custom-reusable-water-bottles.webp",
+      "sha256": "c3303a05dcea142cc63a6c609252956b0a82f97683f2114844e715fa09dff247"
+    },
+    {
+      "path": "assets/blog/healthcare-conference-branded-reusable-water-bottles.webp",
+      "sha256": "2e7b5996889624c68762d304f537d214b8f4b82515d68a5486b4aab84925fcbc"
+    }
+  ],
+  "d1PublishRevisionBefore": 1141,
+  "d1PublishRevisionAfter": 1143,
+  "qualityGates": {
+    "topicDeduplication": "passed",
+    "sourceQuality": "21/21 English sections >=650 characters",
+    "localizedDrafts": "12/12",
+    "coverEditorialReview": "passed",
+    "twoCleanBuilds": "passed",
+    "onlineDetails": "15/15",
+    "onlineLists": "5/5",
+    "onlineMedia": "3/3",
+    "onlineSitemap": "15/15",
+    "structuredData": "15/15 BlogPosting+FAQPage+BreadcrumbList"
+  },
+  "sourceReview": {
+    "realSearchIntent": [
+      "branded reusable water bottles for real estate open houses",
+      "custom water bottles for university orientation",
+      "branded reusable water bottles for healthcare conferences"
+    ],
+    "externalReferences": [
+      "https://www.customlabeledwater.com/industries/real-estate.html",
+      "https://thewaterdepot.com/enhancing-real-estate-open-houses-with-custom-bottled-water/",
+      "https://drinkwaresupply.com/custom-water-bottles-university-orientation",
+      "https://leonemarketing.com/custom-giveaways-for-college-orientation/",
+      "https://www.fda.gov/food/food-ingredients-packaging/food-packaging-other-substances-come-contact-food-information",
+      "https://food.ec.europa.eu/food-safety/chemical-safety/food-contact-materials/general-information-and-contacts_en",
+      "https://www.iise.org/uploadedFiles/SHS/SHS_Conference/HSPI2026_Prospectus_T.pdf"
+    ]
+  },
+  "runbookSection": "10.4",
+  "lessonsRecorded": true
+}
