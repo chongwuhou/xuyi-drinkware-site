@@ -1,0 +1,50 @@
+{
+  "es": {
+    "label": "Botella mezcladora de plástico para batidos de proteínas, modelo {model}",
+    "legacy": {
+      "501": "Proteína de plástico Botella mezcladora Modelo 501 Modelo 501",
+      "502": "Botella mezcladora de proteínas de plástico Modelo 502 Modelo 502",
+      "507": "Botella mezcladora de proteínas de plástico Modelo 507 Modelo 507",
+      "509": "Botella mezcladora de proteínas de plástico Modelo 509 Modelo 509",
+      "510": "Botella mezcladora de proteínas de plástico Modelo 510 Modelo 510",
+      "5247": "Botella mezcladora de proteínas de plástico Modelo 5247 Modelo 5247",
+      "5248": "Botella mezcladora de proteínas de plástico Modelo 5248 Modelo 5248"
+    }
+  },
+  "pt": {
+    "label": "Coqueteleira de plástico para shakes de proteína, modelo {model}",
+    "legacy": {
+      "501": "Modelo de garrafa de shaker de proteína de plástico 501 Modelo 501",
+      "502": "Garrafa de plástico para shaker de proteínas Modelo 502 Modelo 502",
+      "507": "Garrafa de plástico para shaker de proteínas Modelo 507 Modelo 507",
+      "509": "Garrafa de plástico para shaker de proteínas Modelo 509 Modelo 509",
+      "510": "Agitador de proteínas de plástico Garrafa Modelo 510 Modelo 510",
+      "5247": "Garrafa Shaker de Proteína de Plástico Modelo 5247 Modelo 5247",
+      "5248": "Garrafa Shaker de Proteína de Plástico Modelo 5248 Modelo 5248"
+    }
+  },
+  "ru": {
+    "label": "Пластиковый шейкер для протеина, модель {model}",
+    "legacy": {
+      "501": "Пластик Бутылка для шейкера для протеинов Модель 501 Модель 501",
+      "502": "Пластиковая бутылка для шейкера для протеинов Модель 502 Модель 502",
+      "507": "Пластиковая бутылка для шейкера для протеинов Модель 507 Модель 507",
+      "509": "Пластиковая бутылка для шейкера для протеинов Модель 509 509",
+      "510": "Пластиковый шейкер для протеинов, модель 510, модель 510",
+      "5247": "Пластиковый шейкер для протеинов, модель 5247, модель 5247",
+      "5248": "Пластиковый шейкер для протеинов, модель 5248, модель 5248"
+    }
+  },
+  "tr": {
+    "label": "Plastik protein karıştırma şişesi, model {model}",
+    "legacy": {
+      "501": "Plastik Protein Çalkalayıcı Şişe Model 501 Model 501",
+      "502": "Plastik Protein Çalkalayıcı Şişe Model 502 Model 502",
+      "507": "Plastik Protein Çalkalayıcı Şişe Model 507 Model 507",
+      "509": "Plastik Protein Çalkalayıcı Şişe Model 509 Model 509",
+      "510": "Plastik Protein Çalkalayıcı Şişe Model 510 Model 510",
+      "5247": "Plastik Protein Çalkalayıcı Şişe Model 5247 Model 5247",
+      "5248": "Plastik Protein Çalkalayıcı Şişe Model 5248 Model 5248"
+    }
+  }
+}

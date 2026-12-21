@@ -1,0 +1,51 @@
+name: XUYI handover matrix reviewed content correction
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Read a plan first; apply only the confirmed exact plan
+        required: true
+        default: plan
+        type: choice
+        options: [plan, apply]
+      plan_sha256:
+        description: Required only for apply; exact SHA256 from the read-only plan
+        required: false
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: xuyi-drinkware-production
+  cancel-in-progress: false
+jobs:
+  reviewed-handover-matrix:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      SITE_ORIGIN: https://xuyibottles.com
+      MATRIX_MODE: ${{ inputs.mode }}
+      MATRIX_DIGEST: ${{ inputs.plan_sha256 }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Verify isolated fixture
+        run: python -B scripts/test_handover_matrix_migration.py
+      - name: Read or apply the bounded CMS plan
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$MATRIX_MODE" in
+            plan)
+              test -z "$MATRIX_DIGEST"
+              python -B scripts/repair_localized_source.py --handover-matrix-plan
+              ;;
+            apply)
+              [[ "$MATRIX_DIGEST" =~ ^[0-9a-f]{64}$ ]]
+              python -B scripts/repair_localized_source.py --handover-matrix-apply "$MATRIX_DIGEST"
+              ;;
+            *) exit 2 ;;
+          esac

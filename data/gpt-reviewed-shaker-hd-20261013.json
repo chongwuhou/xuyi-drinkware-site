@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "site": "xuyi-drinkware-site",
+  "approved": [
+    {
+      "old": "/media/ppt/slide-091.webp",
+      "new": "/assets/sku-hd/slide-091-gpt-reviewed-20261013.webp",
+      "skuIds": [
+        "501"
+      ],
+      "sourceDimensions": [
+        465,
+        294
+      ],
+      "candidateDimensions": [
+        1586,
+        992
+      ],
+      "candidateSha256": "8b704affc6083dfef77d1ca6123210aa98385ffe787f51b9e806f9a22d105c79",
+      "publishedAssetSha256": "f92e0edb27391cff915dffd64b3914d5c8da9870659d0b97a691fa581bf3e689",
+      "publishedBytes": 337752,
+      "decision": "APPROVED - same plastic shaker photo group, count/colors/lids/layout consistent; captions/marketing context, not newly verified model specifications",
+      "publishedDimensions": [
+        3200,
+        2002
+      ],
+      "enhancement": "original-approved-asset-upscale-only; no redraw"
+    },
+    {
+      "old": "/media/ppt/slide-092.webp",
+      "new": "/assets/sku-hd/slide-092-gpt-reviewed-20261013.webp",
+      "skuIds": [
+        "502"
+      ],
+      "sourceDimensions": [
+        493,
+        362
+      ],
+      "candidateDimensions": [
+        1448,
+        1086
+      ],
+      "candidateSha256": "7052470ea3809566a67aa2436ba932ab63be66e66ad302facfde545ca6997a3a",
+      "publishedAssetSha256": "2111c303d6e466a532066afb6edadd8852800dbb80a90a8215e1b112229aebc0",
+      "publishedBytes": 355434,
+      "decision": "APPROVED - same plastic shaker photo group, count/colors/lids/layout consistent; captions/marketing context, not newly verified model specifications",
+      "publishedDimensions": [
+        3200,
+        2400
+      ],
+      "enhancement": "original-approved-asset-upscale-only; no redraw"
+    },
+    {
+      "old": "/media/ppt/slide-093.webp",
+      "new": "/assets/sku-hd/slide-093-gpt-reviewed-20261013.webp",
+      "skuIds": [
+        "507"
+      ],
+      "sourceDimensions": [
+        426,
+        342
+      ],
+      "candidateDimensions": [
+        1448,
+        1086
+      ],
+      "candidateSha256": "3dd5afe837f376ce20f6c205027ba4ded5fa65124997dbd4ea191833746a6dd6",
+      "publishedAssetSha256": "9786230b9038b5166d9dcad197a6efed4f4d93eae55c755d9da69ec415ec6b3d",
+      "publishedBytes": 426692,
+      "decision": "APPROVED - same plastic shaker photo group, count/colors/lids/layout consistent; captions/marketing context, not newly verified model specifications",
+      "publishedDimensions": [
+        3200,
+        2400
+      ],
+      "enhancement": "original-approved-asset-upscale-only; no redraw"
+    },
+    {
+      "old": "/media/ppt/slide-094.webp",
+      "new": "/assets/sku-hd/slide-094-gpt-reviewed-20261013.webp",
+      "skuIds": [
+        "509"
+      ],
+      "sourceDimensions": [
+        420,
+        338
+      ],
+      "candidateDimensions": [
+        1402,
+        1122
+      ],
+      "candidateSha256": "c09822c405ee9d6d23738c4206b5d88e16f046dc62d94992b5c87b6d4666c513",
+      "publishedAssetSha256": "507c7027cc4937f88210a8c52daae005e21198943a5db7a4a08a6e3d6a06274f",
+      "publishedBytes": 476128,
+      "decision": "APPROVED - same plastic shaker photo group, count/colors/lids/layout consistent; captions/marketing context, not newly verified model specifications",
+      "publishedDimensions": [
+        3200,
+        2561
+      ],
+      "enhancement": "original-approved-asset-upscale-only; no redraw"
+    },
+    {
+      "old": "/media/ppt/slide-095.webp",
+      "new": "/assets/sku-hd/slide-095-gpt-reviewed-20261013.webp",
+      "skuIds": [
+        "510"
+      ],
+      "sourceDimensions": [
+        459,
+        390
+      ],
+      "candidateDimensions": [
+        1448,
+        1086
+      ],
+      "candidateSha256": "61709bb87d60b3b708d3441a3a6ed2514a7c14283a55026d4835b1e6db2f0f5a",
+      "publishedAssetSha256": "0188fff687abc0023cfa3b520d622827c5b60c37a0e03abece45a4b5af66413c",
+      "publishedBytes": 359364,
+      "decision": "APPROVED - same plastic shaker photo group, count/colors/lids/layout consistent; captions/marketing context, not newly verified model specifications",
+      "publishedDimensions": [
+        3200,
+        2400
+      ],
+      "enhancement": "original-approved-asset-upscale-only; no redraw"
+    },
+    {
+      "old": "/media/ppt/slide-096.webp",
+      "new": "/assets/sku-hd/slide-096-gpt-reviewed-20261013.webp",
+      "skuIds": [
+        "5247",
+        "5248"
+      ],
+      "sourceDimensions": [
+        457,
+        355
+      ],
+      "candidateDimensions": [
+        1448,
+        1086
+      ],
+      "candidateSha256": "dce210dae65b8d663ff05f8a47c039b842ad701c4801c28ddec56d92a360d9d6",
+      "publishedAssetSha256": "71943d6eb4c7fe293811cff1c6d3f7184208f674a762f5f69db19e98bcb3ecab",
+      "publishedBytes": 265082,
+      "decision": "APPROVED - same plastic shaker photo group, count/colors/lids/layout consistent; captions/marketing context, not newly verified model specifications",
+      "publishedDimensions": [
+        3200,
+        2400
+      ],
+      "enhancement": "original-approved-asset-upscale-only; no redraw"
+    }
+  ],
+  "rejected": [
+    {
+      "old": "/media/excel/row-022.webp",
+      "skuIds": [
+        "2280"
+      ],
+      "decision": "REJECTED: shared image also 2281/2282, exact standalone SKU appearance is not confirmed"
+    },
+    {
+      "old": "/media/excel/row-024.webp",
+      "skuIds": [
+        "2281"
+      ],
+      "decision": "REJECTED: same original content as other SKU; risk of false SKU differentiation"
+    },
+    {
+      "old": "/media/excel/row-042.webp",
+      "skuIds": [
+        "2106"
+      ],
+      "decision": "REJECTED: children's bottle decorations and lid/print details not preserved exactly"
+    },
+    {
+      "old": "/media/excel/row-043.webp",
+      "skuIds": [
+        "2108"
+      ],
+      "decision": "REJECTED: children's bottle artwork/strap/lid changes could misrepresent actual model"
+    }
+  ],
+  "approvedAssetCount": 6,
+  "note": "Source R2 objects immutable. Only HTML references to the reviewed identical-scenes are updated in dist. Reject SKU changes on mismatched scenes."
+}

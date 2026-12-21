@@ -1,0 +1,542 @@
+[
+  {
+    "path": "/about/",
+    "title": "About"
+  },
+  {
+    "path": "/applications/everyday-hydration/",
+    "title": "Everyday Water Bottles"
+  },
+  {
+    "path": "/applications/gym-sports/",
+    "title": "Gym & Sports Water Bottles"
+  },
+  {
+    "path": "/applications/kids-school/",
+    "title": "Kids & School Bottles"
+  },
+  {
+    "path": "/applications/outdoor-travel/",
+    "title": "Outdoor & Travel Drinkware"
+  },
+  {
+    "path": "/applications/promotional-gifts/",
+    "title": "Custom Promotional Bottles"
+  },
+  {
+    "path": "/blog/bpa-free-plastic-water-bottle-sourcing/",
+    "title": "BPA-Free Plastic Water Bottles: What Wholesale Buyers Must Verify"
+  },
+  {
+    "path": "/blog/custom-logo-water-bottle-checklist/",
+    "title": "Custom Logo Water Bottles: Artwork, Printing and Sample Checklist"
+  },
+  {
+    "path": "/blog/custom-water-bottle-export-packaging/",
+    "title": "Export Packaging for Custom Water Bottles: Carton and Shipping Guide"
+  },
+  {
+    "path": "/blog/custom-water-bottle-moq-pricing/",
+    "title": "Custom Water Bottle MOQ and Pricing: What Changes the Quote"
+  },
+  {
+    "path": "/blog/how-to-start-private-label-water-bottle-brand/",
+    "title": "How to Start a Private-Label Plastic Water Bottle Brand"
+  },
+  {
+    "path": "/blog/",
+    "title": "Blog"
+  },
+  {
+    "path": "/blog/kids-water-bottle-procurement/",
+    "title": "Kids Water Bottle Wholesale: Safety and Sourcing Checklist"
+  },
+  {
+    "path": "/blog/oem-vs-odm-plastic-water-bottles/",
+    "title": "OEM vs ODM Plastic Bottles: A Guide for Brands"
+  },
+  {
+    "path": "/blog/plastic-bottle-material-selection/",
+    "title": "PC, Tritan, PP and PETG: Selecting Plastic Bottle Materials"
+  },
+  {
+    "path": "/blog/shaker-bottle-wholesale/",
+    "title": "Protein Shaker Bottle Wholesale: Specifications Buyers Should Verify"
+  },
+  {
+    "path": "/blog/sports-bottle-vs-water-jug/",
+    "title": "Sports Water Bottle vs Large Water Jug: Wholesale Selection"
+  },
+  {
+    "path": "/blog/sports-water-bottle-customization/",
+    "title": "Custom Sports Water Bottles: Lid, Capacity and Branding Options"
+  },
+  {
+    "path": "/blog/tritan-vs-pp-petg-pc/",
+    "title": "Tritan vs PP vs PETG vs PC for Reusable Water Bottles"
+  },
+  {
+    "path": "/blog/water-bottle-lid-leakproof-testing/",
+    "title": "Leakproof Water Bottle Lids: A Buyer Testing Checklist"
+  },
+  {
+    "path": "/blog/water-bottle-logo-printing-methods/",
+    "title": "Plastic Water Bottle Logo Printing Methods for OEM Orders"
+  },
+  {
+    "path": "/blog/water-bottle-quality-control-checklist/",
+    "title": "Plastic Water Bottle Quality Control Checklist for Bulk Orders"
+  },
+  {
+    "path": "/blog/wholesale-plastic-water-bottle-buying-guide/",
+    "title": "Wholesale Plastic Water Bottles: A Practical Sourcing Guide"
+  },
+  {
+    "path": "/capabilities/custom-graphics/",
+    "title": "Custom Graphics & Colors"
+  },
+  {
+    "path": "/capabilities/custom-logo/",
+    "title": "Custom Logo & Branding"
+  },
+  {
+    "path": "/capabilities/custom-manufacturing/",
+    "title": "Custom Manufacturing"
+  },
+  {
+    "path": "/capabilities/custom-molding/",
+    "title": "Custom Molding"
+  },
+  {
+    "path": "/capabilities/custom-packaging/",
+    "title": "Custom Packaging"
+  },
+  {
+    "path": "/capabilities/custom-water-bottle/",
+    "title": "Custom Water Bottle"
+  },
+  {
+    "path": "/capabilities/",
+    "title": "Capabilities"
+  },
+  {
+    "path": "/capabilities/oem-odm/",
+    "title": "OEM / ODM Services"
+  },
+  {
+    "path": "/collections/kids-water-bottles/",
+    "title": "Kids Water Bottles"
+  },
+  {
+    "path": "/collections/large-capacity-water-jugs/",
+    "title": "Large Capacity Water Jugs"
+  },
+  {
+    "path": "/collections/plastic-shaker-bottles/",
+    "title": "Protein Shaker Bottles"
+  },
+  {
+    "path": "/collections/sports-water-bottles/",
+    "title": "Sports Water Bottles"
+  },
+  {
+    "path": "/contact/",
+    "title": "Contact Us"
+  },
+  {
+    "path": "/faq/",
+    "title": "FAQ"
+  },
+  {
+    "path": "/features/carry-handle/",
+    "title": "Carry-Handle Bottle Styles"
+  },
+  {
+    "path": "/features/flip-top/",
+    "title": "Flip-Top Bottle Styles"
+  },
+  {
+    "path": "/features/gradient-colors/",
+    "title": "Gradient Color Plastic Bottles"
+  },
+  {
+    "path": "/features/large-capacity/",
+    "title": "Large Capacity Plastic Bottles"
+  },
+  {
+    "path": "/features/straw-lid/",
+    "title": "Straw Lid Bottle Styles"
+  },
+  {
+    "path": "/",
+    "title": "Homepage"
+  },
+  {
+    "path": "/manufacturing/",
+    "title": "Manufacturing"
+  },
+  {
+    "path": "/privacy-policy/",
+    "title": "Privacy Policy"
+  },
+  {
+    "path": "/products/2095/",
+    "title": "Model 2095"
+  },
+  {
+    "path": "/products/2099/",
+    "title": "Model 2099"
+  },
+  {
+    "path": "/products/2100/",
+    "title": "Model 2100"
+  },
+  {
+    "path": "/products/2106/",
+    "title": "Model 2106"
+  },
+  {
+    "path": "/products/2108/",
+    "title": "Model 2108"
+  },
+  {
+    "path": "/products/2109/",
+    "title": "Model 2109"
+  },
+  {
+    "path": "/products/2209/",
+    "title": "Model 2209"
+  },
+  {
+    "path": "/products/2212/",
+    "title": "Model 2212"
+  },
+  {
+    "path": "/products/2215/",
+    "title": "Model 2215"
+  },
+  {
+    "path": "/products/2250/",
+    "title": "Model 2250"
+  },
+  {
+    "path": "/products/2270/",
+    "title": "Model 2270"
+  },
+  {
+    "path": "/products/2271/",
+    "title": "Model 2271"
+  },
+  {
+    "path": "/products/2280/",
+    "title": "Model 2280"
+  },
+  {
+    "path": "/products/2281/",
+    "title": "Model 2281"
+  },
+  {
+    "path": "/products/2282/",
+    "title": "Model 2282"
+  },
+  {
+    "path": "/products/2290/",
+    "title": "Model 2290"
+  },
+  {
+    "path": "/products/2291/",
+    "title": "Model 2291"
+  },
+  {
+    "path": "/products/2292/",
+    "title": "Model 2292"
+  },
+  {
+    "path": "/products/2302/",
+    "title": "Model 2302"
+  },
+  {
+    "path": "/products/2303/",
+    "title": "Model 2303"
+  },
+  {
+    "path": "/products/2305/",
+    "title": "Model 2305"
+  },
+  {
+    "path": "/products/2306-transparent/",
+    "title": "Model 2306-transparent"
+  },
+  {
+    "path": "/products/2306/",
+    "title": "Model 2306"
+  },
+  {
+    "path": "/products/2307-transparent/",
+    "title": "Model 2307-transparent"
+  },
+  {
+    "path": "/products/2307/",
+    "title": "Model 2307"
+  },
+  {
+    "path": "/products/2308-transparent/",
+    "title": "Model 2308-transparent"
+  },
+  {
+    "path": "/products/2308/",
+    "title": "Model 2308"
+  },
+  {
+    "path": "/products/2309/",
+    "title": "Model 2309"
+  },
+  {
+    "path": "/products/2310/",
+    "title": "Model 2310"
+  },
+  {
+    "path": "/products/2311/",
+    "title": "Model 2311"
+  },
+  {
+    "path": "/products/2312/",
+    "title": "Model 2312"
+  },
+  {
+    "path": "/products/2315/",
+    "title": "Model 2315"
+  },
+  {
+    "path": "/products/2316/",
+    "title": "Model 2316"
+  },
+  {
+    "path": "/products/2317/",
+    "title": "Model 2317"
+  },
+  {
+    "path": "/products/2318/",
+    "title": "Model 2318"
+  },
+  {
+    "path": "/products/2319/",
+    "title": "Model 2319"
+  },
+  {
+    "path": "/products/2350/",
+    "title": "Model 2350"
+  },
+  {
+    "path": "/products/2400-transparent/",
+    "title": "Model 2400-transparent"
+  },
+  {
+    "path": "/products/2400/",
+    "title": "Model 2400"
+  },
+  {
+    "path": "/products/2401-transparent/",
+    "title": "Model 2401-transparent"
+  },
+  {
+    "path": "/products/2401/",
+    "title": "Model 2401"
+  },
+  {
+    "path": "/products/2402/",
+    "title": "Model 2402"
+  },
+  {
+    "path": "/products/2403/",
+    "title": "Model 2403"
+  },
+  {
+    "path": "/products/2405/",
+    "title": "Model 2405"
+  },
+  {
+    "path": "/products/2406/",
+    "title": "Model 2406"
+  },
+  {
+    "path": "/products/2407/",
+    "title": "Model 2407"
+  },
+  {
+    "path": "/products/2408/",
+    "title": "Model 2408"
+  },
+  {
+    "path": "/products/2409/",
+    "title": "Model 2409"
+  },
+  {
+    "path": "/products/2410/",
+    "title": "Model 2410"
+  },
+  {
+    "path": "/products/2411/",
+    "title": "Model 2411"
+  },
+  {
+    "path": "/products/2412/",
+    "title": "Model 2412"
+  },
+  {
+    "path": "/products/2413/",
+    "title": "Model 2413"
+  },
+  {
+    "path": "/products/2416/",
+    "title": "Model 2416"
+  },
+  {
+    "path": "/products/2417/",
+    "title": "Model 2417"
+  },
+  {
+    "path": "/products/2418/",
+    "title": "Model 2418"
+  },
+  {
+    "path": "/products/2419/",
+    "title": "Model 2419"
+  },
+  {
+    "path": "/products/2458/",
+    "title": "Model 2458"
+  },
+  {
+    "path": "/products/2459/",
+    "title": "Model 2459"
+  },
+  {
+    "path": "/products/2470/",
+    "title": "Model 2470"
+  },
+  {
+    "path": "/products/2487/",
+    "title": "Model 2487"
+  },
+  {
+    "path": "/products/2501/",
+    "title": "Model 2501"
+  },
+  {
+    "path": "/products/2502/",
+    "title": "Model 2502"
+  },
+  {
+    "path": "/products/2505/",
+    "title": "Model 2505"
+  },
+  {
+    "path": "/products/2506/",
+    "title": "Model 2506"
+  },
+  {
+    "path": "/products/2507/",
+    "title": "Model 2507"
+  },
+  {
+    "path": "/products/2508/",
+    "title": "Model 2508"
+  },
+  {
+    "path": "/products/2509/",
+    "title": "Model 2509"
+  },
+  {
+    "path": "/products/2511/",
+    "title": "Model 2511"
+  },
+  {
+    "path": "/products/2512/",
+    "title": "Model 2512"
+  },
+  {
+    "path": "/products/2513/",
+    "title": "Model 2513"
+  },
+  {
+    "path": "/products/2514/",
+    "title": "Model 2514"
+  },
+  {
+    "path": "/products/2515/",
+    "title": "Model 2515"
+  },
+  {
+    "path": "/products/2516/",
+    "title": "Model 2516"
+  },
+  {
+    "path": "/products/2517/",
+    "title": "Model 2517"
+  },
+  {
+    "path": "/products/501/",
+    "title": "Model 501"
+  },
+  {
+    "path": "/products/502/",
+    "title": "Model 502"
+  },
+  {
+    "path": "/products/507/",
+    "title": "Model 507"
+  },
+  {
+    "path": "/products/509/",
+    "title": "Model 509"
+  },
+  {
+    "path": "/products/510/",
+    "title": "Model 510"
+  },
+  {
+    "path": "/products/5247/",
+    "title": "Model 5247"
+  },
+  {
+    "path": "/products/5248/",
+    "title": "Model 5248"
+  },
+  {
+    "path": "/products/5299/",
+    "title": "Model 5299"
+  },
+  {
+    "path": "/products/5340/",
+    "title": "Model 5340"
+  },
+  {
+    "path": "/products/6252/",
+    "title": "Model 6252"
+  },
+  {
+    "path": "/products/8563/",
+    "title": "Model 8563"
+  },
+  {
+    "path": "/products/",
+    "title": "All Products"
+  },
+  {
+    "path": "/quality-control/",
+    "title": "Quality Control"
+  },
+  {
+    "path": "/request-sample/",
+    "title": "Request a Sample"
+  },
+  {
+    "path": "/shipping-logistics/",
+    "title": "Shipping & Logistics"
+  },
+  {
+    "path": "/why-us/",
+    "title": "Why Us"
+  }
+]

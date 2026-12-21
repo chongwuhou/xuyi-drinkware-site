@@ -1,0 +1,2642 @@
+{
+  "batchId": "2026-12-12-b2b-procurement-guides",
+  "reviewedAt": "2026-12-12T06:30:00Z",
+  "editorialStandard": "project-bible-2026-12-09-b2b-editorial",
+  "sourceReview": {
+    "auditedBlogSlugs": [
+      "how-can-buyers-compare-wholesale-water-bottle-samples-without-mixing-variants",
+      "how-should-distributors-plan-replacement-lid-stock-for-long-running-bottle-programs",
+      "what-should-buyers-verify-before-approving-a-wholesale-water-bottle-packing-change",
+      "how-can-distributors-set-a-wholesale-water-bottle-after-sales-service-policy",
+      "what-should-importers-prepare-before-listing-custom-water-bottles-on-an-online-marketplace",
+      "how-should-retailers-test-a-small-water-bottle-color-range-before-reordering"
+    ],
+    "topicReview": [
+      "after-sales service policy with model-level evidence and remedy boundaries",
+      "marketplace product-data readiness for custom bottles",
+      "small retail colour-range pilot before wholesale reorder"
+    ],
+    "excludedThemes": [
+      "sample comparison",
+      "replacement lid stock",
+      "packing change"
+    ],
+    "qualityChecks": [
+      "distinct procurement intent",
+      "direct answer first",
+      "no invented MOQ, price, lead time, certification, test or customer claim",
+      "full source and target locale content",
+      "visible FAQ/schema contract",
+      "R2 media reviewed and compressed"
+    ]
+  },
+  "posts": [
+    {
+      "slug": "how-can-distributors-set-a-wholesale-water-bottle-after-sales-service-policy",
+      "title": "How Can Distributors Set a Wholesale Water Bottle After-Sales Service Policy?",
+      "description": "A practical B2B guide to model-specific service records, claim evidence, remedy boundaries and repeat-order controls for wholesale water bottles.",
+      "intro": "A usable after-sales policy turns a complaint into a checkable record, a named decision and a safer next wholesale order.",
+      "category": "B2B AFTER-SALES SERVICE",
+      "primary_keyword": "wholesale water bottle after-sales service policy",
+      "cover": "/media/blog/after-sales-service-policy-20261212.webp",
+      "coverAlt": "Warehouse service desk reviewing reusable bottles, caps and after-sales records for a wholesale program.",
+      "updated": "2026-12-12",
+      "publishedAt": "2026-12-12T07:00:00Z",
+      "sections": [
+        {
+          "heading": "Start with a service promise the buyer can actually apply",
+          "paragraph": "A wholesale after-sales policy works when a distributor can use it at the counter, in an email, or inside a service ticket without asking what the wording means. Start by defining the object covered by the policy: the exact bottle model, closure version, decoration method, ordered colour, packing configuration and destination market. Then separate what the supplier can review from what the distributor must document locally. A useful policy does not promise an automatic refund for every complaint; it states which evidence is needed, who checks it, and which remedy is considered after the facts are confirmed. That makes the rule usable for repeat orders and keeps a sales promise from becoming a vague liability. Put the model and revision on the first page, because a bottle family can contain different lids, materials, capacities or decoration routes even when the retail name looks similar."
+        },
+        {
+          "heading": "Define what counts as a product issue",
+          "paragraph": "The phrase 'quality problem' is too broad for a buyer and a supplier to act on. Split the policy into observable categories such as leakage at the closure, damage on arrival, decoration mismatch, missing component, dimensional fit, incorrect pack count and a care or use question. For each category, write the first check rather than an accusation: photograph the complete unit, identify the model and lot or carton mark if available, confirm whether the complaint occurred before use or after cleaning, and record the closure position. Also mark issues that are outside a factory claim, such as damage after an unapproved modification, use outside the agreed care instructions, or a carrier event that requires a separate freight process. The point is not to reject claims; it is to route them to the right evidence path so a buyer receives a consistent answer and the next order does not repeat an unresolved assumption."
+        },
+        {
+          "heading": "Build the claim record around the exact model",
+          "paragraph": "A service record should make it possible to compare one complaint with the order that created it. Record the buyer's SKU or model reference, the capacity and closure combination, colour or decoration description, purchase order and carton reference when available, quantity checked, quantity affected, date found, destination, photos and the requested remedy. If a sample was approved, attach the approved sample reference or artwork version instead of relying on memory. If several variants are involved, keep one row per variant; do not combine a 500 ml bottle with a different lid just because both use the same retail family name. This is where a distributor can use product pages such as [Model 501](/products/501/) as a starting point, but the service file should still preserve the order-specific evidence. A precise record protects the buyer, the supplier and the person deciding whether a replacement or a corrective action is appropriate."
+        },
+        {
+          "heading": "Separate replacement, repair and commercial remedies",
+          "paragraph": "A good policy distinguishes a physical correction from a commercial decision. Replacing a confirmed defective component, replacing a complete unit, correcting decoration on a future run, issuing a credit, or arranging a return are different actions with different costs and evidence. Write the decision sequence in plain language: first confirm the model and issue, then check the affected quantity and timing, then agree the remedy and owner, and finally record the closure. Do not publish a warranty duration, automatic credit percentage, free replacement promise or return freight rule unless it has been approved for the exact program and destination. For a distributor, this separation prevents a customer-service agent from promising a remedy that purchasing cannot support. It also allows the next quotation to state what is included in the service process and what must be agreed as a commercial term before production."
+        },
+        {
+          "heading": "Set response and escalation checkpoints",
+          "paragraph": "Buyers need to know when an issue moves from a routine question to a supplier review. The policy can define checkpoints without inventing a universal response time: intake complete, evidence sufficient, model or variant confirmed, technical review requested, remedy approved and case closed. Assign an owner for each checkpoint and a required record, such as a photo set, carton label, sample comparison or approved artwork. A dashboard can then show which cases are waiting for buyer evidence and which are waiting for a supplier decision. This is more useful than writing a headline such as 'fast service' because it exposes the actual delay. If the complaint may affect a live retail program, add an escalation route that tells the buyer what temporary action is safe, for example holding the affected variant, while the facts are checked. Every checkpoint should end with a decision or a named next action rather than a generic note to follow up later."
+        },
+        {
+          "heading": "Turn recurring complaints into supplier actions",
+          "paragraph": "After-sales information becomes valuable when it changes the next purchase. Group cases by model, closure, decoration, packing step and use environment, then look for repeated evidence rather than counting every message as a separate failure. A check sheet makes missing information visible; a flowchart clarifies where a case stopped; a PDCA review can assign a corrective action and a follow-up check. The distributor should record the question that the buyer asked, the evidence that answered it and the control added to the next order, such as a revised artwork approval, a closure fit check or a carton count verification. Do not turn a small unverified sample into a performance percentage. Use the record to decide which requirement must be confirmed before the next quotation and which change needs a new sample. The result is a service policy that supports sourcing decisions instead of becoming a static PDF nobody uses."
+        },
+        {
+          "heading": "Publish a policy that can survive a reorder",
+          "paragraph": "Before publishing the policy, test it against three realistic cases: one missing component, one suspected leak and one decoration or packing mismatch. A new service agent should be able to identify the required model information, ask for the correct evidence, route the case and explain the next checkpoint without inventing a promise. The policy should link to the current product record, show the date or revision of the policy and tell the buyer where destination-specific requirements can change the answer. Review it again when a bottle model, lid, material, decoration process or packing method changes. For repeat orders, carry the approved variant, artwork, pack count and unresolved points into the purchase file; do not rely on a customer remembering a previous email. That simple version control is what makes after-sales support useful for a wholesale relationship and keeps the next order aligned with the last accepted specification."
+        }
+      ],
+      "checklist": [
+        "Write the exact model, closure and revision covered by the policy.",
+        "Separate leakage, damage, decoration, missing parts, packing and care questions.",
+        "Require a photo set and a clear description of when the issue appeared.",
+        "Keep one service record per SKU or variant when the order contains multiple versions.",
+        "Link the case to the purchase order, carton mark or approved sample when available.",
+        "State which evidence is needed before technical or commercial review.",
+        "Keep replacement, credit, return and corrective-action decisions as separate remedies.",
+        "Assign an owner and next checkpoint instead of using an open-ended follow-up note.",
+        "Record the approved action and carry unresolved points into the next quotation.",
+        "Review the policy after a model, closure, decoration, material or packing change."
+      ],
+      "faqs": [
+        {
+          "question": "What should a wholesale bottle after-sales policy identify first?",
+          "answer": "Identify the exact model, closure, capacity, colour or decoration, order reference and destination before deciding whether a complaint is a product issue."
+        },
+        {
+          "question": "Should a distributor promise automatic replacement?",
+          "answer": "Not unless that remedy has been approved for the exact program and market. The policy should define the evidence and review path before stating a commercial outcome."
+        },
+        {
+          "question": "How can a buyer make a leak claim easier to review?",
+          "answer": "Send the model reference, closure position, photos of the complete unit, the cleaning or use context and the affected quantity. Keep different variants in separate records."
+        },
+        {
+          "question": "What should change after a repeated complaint?",
+          "answer": "Turn the verified cause into a next-order control, such as a sample approval, closure fit check, artwork sign-off or packing verification, and record who owns that check."
+        }
+      ],
+      "buyerDecisionTable": {
+        "title": "A practical after-sales decision matrix",
+        "intro": "Use the first confirmed fact to choose the next evidence request; the matrix is a workflow aid, not a warranty promise.",
+        "head": [
+          "Issue pattern",
+          "First evidence to collect",
+          "Next purchasing action"
+        ],
+        "rows": [
+          [
+            "Closure leak",
+            "Model, lid version, closure position, photos and use context",
+            "Hold the affected variant and request a fit or sample review."
+          ],
+          [
+            "Missing component",
+            "Carton mark, packing count, order line and photos of received cartons",
+            "Compare the approved packing record before deciding the remedy."
+          ],
+          [
+            "Decoration mismatch",
+            "Approved artwork or sample, model, colour and affected quantity",
+            "Separate artwork approval from a production or packing review."
+          ],
+          [
+            "Transit damage",
+            "Outer carton evidence, delivery record and unit photos",
+            "Route freight evidence separately while product facts are checked."
+          ],
+          [
+            "Care or use question",
+            "Exact material/closure record and the care instruction shown to the buyer",
+            "Update the buyer-facing instruction only after the exact product is confirmed."
+          ]
+        ]
+      },
+      "evidence": {
+        "insight": "A service policy is easier to operate when it turns a complaint into a repeatable evidence path.",
+        "next_step": "Run the three-case test with one missing part, one suspected leak and one decoration question before publishing the policy.",
+        "sources": [
+          {
+            "label": "ASQ Check Sheet",
+            "url": "https://asq.org/quality-resources/check-sheet"
+          },
+          {
+            "label": "ASQ PDCA Cycle",
+            "url": "https://asq.org/quality-resources/pdca-cycle"
+          },
+          {
+            "label": "ASQ Flowchart",
+            "url": "https://asq.org/quality-resources/flowchart"
+          }
+        ]
+      },
+      "related": [
+        "how-can-distributors-write-reusable-water-bottle-defect-returns-policy-before-wholesale-order",
+        "how-can-importers-source-replacement-lids-and-spare-parts-for-wholesale-water-bottles",
+        "what-should-a-wholesale-plastic-water-bottle-quality-agreement-include-before-sampling"
+      ],
+      "related_cards": [
+        {
+          "slug": "how-can-distributors-write-reusable-water-bottle-defect-returns-policy-before-wholesale-order",
+          "title": "How Can Distributors Write a Reusable Water Bottle Defect and Returns Policy Before a Wholesale Order?",
+          "description": "A related buyer guide for a clearer wholesale decision."
+        },
+        {
+          "slug": "how-can-importers-source-replacement-lids-and-spare-parts-for-wholesale-water-bottles",
+          "title": "How Can Importers Source Replacement Lids and Spare Parts for Wholesale Water Bottles?",
+          "description": "A related buyer guide for a clearer wholesale decision."
+        },
+        {
+          "slug": "what-should-a-wholesale-plastic-water-bottle-quality-agreement-include-before-sampling",
+          "title": "What Should a Wholesale Plastic Water Bottle Quality Agreement Include Before Sampling?",
+          "description": "A related buyer guide for a clearer wholesale decision."
+        }
+      ],
+      "product_notes": [
+        {
+          "section": 0,
+          "sku": "501",
+          "label": {
+            "en": "Model 501",
+            "es": "Modelo 501",
+            "pt": "Modelo 501",
+            "ru": "Модель 501",
+            "tr": "Model 501"
+          },
+          "text": {
+            "en": "Start with the confirmed model record before opening a service case for {product}.",
+            "es": "Empiece por el registro confirmado del modelo antes de abrir un caso de servicio para {product}.",
+            "pt": "Comece pelo registo confirmado do modelo antes de abrir um caso de serviço para {product}.",
+            "ru": "Начинайте сервисный случай с подтверждённой записи модели {product}.",
+            "tr": "{product} için servis kaydını açmadan önce doğrulanmış model kaydını kullanın."
+          }
+        },
+        {
+          "section": 2,
+          "sku": "502",
+          "label": {
+            "en": "Model 502",
+            "es": "Modelo 502",
+            "pt": "Modelo 502",
+            "ru": "Модель 502",
+            "tr": "Model 502"
+          },
+          "text": {
+            "en": "Use the exact closure and variant record for {product} when checking a claim.",
+            "es": "Use el registro exacto de cierre y variante de {product} al revisar una reclamación.",
+            "pt": "Use o registo exato do fecho e variante de {product} ao analisar uma reclamação.",
+            "ru": "При проверке претензии используйте точную запись крышки и варианта {product}.",
+            "tr": "Şikâyeti incelerken {product} için kesin kapak ve varyant kaydını kullanın."
+          }
+        },
+        {
+          "section": 4,
+          "sku": "5247",
+          "label": {
+            "en": "Model 5247",
+            "es": "Modelo 5247",
+            "pt": "Modelo 5247",
+            "ru": "Модель 5247",
+            "tr": "Model 5247"
+          },
+          "text": {
+            "en": "Carry the approved variant and open questions for {product} into the next reorder.",
+            "es": "Lleve la variante aprobada y las dudas abiertas de {product} al siguiente pedido.",
+            "pt": "Leve a variante aprovada e as questões pendentes de {product} para a próxima reposição.",
+            "ru": "Перенесите утверждённый вариант и открытые вопросы по {product} в следующий заказ.",
+            "tr": "Onaylı varyantı ve {product} için açık soruları sonraki siparişe taşıyın."
+          }
+        }
+      ],
+      "locales": {
+        "es": {
+          "title": "¿Cómo pueden los distribuidores definir una política posventa para botellas de agua al por mayor?",
+          "description": "Guía B2B para definir evidencias, responsables y decisiones de servicio después de una compra mayorista de botellas.",
+          "intro": "Una política posventa útil convierte una reclamación en un registro verificable y una próxima acción de compra.",
+          "category": "SERVICIO POSVENTA B2B",
+          "coverAlt": "Personal de almacén revisando botellas reutilizables, tapas y registros de servicio para un programa mayorista.",
+          "sections": [
+            {
+              "heading": "Empezar con una promesa de servicio aplicable",
+              "paragraph": "Una política posventa mayorista debe poder utilizarse en un mostrador, un correo o un ticket sin preguntar qué significa cada frase. Empiece por definir el objeto cubierto: modelo exacto, versión de tapa, decoración, color, embalaje y mercado de destino. Después separe lo que el proveedor puede revisar de lo que el distribuidor debe documentar localmente. No hace falta prometer un reembolso automático; es mejor indicar qué pruebas se necesitan, quién las revisa y qué solución se considera después de confirmar los hechos. Así la regla sirve para pedidos repetidos y evita que una promesa comercial se convierta en una obligación ambigua."
+            },
+            {
+              "heading": "Definir qué es realmente un problema del producto",
+              "paragraph": "La expresión «problema de calidad» es demasiado amplia. Separe fuga en el cierre, daño de transporte, diferencia de decoración, componente faltante, ajuste dimensional, cantidad de embalaje y duda de cuidado. Para cada categoría escriba la primera comprobación: foto de la unidad completa, modelo, marca de caja si existe, momento en que apareció el problema y posición de la tapa. También indique qué casos siguen otro proceso, como una modificación no aprobada o un incidente del transportista. La finalidad no es rechazar reclamaciones, sino llevar cada caso al camino de pruebas adecuado."
+            },
+            {
+              "heading": "Construir el registro alrededor del modelo exacto",
+              "paragraph": "El registro debe permitir comparar una reclamación con el pedido que la originó. Anote SKU o modelo, capacidad, combinación de tapa, color, decoración, pedido, caja, cantidad revisada, cantidad afectada, fecha, destino, fotos y solución solicitada. Si hubo una muestra aprobada, adjunte su referencia o la versión del arte. Cuando hay varias variantes, use una fila por variante. Una ficha como Modelo 501 puede iniciar la consulta, pero el expediente debe conservar la evidencia del pedido. Un registro preciso protege al comprador, al proveedor y a quien decide la corrección."
+            },
+            {
+              "heading": "Separar sustitución, reparación y solución comercial",
+              "paragraph": "Sustituir una pieza confirmada, cambiar una unidad, corregir una decoración en la siguiente fabricación, emitir un abono o tramitar una devolución son acciones distintas. Escriba la secuencia: confirmar modelo y problema, comprobar cantidad y momento, acordar responsable y solución, y cerrar el caso. No publique una garantía, porcentaje de crédito, sustitución gratuita o flete de devolución si no está aprobado para ese programa y destino. Esta separación evita que atención al cliente prometa algo que compras no puede sostener."
+            },
+            {
+              "heading": "Definir puntos de respuesta y escalado",
+              "paragraph": "El comprador necesita saber cuándo una duda pasa a revisión del proveedor. Puede definir puntos como entrada completa, pruebas suficientes, modelo confirmado, revisión técnica solicitada, solución aprobada y cierre, sin inventar un tiempo universal. Asigne un responsable y un registro a cada punto. Un panel puede mostrar qué casos esperan fotos del comprador y cuáles esperan una decisión del proveedor. Esto es más útil que decir «servicio rápido», porque muestra dónde está la demora. Cada punto debe acabar en una decisión o en una próxima acción con nombre."
+            },
+            {
+              "heading": "Convertir reclamaciones repetidas en acciones del proveedor",
+              "paragraph": "La información posventa es valiosa cuando cambia la siguiente compra. Agrupe casos por modelo, tapa, decoración, embalaje y entorno de uso; busque pruebas repetidas, no solo el número de mensajes. Una hoja de comprobación muestra datos faltantes, un diagrama aclara dónde se detuvo el caso y un ciclo PDCA puede asignar una corrección. Registre la pregunta, la evidencia que la resolvió y el control que se añade al siguiente pedido. No convierta una muestra pequeña sin verificar en un porcentaje de rendimiento."
+            },
+            {
+              "heading": "Publicar una política que resista una reposición",
+              "paragraph": "Antes de publicar, pruebe la política con un componente faltante, una posible fuga y una diferencia de decoración o embalaje. Un agente nuevo debe saber qué modelo pedir, qué evidencia solicitar y cuál es el siguiente punto de control sin inventar promesas. Muestre revisión y fecha, y explique dónde pueden cambiar las exigencias del mercado. En pedidos repetidos, lleve la variante, el arte aprobado, el embalaje y los puntos abiertos al expediente de compra. Esa versión controlada mantiene alineado el siguiente pedido."
+            }
+          ],
+          "checklist": [
+            "Escriba el modelo, tapa y revisión exactos.",
+            "Separe fugas, daños, decoración, piezas, embalaje y cuidados.",
+            "Pida fotos y describa cuándo apareció el problema.",
+            "Mantenga un registro por SKU o variante.",
+            "Vincule pedido, caja o muestra aprobada cuando exista.",
+            "Indique las pruebas necesarias antes de la revisión.",
+            "Separe sustitución, abono, devolución y acción correctiva.",
+            "Asigne responsable y próximo punto de control.",
+            "Lleve los puntos abiertos a la siguiente cotización.",
+            "Revise la política cuando cambie el producto o embalaje."
+          ],
+          "faqs": [
+            [
+              "¿Qué debe identificar primero una política posventa?",
+              "El modelo, tapa, capacidad, color o decoración, referencia del pedido y destino antes de decidir el camino de la reclamación."
+            ],
+            [
+              "¿Debe el distribuidor prometer sustitución automática?",
+              "No, salvo que la solución esté aprobada para el programa y mercado exactos. Primero deben definirse evidencias y revisión."
+            ],
+            [
+              "¿Cómo facilitar una reclamación por fuga?",
+              "Envíe modelo, posición de la tapa, fotos de la unidad, contexto de uso o limpieza y cantidad afectada; separe las variantes."
+            ],
+            [
+              "¿Qué cambia después de una reclamación repetida?",
+              "Convierta la causa confirmada en un control del siguiente pedido: muestra, ajuste de tapa, aprobación de arte o comprobación de embalaje."
+            ]
+          ],
+          "matrix": {
+            "title": "Matriz práctica de decisión posventa",
+            "intro": "Use el primer hecho confirmado para elegir la siguiente prueba; no es una promesa de garantía.",
+            "head": [
+              "Patrón",
+              "Primera evidencia",
+              "Siguiente acción"
+            ],
+            "rows": [
+              [
+                "Fuga en tapa",
+                "Modelo, tapa, posición, fotos y uso",
+                "Retener la variante y pedir revisión de ajuste o muestra."
+              ],
+              [
+                "Pieza faltante",
+                "Caja, cantidad embalada, línea de pedido y fotos",
+                "Comparar el registro de embalaje antes de decidir."
+              ],
+              [
+                "Decoración diferente",
+                "Arte o muestra aprobada, modelo, color y cantidad",
+                "Separar aprobación de arte y revisión de producción."
+              ],
+              [
+                "Daño de transporte",
+                "Caja exterior, entrega y fotos",
+                "Tramitar transporte mientras se comprueban los hechos."
+              ],
+              [
+                "Duda de cuidado",
+                "Material, tapa e instrucción exactos",
+                "Actualizar la instrucción solo tras confirmar el producto."
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Una política posventa funciona mejor cuando convierte una reclamación en un camino repetible de evidencias.",
+            "next_step": "Pruebe tres casos antes de publicar: pieza faltante, posible fuga y duda de decoración.",
+            "sources": [
+              {
+                "label": "ASQ Check Sheet",
+                "url": "https://asq.org/quality-resources/check-sheet"
+              },
+              {
+                "label": "ASQ PDCA Cycle",
+                "url": "https://asq.org/quality-resources/pdca-cycle"
+              },
+              {
+                "label": "ASQ Flowchart",
+                "url": "https://asq.org/quality-resources/flowchart"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Hoja de comprobación ASQ",
+            "Ciclo PDCA de ASQ",
+            "Diagrama de flujo de ASQ"
+          ],
+          "ui": {
+            "home": "Inicio",
+            "blog": "Blog",
+            "buyingGuide": "Guía de compra",
+            "inThisGuide": "EN ESTA GUÍA",
+            "articleSections": "Secciones del artículo",
+            "discussProject": "Hablar sobre el proyecto →",
+            "authorByline": "Por XUYI Bottles · Equipo editorial de abastecimiento de productos",
+            "beforeOrder": "Antes de liberar un pedido mayorista",
+            "sourceCheckedNotes": "NOTAS PARA COMPRADORES CON FUENTES",
+            "practicalNextStep": "Siguiente paso práctico:",
+            "primaryReferences": "Referencias principales",
+            "evidenceCaveat": "Estas fuentes independientes explican métodos o requisitos; no certifican una botella, fábrica, material ni ensayo de XUYI. Verifique el modelo exacto, el mercado de destino y los requisitos vigentes.",
+            "matrixNote": "Criterios de decisión del comprador, no MOQ publicado ni plazo garantizado. Confirme el modelo exacto y los requisitos del mercado.",
+            "buyerChecklist": "Lista de comprobación del comprador",
+            "faqHeading": "Preguntas frecuentes",
+            "quoteHeading": "¿Necesita una cotización para un modelo concreto?",
+            "quoteBody": "Envíe el modelo, la cantidad prevista, la personalización y el mercado de destino para revisar el alcance confirmado.",
+            "quoteButton": "Solicitar cotización de botella plástica →",
+            "continueReading": "SEGUIR LEYENDO",
+            "relatedGuides": "Guías de compra relacionadas",
+            "readArticle": "Leer artículo →"
+          }
+        },
+        "pt": {
+          "title": "Como os distribuidores podem definir uma política pós-venda para garrafas de água por grosso?",
+          "description": "Guia B2B para definir provas, responsáveis e decisões de serviço depois de uma compra de garrafas por grosso.",
+          "intro": "Uma política pós-venda útil transforma uma reclamação num registo verificável e numa ação concreta para a próxima compra.",
+          "category": "SERVIÇO PÓS-VENDA B2B",
+          "coverAlt": "Equipa de armazém a verificar garrafas reutilizáveis, tampas e registos de serviço para um programa por grosso.",
+          "sections": [
+            {
+              "heading": "Começar por uma promessa de serviço aplicável",
+              "paragraph": "Uma política pós-venda deve poder ser usada ao balcão, num email ou num pedido de assistência sem interpretações. Defina o objeto abrangido: modelo, versão da tampa, decoração, cor, embalagem e mercado de destino. Separe o que o fornecedor pode analisar do que o distribuidor precisa de documentar. Em vez de prometer uma devolução automática, indique as provas necessárias, o responsável pela análise e a solução considerada depois de confirmar os factos. Assim a regra continua útil em encomendas repetidas e evita uma promessa comercial ambígua."
+            },
+            {
+              "heading": "Definir o que é um problema do produto",
+              "paragraph": "A expressão «problema de qualidade» é demasiado ampla. Separe fuga no fecho, dano no transporte, diferença de decoração, componente em falta, ajuste, quantidade da embalagem e dúvida de cuidados. Para cada grupo, indique a primeira verificação: foto da unidade, modelo, marca da caixa quando existir, momento da ocorrência e posição da tampa. Também deve indicar casos que seguem outro processo, como uma alteração não aprovada ou um incidente de transporte. O objetivo é encaminhar cada caso para a prova certa, não rejeitar reclamações."
+            },
+            {
+              "heading": "Criar o registo a partir do modelo exato",
+              "paragraph": "O registo deve ligar a reclamação à encomenda que a originou. Inclua SKU ou modelo, capacidade, combinação da tampa, cor, decoração, pedido, caixa, quantidade verificada, quantidade afetada, data, destino, fotos e solução pedida. Se existir amostra aprovada, guarde a referência ou versão do desenho. Quando houver variantes, use uma linha por variante. A página do Modelo 501 pode ajudar na identificação inicial, mas o processo deve conservar a evidência da encomenda. Um registo claro protege comprador, fornecedor e responsável pela decisão."
+            },
+            {
+              "heading": "Separar substituição, reparação e solução comercial",
+              "paragraph": "Substituir uma peça confirmada, trocar uma unidade, corrigir decoração numa produção futura, emitir crédito e aceitar uma devolução são ações diferentes. Escreva uma sequência simples: confirmar modelo e problema, verificar quantidade e momento, aprovar responsável e solução e fechar o caso. Não publique prazo de garantia, percentagem de crédito ou transporte gratuito sem aprovação para o programa e destino. Esta separação impede que o atendimento prometa uma solução que compras não pode sustentar."
+            },
+            {
+              "heading": "Definir pontos de resposta e escalamento",
+              "paragraph": "O comprador precisa de saber quando uma dúvida passa para análise do fornecedor. Pode definir estados como entrada completa, provas suficientes, modelo confirmado, revisão técnica, solução aprovada e encerramento, sem inventar um prazo universal. Atribua dono e registo a cada estado. Um painel mostra se falta informação ao comprador ou decisão ao fornecedor. É mais útil do que dizer «serviço rápido», porque revela onde está a demora. Cada ponto deve terminar numa decisão ou próxima ação nomeada."
+            },
+            {
+              "heading": "Transformar reclamações repetidas em ações",
+              "paragraph": "A informação pós-venda só é valiosa quando muda a próxima compra. Agrupe casos por modelo, tampa, decoração, embalagem e utilização; procure provas repetidas, não apenas o número de mensagens. Uma folha de verificação mostra dados em falta, um fluxograma mostra onde o processo parou e um ciclo PDCA ajuda a atribuir uma correção. Registe a pergunta, a prova e o controlo acrescentado à próxima encomenda. Não transforme uma amostra pequena numa percentagem de desempenho sem verificação."
+            },
+            {
+              "heading": "Publicar uma política que aguente a reposição",
+              "paragraph": "Antes de publicar, teste a política com uma peça em falta, uma possível fuga e uma diferença de decoração ou embalagem. Um novo agente deve saber qual o modelo a pedir, que prova solicitar e qual o próximo ponto de controlo. Mostre a revisão e a data e indique onde os requisitos do mercado podem mudar. Em encomendas repetidas, leve variante, arte aprovada, embalagem e pendências para o processo de compra. Esta versão controlada mantém a próxima encomenda alinhada."
+            }
+          ],
+          "checklist": [
+            "Indique modelo, tampa e revisão exatos.",
+            "Separe fugas, danos, decoração, peças, embalagem e cuidados.",
+            "Peça fotos e indique quando o problema surgiu.",
+            "Mantenha um registo por SKU ou variante.",
+            "Ligue pedido, caixa ou amostra aprovada quando disponível.",
+            "Defina provas necessárias antes da análise.",
+            "Separe substituição, crédito, devolução e ação corretiva.",
+            "Atribua responsável e próximo ponto de controlo.",
+            "Leve pendências para a cotação seguinte.",
+            "Reveja a política quando o produto ou embalagem mudar."
+          ],
+          "faqs": [
+            [
+              "O que deve identificar primeiro uma política pós-venda?",
+              "O modelo, tampa, capacidade, cor ou decoração, referência do pedido e destino antes de decidir o caminho da reclamação."
+            ],
+            [
+              "O distribuidor deve prometer substituição automática?",
+              "Não, salvo se a solução estiver aprovada para o programa e mercado exatos. Primeiro defina provas e revisão."
+            ],
+            [
+              "Como facilitar uma reclamação de fuga?",
+              "Envie modelo, posição da tampa, fotos da unidade, contexto de utilização ou limpeza e quantidade afetada; separe variantes."
+            ],
+            [
+              "O que muda depois de uma reclamação repetida?",
+              "Transforme a causa confirmada num controlo da próxima encomenda: amostra, ajuste da tampa, aprovação de arte ou verificação de embalagem."
+            ]
+          ],
+          "matrix": {
+            "title": "Matriz prática de decisão pós-venda",
+            "intro": "Use o primeiro facto confirmado para escolher a próxima prova; isto não é uma promessa de garantia.",
+            "head": [
+              "Padrão",
+              "Primeira prova",
+              "Próxima ação"
+            ],
+            "rows": [
+              [
+                "Fuga na tampa",
+                "Modelo, tampa, posição, fotos e utilização",
+                "Reter a variante e pedir revisão de ajuste ou amostra."
+              ],
+              [
+                "Peça em falta",
+                "Caixa, contagem, linha do pedido e fotos",
+                "Comparar o registo de embalagem antes da decisão."
+              ],
+              [
+                "Decoração diferente",
+                "Arte ou amostra aprovada, modelo, cor e quantidade",
+                "Separar aprovação de arte e revisão de produção."
+              ],
+              [
+                "Dano no transporte",
+                "Caixa exterior, entrega e fotos",
+                "Tratar transporte enquanto os factos do produto são verificados."
+              ],
+              [
+                "Dúvida de cuidados",
+                "Material, tampa e instrução exatos",
+                "Atualizar a instrução só depois de confirmar o produto."
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Uma política pós-venda funciona melhor quando transforma uma reclamação num caminho repetível de provas.",
+            "next_step": "Teste três casos antes de publicar: peça em falta, possível fuga e dúvida de decoração.",
+            "sources": [
+              {
+                "label": "ASQ Check Sheet",
+                "url": "https://asq.org/quality-resources/check-sheet"
+              },
+              {
+                "label": "ASQ PDCA Cycle",
+                "url": "https://asq.org/quality-resources/pdca-cycle"
+              },
+              {
+                "label": "ASQ Flowchart",
+                "url": "https://asq.org/quality-resources/flowchart"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Folha de verificação ASQ",
+            "Ciclo PDCA da ASQ",
+            "Fluxograma da ASQ"
+          ],
+          "ui": {
+            "home": "Início",
+            "blog": "Blog",
+            "buyingGuide": "Guia de compra",
+            "inThisGuide": "NESTE GUIA",
+            "articleSections": "Secções do artigo",
+            "discussProject": "Falar sobre o projeto →",
+            "authorByline": "Por XUYI Bottles · Equipa editorial de aprovisionamento de produtos",
+            "beforeOrder": "Antes de libertar uma encomenda por grosso",
+            "sourceCheckedNotes": "NOTAS DE COMPRA COM FONTES",
+            "practicalNextStep": "Próximo passo prático:",
+            "primaryReferences": "Referências principais",
+            "evidenceCaveat": "Estas fontes independentes explicam métodos ou requisitos; não certificam uma garrafa, fábrica, material ou ensaio da XUYI. Confirme o modelo, o mercado de destino e os requisitos atuais.",
+            "matrixNote": "Critérios de decisão do comprador, não MOQ publicado nem prazo de entrega garantido. Confirme o modelo e os requisitos do mercado.",
+            "buyerChecklist": "Lista de verificação do comprador",
+            "faqHeading": "Perguntas frequentes",
+            "quoteHeading": "Precisa de uma cotação para um modelo específico?",
+            "quoteBody": "Envie o modelo, a quantidade prevista, a personalização e o mercado de destino para a equipa rever o âmbito confirmado.",
+            "quoteButton": "Pedir cotação de garrafa plástica →",
+            "continueReading": "CONTINUAR A LER",
+            "relatedGuides": "Guias de compra relacionados",
+            "readArticle": "Ler artigo →"
+          }
+        },
+        "ru": {
+          "title": "Как дистрибьютору установить правила послепродажного обслуживания оптовых бутылок для воды?",
+          "description": "B2B-руководство по доказательствам, ответственности и решениям после оптовой поставки бутылок.",
+          "intro": "Рабочая политика сервиса превращает претензию в проверяемую запись и понятное действие для следующей закупки.",
+          "category": "B2B СЕРВИС ПОСЛЕ ПРОДАЖИ",
+          "coverAlt": "Сотрудники склада проверяют многоразовые бутылки, крышки и сервисные записи для оптовой программы.",
+          "sections": [
+            {
+              "heading": "Начните с применимого обещания сервиса",
+              "paragraph": "Политикой должны пользоваться у стойки, в письме или в сервисной заявке без дополнительных толкований. Сначала определите объект: точная модель, версия крышки, декор, цвет, упаковка и рынок назначения. Затем разделите, что проверяет поставщик, а что фиксирует дистрибьютор. Не обещайте автоматический возврат по любой жалобе: укажите нужные доказательства, ответственного и возможное решение после проверки фактов. Это сохраняет правило полезным для повторных заказов и не превращает коммерческое обещание в неопределённое обязательство."
+            },
+            {
+              "heading": "Определите, что считается проблемой продукта",
+              "paragraph": "Фраза «проблема качества» слишком широка. Разделите течь в крышке, повреждение при перевозке, несоответствие декора, недостающую деталь, посадку, количество в упаковке и вопрос по уходу. Для каждой категории укажите первый шаг: фото полной единицы, модель, маркировка коробки, момент появления проблемы и положение крышки. Отдельно обозначьте случаи другого процесса, например неутверждённую доработку или претензию перевозчику. Цель — направить случай к правильным доказательствам, а не отклонять претензии."
+            },
+            {
+              "heading": "Стройте запись претензии вокруг модели",
+              "paragraph": "Запись должна связывать претензию с заказом. Укажите SKU или модель, объём, сочетание крышки, цвет, декор, заказ, короб, проверенное и затронутое количество, дату, страну назначения, фото и желаемое решение. Если была утверждённая образцовая единица, приложите её ссылку или версию макета. Для разных вариантов нужны разные строки. Страница Модели 501 поможет начать проверку, но файл сервиса должен хранить доказательства заказа. Точная запись защищает покупателя, поставщика и принимающего решение."
+            },
+            {
+              "heading": "Разделяйте замену, ремонт и коммерческое решение",
+              "paragraph": "Замена подтверждённой детали, полной единицы, исправление декора в следующем производстве, кредит и возврат — разные действия. Запишите порядок: подтвердить модель и проблему, проверить количество и момент, согласовать владельца и решение, закрыть случай. Не публикуйте срок гарантии, процент кредита или бесплатный фрахт без одобрения для конкретной программы и рынка. Такое разделение не позволяет поддержке обещать то, что закупки не могут выполнить."
+            },
+            {
+              "heading": "Задайте точки ответа и эскалации",
+              "paragraph": "Покупателю нужно понимать, когда вопрос переходит к поставщику. Можно использовать состояния «заявка полная», «доказательств достаточно», «модель подтверждена», «техническая проверка», «решение одобрено», «закрыто», не выдумывая универсальный срок. За каждым состоянием закрепите человека и запись. Так видно, ждёт ли команда фото покупателя или решения поставщика. Каждый этап должен заканчиваться решением или названным следующим действием."
+            },
+            {
+              "heading": "Превращайте повторные претензии в действия поставщика",
+              "paragraph": "Послепродажная информация полезна, когда меняет следующую закупку. Группируйте случаи по модели, крышке, декору, упаковке и условиям использования; ищите повторяющиеся доказательства, а не только число сообщений. Контрольный лист показывает пробелы, схема — место остановки, а цикл PDCA помогает назначить исправление. Запишите вопрос, доказательство и новый контроль в следующем заказе. Не превращайте маленькую непроверенную выборку в процент качества."
+            },
+            {
+              "heading": "Публикуйте политику, пригодную для повторного заказа",
+              "paragraph": "Перед публикацией проверьте три случая: недостающая деталь, предполагаемая течь и несоответствие декора или упаковки. Новый сотрудник должен понимать, какую модель запросить, какие доказательства собрать и какой следующий этап выбрать. Укажите дату и версию, а также то, где требования рынка могут изменить ответ. В повторный заказ перенесите вариант, утверждённый макет, упаковку и открытые вопросы. Так следующий заказ остаётся согласованным."
+            }
+          ],
+          "checklist": [
+            "Укажите точную модель, крышку и версию.",
+            "Разделите течи, повреждения, декор, детали, упаковку и уход.",
+            "Запросите фото и момент появления проблемы.",
+            "Ведите отдельную запись для каждого SKU или варианта.",
+            "Свяжите случай с заказом, коробом или образцом.",
+            "Опишите доказательства до технической проверки.",
+            "Разделите замену, кредит, возврат и корректирующее действие.",
+            "Назначьте владельца и следующую точку.",
+            "Перенесите открытые вопросы в новую котировку.",
+            "Пересмотрите правило после изменения продукта или упаковки."
+          ],
+          "faqs": [
+            [
+              "Что первым должна определить политика сервиса?",
+              "Модель, крышку, объём, цвет или декор, ссылку на заказ и рынок назначения до выбора пути претензии."
+            ],
+            [
+              "Нужно ли обещать автоматическую замену?",
+              "Нет, если решение не одобрено для точной программы и рынка. Сначала определите доказательства и проверку."
+            ],
+            [
+              "Как упростить претензию по течи?",
+              "Передайте модель, положение крышки, фото, условия использования или мойки и количество; разные варианты записывайте отдельно."
+            ],
+            [
+              "Что делать после повторной претензии?",
+              "Превратить подтверждённую причину в контроль следующего заказа: образец, проверка посадки крышки, макет или упаковка."
+            ]
+          ],
+          "matrix": {
+            "title": "Практическая матрица сервисного решения",
+            "intro": "Первый подтверждённый факт подсказывает следующее доказательство; это не обещание гарантии.",
+            "head": [
+              "Ситуация",
+              "Первое доказательство",
+              "Следующее действие"
+            ],
+            "rows": [
+              [
+                "Течь крышки",
+                "Модель, крышка, положение, фото и условия",
+                "Приостановить вариант и запросить проверку посадки или образец."
+              ],
+              [
+                "Недостающая деталь",
+                "Короб, количество, строка заказа и фото",
+                "Сверить упаковочную запись перед решением."
+              ],
+              [
+                "Другой декор",
+                "Утверждённый макет/образец, модель, цвет и количество",
+                "Разделить утверждение макета и производство."
+              ],
+              [
+                "Транспортное повреждение",
+                "Внешний короб, доставка и фото",
+                "Отдельно вести перевозчика, пока проверяется продукт."
+              ],
+              [
+                "Вопрос ухода",
+                "Точный материал, крышка и инструкция",
+                "Обновлять инструкцию только после подтверждения продукта."
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Политика сервиса работает лучше, когда превращает претензию в повторяемый путь доказательств.",
+            "next_step": "Перед публикацией проверьте три случая: недостающая деталь, возможная течь и вопрос декора.",
+            "sources": [
+              {
+                "label": "ASQ Check Sheet",
+                "url": "https://asq.org/quality-resources/check-sheet"
+              },
+              {
+                "label": "ASQ PDCA Cycle",
+                "url": "https://asq.org/quality-resources/pdca-cycle"
+              },
+              {
+                "label": "ASQ Flowchart",
+                "url": "https://asq.org/quality-resources/flowchart"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Контрольный лист ASQ",
+            "Цикл PDCA ASQ",
+            "Блок-схема ASQ"
+          ],
+          "ui": {
+            "home": "Главная",
+            "blog": "Блог",
+            "buyingGuide": "Руководство по закупке",
+            "inThisGuide": "В ЭТОМ РУКОВОДСТВЕ",
+            "articleSections": "Разделы статьи",
+            "discussProject": "Обсудить проект →",
+            "authorByline": "XUYI Bottles · Редакционная команда по подбору продукции",
+            "beforeOrder": "Перед выпуском оптового заказа",
+            "sourceCheckedNotes": "ЗАМЕТКИ ПОКУПАТЕЛЯ С ПРОВЕРЕННЫМИ ИСТОЧНИКАМИ",
+            "practicalNextStep": "Практический следующий шаг:",
+            "primaryReferences": "Основные источники",
+            "evidenceCaveat": "Эти независимые источники описывают метод или требования; они не подтверждают конкретную бутылку, фабрику, материал или испытание XUYI. Проверьте точную модель, рынок назначения и действующие требования.",
+            "matrixNote": "Критерии решения покупателя, а не опубликованный MOQ или гарантированный срок поставки. Проверьте модель и требования рынка.",
+            "buyerChecklist": "Контрольный список покупателя",
+            "faqHeading": "Частые вопросы",
+            "quoteHeading": "Нужен расчёт для конкретной модели?",
+            "quoteBody": "Передайте модель, планируемый объём, требования к нанесению и рынок назначения, чтобы команда проверила подтверждённый объём работ.",
+            "quoteButton": "Запросить расчёт пластиковой бутылки →",
+            "continueReading": "ПРОДОЛЖИТЬ ЧТЕНИЕ",
+            "relatedGuides": "Связанные руководства по закупке",
+            "readArticle": "Читать статью →"
+          }
+        },
+        "tr": {
+          "title": "Distribütörler toptan su şişeleri için satış sonrası hizmet politikasını nasıl oluşturmalı?",
+          "description": "Toptan şişe alımından sonra kanıt, sorumluluk ve çözüm adımlarını tanımlayan B2B rehberi.",
+          "intro": "İşe yarayan bir satış sonrası politika, şikâyeti doğrulanabilir bir kayda ve sonraki satın alma adımına dönüştürür.",
+          "category": "B2B SATIŞ SONRASI HİZMET",
+          "coverAlt": "Depo ekibinin toptan program için yeniden kullanılabilir şişeleri, kapakları ve servis kayıtlarını incelemesi.",
+          "sections": [
+            {
+              "heading": "Uygulanabilir bir hizmet sözüyle başlayın",
+              "paragraph": "Toptan satış sonrası politika tezgahta, e-postada veya servis kaydında ek açıklama gerektirmeden kullanılmalıdır. Kapsamı tam tanımlayın: model, kapak sürümü, renk, dekorasyon, ambalaj ve hedef pazar. Tedarikçinin inceleyeceği unsurları distribütörün kaydedeceği unsurlardan ayırın. Her şikâyette otomatik iade sözü vermek yerine gereken kanıtı, inceleme sorumlusunu ve doğrulamadan sonra değerlendirilecek çözümü yazın. Böylece kural tekrar siparişlerde de kullanılabilir."
+            },
+            {
+              "heading": "Ürün sorununun ne olduğunu tanımlayın",
+              "paragraph": "“Kalite sorunu” ifadesi çok geniştir. Kapak sızıntısı, taşıma hasarı, dekorasyon farkı, eksik parça, uyum, koli adedi ve bakım sorusunu ayrı başlıklara ayırın. Her başlık için ilk kontrolü yazın: ürün fotoğrafı, model, varsa koli işareti, sorunun ne zaman oluştuğu ve kapak konumu. Onaysız değişiklik veya taşıyıcı hasarı gibi ayrı süreç gerektiren durumları da belirtin. Amaç şikâyeti reddetmek değil, doğru kanıt yoluna yönlendirmektir."
+            },
+            {
+              "heading": "Kaydı kesin model çevresinde kurun",
+              "paragraph": "Servis kaydı şikâyeti siparişe bağlamalıdır. SKU/model, kapasite, kapak kombinasyonu, renk, dekorasyon, sipariş ve koli, kontrol edilen ve etkilenen miktar, tarih, hedef ve fotoğrafları yazın. Onaylı numune varsa referansını veya tasarım sürümünü ekleyin. Birden fazla varyant varsa her biri ayrı satır olsun. Model 501 sayfası başlangıç için yardımcı olabilir; ancak servis dosyası siparişe ait kanıtı saklamalıdır. Bu kayıt alıcıyı, tedarikçiyi ve karar vereni korur."
+            },
+            {
+              "heading": "Değişim, onarım ve ticari çözümü ayırın",
+              "paragraph": "Onaylanan parçayı değiştirmek, ürünü değiştirmek, gelecek üretimde dekorasyonu düzeltmek, kredi vermek veya iade almak farklı eylemlerdir. Sıralamayı yazın: model ve sorunu doğrula, miktar ve zamanı kontrol et, sorumlu ve çözümü onayla, kaydı kapat. Belirli program ve pazar onayı olmadan garanti süresi, kredi oranı ya da ücretsiz taşıma sözü yayınlamayın. Bu ayrım müşteri hizmetlerinin satın almanın destekleyemeyeceği bir söz vermesini önler."
+            },
+            {
+              "heading": "Yanıt ve eskalasyon noktaları belirleyin",
+              "paragraph": "Alıcı bir konunun ne zaman tedarikçi incelemesine gittiğini bilmelidir. Evrak tamam, kanıt yeterli, model doğrulandı, teknik inceleme, çözüm onayı ve kapanış gibi durumlar tanımlanabilir; evrensel süre uydurmayın. Her duruma kişi ve kayıt atayın. Böylece gecikmenin alıcı fotoğrafından mı yoksa tedarikçi kararından mı kaynaklandığı görülür. Her nokta bir karar veya adı belli bir sonraki işlemle bitmelidir."
+            },
+            {
+              "heading": "Tekrarlanan şikâyetleri tedarikçi aksiyonuna çevirin",
+              "paragraph": "Satış sonrası bilgi ancak sonraki satın almayı değiştirirse değerlidir. Vakaları model, kapak, dekorasyon, ambalaj ve kullanım koşuluna göre gruplayın; mesaj sayısını değil tekrarlanan kanıtı arayın. Kontrol listesi eksik veriyi, akış şeması sürecin durduğu yeri, PDCA döngüsü düzeltme sorumlusunu gösterir. Soruyu, kanıtı ve sonraki siparişe eklenen kontrolü kaydedin. Küçük, doğrulanmamış örneği performans yüzdesine çevirmeyin."
+            },
+            {
+              "heading": "Tekrar siparişe dayanacak bir politika yayınlayın",
+              "paragraph": "Yayınlamadan önce eksik parça, olası sızıntı ve dekorasyon veya ambalaj farkı olmak üzere üç vakayla deneyin. Yeni bir çalışan hangi modeli isteyeceğini, hangi kanıtı toplayacağını ve sonraki adımı anlamalıdır. Tarih/sürüm ve pazar şartlarının değişebileceği noktayı gösterin. Tekrar siparişte varyantı, onaylı tasarımı, ambalajı ve açık soruları satın alma dosyasına taşıyın. Bu kontrollü sürüm sonraki siparişi hizalar."
+            }
+          ],
+          "checklist": [
+            "Kesin model, kapak ve sürümü yazın.",
+            "Sızıntı, hasar, dekorasyon, parça, ambalaj ve bakımı ayırın.",
+            "Fotoğraf ve sorunun oluştuğu zamanı isteyin.",
+            "Her SKU veya varyant için ayrı kayıt tutun.",
+            "Sipariş, koli veya numuneye bağlayın.",
+            "İncelemeden önce gereken kanıtı belirtin.",
+            "Değişim, kredi, iade ve düzeltici işlemi ayırın.",
+            "Sorumlu ve sonraki kontrol noktasını atayın.",
+            "Açık soruları sonraki teklife taşıyın.",
+            "Ürün veya ambalaj değişince politikayı inceleyin."
+          ],
+          "faqs": [
+            [
+              "Satış sonrası politika önce neyi tanımlamalı?",
+              "Çözüm yolunu seçmeden önce model, kapak, kapasite, renk/dekorasyon, sipariş ve hedef pazarı tanımlamalıdır."
+            ],
+            [
+              "Distribütör otomatik değişim sözü vermeli mi?",
+              "Hayır; kesin program ve pazar için onay yoksa önce kanıt ve inceleme yolu tanımlanmalıdır."
+            ],
+            [
+              "Sızıntı şikâyeti nasıl kolay incelenir?",
+              "Modeli, kapak konumunu, ürün fotoğraflarını, kullanım/temizlik koşulunu ve etkilenen miktarı gönderin; varyantları ayırın."
+            ],
+            [
+              "Tekrarlanan şikâyetten sonra ne değişir?",
+              "Doğrulanan nedeni sonraki sipariş kontrolüne çevirin: numune, kapak uyumu, tasarım onayı veya ambalaj kontrolü."
+            ]
+          ],
+          "matrix": {
+            "title": "Pratik satış sonrası karar matrisi",
+            "intro": "İlk doğrulanmış gerçek sonraki kanıtı seçtirir; bu bir garanti sözü değildir.",
+            "head": [
+              "Durum",
+              "İlk kanıt",
+              "Sonraki işlem"
+            ],
+            "rows": [
+              [
+                "Kapak sızıntısı",
+                "Model, kapak, konum, fotoğraf ve kullanım",
+                "Varyantı bekletip uyum veya numune incelemesi isteyin."
+              ],
+              [
+                "Eksik parça",
+                "Koli, adet, sipariş satırı ve fotoğraf",
+                "Karar öncesi ambalaj kaydıyla karşılaştırın."
+              ],
+              [
+                "Dekorasyon farkı",
+                "Onaylı tasarım/numune, model, renk ve adet",
+                "Tasarım onayı ile üretim incelemesini ayırın."
+              ],
+              [
+                "Taşıma hasarı",
+                "Dış koli, teslimat ve fotoğraf",
+                "Ürün gerçekleri incelenirken taşıma sürecini ayrı yürütün."
+              ],
+              [
+                "Bakım sorusu",
+                "Kesin malzeme, kapak ve talimat",
+                "Talimatı yalnız ürün doğrulandıktan sonra güncelleyin."
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Satış sonrası politika, şikâyeti tekrarlanabilir bir kanıt yoluna çevirdiğinde daha iyi işler.",
+            "next_step": "Yayınlamadan önce eksik parça, olası sızıntı ve dekorasyon sorusuyla üç vaka testi yapın.",
+            "sources": [
+              {
+                "label": "ASQ Check Sheet",
+                "url": "https://asq.org/quality-resources/check-sheet"
+              },
+              {
+                "label": "ASQ PDCA Cycle",
+                "url": "https://asq.org/quality-resources/pdca-cycle"
+              },
+              {
+                "label": "ASQ Flowchart",
+                "url": "https://asq.org/quality-resources/flowchart"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "ASQ Kontrol Listesi",
+            "ASQ PDCA Döngüsü",
+            "ASQ Akış Şeması"
+          ],
+          "ui": {
+            "home": "Ana sayfa",
+            "blog": "Blog",
+            "buyingGuide": "Satın alma rehberi",
+            "inThisGuide": "BU REHBERDE",
+            "articleSections": "Makale bölümleri",
+            "discussProject": "Projenizi görüşün →",
+            "authorByline": "XUYI Bottles · Ürün tedarik editör ekibi",
+            "beforeOrder": "Toptan siparişi onaylamadan önce",
+            "sourceCheckedNotes": "KAYNAKLI ALICI NOTLARI",
+            "practicalNextStep": "Uygulanabilir sonraki adım:",
+            "primaryReferences": "Temel kaynaklar",
+            "evidenceCaveat": "Bu bağımsız kaynaklar yöntem veya gereklilik açıklar; belirli bir XUYI şişesini, fabrikayı, malzemeyi ya da testi onaylamaz. Kesin model, hedef pazar ve güncel şartları doğrulayın.",
+            "matrixNote": "Alıcı karar ölçütleridir; yayımlanmış MOQ veya garanti edilmiş teslim süresi değildir. Kesin modeli ve pazar şartlarını doğrulayın.",
+            "buyerChecklist": "Alıcı kontrol listesi",
+            "faqHeading": "Sık sorulan sorular",
+            "quoteHeading": "Belirli bir model için teklif mi gerekiyor?",
+            "quoteBody": "Ekibin doğrulanmış kapsamı incelemesi için modeli, tahmini miktarı, özelleştirmeyi ve hedef pazarı gönderin.",
+            "quoteButton": "Plastik şişe teklifi isteyin →",
+            "continueReading": "OKUMAYA DEVAM",
+            "relatedGuides": "İlgili satın alma rehberleri",
+            "readArticle": "Makaleyi oku →"
+          }
+        }
+      },
+      "localized_related": {
+        "es": {
+          "how-can-distributors-write-reusable-water-bottle-defect-returns-policy-before-wholesale-order": {
+            "title": "¿Cómo pueden los distribuidores redactar una política de defectos y devoluciones antes de un pedido mayorista?",
+            "description": "Guía para documentar defectos y decisiones de devolución."
+          },
+          "how-can-importers-source-replacement-lids-and-spare-parts-for-wholesale-water-bottles": {
+            "title": "¿Cómo pueden los importadores abastecerse de tapas y repuestos para botellas al por mayor?",
+            "description": "Guía sobre piezas y compatibilidad."
+          },
+          "what-should-a-wholesale-plastic-water-bottle-quality-agreement-include-before-sampling": {
+            "title": "¿Qué debe incluir un acuerdo de calidad de botellas plásticas antes del muestreo?",
+            "description": "Guía sobre pruebas y alcance de calidad."
+          }
+        },
+        "pt": {
+          "how-can-distributors-write-reusable-water-bottle-defect-returns-policy-before-wholesale-order": {
+            "title": "Como definir uma política de defeitos e devoluções antes de uma encomenda por grosso?",
+            "description": "Guia para documentar defeitos e decisões."
+          },
+          "how-can-importers-source-replacement-lids-and-spare-parts-for-wholesale-water-bottles": {
+            "title": "Como obter tampas e peças de substituição para garrafas por grosso?",
+            "description": "Guia sobre peças e compatibilidade."
+          },
+          "what-should-a-wholesale-plastic-water-bottle-quality-agreement-include-before-sampling": {
+            "title": "O que deve incluir um acordo de qualidade antes da amostragem?",
+            "description": "Guia sobre provas e qualidade."
+          }
+        },
+        "ru": {
+          "how-can-distributors-write-reusable-water-bottle-defect-returns-policy-before-wholesale-order": {
+            "title": "Как составить правила дефектов и возвратов до оптового заказа?",
+            "description": "Руководство по фиксации дефектов и решений."
+          },
+          "how-can-importers-source-replacement-lids-and-spare-parts-for-wholesale-water-bottles": {
+            "title": "Как импортёру найти крышки и запчасти для оптовых бутылок?",
+            "description": "Руководство по деталям и совместимости."
+          },
+          "what-should-a-wholesale-plastic-water-bottle-quality-agreement-include-before-sampling": {
+            "title": "Что включить в соглашение о качестве до образцов?",
+            "description": "Руководство по проверкам и границам качества."
+          }
+        },
+        "tr": {
+          "how-can-distributors-write-reusable-water-bottle-defect-returns-policy-before-wholesale-order": {
+            "title": "Toptan siparişten önce kusur ve iade politikası nasıl yazılır?",
+            "description": "Kusurları ve iade kararlarını kaydetme rehberi."
+          },
+          "how-can-importers-source-replacement-lids-and-spare-parts-for-wholesale-water-bottles": {
+            "title": "Toptan şişeler için kapak ve yedek parça nasıl bulunur?",
+            "description": "Parça ve uyumluluk rehberi."
+          },
+          "what-should-a-wholesale-plastic-water-bottle-quality-agreement-include-before-sampling": {
+            "title": "Numune öncesi kalite anlaşmasında neler olmalı?",
+            "description": "Kontrol ve kalite kapsamı rehberi."
+          }
+        }
+      }
+    },
+    {
+      "slug": "what-should-importers-prepare-before-listing-custom-water-bottles-on-an-online-marketplace",
+      "title": "What Should Importers Prepare Before Listing Custom Water Bottles on an Online Marketplace?",
+      "description": "A B2B checklist for model data, variation mapping, capacity, material, care wording, identifiers, images and logistics before a marketplace launch.",
+      "intro": "A marketplace listing should make one sellable object easy to identify, verify and correct before it reaches retail buyers.",
+      "category": "B2B MARKETPLACE PRODUCT DATA",
+      "primary_keyword": "custom water bottle marketplace listing checklist",
+      "cover": "/media/blog/marketplace-product-data-20261212.webp",
+      "coverAlt": "Ecommerce buyer preparing verified product data, photos and carton details for custom reusable water bottles.",
+      "updated": "2026-12-12",
+      "publishedAt": "2026-12-12T07:01:00Z",
+      "sections": [
+        {
+          "heading": "Lock the exact listing object before writing copy",
+          "paragraph": "An online marketplace listing is not just a product description. It is a structured record that connects a model, variation, image set, price or offer, shipping unit and buyer promise. Before writing copy, define the exact sellable object: one bottle, a colour variation, a capacity variation, a set, or a carton. Record the supplier model, closure, material description, capacity in millilitres and the reviewed fluid-ounce class when useful, but do not merge different variants because the photos look similar. The listing team should also decide which facts are confirmed by the supplier, which identifiers belong to the importer or brand owner, and which claims still need review. A page such as [Model 507](/products/507/) can help the buyer understand the product family, while the marketplace record must still match the actual variant being offered."
+        },
+        {
+          "heading": "Create a product-data sheet from verified fields",
+          "paragraph": "Use one controlled data sheet before copying information into a marketplace template. Include model or SKU, product name, material, capacity, dimensions if confirmed, closure type, colours, decoration method, care instructions, unit of sale, carton quantity and country or market fields required by the channel. Put the source of each field beside it: approved supplier specification, signed artwork, packaging record, or importer-owned commercial data. If a field is unknown, mark it for review rather than filling it with a plausible number. This prevents a common wholesale error in which a listing headline says one capacity, the variation selector says another and the carton label contains a third description. Keep the sheet versioned so a correction to a model or colour does not silently change every listing without a reviewer seeing what moved."
+        },
+        {
+          "heading": "Keep capacity, material and care wording honest",
+          "paragraph": "Marketplace buyers often make a decision from three short lines: how much the bottle holds, what it is made of and how it should be cared for. These lines need exact scope. State the nominal millilitre value and, when helpful, an approximate fluid-ounce class with a clear rounding convention; do not turn a class into a laboratory measurement. Use the material description that has been confirmed for the exact component, because a bottle body, lid, gasket and decoration may not share the same material. Care wording should reflect the approved product instruction and destination requirements, not a generic claim copied from another SKU. Avoid words such as leakproof, dishwasher-safe, BPA-free, food-safe or insulated unless the exact product record and supporting evidence justify them. A buyer can understand a cautious statement better than an attractive promise that has to be corrected after the listing is live."
+        },
+        {
+          "heading": "Separate retail unit data from shipping data",
+          "paragraph": "A marketplace listing needs information about the retail unit, while a wholesale order also needs information about cartons and freight. Keep those layers separate. Retail data describes what the shopper receives: one bottle, one lid, the colour, the capacity, the visible decoration and the care guidance. Shipping data describes how the importer handles replenishment: units per carton, carton dimensions and weight only when confirmed, pack marks, destination labels and the order reference. Mixing the two creates problems such as showing carton capacity as bottle capacity or using a wholesale pack quantity in a consumer title. When the channel supports bundles or multipacks, name the sellable bundle explicitly and keep the component count visible. This separation also helps customer service answer whether a missing lid is a unit issue, a pack issue or a warehouse picking issue."
+        },
+        {
+          "heading": "Prepare images and variation relationships",
+          "paragraph": "The image set should let a buyer identify the same object described by the data sheet. Use a clear primary image, supporting views for the closure or handle, a scale or capacity reference only when it is truthful, and variant images that match the selected colour or finish. Keep image filenames and alternative text tied to the model and variation, but do not use a descriptive phrase as proof of a specification. If the listing groups colours or capacities under one parent, check that each child variation has the correct image, title fragment and inventory mapping. A marketplace may treat a variation as a separate offer even when your internal catalog treats it as one product family. Verify the relationship before publishing, and keep a record of the asset version so a later image replacement does not accidentally show a different lid or decoration."
+        },
+        {
+          "heading": "Make identifiers and compliance files traceable",
+          "paragraph": "Identifiers are not decoration for a listing; they connect an offer to a catalog record. If a channel requires a GTIN or another identifier, obtain and verify the identifier through the responsible brand or data owner instead of inventing one from a model number. Keep the identifier, issuing authority, product scope and evidence in the importer file. The same rule applies to destination-market compliance documents, test reports and care statements: retain the exact model or variation scope and the date or revision used for the listing. A generic certificate that does not cover the product should not be attached merely because its title sounds relevant. The listing editor needs a clear “ready”, “needs review” or “not applicable” state for each requirement. This creates an auditable correction path when a marketplace flags an offer or when a retailer asks where a claim came from."
+        },
+        {
+          "heading": "Run a marketplace launch gate and a correction loop",
+          "paragraph": "Before publishing, run the listing through a short gate: exact model selected, variation map checked, title and bullet claims matched to verified fields, images matched to the variation, retail and carton data separated, identifiers checked, care wording approved, shipping and currency configured for the target channel, and landing links tested. After launch, review the first customer questions and channel warnings as data-quality signals rather than editing the title at random. Record the field that caused confusion, the evidence used to correct it and the next listing or batch that needs the same update. If an importer has several models, fix the data-sheet rule or template rather than patching each listing by hand. That is how a wholesale catalog stays consistent while still allowing a human reviewer to approve market-specific wording."
+        }
+      ],
+      "checklist": [
+        "Define whether the listing is one unit, a variation, a set or a carton.",
+        "Record model, closure, material, capacity and colour from an approved source.",
+        "Show millilitres and only an honestly rounded fluid-ounce class when useful.",
+        "Keep unknown dimensions, identifiers and claims in a review state.",
+        "Separate retail-unit fields from carton and shipping fields.",
+        "Match every child variation to the correct image and inventory relationship.",
+        "Verify GTIN or other identifiers through the responsible data owner.",
+        "Keep compliance and care evidence tied to the exact model or variation.",
+        "Test title, bullets, images, links, currency and shipping settings before launch.",
+        "Log every correction so the rule is improved for the next listing."
+      ],
+      "faqs": [
+        {
+          "question": "Should an importer create a GTIN from the supplier model?",
+          "answer": "No. If the marketplace requires a GTIN, obtain and verify the identifier through the responsible brand or data owner and keep its scope in the listing file."
+        },
+        {
+          "question": "Can one marketplace title cover several bottle capacities?",
+          "answer": "Only when the channel variation structure clearly identifies each capacity. Keep the child value, image and inventory mapping aligned instead of hiding different products in one sentence."
+        },
+        {
+          "question": "How should wholesale carton data appear in a consumer listing?",
+          "answer": "Keep retail-unit information in the shopper-facing offer and carton quantity or freight information in the wholesale or logistics record, unless the channel explicitly sells a multipack."
+        },
+        {
+          "question": "What is the safest way to add a material claim?",
+          "answer": "Use the exact component-level material record and approved evidence. Do not copy a claim from another model or treat a generic certificate as product-specific proof."
+        }
+      ],
+      "buyerDecisionTable": {
+        "title": "Marketplace listing readiness matrix",
+        "intro": "Use this matrix to separate a copy edit from a data or evidence problem before the offer goes live.",
+        "head": [
+          "Listing area",
+          "What to verify",
+          "Stop condition"
+        ],
+        "rows": [
+          [
+            "Identity",
+            "Model, variant, parent-child relationship and SKU match",
+            "Do not publish if the selected image or inventory maps to another variant."
+          ],
+          [
+            "Specifications",
+            "mL, approximate oz class, material and care wording match the approved record",
+            "Hold if the title, selector and data sheet disagree."
+          ],
+          [
+            "Images",
+            "Primary and variation images show the same closure, colour and finish",
+            "Replace or review if a photo represents another configuration."
+          ],
+          [
+            "Identifiers",
+            "GTIN or channel identifier has an owner and evidence",
+            "Leave blank or mark review; never invent an identifier."
+          ],
+          [
+            "Logistics",
+            "Unit of sale, carton data, destination, currency and shipping rules are separated",
+            "Correct the data layer before changing consumer copy."
+          ]
+        ]
+      },
+      "evidence": {
+        "insight": "A marketplace listing is ready when its identity, variation, evidence and logistics fields describe the same sellable object.",
+        "next_step": "Run one real model through the data sheet, variation check and launch gate before copying the pattern to the rest of the catalog.",
+        "sources": [
+          {
+            "label": "GS1 GTIN standards",
+            "url": "https://www.gs1.org/standards/id-keys/gtin"
+          },
+          {
+            "label": "Google Merchant product data guidance",
+            "url": "https://support.google.com/merchants/answer/7052112"
+          },
+          {
+            "label": "GS1 GDSN data quality",
+            "url": "https://www.gs1.org/standards/gdsn"
+          }
+        ]
+      },
+      "related": [
+        "retail-product-data-sheet-custom-water-bottles",
+        "ecommerce-private-label-water-bottle-marketplace-launch-checklist",
+        "what-should-wholesale-water-bottle-buyers-prepare-for-gtin-and-case-labels-before-retail-delivery"
+      ],
+      "related_cards": [
+        {
+          "slug": "retail-product-data-sheet-custom-water-bottles",
+          "title": "Retail Product Data Sheet for Custom Water Bottles",
+          "description": "A related buyer guide for a clearer wholesale decision."
+        },
+        {
+          "slug": "ecommerce-private-label-water-bottle-marketplace-launch-checklist",
+          "title": "How Can Importers Run a Private-Label Water Bottle Marketplace Launch Checklist?",
+          "description": "A related buyer guide for a clearer wholesale decision."
+        },
+        {
+          "slug": "what-should-wholesale-water-bottle-buyers-prepare-for-gtin-and-case-labels-before-retail-delivery",
+          "title": "What Should Wholesale Water Bottle Buyers Prepare for GTIN and Case Labels Before Retail Delivery?",
+          "description": "A related buyer guide for a clearer wholesale decision."
+        }
+      ],
+      "product_notes": [
+        {
+          "section": 0,
+          "sku": "507",
+          "label": {
+            "en": "Model 507",
+            "es": "Modelo 507",
+            "pt": "Modelo 507",
+            "ru": "Модель 507",
+            "tr": "Model 507"
+          },
+          "text": {
+            "en": "Use the verified family record for {product} before creating a marketplace listing.",
+            "es": "Use el registro verificado de la familia {product} antes de crear la ficha.",
+            "pt": "Use o registo verificado da família {product} antes de criar a ficha.",
+            "ru": "Перед карточкой используйте подтверждённую запись семейства {product}.",
+            "tr": "Pazaryeri kaydını oluşturmadan önce {product} için doğrulanmış aile kaydını kullanın."
+          }
+        },
+        {
+          "section": 2,
+          "sku": "509",
+          "label": {
+            "en": "Model 509",
+            "es": "Modelo 509",
+            "pt": "Modelo 509",
+            "ru": "Модель 509",
+            "tr": "Model 509"
+          },
+          "text": {
+            "en": "Keep the exact capacity, material and care scope for {product} in the data sheet.",
+            "es": "Mantenga la capacidad, material y cuidados exactos de {product} en la ficha.",
+            "pt": "Mantenha capacidade, material e cuidados exatos de {product} no documento.",
+            "ru": "В листе данных сохраните точные объём, материал и уход для {product}.",
+            "tr": "Veri föyünde {product} için kesin kapasite, malzeme ve bakım kapsamını tutun."
+          }
+        },
+        {
+          "section": 4,
+          "sku": "510",
+          "label": {
+            "en": "Model 510",
+            "es": "Modelo 510",
+            "pt": "Modelo 510",
+            "ru": "Модель 510",
+            "tr": "Model 510"
+          },
+          "text": {
+            "en": "Map the selected image and variation to the same sellable {product} before launch.",
+            "es": "Relacione la imagen y variante seleccionadas con el mismo {product} vendible.",
+            "pt": "Ligue a imagem e variante escolhidas ao mesmo {product} vendável.",
+            "ru": "Перед запуском свяжите фото и вариант с тем же продаваемым {product}.",
+            "tr": "Yayın öncesi seçilen görsel ve varyantı aynı satılabilir {product} ile eşleyin."
+          }
+        }
+      ],
+      "locales": {
+        "es": {
+          "title": "¿Qué deben preparar los importadores antes de publicar botellas personalizadas en un marketplace?",
+          "description": "Guía B2B para ordenar modelo, variantes, capacidad, material, imágenes, identificadores y logística antes de publicar.",
+          "intro": "Una ficha de marketplace es un registro estructurado: todos sus campos deben describir el mismo artículo vendible.",
+          "category": "DATOS DE PRODUCTO B2B",
+          "coverAlt": "Comprador preparando datos de producto, fotografías y embalaje de botellas reutilizables para un marketplace.",
+          "sections": [
+            {
+              "heading": "Fijar el objeto exacto antes de escribir",
+              "paragraph": "Una publicación no es solo una descripción. Conecta modelo, variante, imagen, oferta, unidad de envío y promesa al comprador. Antes de escribir, defina si vende una botella, una variante de color, una capacidad, un set o una caja. Registre modelo, tapa, material, mililitros y una clase aproximada de onzas si es útil, sin mezclar variantes parecidas. También separe lo confirmado por el proveedor, los identificadores del importador y las afirmaciones pendientes. La página del Modelo 507 puede orientar la familia, pero la ficha debe coincidir con la variante ofrecida."
+            },
+            {
+              "heading": "Crear una ficha con campos verificados",
+              "paragraph": "Use una ficha controlada antes de copiar datos al marketplace. Incluya modelo, nombre, material, capacidad, dimensiones confirmadas, cierre, colores, decoración, cuidados, unidad de venta y caja. Junto a cada campo indique la fuente: especificación aprobada, arte firmado, registro de embalaje o dato comercial del importador. Si falta un dato, déjelo en revisión. Así se evita que el título diga una capacidad, el selector otra y la caja una tercera. Mantenga la versión para que una corrección no cambie todas las fichas sin revisión."
+            },
+            {
+              "heading": "Mantener honestos capacidad, material y cuidados",
+              "paragraph": "Muchos compradores deciden con tres líneas: capacidad, material y cuidado. Esas líneas deben tener alcance exacto. Indique el valor en mililitros y, cuando ayude, una clase aproximada en onzas con redondeo claro; no convierta una clase en una medición de laboratorio. Use el material confirmado para cada componente, pues cuerpo, tapa, junta y decoración pueden ser distintos. Los cuidados deben proceder de la instrucción aprobada y del mercado de destino. No copie afirmaciones de otra referencia."
+            },
+            {
+              "heading": "Separar datos de unidad y de transporte",
+              "paragraph": "La publicación necesita datos de la unidad, mientras el pedido mayorista necesita datos de caja y transporte. La unidad describe botella, tapa, color, capacidad y cuidados. La logística describe unidades por caja, dimensiones y peso solo si están confirmados, marcas y destino. Mezclarlos puede convertir la cantidad de caja en capacidad de botella o poner un pack mayorista en un título de consumidor. Si el canal vende un multipack, nombre claramente el conjunto y sus componentes."
+            },
+            {
+              "heading": "Preparar imágenes y relaciones entre variantes",
+              "paragraph": "Las imágenes deben mostrar el mismo objeto que describe la ficha. Use una imagen principal clara, vistas de tapa o asa y fotos de variantes que coincidan con el color o acabado elegido. Ate nombres y texto alternativo al modelo y variante, sin convertir una frase descriptiva en prueba técnica. Si se agrupan colores o capacidades, confirme que cada hijo tiene la imagen, el fragmento de título y el inventario correctos. Guarde la versión del recurso para que cambiar una foto no muestre otra tapa."
+            },
+            {
+              "heading": "Hacer trazables identificadores y documentos",
+              "paragraph": "Un identificador conecta la oferta con un registro. Si el canal exige GTIN u otro código, obténgalo y verifíquelo con el titular o responsable de datos; no lo invente a partir del modelo. Guarde código, responsable, alcance y evidencia. Igual para documentos de mercado, ensayos y cuidados: deben corresponder al modelo o variante y tener fecha o revisión. Un certificado genérico no debe adjuntarse solo porque el título parezca adecuado. Cada requisito debe tener estado listo, revisar o no aplicable."
+            },
+            {
+              "heading": "Ejecutar la barrera de publicación y el ciclo de corrección",
+              "paragraph": "Antes de publicar, revise modelo, mapa de variantes, títulos, afirmaciones, imágenes, datos de caja, identificadores, cuidados, moneda, envío y enlaces. Tras publicar, trate preguntas y avisos del canal como señales de calidad, no como motivo para editar al azar. Registre el campo que causó confusión, la evidencia de corrección y la siguiente ficha afectada. Si hay varios modelos, mejore la regla o plantilla en vez de parchear cada publicación. Así el catálogo mayorista sigue consistente y permite revisión humana."
+            }
+          ],
+          "checklist": [
+            "Defina unidad, variante, set o caja.",
+            "Registre modelo, tapa, material, capacidad y color aprobados.",
+            "Muestre ml y solo una clase de oz honestamente redondeada.",
+            "Mantenga dimensiones e identificadores desconocidos en revisión.",
+            "Separe unidad de venta y datos de caja.",
+            "Relacione cada variante con imagen e inventario correctos.",
+            "Verifique GTIN mediante el responsable de datos.",
+            "Vincule documentos de cuidado y conformidad al modelo.",
+            "Pruebe título, imágenes, moneda, envío y enlaces.",
+            "Registre cada corrección para mejorar la plantilla."
+          ],
+          "faqs": [
+            [
+              "¿Puede el importador crear un GTIN con el modelo?",
+              "No. Debe obtenerlo y verificarlo con el titular o responsable de datos cuando el canal lo requiera."
+            ],
+            [
+              "¿Puede un título cubrir varias capacidades?",
+              "Solo si la estructura de variantes identifica cada capacidad y mantiene alineados valor, imagen e inventario."
+            ],
+            [
+              "¿Dónde deben ir los datos de caja?",
+              "En el registro mayorista o logístico; la oferta de consumidor debe mostrar la unidad, salvo que el canal venda un multipack."
+            ],
+            [
+              "¿Cómo añadir una afirmación de material?",
+              "Use el registro exacto de componentes y la evidencia aprobada; no copie la afirmación de otro modelo."
+            ]
+          ],
+          "matrix": {
+            "title": "Matriz de preparación de una ficha",
+            "intro": "Separe un problema de redacción de un problema de datos o evidencia antes de publicar.",
+            "head": [
+              "Zona",
+              "Qué verificar",
+              "Detener si"
+            ],
+            "rows": [
+              [
+                "Identidad",
+                "Modelo, variante, relación padre-hijo y SKU",
+                "La imagen o inventario corresponde a otra variante."
+              ],
+              [
+                "Especificaciones",
+                "ml, clase aproximada de oz, material y cuidados",
+                "Título, selector y ficha no coinciden."
+              ],
+              [
+                "Imágenes",
+                "Tapa, color y acabado del mismo objeto",
+                "La foto muestra otra configuración."
+              ],
+              [
+                "Identificadores",
+                "Código con responsable y evidencia",
+                "Se pretende inventar un identificador."
+              ],
+              [
+                "Logística",
+                "Unidad, caja, destino, moneda y envío separados",
+                "Se intenta corregir datos cambiando solo el texto."
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Una ficha está lista cuando identidad, variante, evidencia y logística describen el mismo artículo vendible.",
+            "next_step": "Pruebe un modelo completo en la ficha, el mapa de variantes y la barrera de publicación antes de copiar el patrón.",
+            "sources": [
+              {
+                "label": "GS1 GTIN standards",
+                "url": "https://www.gs1.org/standards/id-keys/gtin"
+              },
+              {
+                "label": "Google Merchant product data guidance",
+                "url": "https://support.google.com/merchants/answer/7052112"
+              },
+              {
+                "label": "GS1 GDSN data quality",
+                "url": "https://www.gs1.org/standards/gdsn"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Estándares GTIN de GS1",
+            "Guía de datos de producto de Google Merchant",
+            "Calidad de datos GDSN de GS1"
+          ],
+          "ui": {
+            "home": "Inicio",
+            "blog": "Blog",
+            "buyingGuide": "Guía de compra",
+            "inThisGuide": "EN ESTA GUÍA",
+            "articleSections": "Secciones del artículo",
+            "discussProject": "Hablar sobre el proyecto →",
+            "authorByline": "Por XUYI Bottles · Equipo editorial de abastecimiento de productos",
+            "beforeOrder": "Antes de liberar un pedido mayorista",
+            "sourceCheckedNotes": "NOTAS PARA COMPRADORES CON FUENTES",
+            "practicalNextStep": "Siguiente paso práctico:",
+            "primaryReferences": "Referencias principales",
+            "evidenceCaveat": "Estas fuentes independientes explican métodos o requisitos; no certifican una botella, fábrica, material ni ensayo de XUYI. Verifique el modelo exacto, el mercado de destino y los requisitos vigentes.",
+            "matrixNote": "Criterios de decisión del comprador, no MOQ publicado ni plazo garantizado. Confirme el modelo exacto y los requisitos del mercado.",
+            "buyerChecklist": "Lista de comprobación del comprador",
+            "faqHeading": "Preguntas frecuentes",
+            "quoteHeading": "¿Necesita una cotización para un modelo concreto?",
+            "quoteBody": "Envíe el modelo, la cantidad prevista, la personalización y el mercado de destino para revisar el alcance confirmado.",
+            "quoteButton": "Solicitar cotización de botella plástica →",
+            "continueReading": "SEGUIR LEYENDO",
+            "relatedGuides": "Guías de compra relacionadas",
+            "readArticle": "Leer artículo →"
+          }
+        },
+        "pt": {
+          "title": "O que devem preparar os importadores antes de publicar garrafas personalizadas num marketplace?",
+          "description": "Guia B2B para organizar modelo, variantes, capacidade, material, imagens, identificadores e logística antes da publicação.",
+          "intro": "Uma ficha de marketplace é um registo estruturado: todos os campos devem descrever o mesmo artigo vendável.",
+          "category": "DADOS DE PRODUTO B2B",
+          "coverAlt": "Comprador a preparar dados, fotografias e embalagem de garrafas reutilizáveis para um marketplace.",
+          "sections": [
+            {
+              "heading": "Fixar o objeto exato antes de escrever",
+              "paragraph": "Uma publicação não é apenas uma descrição. Liga modelo, variante, imagem, oferta, unidade de expedição e promessa ao comprador. Defina se vende uma garrafa, uma cor, uma capacidade, um conjunto ou uma caixa. Registe modelo, tampa, material, mililitros e uma classe aproximada de onças quando for útil, sem misturar variantes semelhantes. Separe o que o fornecedor confirmou, os identificadores do importador e as afirmações pendentes. A página do Modelo 507 pode orientar a família, mas a ficha tem de corresponder à variante oferecida."
+            },
+            {
+              "heading": "Criar uma ficha com campos confirmados",
+              "paragraph": "Use uma ficha controlada antes de copiar dados para o marketplace. Inclua modelo, nome, material, capacidade, dimensões confirmadas, fecho, cores, decoração, cuidados, unidade de venda e dados da caixa. Junto de cada campo indique a fonte: especificação aprovada, arte assinada, registo de embalagem ou dado comercial do importador. Se faltar um dado, marque-o para revisão. Assim o título, seletor e etiqueta da caixa não ficam com três descrições diferentes. Mantenha a versão para que uma correção seja visível."
+            },
+            {
+              "heading": "Manter honestos capacidade, material e cuidados",
+              "paragraph": "Muitos compradores decidem com três linhas: capacidade, material e cuidados. Indique o valor em mililitros e, se ajudar, uma classe aproximada em onças com arredondamento claro; não a trate como medida de laboratório. Use o material confirmado para cada componente, pois corpo, tampa, junta e decoração podem ser diferentes. Os cuidados devem seguir a instrução aprovada e o mercado de destino. Não copie afirmações de outra referência."
+            },
+            {
+              "heading": "Separar dados da unidade e do transporte",
+              "paragraph": "A publicação precisa de dados da unidade, enquanto a encomenda por grosso precisa de dados da caixa e transporte. A unidade descreve garrafa, tampa, cor, capacidade e cuidados. A logística descreve unidades por caixa, dimensões e peso apenas quando confirmados, marcas e destino. Misturar os dois pode mostrar a quantidade da caixa como capacidade ou um pack de atacado no título de consumidor. Se o canal vende um multipack, nomeie o conjunto e os componentes."
+            },
+            {
+              "heading": "Preparar imagens e relações de variantes",
+              "paragraph": "As imagens devem mostrar o mesmo objeto da ficha. Use imagem principal clara, vistas da tampa ou asa e imagens das variantes que correspondam à cor ou acabamento. Ligue nomes e texto alternativo ao modelo e variante, sem transformar uma frase numa prova técnica. Se agrupar cores ou capacidades, confirme imagem, título e inventário de cada filho. Guarde a versão do recurso para que uma troca não mostre outra tampa."
+            },
+            {
+              "heading": "Tornar identificadores e documentos rastreáveis",
+              "paragraph": "Um identificador liga a oferta ao catálogo. Se o canal exigir GTIN, obtenha-o e confirme-o com o titular ou responsável pelos dados; não o invente a partir do modelo. Guarde código, responsável, âmbito e prova. Faça o mesmo com documentos do mercado, ensaios e cuidados: devem corresponder ao modelo ou variante e ter data ou revisão. Um certificado genérico não deve ser anexado só porque o título parece correto. Dê a cada requisito o estado pronto, rever ou não aplicável."
+            },
+            {
+              "heading": "Executar a barreira e o ciclo de correção",
+              "paragraph": "Antes de publicar, reveja modelo, variantes, títulos, afirmações, imagens, caixas, identificadores, cuidados, moeda, envio e ligações. Depois, trate perguntas e alertas do canal como sinais de qualidade. Registe o campo que causou confusão, a prova usada na correção e a próxima ficha afetada. Se houver vários modelos, melhore a regra ou o modelo de dados em vez de corrigir cada publicação à mão. Assim o catálogo mantém consistência com revisão humana."
+            }
+          ],
+          "checklist": [
+            "Defina unidade, variante, conjunto ou caixa.",
+            "Registe modelo, tampa, material, capacidade e cor aprovados.",
+            "Mostre ml e apenas uma classe de oz honestamente arredondada.",
+            "Mantenha dimensões e identificadores desconhecidos em revisão.",
+            "Separe unidade de venda e dados da caixa.",
+            "Ligue cada variante à imagem e inventário corretos.",
+            "Confirme GTIN com o responsável pelos dados.",
+            "Ligue documentos de cuidados ao modelo exato.",
+            "Teste título, imagens, moeda, envio e ligações.",
+            "Registe cada correção para melhorar o modelo."
+          ],
+          "faqs": [
+            [
+              "O importador pode criar um GTIN a partir do modelo?",
+              "Não. Deve obtê-lo e confirmá-lo com o titular ou responsável pelos dados quando o canal o exigir."
+            ],
+            [
+              "Um título pode abranger várias capacidades?",
+              "Só se a estrutura de variantes identificar cada capacidade e mantiver alinhados valor, imagem e inventário."
+            ],
+            [
+              "Onde ficam os dados da caixa?",
+              "No registo de atacado ou logística; a oferta de consumidor mostra a unidade, salvo quando o canal vende um multipack."
+            ],
+            [
+              "Como adicionar uma afirmação sobre material?",
+              "Use o registo exato dos componentes e prova aprovada; não copie a afirmação de outro modelo."
+            ]
+          ],
+          "matrix": {
+            "title": "Matriz de preparação da ficha",
+            "intro": "Separe uma edição de texto de um problema de dados ou prova antes de publicar.",
+            "head": [
+              "Área",
+              "Verificar",
+              "Parar se"
+            ],
+            "rows": [
+              [
+                "Identidade",
+                "Modelo, variante, relação pai-filho e SKU",
+                "Imagem ou inventário pertence a outra variante."
+              ],
+              [
+                "Especificações",
+                "ml, classe oz aproximada, material e cuidados",
+                "Título, seletor e ficha discordam."
+              ],
+              [
+                "Imagens",
+                "Tampa, cor e acabamento do mesmo objeto",
+                "A foto mostra outra configuração."
+              ],
+              [
+                "Identificadores",
+                "Código com responsável e prova",
+                "Alguém pretende inventar um identificador."
+              ],
+              [
+                "Logística",
+                "Unidade, caixa, destino, moeda e envio separados",
+                "Tenta corrigir dados apenas no texto."
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Uma ficha está pronta quando identidade, variante, prova e logística descrevem o mesmo artigo vendável.",
+            "next_step": "Teste um modelo completo na ficha, mapa de variantes e barreira de publicação antes de copiar o padrão.",
+            "sources": [
+              {
+                "label": "GS1 GTIN standards",
+                "url": "https://www.gs1.org/standards/id-keys/gtin"
+              },
+              {
+                "label": "Google Merchant product data guidance",
+                "url": "https://support.google.com/merchants/answer/7052112"
+              },
+              {
+                "label": "GS1 GDSN data quality",
+                "url": "https://www.gs1.org/standards/gdsn"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Normas GTIN da GS1",
+            "Orientação de dados de produto do Google Merchant",
+            "Qualidade de dados GDSN da GS1"
+          ],
+          "ui": {
+            "home": "Início",
+            "blog": "Blog",
+            "buyingGuide": "Guia de compra",
+            "inThisGuide": "NESTE GUIA",
+            "articleSections": "Secções do artigo",
+            "discussProject": "Falar sobre o projeto →",
+            "authorByline": "Por XUYI Bottles · Equipa editorial de aprovisionamento de produtos",
+            "beforeOrder": "Antes de libertar uma encomenda por grosso",
+            "sourceCheckedNotes": "NOTAS DE COMPRA COM FONTES",
+            "practicalNextStep": "Próximo passo prático:",
+            "primaryReferences": "Referências principais",
+            "evidenceCaveat": "Estas fontes independentes explicam métodos ou requisitos; não certificam uma garrafa, fábrica, material ou ensaio da XUYI. Confirme o modelo, o mercado de destino e os requisitos atuais.",
+            "matrixNote": "Critérios de decisão do comprador, não MOQ publicado nem prazo de entrega garantido. Confirme o modelo e os requisitos do mercado.",
+            "buyerChecklist": "Lista de verificação do comprador",
+            "faqHeading": "Perguntas frequentes",
+            "quoteHeading": "Precisa de uma cotação para um modelo específico?",
+            "quoteBody": "Envie o modelo, a quantidade prevista, a personalização e o mercado de destino para a equipa rever o âmbito confirmado.",
+            "quoteButton": "Pedir cotação de garrafa plástica →",
+            "continueReading": "CONTINUAR A LER",
+            "relatedGuides": "Guias de compra relacionados",
+            "readArticle": "Ler artigo →"
+          }
+        },
+        "ru": {
+          "title": "Что импортёру подготовить перед размещением кастомных бутылок для воды на маркетплейсе?",
+          "description": "B2B-руководство по модели, вариантам, объёму, материалу, изображениям, идентификаторам и логистике.",
+          "intro": "Карточка маркетплейса — структурированная запись: все поля должны описывать один и тот же товар.",
+          "category": "B2B ДАННЫЕ ТОВАРА",
+          "coverAlt": "Покупатель готовит данные, фотографии и упаковку многоразовых бутылок для маркетплейса.",
+          "sections": [
+            {
+              "heading": "Зафиксируйте точный объект до текста",
+              "paragraph": "Карточка связывает модель, вариант, изображение, предложение, единицу отгрузки и обещание покупателю. Сначала определите: одна бутылка, цвет, объём, набор или короб. Запишите модель, крышку, материал, миллилитры и при необходимости округлённый класс жидких унций, не смешивая похожие варианты. Отдельно укажите подтверждённые поставщиком факты, идентификаторы импортёра и поля на проверке. Страница Модели 507 описывает семейство, но карточка должна соответствовать продаваемому варианту."
+            },
+            {
+              "heading": "Создайте лист данных из подтверждённых полей",
+              "paragraph": "До переноса в шаблон маркетплейса используйте один контролируемый лист. Включите модель, название, материал, объём, подтверждённые размеры, крышку, цвета, декор, уход, единицу продажи и данные короба. Рядом с каждым полем укажите источник: утверждённая спецификация, подписанный макет, запись упаковки или коммерческие данные импортёра. Неизвестное оставьте на проверке. Версия листа показывает, что именно изменилось при исправлении."
+            },
+            {
+              "heading": "Честно описывайте объём, материал и уход",
+              "paragraph": "Покупатель часто видит только объём, материал и уход. Укажите миллилитры и, если полезно, округлённый класс унций, не выдавая его за лабораторную меру. Используйте материал точного компонента: корпус, крышка, уплотнитель и декор могут различаться. Уход должен исходить из утверждённой инструкции и рынка. Не переносите слова leakproof, dishwasher-safe, BPA-free или food-safe с другой модели без подтверждения."
+            },
+            {
+              "heading": "Разделяйте данные единицы и доставки",
+              "paragraph": "Карточка описывает то, что получает покупатель: бутылку, крышку, цвет, объём и уход. Оптовая запись описывает единицы в коробе, размеры и массу только при подтверждении, маркировку и направление. Смешение приводит к тому, что количество в коробе становится «объёмом бутылки», а оптовый набор попадает в потребительский заголовок. Если канал продаёт multipack, назовите комплект и состав явно."
+            },
+            {
+              "heading": "Подготовьте изображения и связи вариантов",
+              "paragraph": "Изображения должны показывать тот же объект, что и лист данных. Нужны основной вид, крышка или ручка и изображения выбранного цвета. Свяжите имя и alt с моделью и вариантом, но не выдавайте описание за техническое доказательство. Для родительской карточки проверьте дочерние изображения, фрагмент заголовка и остаток. Храните версию ресурса, чтобы замена фото не показала другую крышку."
+            },
+            {
+              "heading": "Сделайте идентификаторы и документы трассируемыми",
+              "paragraph": "Идентификатор связывает предложение с каталогом. Если канал требует GTIN, получите и подтвердите его у владельца бренда или данных; не выводите код из номера модели. Сохраните владельца, область и доказательство. То же относится к документам рынка, испытаниям и уходу: они должны относиться к модели или варианту и иметь дату/версию. У каждого требования нужен статус готово, проверка или неприменимо."
+            },
+            {
+              "heading": "Проведите барьер публикации и цикл исправления",
+              "paragraph": "До публикации проверьте модель, варианты, текст, утверждения, изображения, короб, идентификаторы, уход, валюту, доставку и ссылки. После запуска вопросы покупателей и предупреждения канала используйте как сигналы качества. Запишите поле, причину, доказательство исправления и следующую затронутую карточку. При нескольких моделях улучшайте правило или шаблон, а не исправляйте каждую карточку вручную."
+            }
+          ],
+          "checklist": [
+            "Определите единицу, вариант, набор или короб.",
+            "Запишите подтверждённые модель, крышку, материал, объём и цвет.",
+            "Покажите ml и честно округлённый класс oz при необходимости.",
+            "Неизвестные размеры и коды оставьте на проверке.",
+            "Разделите данные единицы и короба.",
+            "Свяжите каждый вариант с правильным фото и остатком.",
+            "Проверьте GTIN у владельца данных.",
+            "Свяжите документы ухода и соответствия с моделью.",
+            "Проверьте текст, фото, валюту, доставку и ссылки.",
+            "Запишите исправление для улучшения шаблона."
+          ],
+          "faqs": [
+            [
+              "Можно ли создать GTIN из номера модели?",
+              "Нет. Получите и подтвердите идентификатор у владельца бренда или данных, если его требует канал."
+            ],
+            [
+              "Может ли один заголовок охватить несколько объёмов?",
+              "Только при ясной структуре вариантов с согласованными значением, фото и остатком."
+            ],
+            [
+              "Где хранить данные короба?",
+              "В оптовой или логистической записи; потребительская карточка описывает единицу, если это не multipack."
+            ],
+            [
+              "Как добавить заявление о материале?",
+              "Используйте точную запись компонентов и подтверждённое доказательство, не копируйте другую модель."
+            ]
+          ],
+          "matrix": {
+            "title": "Матрица готовности карточки",
+            "intro": "Отделите правку текста от проблемы данных или доказательств до публикации.",
+            "head": [
+              "Зона",
+              "Проверить",
+              "Стоп-условие"
+            ],
+            "rows": [
+              [
+                "Идентичность",
+                "Модель, вариант, связь и SKU",
+                "Фото или остаток другого варианта."
+              ],
+              [
+                "Спецификация",
+                "ml, класс oz, материал и уход",
+                "Заголовок, селектор и лист расходятся."
+              ],
+              [
+                "Фото",
+                "Крышка, цвет и отделка того же объекта",
+                "Фото другой конфигурации."
+              ],
+              [
+                "Идентификаторы",
+                "Код, владелец и доказательство",
+                "Код собираются придумать."
+              ],
+              [
+                "Логистика",
+                "Единица, короб, направление, валюта и доставка",
+                "Проблему пытаются исправить только текстом."
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Карточка готова, когда идентичность, вариант, доказательства и логистика описывают один продаваемый объект.",
+            "next_step": "Проверьте одну модель по листу данных, карте вариантов и барьеру запуска до копирования шаблона.",
+            "sources": [
+              {
+                "label": "GS1 GTIN standards",
+                "url": "https://www.gs1.org/standards/id-keys/gtin"
+              },
+              {
+                "label": "Google Merchant product data guidance",
+                "url": "https://support.google.com/merchants/answer/7052112"
+              },
+              {
+                "label": "GS1 GDSN data quality",
+                "url": "https://www.gs1.org/standards/gdsn"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Стандарты GTIN GS1",
+            "Руководство Google Merchant по данным товара",
+            "Качество данных GS1 GDSN"
+          ],
+          "ui": {
+            "home": "Главная",
+            "blog": "Блог",
+            "buyingGuide": "Руководство по закупке",
+            "inThisGuide": "В ЭТОМ РУКОВОДСТВЕ",
+            "articleSections": "Разделы статьи",
+            "discussProject": "Обсудить проект →",
+            "authorByline": "XUYI Bottles · Редакционная команда по подбору продукции",
+            "beforeOrder": "Перед выпуском оптового заказа",
+            "sourceCheckedNotes": "ЗАМЕТКИ ПОКУПАТЕЛЯ С ПРОВЕРЕННЫМИ ИСТОЧНИКАМИ",
+            "practicalNextStep": "Практический следующий шаг:",
+            "primaryReferences": "Основные источники",
+            "evidenceCaveat": "Эти независимые источники описывают метод или требования; они не подтверждают конкретную бутылку, фабрику, материал или испытание XUYI. Проверьте точную модель, рынок назначения и действующие требования.",
+            "matrixNote": "Критерии решения покупателя, а не опубликованный MOQ или гарантированный срок поставки. Проверьте модель и требования рынка.",
+            "buyerChecklist": "Контрольный список покупателя",
+            "faqHeading": "Частые вопросы",
+            "quoteHeading": "Нужен расчёт для конкретной модели?",
+            "quoteBody": "Передайте модель, планируемый объём, требования к нанесению и рынок назначения, чтобы команда проверила подтверждённый объём работ.",
+            "quoteButton": "Запросить расчёт пластиковой бутылки →",
+            "continueReading": "ПРОДОЛЖИТЬ ЧТЕНИЕ",
+            "relatedGuides": "Связанные руководства по закупке",
+            "readArticle": "Читать статью →"
+          }
+        },
+        "tr": {
+          "title": "İthalatçılar özel su şişelerini bir pazaryerinde listelemeden önce ne hazırlamalı?",
+          "description": "Model, varyant, kapasite, malzeme, görsel, tanımlayıcı ve lojistiği düzenleyen B2B listeleme rehberi.",
+          "intro": "Pazaryeri kaydı yapılandırılmış bir veridir; bütün alanlar aynı satılabilir ürünü anlatmalıdır.",
+          "category": "B2B ÜRÜN VERİSİ",
+          "coverAlt": "Alıcının pazaryeri için yeniden kullanılabilir şişe ürün verisi, fotoğraf ve koli bilgisi hazırlaması.",
+          "sections": [
+            {
+              "heading": "Metin yazmadan önce kesin ürünü sabitleyin",
+              "paragraph": "Liste yalnızca açıklama değildir; model, varyant, görsel, teklif, sevk birimi ve alıcı vaadini bağlar. Bir şişe, renk varyantı, kapasite, set veya koli satıp satmadığınızı belirleyin. Model, kapak, malzeme, ml ve gerekiyorsa yuvarlatılmış oz sınıfını kaydedin; benzer varyantları karıştırmayın. Tedarikçi onaylı gerçekleri, ithalatçı tanımlayıcılarını ve bekleyen iddiaları ayırın. Model 507 sayfası aileyi anlatabilir, ama kayıt sunulan varyanta uymalıdır."
+            },
+            {
+              "heading": "Doğrulanmış alanlardan veri föyü oluşturun",
+              "paragraph": "Pazaryeri şablonuna kopyalamadan önce kontrollü tek bir föy kullanın. Model, ad, malzeme, kapasite, doğrulanmış ölçüler, kapak, renk, dekorasyon, bakım, satış birimi ve koli alanlarını ekleyin. Her alanın yanına kaynağı yazın: onaylı teknik bilgi, imzalı tasarım, ambalaj kaydı veya ithalatçı verisi. Bilinmeyeni doldurmak yerine incelemeye bırakın. Sürüm takibi sessiz değişiklikleri önler."
+            },
+            {
+              "heading": "Kapasite, malzeme ve bakım ifadesini dürüst tutun",
+              "paragraph": "Alıcı çoğu zaman kapasite, malzeme ve bakım satırlarını görür. Ml değerini, gerekiyorsa açık yuvarlama ile yaklaşık oz sınıfını yazın; bunu laboratuvar ölçümü gibi göstermeyin. Gövde, kapak, conta ve dekorasyon farklı malzeme olabilir; kesin bileşen kaydını kullanın. Bakım ifadesi onaylı talimattan ve hedef pazardan gelmelidir. Başka modelden leakproof, bulaşık makinesi veya BPA ifadesi kopyalamayın."
+            },
+            {
+              "heading": "Satış birimi ile sevkiyat verisini ayırın",
+              "paragraph": "Liste ürünün birimini; toptan kayıt ise koli ve sevkiyatı anlatır. Ürün alanında şişe, kapak, renk, kapasite ve bakım bulunur. Lojistikte yalnız doğrulanmış koli adedi, ölçü/ağırlık, işaret ve hedef yer alır. Karıştırmak koli adedini şişe kapasitesi gibi göstermeye veya toptan paketi tüketici başlığına sokmaya neden olur. Kanal multipack satıyorsa seti ve parçalarını açıkça adlandırın."
+            },
+            {
+              "heading": "Görselleri ve varyant ilişkilerini hazırlayın",
+              "paragraph": "Görsel, veri föyündeki nesneyi göstermelidir. Ana görünüm, kapak/tutacak ve seçilen renkle eşleşen varyant görselleri kullanın. İsim ve alt metni model/varyanta bağlayın, ama betimleyici cümleyi teknik kanıt saymayın. Ana ve alt varyantta görsel, başlık parçası ve stok ilişkisini kontrol edin. Görsel sürümünü saklayın ki değişim başka kapağı göstermesin."
+            },
+            {
+              "heading": "Tanımlayıcı ve belgeleri izlenebilir yapın",
+              "paragraph": "Tanımlayıcı teklif ile katalog kaydını bağlar. Kanal GTIN istiyorsa marka veya veri sahibinden alın ve doğrulayın; model numarasından üretmeyin. Sahibi, kapsamı ve kanıtı saklayın. Pazar belgeleri, testler ve bakım talimatı da model/varyanta ve tarih/sürüme bağlı olmalıdır. Genel bir sertifikayı başlığı uygun görünüyor diye eklemeyin. Her gerekliliğe hazır, incelenecek veya geçersiz durumu verin."
+            },
+            {
+              "heading": "Yayın kapısını ve düzeltme döngüsünü çalıştırın",
+              "paragraph": "Yayınlamadan önce model, varyant haritası, metin, iddia, görsel, koli, tanımlayıcı, bakım, para birimi, sevkiyat ve linkleri kontrol edin. Sonra alıcı sorularını ve kanal uyarılarını kalite sinyali olarak kaydedin. Karışıklığa neden olan alanı, düzeltme kanıtını ve etkilenen sonraki kaydı yazın. Çok model varsa her kaydı elle yamamak yerine veri kuralını iyileştirin."
+            }
+          ],
+          "checklist": [
+            "Birim, varyant, set veya koliyi tanımlayın.",
+            "Onaylı model, kapak, malzeme, kapasite ve rengi kaydedin.",
+            "Ml ve gerekirse dürüst yaklaşık oz sınıfı gösterin.",
+            "Bilinmeyen ölçü/tanımlayıcıyı incelemede bırakın.",
+            "Satış birimi ve koli verisini ayırın.",
+            "Her varyantı doğru görsel ve stokla eşleyin.",
+            "GTIN'i veri sahibiyle doğrulayın.",
+            "Bakım/uyum belgelerini kesin modele bağlayın.",
+            "Başlık, görsel, para birimi, sevk ve linki test edin.",
+            "Düzeltmeyi sonraki şablon için kaydedin."
+          ],
+          "faqs": [
+            [
+              "İthalatçı modelden GTIN üretebilir mi?",
+              "Hayır. Kanal istiyorsa GTIN'i marka veya veri sahibinden alıp doğrulamalıdır."
+            ],
+            [
+              "Tek başlık birden fazla kapasiteyi kapsar mı?",
+              "Yalnız varyant yapısı her kapasiteyi değer, görsel ve stokla açıkça eşliyorsa."
+            ],
+            [
+              "Koli verisi nerede tutulmalı?",
+              "Toptan veya lojistik kaydında; tüketici kaydı birimi göstermelidir, multipack değilse."
+            ],
+            [
+              "Malzeme iddiası nasıl eklenir?",
+              "Kesin bileşen kaydını ve onaylı kanıtı kullanın; başka modelden kopyalamayın."
+            ]
+          ],
+          "matrix": {
+            "title": "Pazaryeri listeleme hazırlık matrisi",
+            "intro": "Yayın öncesi metin düzenlemesi ile veri veya kanıt sorununu ayırın.",
+            "head": [
+              "Alan",
+              "Kontrol",
+              "Durdurucu durum"
+            ],
+            "rows": [
+              [
+                "Kimlik",
+                "Model, varyant, ilişki ve SKU",
+                "Görsel veya stok başka varyanta ait."
+              ],
+              [
+                "Teknik bilgi",
+                "ml, yaklaşık oz, malzeme ve bakım uyumu",
+                "Başlık, seçenek ve föy farklı."
+              ],
+              [
+                "Görsel",
+                "Aynı nesnenin kapak, renk ve yüzeyi",
+                "Fotoğraf başka konfigürasyonu gösteriyor."
+              ],
+              [
+                "Tanımlayıcı",
+                "Kod, sahibi ve kanıtı",
+                "Kod uydurulmak isteniyor."
+              ],
+              [
+                "Lojistik",
+                "Birim, koli, hedef, para birimi ve sevk ayrı",
+                "Sorun yalnız metinle kapatılmak isteniyor."
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Liste, kimlik, varyant, kanıt ve lojistik aynı satılabilir nesneyi anlattığında hazırdır.",
+            "next_step": "Şablonu çoğaltmadan önce bir modeli veri föyü, varyant haritası ve yayın kapısından geçirin.",
+            "sources": [
+              {
+                "label": "GS1 GTIN standards",
+                "url": "https://www.gs1.org/standards/id-keys/gtin"
+              },
+              {
+                "label": "Google Merchant product data guidance",
+                "url": "https://support.google.com/merchants/answer/7052112"
+              },
+              {
+                "label": "GS1 GDSN data quality",
+                "url": "https://www.gs1.org/standards/gdsn"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "GS1 GTIN standartları",
+            "Google Merchant ürün verisi rehberi",
+            "GS1 GDSN veri kalitesi"
+          ],
+          "ui": {
+            "home": "Ana sayfa",
+            "blog": "Blog",
+            "buyingGuide": "Satın alma rehberi",
+            "inThisGuide": "BU REHBERDE",
+            "articleSections": "Makale bölümleri",
+            "discussProject": "Projenizi görüşün →",
+            "authorByline": "XUYI Bottles · Ürün tedarik editör ekibi",
+            "beforeOrder": "Toptan siparişi onaylamadan önce",
+            "sourceCheckedNotes": "KAYNAKLI ALICI NOTLARI",
+            "practicalNextStep": "Uygulanabilir sonraki adım:",
+            "primaryReferences": "Temel kaynaklar",
+            "evidenceCaveat": "Bu bağımsız kaynaklar yöntem veya gereklilik açıklar; belirli bir XUYI şişesini, fabrikayı, malzemeyi ya da testi onaylamaz. Kesin model, hedef pazar ve güncel şartları doğrulayın.",
+            "matrixNote": "Alıcı karar ölçütleridir; yayımlanmış MOQ veya garanti edilmiş teslim süresi değildir. Kesin modeli ve pazar şartlarını doğrulayın.",
+            "buyerChecklist": "Alıcı kontrol listesi",
+            "faqHeading": "Sık sorulan sorular",
+            "quoteHeading": "Belirli bir model için teklif mi gerekiyor?",
+            "quoteBody": "Ekibin doğrulanmış kapsamı incelemesi için modeli, tahmini miktarı, özelleştirmeyi ve hedef pazarı gönderin.",
+            "quoteButton": "Plastik şişe teklifi isteyin →",
+            "continueReading": "OKUMAYA DEVAM",
+            "relatedGuides": "İlgili satın alma rehberleri",
+            "readArticle": "Makaleyi oku →"
+          }
+        }
+      },
+      "localized_related": {
+        "es": {
+          "retail-product-data-sheet-custom-water-bottles": {
+            "title": "Ficha de datos de producto para botellas personalizadas",
+            "description": "Guía sobre campos controlados para productos personalizados."
+          },
+          "ecommerce-private-label-water-bottle-marketplace-launch-checklist": {
+            "title": "¿Cómo ejecutar una lista de lanzamiento de botellas de marca privada?",
+            "description": "Guía sobre la revisión antes de publicar."
+          },
+          "what-should-wholesale-water-bottle-buyers-prepare-for-gtin-and-case-labels-before-retail-delivery": {
+            "title": "¿Qué preparar para GTIN y etiquetas de caja antes de la entrega minorista?",
+            "description": "Guía sobre identificadores y logística."
+          }
+        },
+        "pt": {
+          "retail-product-data-sheet-custom-water-bottles": {
+            "title": "Ficha de dados para garrafas personalizadas",
+            "description": "Guia de campos controlados para produtos personalizados."
+          },
+          "ecommerce-private-label-water-bottle-marketplace-launch-checklist": {
+            "title": "Como executar uma lista de lançamento de garrafas de marca própria?",
+            "description": "Guia de revisão antes da publicação."
+          },
+          "what-should-wholesale-water-bottle-buyers-prepare-for-gtin-and-case-labels-before-retail-delivery": {
+            "title": "O que preparar para GTIN e etiquetas de caixa?",
+            "description": "Guia de identificadores e logística."
+          }
+        },
+        "ru": {
+          "retail-product-data-sheet-custom-water-bottles": {
+            "title": "Лист данных для кастомных бутылок",
+            "description": "Руководство по контролируемым полям товара."
+          },
+          "ecommerce-private-label-water-bottle-marketplace-launch-checklist": {
+            "title": "Как провести проверку запуска бутылок под своей маркой?",
+            "description": "Руководство по проверке перед публикацией."
+          },
+          "what-should-wholesale-water-bottle-buyers-prepare-for-gtin-and-case-labels-before-retail-delivery": {
+            "title": "Что подготовить для GTIN и маркировки короба?",
+            "description": "Руководство по идентификаторам и логистике."
+          }
+        },
+        "tr": {
+          "retail-product-data-sheet-custom-water-bottles": {
+            "title": "Özel su şişeleri için ürün veri föyü",
+            "description": "Kontrollü ürün alanları rehberi."
+          },
+          "ecommerce-private-label-water-bottle-marketplace-launch-checklist": {
+            "title": "Özel markalı şişe pazaryeri lansman kontrolü nasıl yapılır?",
+            "description": "Yayın öncesi inceleme rehberi."
+          },
+          "what-should-wholesale-water-bottle-buyers-prepare-for-gtin-and-case-labels-before-retail-delivery": {
+            "title": "GTIN ve koli etiketleri için ne hazırlanmalı?",
+            "description": "Tanımlayıcı ve lojistik rehberi."
+          }
+        }
+      }
+    },
+    {
+      "slug": "how-should-retailers-test-a-small-water-bottle-color-range-before-reordering",
+      "title": "How Should Retailers Test a Small Water Bottle Color Range Before Reordering?",
+      "description": "A practical B2B guide to testing bottle colours, model roles, shelf constraints and comparable store signals before a wholesale reorder.",
+      "intro": "A small colour test is useful when it separates visual preference, product identity and store evidence before the next order.",
+      "category": "B2B RETAIL RANGE TEST",
+      "primary_keyword": "water bottle color range test before wholesale reorder",
+      "cover": "/media/blog/retail-color-range-test-20261212.webp",
+      "coverAlt": "Retail buyer arranging a small range of reusable water bottle colours on a store shelf before a reorder.",
+      "updated": "2026-12-12",
+      "publishedAt": "2026-12-12T07:02:00Z",
+      "sections": [
+        {
+          "heading": "Define the retail test before choosing colours",
+          "paragraph": "A small colour-range test is not simply a request for every available colour. It is a controlled buying question: which colour and model combination deserves a reorder for this store, audience and shelf position? Write the decision before ordering samples. Define the shelf space, the intended price band, the customer use case, the number of models, the number of colours per model and the evidence that will count as a reason to reorder. A retailer can then compare a small range without treating every attractive colour as a separate opportunity. Confirm the exact product family first; for example, [Model 2095](/products/2095/) and [Model 2400](/products/2400/) should not be treated as interchangeable merely because both can appear in a sports assortment. The test should answer a merchandising question, not create an uncontrolled mini-catalog."
+        },
+        {
+          "heading": "Build a small range with a clear SKU role",
+          "paragraph": "Give each selected colour and model a job in the range. One may be a dependable core colour, another may make the shelf easier to notice, and another may test a seasonal or local preference. The role should be written next to the SKU so the buyer can tell whether a weak result belongs to the colour, the model, the price, the placement or the demand itself. Keep capacity and closure differences visible; a colour comparison is not fair if the shopper is also choosing a different size or drinking format without the retailer noticing. Record the supplier-confirmed MOQ or colour allocation rule separately from the shelf test, because a colour that performs well still has to be reorderable within the program's production and packing conditions. A small range is useful when every item has a reason to exist and a rule for what happens next."
+        },
+        {
+          "heading": "Separate colour appeal from product evidence",
+          "paragraph": "A colour can attract attention, but it cannot prove leak performance, material suitability, decoration durability or care behaviour. Keep the merchandising observation and product verification in separate columns. The buyer can record where a colour was noticed, which customers asked about it, whether the label was clear and whether the shelf looked balanced. Product evidence should come from the confirmed model record, approved artwork or an agreed sample check. When a retailer compares [Model 2501](/products/2501/) with another colourway, keep the closure and material fields unchanged unless the supplier has confirmed a real variant difference. This prevents the test from turning a visual preference into an unsupported product claim. It also gives the sourcing team a clean question to take back to the factory when colour, coating or decoration needs a separate approval."
+        },
+        {
+          "heading": "Set a replenishment observation period",
+          "paragraph": "Do not decide a reorder from the first busy afternoon or from a single photograph of an empty-looking shelf. Agree what the retailer will observe and for how long, then record the same facts for each selected colour. Useful observations include units received, units placed, units sold or transferred when the store can measure them, customer questions, returns or care questions, stockouts, shelf position and the date of each change. If the store cannot provide sales data, say so and use a smaller evidence set rather than presenting impressions as a performance rate. Keep returns and complaints separate from colour appeal. A colour that attracts attention but creates confusion about the model may need clearer labeling, not a larger purchase. The point of the observation period is to make a later reorder decision explainable to a buyer, supplier and store manager."
+        },
+        {
+          "heading": "Use shelf and carton constraints in the decision",
+          "paragraph": "A colour mix can fail because it does not fit the retail operation, even when shoppers like the products. Measure shelf width, facing count, display height, replenishment access and the way cartons arrive before finalizing the range. Record whether one model needs a different hanger, divider or carton opening, and whether colours can be counted without mixing variants. Keep the retail display plan separate from the supplier carton record, but compare them before the reorder. For example, a request for three colours may be operationally different from a request for three colours across two capacities. The sourcing file should show the model, colour, capacity, closure, units per colour and any approved packing instruction. These facts let the buyer ask a precise question about MOQ or carton allocation instead of discovering the constraint after the order is placed."
+        },
+        {
+          "heading": "Compare demand without over-reading a tiny sample",
+          "paragraph": "Small pilots are useful for learning, but they are not a license to invent a market conclusion. Compare like with like: the same observation period, similar shelf position, consistent price, clear labels and the same definition of a sale or customer enquiry. Note what changed during the test, such as a promotion, a stockout, a nearby competitor, a weather event or a different display. A simple check sheet can capture the facts; a Pareto view can show which issue or colour generated the most follow-up work, but neither method turns a tiny sample into a guaranteed forecast. If the evidence is mixed, the correct outcome may be to reorder the core colour, ask for more data or test a different model rather than expanding every colour. A buyer earns better purchasing confidence by stating the limit of the observation instead of hiding it behind a confident percentage."
+        },
+        {
+          "heading": "Release the next colour mix with a written rule",
+          "paragraph": "End the pilot with a short replenishment rule that another buyer can understand. State which model and colours may be reordered, what evidence supports the choice, what remains unconfirmed, and which constraint must be checked before the purchase order. If the store is keeping a core colour and dropping a trial colour, record the reason as a merchandising observation rather than a permanent judgment about the colour. If the next order changes capacity, lid, decoration or packing, treat it as a new variant decision and repeat the relevant product checks. Keep the approved colour names, reference photos, SKU mapping and supplier questions together with the reorder file. That makes a small colour test a useful sourcing asset: it informs the next wholesale conversation without promising demand that the pilot did not actually prove."
+        }
+      ],
+      "checklist": [
+        "Write the shelf, audience and reorder question before selecting colours.",
+        "Give each model-colour combination a clear role in the test range.",
+        "Keep capacity, closure and material differences visible beside colour.",
+        "Separate visual appeal from product, care and decoration evidence.",
+        "Record the confirmed MOQ or colour allocation rule instead of assuming it.",
+        "Use the same observation fields for every selected colour.",
+        "Note shelf position, price, promotion, stockouts and other test changes.",
+        "Keep carton and display constraints in the reorder decision.",
+        "Do not turn a tiny pilot into a guaranteed demand percentage.",
+        "Write the next colour rule, open questions and owner before reordering."
+      ],
+      "faqs": [
+        {
+          "question": "How many colours should a small retail pilot include?",
+          "answer": "Choose the number that fits the defined shelf and decision question. A smaller range with a clear role for every SKU is easier to compare than an unstructured colour catalog."
+        },
+        {
+          "question": "Can colour preference prove that a bottle is suitable?",
+          "answer": "No. Colour appeal is a merchandising observation. Material, closure, care, decoration and capacity claims still need their own confirmed product evidence."
+        },
+        {
+          "question": "What should a retailer record during the pilot?",
+          "answer": "Record the same observation fields for each colour: units placed, sales or transfers when available, customer questions, returns, stockouts, shelf position and changes to price or display."
+        },
+        {
+          "question": "When is it safe to reorder a trial colour?",
+          "answer": "When the written rule identifies the exact model and colour, the evidence is comparable, the operational constraints are checked and any remaining supplier question is assigned before the purchase order."
+        }
+      ],
+      "buyerDecisionTable": {
+        "title": "Small colour-range reorder matrix",
+        "intro": "A pilot is useful when the next action follows a visible rule rather than a single impression.",
+        "head": [
+          "Decision area",
+          "Evidence to compare",
+          "Reorder implication"
+        ],
+        "rows": [
+          [
+            "Colour role",
+            "Core, attention, seasonal or local test role",
+            "Keep only the role that matches the store decision."
+          ],
+          [
+            "Product identity",
+            "Model, capacity, closure and SKU remain aligned",
+            "Treat any changed specification as a new variant check."
+          ],
+          [
+            "Shelf operation",
+            "Facings, labels, replenishment access and display fit",
+            "Adjust the mix or packing request before ordering."
+          ],
+          [
+            "Demand signal",
+            "Comparable observation period, sales or enquiries and stockouts",
+            "Use the signal as directional evidence, not a guaranteed forecast."
+          ],
+          [
+            "Supplier feasibility",
+            "Confirmed colour names, MOQ/allocation and carton plan",
+            "Resolve the open supplier question before releasing the reorder."
+          ]
+        ]
+      },
+      "evidence": {
+        "insight": "A colour pilot supports a reorder when the buyer can separate visual preference, product identity and store evidence.",
+        "next_step": "Run the same check sheet for every selected colour and write the reorder rule before the pilot closes.",
+        "sources": [
+          {
+            "label": "ASQ Check Sheet",
+            "url": "https://asq.org/quality-resources/check-sheet"
+          },
+          {
+            "label": "ASQ Pareto Chart",
+            "url": "https://asq.org/quality-resources/pareto"
+          },
+          {
+            "label": "ASQ PDCA Cycle",
+            "url": "https://asq.org/quality-resources/pdca-cycle"
+          }
+        ]
+      },
+      "related": [
+        "how-should-wholesalers-build-a-multi-capacity-water-bottle-assortment-for-retail-shelves",
+        "how-should-distributors-measure-water-bottle-sell-through-before-reordering",
+        "custom-water-bottle-color-capacity-logo-matrix"
+      ],
+      "related_cards": [
+        {
+          "slug": "how-should-wholesalers-build-a-multi-capacity-water-bottle-assortment-for-retail-shelves",
+          "title": "How Should Wholesalers Build a Multi-Capacity Water Bottle Assortment for Retail Shelves?",
+          "description": "A related buyer guide for a clearer wholesale decision."
+        },
+        {
+          "slug": "how-should-distributors-measure-water-bottle-sell-through-before-reordering",
+          "title": "How Should Distributors Measure Water Bottle Sell-Through Before Reordering?",
+          "description": "A related buyer guide for a clearer wholesale decision."
+        },
+        {
+          "slug": "custom-water-bottle-color-capacity-logo-matrix",
+          "title": "How to Build a Custom Water Bottle Color, Capacity and Logo Matrix",
+          "description": "A related buyer guide for a clearer wholesale decision."
+        }
+      ],
+      "product_notes": [
+        {
+          "section": 0,
+          "sku": "2095",
+          "label": {
+            "en": "Model 2095",
+            "es": "Modelo 2095",
+            "pt": "Modelo 2095",
+            "ru": "Модель 2095",
+            "tr": "Model 2095"
+          },
+          "text": {
+            "en": "Define the shelf role and confirmed product record for {product} before a colour pilot.",
+            "es": "Defina el papel en la estantería y el registro confirmado de {product} antes del piloto.",
+            "pt": "Defina o papel na prateleira e o registo confirmado de {product} antes do piloto.",
+            "ru": "До цветового теста определите роль на полке и подтверждённую запись {product}.",
+            "tr": "Renk testinden önce {product} için raf rolünü ve doğrulanmış kaydı belirleyin."
+          }
+        },
+        {
+          "section": 2,
+          "sku": "2400",
+          "label": {
+            "en": "Model 2400",
+            "es": "Modelo 2400",
+            "pt": "Modelo 2400",
+            "ru": "Модель 2400",
+            "tr": "Model 2400"
+          },
+          "text": {
+            "en": "Keep model, capacity and closure visible when comparing {product} colours.",
+            "es": "Mantenga visibles modelo, capacidad y cierre al comparar colores de {product}.",
+            "pt": "Mantenha modelo, capacidade e fecho visíveis ao comparar cores de {product}.",
+            "ru": "При сравнении цветов {product} сохраняйте видимыми модель, объём и крышку.",
+            "tr": "{product} renklerini karşılaştırırken model, kapasite ve kapağı görünür tutun."
+          }
+        },
+        {
+          "section": 4,
+          "sku": "2501",
+          "label": {
+            "en": "Model 2501",
+            "es": "Modelo 2501",
+            "pt": "Modelo 2501",
+            "ru": "Модель 2501",
+            "tr": "Model 2501"
+          },
+          "text": {
+            "en": "Carry the observed colour role and supplier questions for {product} into the reorder file.",
+            "es": "Lleve el papel observado y las dudas del proveedor de {product} al archivo de reposición.",
+            "pt": "Leve o papel observado e as questões sobre {product} para o ficheiro de reposição.",
+            "ru": "Перенесите роль цвета и вопросы поставщику по {product} в файл заказа.",
+            "tr": "{product} için gözlenen renk rolünü ve tedarikçi sorularını yenileme dosyasına taşıyın."
+          }
+        }
+      ],
+      "locales": {
+        "es": {
+          "title": "¿Cómo deberían probar los minoristas una gama pequeña de colores antes de reponer?",
+          "description": "Guía B2B para probar colores, modelos, espacio de estantería y señales comparables antes de una reposición.",
+          "intro": "Una prueba de colores funciona cuando separa preferencia visual, identidad del producto y evidencia de la tienda.",
+          "category": "PRUEBA DE GAMA MINORISTA B2B",
+          "coverAlt": "Comprador organizando botellas reutilizables de varios colores en una estantería de una tienda.",
+          "sections": [
+            {
+              "heading": "Definir la prueba antes de elegir colores",
+              "paragraph": "Una prueba pequeña no consiste en pedir todos los colores disponibles. Es una pregunta de compra: qué combinación de modelo y color merece reposición en esta tienda, audiencia y espacio. Defina la estantería, público, precio, modelos, colores y evidencia que justificará reponer. Por ejemplo, Modelo 2095 y Modelo 2400 no son intercambiables solo porque ambos entren en una gama deportiva. La prueba debe responder una cuestión de merchandising y no crear un catálogo sin control."
+            },
+            {
+              "heading": "Dar un papel claro a cada SKU",
+              "paragraph": "Asigne una función a cada combinación: color base, color que llama la atención o prueba local. Escriba esa función junto al SKU para saber si el resultado depende del color, modelo, precio, ubicación o demanda. Mantenga visibles capacidad y cierre. Registre por separado el MOQ o regla de asignación confirmada por el proveedor; un color atractivo también debe poder reponerse bajo las condiciones del programa. Una gama pequeña es útil cuando cada elemento tiene un motivo y una regla para el siguiente paso."
+            },
+            {
+              "heading": "Separar atractivo de evidencia de producto",
+              "paragraph": "Un color puede llamar la atención, pero no demuestra fuga, material, decoración o cuidado. Use columnas distintas para observación comercial y verificación del producto. Anote preguntas de clientes, claridad de etiqueta y equilibrio del estante. La evidencia debe venir del registro confirmado, arte aprobado o muestra acordada. Al comparar Modelo 2501 con otra variante, mantenga tapa y material salvo que el proveedor confirme una diferencia. Así una preferencia visual no se convierte en una afirmación técnica."
+            },
+            {
+              "heading": "Definir un periodo de observación",
+              "paragraph": "No decida una reposición por una sola tarde o una foto. Acorde qué se observará y durante cuánto tiempo, y registre los mismos hechos para cada color: unidades colocadas, ventas o transferencias si existen, preguntas, devoluciones, roturas de stock y posición. Si no hay datos de ventas, indíquelo y use una evidencia más limitada. Mantenga devoluciones y dudas de cuidado separadas del atractivo del color. El objetivo es que la decisión posterior pueda explicarse al comprador, proveedor y responsable de tienda."
+            },
+            {
+              "heading": "Usar límites de estante y caja",
+              "paragraph": "Una gama puede fallar porque no encaja en la operación. Mida ancho, frentes, altura, acceso y reposición antes de cerrar la selección. Registre si hace falta colgador, separador o una apertura de caja distinta. Una petición de tres colores puede ser diferente de tres colores en dos capacidades. El expediente debe mostrar modelo, color, capacidad, tapa, unidades por color y embalaje aprobado. Así el comprador pregunta con precisión por MOQ o caja antes del pedido."
+            },
+            {
+              "heading": "Comparar demanda sin exagerar una muestra pequeña",
+              "paragraph": "Compare periodos, posición, precio, etiquetas y definición de venta equivalentes. Anote promociones, roturas, competencia y cambios de exposición. Una hoja de comprobación ordena hechos y Pareto puede mostrar qué color generó más trabajo, pero ninguno convierte una muestra pequeña en un pronóstico garantizado. Si la evidencia es mixta, reponga el color base, pida más datos o pruebe otro modelo en vez de expandir todos. Declarar el límite de la observación genera más confianza."
+            },
+            {
+              "heading": "Cerrar la prueba con una regla escrita",
+              "paragraph": "Termine con una regla que otro comprador pueda entender: modelo y colores autorizados, evidencia, puntos no confirmados y restricciones a revisar. Si se mantiene un color base y se descarta otro, registre el motivo como observación de tienda. Si cambia capacidad, tapa, decoración o embalaje, trátelo como una nueva variante. Guarde nombres, fotos de referencia, SKU y preguntas al proveedor junto al archivo de reposición. Así la prueba se convierte en un activo de compra y no en una impresión aislada."
+            }
+          ],
+          "checklist": [
+            "Escriba espacio, público y pregunta de reposición.",
+            "Asigne un papel claro a cada modelo y color.",
+            "Mantenga visibles capacidad, tapa y material.",
+            "Separe atractivo visual de evidencia de producto.",
+            "Registre MOQ o asignación de color confirmada.",
+            "Use los mismos campos de observación para cada color.",
+            "Anote precio, promoción, roturas y posición.",
+            "Compare estante y caja antes de reponer.",
+            "No convierta un piloto pequeño en porcentaje garantizado.",
+            "Escriba la regla siguiente y su responsable."
+          ],
+          "faqs": [
+            [
+              "¿Cuántos colores debe incluir un piloto?",
+              "Los que encajen en la estantería y respondan la pregunta definida. Una gama pequeña y ordenada es más comparable."
+            ],
+            [
+              "¿La preferencia de color demuestra que una botella es adecuada?",
+              "No. Es una observación comercial; material, tapa, cuidado, decoración y capacidad requieren evidencia propia."
+            ],
+            [
+              "¿Qué debe anotar la tienda?",
+              "Los mismos campos para cada color: unidades, ventas o transferencias si existen, preguntas, devoluciones, roturas, posición y cambios."
+            ],
+            [
+              "¿Cuándo reponer un color de prueba?",
+              "Cuando la regla identifica modelo y color, la evidencia es comparable, se revisan límites operativos y se asignan dudas antes del pedido."
+            ]
+          ],
+          "matrix": {
+            "title": "Matriz de reposición por colores",
+            "intro": "El piloto sirve cuando la siguiente acción sigue una regla visible y no una sola impresión.",
+            "head": [
+              "Área",
+              "Evidencia comparable",
+              "Implicación"
+            ],
+            "rows": [
+              [
+                "Papel del color",
+                "Base, atención, temporada o prueba local",
+                "Conservar el papel que responde a la decisión."
+              ],
+              [
+                "Identidad",
+                "Modelo, capacidad, tapa y SKU alineados",
+                "Tratar cambios como nueva comprobación."
+              ],
+              [
+                "Operación",
+                "Frentes, etiquetas, acceso y ajuste",
+                "Modificar la gama o embalaje antes del pedido."
+              ],
+              [
+                "Señal de demanda",
+                "Periodo, ventas o consultas y roturas",
+                "Usarla como dirección, no como pronóstico."
+              ],
+              [
+                "Viabilidad",
+                "Nombres, MOQ/asignación y caja confirmados",
+                "Resolver dudas antes de liberar la reposición."
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Una prueba de color respalda una reposición cuando separa preferencia visual, identidad del producto y evidencia de tienda.",
+            "next_step": "Use la misma hoja de comprobación para cada color y escriba la regla antes de cerrar el piloto.",
+            "sources": [
+              {
+                "label": "ASQ Check Sheet",
+                "url": "https://asq.org/quality-resources/check-sheet"
+              },
+              {
+                "label": "ASQ Pareto Chart",
+                "url": "https://asq.org/quality-resources/pareto"
+              },
+              {
+                "label": "ASQ PDCA Cycle",
+                "url": "https://asq.org/quality-resources/pdca-cycle"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Hoja de comprobación ASQ",
+            "Diagrama de Pareto de ASQ",
+            "Ciclo PDCA de ASQ"
+          ],
+          "ui": {
+            "home": "Inicio",
+            "blog": "Blog",
+            "buyingGuide": "Guía de compra",
+            "inThisGuide": "EN ESTA GUÍA",
+            "articleSections": "Secciones del artículo",
+            "discussProject": "Hablar sobre el proyecto →",
+            "authorByline": "Por XUYI Bottles · Equipo editorial de abastecimiento de productos",
+            "beforeOrder": "Antes de liberar un pedido mayorista",
+            "sourceCheckedNotes": "NOTAS PARA COMPRADORES CON FUENTES",
+            "practicalNextStep": "Siguiente paso práctico:",
+            "primaryReferences": "Referencias principales",
+            "evidenceCaveat": "Estas fuentes independientes explican métodos o requisitos; no certifican una botella, fábrica, material ni ensayo de XUYI. Verifique el modelo exacto, el mercado de destino y los requisitos vigentes.",
+            "matrixNote": "Criterios de decisión del comprador, no MOQ publicado ni plazo garantizado. Confirme el modelo exacto y los requisitos del mercado.",
+            "buyerChecklist": "Lista de comprobación del comprador",
+            "faqHeading": "Preguntas frecuentes",
+            "quoteHeading": "¿Necesita una cotización para un modelo concreto?",
+            "quoteBody": "Envíe el modelo, la cantidad prevista, la personalización y el mercado de destino para revisar el alcance confirmado.",
+            "quoteButton": "Solicitar cotización de botella plástica →",
+            "continueReading": "SEGUIR LEYENDO",
+            "relatedGuides": "Guías de compra relacionadas",
+            "readArticle": "Leer artículo →"
+          }
+        },
+        "pt": {
+          "title": "Como devem os retalhistas testar uma pequena gama de cores antes de repor?",
+          "description": "Guia B2B para testar cores, modelos, espaço de prateleira e sinais comparáveis antes de uma reposição.",
+          "intro": "Um teste de cores funciona quando separa preferência visual, identidade do produto e prova da loja.",
+          "category": "TESTE DE GAMA DE RETALHO B2B",
+          "coverAlt": "Comprador a organizar garrafas reutilizáveis de várias cores numa prateleira de loja.",
+          "sections": [
+            {
+              "heading": "Definir o teste antes de escolher cores",
+              "paragraph": "Um teste pequeno não é pedir todas as cores disponíveis. É uma pergunta de compra: que combinação de modelo e cor merece reposição nesta loja, público e espaço? Defina prateleira, público, preço, modelos, cores e prova que justificará a reposição. O Modelo 2095 e o Modelo 2400 não são intercambiáveis só por entrarem numa gama desportiva. O teste deve responder a uma questão de merchandising e não criar um catálogo sem controlo."
+            },
+            {
+              "heading": "Dar um papel claro a cada SKU",
+              "paragraph": "Atribua uma função a cada combinação: cor base, cor de destaque ou teste local. Escreva-a junto do SKU para saber se o resultado depende da cor, modelo, preço, posição ou procura. Mantenha capacidade e tampa visíveis. Registe separadamente o MOQ ou regra de alocação confirmada pelo fornecedor; uma cor atrativa também tem de poder ser reposta dentro das condições do programa. Uma gama pequena ajuda quando cada item tem uma razão e uma regra para o passo seguinte."
+            },
+            {
+              "heading": "Separar atração de prova do produto",
+              "paragraph": "Uma cor pode chamar atenção, mas não prova fuga, material, decoração ou cuidados. Use colunas diferentes para observação comercial e verificação do produto. Registe perguntas, clareza da etiqueta e equilíbrio da prateleira. A prova deve vir do registo confirmado, arte aprovada ou amostra acordada. Ao comparar o Modelo 2501 com outra cor, mantenha tampa e material salvo confirmação de diferença. Assim a preferência visual não vira afirmação técnica."
+            },
+            {
+              "heading": "Definir um período de observação",
+              "paragraph": "Não decida uma reposição por uma tarde ou fotografia. Combine o que será observado e durante quanto tempo, e registe os mesmos factos para cada cor: unidades colocadas, vendas ou transferências quando existirem, perguntas, devoluções, rutura, posição e alterações. Se não houver vendas, diga-o e use prova limitada. Mantenha devoluções e dúvidas de cuidados separadas da atração da cor. O objetivo é explicar a decisão ao comprador, fornecedor e responsável da loja."
+            },
+            {
+              "heading": "Usar limites da prateleira e da caixa",
+              "paragraph": "Uma gama pode falhar por não caber na operação. Meça largura, frentes, altura, acesso e reposição antes de fechar a seleção. Registe se é preciso gancho, separador ou abertura diferente da caixa. Três cores podem ser diferentes de três cores em duas capacidades. O processo deve mostrar modelo, cor, capacidade, tampa, unidades por cor e embalagem aprovada. Assim o comprador pergunta pelo MOQ ou caixa antes do pedido."
+            },
+            {
+              "heading": "Comparar procura sem exagerar uma amostra",
+              "paragraph": "Compare períodos, posição, preço, etiquetas e definição de venda equivalentes. Registe promoção, rutura, concorrência e mudanças de exposição. Uma folha de verificação ordena factos e Pareto pode mostrar qual cor gerou mais trabalho, mas nenhum transforma uma amostra pequena em previsão garantida. Se a prova for mista, reponha a cor base, peça mais dados ou teste outro modelo em vez de ampliar todas as cores."
+            },
+            {
+              "heading": "Fechar o teste com uma regra escrita",
+              "paragraph": "Termine com uma regra que outro comprador compreenda: modelo e cores autorizados, prova, pontos não confirmados e limitações a verificar. Se mantiver uma cor base e retirar outra, registe o motivo como observação da loja. Se mudar capacidade, tampa, decoração ou embalagem, trate como nova variante. Guarde nomes, fotos, SKU e perguntas ao fornecedor no ficheiro de reposição. Assim o teste vira um ativo de compra."
+            }
+          ],
+          "checklist": [
+            "Escreva espaço, público e pergunta de reposição.",
+            "Atribua papel claro a cada modelo e cor.",
+            "Mantenha capacidade, tampa e material visíveis.",
+            "Separe atração visual de prova do produto.",
+            "Registe MOQ ou alocação de cor confirmada.",
+            "Use os mesmos campos para cada cor.",
+            "Anote preço, promoção, ruturas e posição.",
+            "Compare prateleira e caixa antes de repor.",
+            "Não transforme um piloto pequeno em percentagem garantida.",
+            "Escreva a regra seguinte e o responsável."
+          ],
+          "faqs": [
+            [
+              "Quantas cores deve ter um piloto?",
+              "As que cabem na prateleira e respondem à pergunta definida. Uma gama pequena e organizada é mais comparável."
+            ],
+            [
+              "A preferência de cor prova que a garrafa é adequada?",
+              "Não. É observação comercial; material, tampa, cuidados, decoração e capacidade precisam de prova própria."
+            ],
+            [
+              "O que deve a loja registar?",
+              "Os mesmos campos para cada cor: unidades, vendas ou transferências se existirem, perguntas, devoluções, ruturas, posição e alterações."
+            ],
+            [
+              "Quando repor uma cor de teste?",
+              "Quando a regra identifica modelo e cor, a prova é comparável, os limites operacionais são verificados e as dúvidas são atribuídas."
+            ]
+          ],
+          "matrix": {
+            "title": "Matriz de reposição por cores",
+            "intro": "O piloto é útil quando a próxima ação segue uma regra visível e não uma impressão.",
+            "head": [
+              "Área",
+              "Prova comparável",
+              "Implicação"
+            ],
+            "rows": [
+              [
+                "Papel da cor",
+                "Base, destaque, época ou teste local",
+                "Manter o papel que responde à decisão."
+              ],
+              [
+                "Identidade",
+                "Modelo, capacidade, tampa e SKU alinhados",
+                "Tratar mudanças como nova verificação."
+              ],
+              [
+                "Operação",
+                "Frentes, etiquetas, acesso e ajuste",
+                "Alterar gama ou embalagem antes do pedido."
+              ],
+              [
+                "Sinal de procura",
+                "Período, vendas ou perguntas e ruturas",
+                "Usar como direção, não previsão."
+              ],
+              [
+                "Viabilidade",
+                "Nomes, MOQ/alocação e caixa confirmados",
+                "Resolver dúvidas antes da reposição."
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Um teste de cor apoia a reposição quando separa preferência visual, identidade do produto e prova da loja.",
+            "next_step": "Use a mesma folha para cada cor e escreva a regra antes de fechar o piloto.",
+            "sources": [
+              {
+                "label": "ASQ Check Sheet",
+                "url": "https://asq.org/quality-resources/check-sheet"
+              },
+              {
+                "label": "ASQ Pareto Chart",
+                "url": "https://asq.org/quality-resources/pareto"
+              },
+              {
+                "label": "ASQ PDCA Cycle",
+                "url": "https://asq.org/quality-resources/pdca-cycle"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Folha de verificação ASQ",
+            "Diagrama de Pareto ASQ",
+            "Ciclo PDCA ASQ"
+          ],
+          "ui": {
+            "home": "Início",
+            "blog": "Blog",
+            "buyingGuide": "Guia de compra",
+            "inThisGuide": "NESTE GUIA",
+            "articleSections": "Secções do artigo",
+            "discussProject": "Falar sobre o projeto →",
+            "authorByline": "Por XUYI Bottles · Equipa editorial de aprovisionamento de produtos",
+            "beforeOrder": "Antes de libertar uma encomenda por grosso",
+            "sourceCheckedNotes": "NOTAS DE COMPRA COM FONTES",
+            "practicalNextStep": "Próximo passo prático:",
+            "primaryReferences": "Referências principais",
+            "evidenceCaveat": "Estas fontes independentes explicam métodos ou requisitos; não certificam uma garrafa, fábrica, material ou ensaio da XUYI. Confirme o modelo, o mercado de destino e os requisitos atuais.",
+            "matrixNote": "Critérios de decisão do comprador, não MOQ publicado nem prazo de entrega garantido. Confirme o modelo e os requisitos do mercado.",
+            "buyerChecklist": "Lista de verificação do comprador",
+            "faqHeading": "Perguntas frequentes",
+            "quoteHeading": "Precisa de uma cotação para um modelo específico?",
+            "quoteBody": "Envie o modelo, a quantidade prevista, a personalização e o mercado de destino para a equipa rever o âmbito confirmado.",
+            "quoteButton": "Pedir cotação de garrafa plástica →",
+            "continueReading": "CONTINUAR A LER",
+            "relatedGuides": "Guias de compra relacionados",
+            "readArticle": "Ler artigo →"
+          }
+        },
+        "ru": {
+          "title": "Как рознице проверить небольшую цветовую линейку бутылок до повторного заказа?",
+          "description": "B2B-руководство по цветам, моделям, полке и сопоставимым сигналам перед пополнением.",
+          "intro": "Тест цветов полезен, когда отделяет визуальное предпочтение, идентичность товара и факты магазина.",
+          "category": "B2B ТЕСТ ЦВЕТОВОЙ ЛИНЕЙКИ",
+          "coverAlt": "Покупатель расставляет многоразовые бутылки разных цветов на полке магазина.",
+          "sections": [
+            {
+              "heading": "Определите тест до выбора цветов",
+              "paragraph": "Малый тест — это не заказ всех доступных цветов. Это вопрос закупки: какая комбинация модели и цвета заслуживает повторного заказа в данной точке и на данной полке? Запишите место, аудиторию, цену, модели, цвета и доказательство для решения. Модель 2095 и Модель 2400 не становятся взаимозаменяемыми только из-за спортивной категории. Тест должен отвечать на вопрос мерчандайзинга, а не создавать неуправляемый каталог."
+            },
+            {
+              "heading": "Дайте каждому SKU роль",
+              "paragraph": "Назначьте комбинации роль: базовый цвет, заметный цвет или локальная проверка. Запишите роль рядом с SKU, чтобы отличать влияние цвета от модели, цены, размещения и спроса. Не скрывайте различия объёма и крышки. Отдельно зафиксируйте подтверждённый поставщиком MOQ или правило распределения цветов. Цвет, который хорошо заметен, должен оставаться доступным для повторного заказа в рамках программы."
+            },
+            {
+              "heading": "Отделите привлекательность от фактов товара",
+              "paragraph": "Цвет может привлечь взгляд, но не доказывает герметичность, материал, декор или уход. Используйте разные колонки для наблюдения магазина и проверки продукта. Записывайте вопросы покупателей, видимость этикетки и баланс полки. Доказательство берите из подтверждённой записи, макета или согласованного образца. Если сравнивается Модель 2501, не меняйте крышку и материал без подтверждения."
+            },
+            {
+              "heading": "Задайте период наблюдения",
+              "paragraph": "Не решайте по одному вечеру или фотографии. Согласуйте период и одинаковые поля: выставленное количество, продажи или перемещения при наличии, вопросы, возвраты, отсутствие запаса и место на полке. Если продаж нет, так и запишите; используйте ограниченное доказательство. Возвраты и вопросы ухода отделяйте от привлекательности цвета. Цель — объяснимая следующая закупка."
+            },
+            {
+              "heading": "Учитывайте ограничения полки и короба",
+              "paragraph": "Линейка может не сработать из-за операций магазина. Измерьте ширину, число фейсингов, высоту и доступ к пополнению. Запишите необходимость крючка, разделителя или иной вскрываемости короба. Три цвета могут отличаться от трёх цветов в двух объёмах. В файле должны быть модель, цвет, объём, крышка, единицы и утверждённая упаковка. Тогда вопрос MOQ задаётся до заказа."
+            },
+            {
+              "heading": "Сравнивайте спрос без чтения малой выборки",
+              "paragraph": "Сравнивайте одинаковые периоды, полку, цену, этикетку и определение продажи. Записывайте акции, дефицит, конкурентов и изменения выкладки. Контрольный лист упорядочивает факты, Pareto показывает источники работы, но не создаёт гарантированный прогноз. При смешанных сигналах оставьте базовый цвет, соберите данные или проверьте другую модель вместо расширения всей линейки."
+            },
+            {
+              "heading": "Закройте тест письменным правилом",
+              "paragraph": "Финальное правило должно назвать модель и цвета, доказательства, неизвестные и ограничения до заказа. Если базовый цвет оставляют, а тестовый убирают, запишите причину как наблюдение магазина. Изменение объёма, крышки, декора или упаковки — новая проверка варианта. Сохраните названия, фото, SKU и вопросы поставщику в файле пополнения. Так тест становится активом закупки."
+            }
+          ],
+          "checklist": [
+            "Запишите полку, аудиторию и вопрос пополнения.",
+            "Назначьте роль каждой модели и цвету.",
+            "Показывайте объём, крышку и материал отдельно.",
+            "Разделяйте визуальное впечатление и факты товара.",
+            "Запишите подтверждённый MOQ или распределение цветов.",
+            "Используйте одинаковые поля для каждого цвета.",
+            "Отмечайте цену, акции, дефицит и размещение.",
+            "Сопоставьте полку и короб до заказа.",
+            "Не превращайте малый тест в гарантированный процент.",
+            "Запишите следующее правило и ответственного."
+          ],
+          "faqs": [
+            [
+              "Сколько цветов выбрать для теста?",
+              "Столько, сколько помещается на полке и отвечает заданному вопросу. Маленькая структурированная линейка лучше сравнивается."
+            ],
+            [
+              "Доказывает ли предпочтение цвета пригодность бутылки?",
+              "Нет. Это наблюдение мерчандайзинга; материал, крышка, уход, декор и объём требуют своей проверки."
+            ],
+            [
+              "Что фиксировать магазину?",
+              "Одинаковые поля по цветам: количество, продажи или перемещения, вопросы, возвраты, дефицит, место и изменения."
+            ],
+            [
+              "Когда повторно заказывать тестовый цвет?",
+              "Когда правило называет модель и цвет, данные сопоставимы, ограничения проверены, а вопросы назначены до заказа."
+            ]
+          ],
+          "matrix": {
+            "title": "Матрица повторного заказа по цветам",
+            "intro": "Тест полезен, когда следующее действие опирается на видимое правило, а не на одно впечатление.",
+            "head": [
+              "Зона",
+              "Сопоставимые данные",
+              "Следствие"
+            ],
+            "rows": [
+              [
+                "Роль цвета",
+                "Базовый, заметный, сезонный или локальный",
+                "Оставить роль, отвечающую на вопрос."
+              ],
+              [
+                "Идентичность",
+                "Модель, объём, крышка и SKU согласованы",
+                "Изменение считать новой проверкой."
+              ],
+              [
+                "Операция",
+                "Фейсинги, этикетки, доступ и размер",
+                "Изменить линейку или упаковку до заказа."
+              ],
+              [
+                "Спрос",
+                "Период, продажи/вопросы и дефицит",
+                "Использовать как направление, не прогноз."
+              ],
+              [
+                "Возможность",
+                "Названия, MOQ/распределение и короб подтверждены",
+                "Закрыть вопросы до пополнения."
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Тест цвета помогает повторному заказу, когда разделяет визуальное предпочтение, идентичность и факты магазина.",
+            "next_step": "Используйте один контрольный лист для всех цветов и напишите правило до закрытия теста.",
+            "sources": [
+              {
+                "label": "ASQ Check Sheet",
+                "url": "https://asq.org/quality-resources/check-sheet"
+              },
+              {
+                "label": "ASQ Pareto Chart",
+                "url": "https://asq.org/quality-resources/pareto"
+              },
+              {
+                "label": "ASQ PDCA Cycle",
+                "url": "https://asq.org/quality-resources/pdca-cycle"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Контрольный лист ASQ",
+            "Диаграмма Парето ASQ",
+            "Цикл PDCA ASQ"
+          ],
+          "ui": {
+            "home": "Главная",
+            "blog": "Блог",
+            "buyingGuide": "Руководство по закупке",
+            "inThisGuide": "В ЭТОМ РУКОВОДСТВЕ",
+            "articleSections": "Разделы статьи",
+            "discussProject": "Обсудить проект →",
+            "authorByline": "XUYI Bottles · Редакционная команда по подбору продукции",
+            "beforeOrder": "Перед выпуском оптового заказа",
+            "sourceCheckedNotes": "ЗАМЕТКИ ПОКУПАТЕЛЯ С ПРОВЕРЕННЫМИ ИСТОЧНИКАМИ",
+            "practicalNextStep": "Практический следующий шаг:",
+            "primaryReferences": "Основные источники",
+            "evidenceCaveat": "Эти независимые источники описывают метод или требования; они не подтверждают конкретную бутылку, фабрику, материал или испытание XUYI. Проверьте точную модель, рынок назначения и действующие требования.",
+            "matrixNote": "Критерии решения покупателя, а не опубликованный MOQ или гарантированный срок поставки. Проверьте модель и требования рынка.",
+            "buyerChecklist": "Контрольный список покупателя",
+            "faqHeading": "Частые вопросы",
+            "quoteHeading": "Нужен расчёт для конкретной модели?",
+            "quoteBody": "Передайте модель, планируемый объём, требования к нанесению и рынок назначения, чтобы команда проверила подтверждённый объём работ.",
+            "quoteButton": "Запросить расчёт пластиковой бутылки →",
+            "continueReading": "ПРОДОЛЖИТЬ ЧТЕНИЕ",
+            "relatedGuides": "Связанные руководства по закупке",
+            "readArticle": "Читать статью →"
+          }
+        },
+        "tr": {
+          "title": "Perakendeciler yeniden siparişten önce küçük bir su şişesi renk grubunu nasıl test etmeli?",
+          "description": "Yenileme öncesi renk, model, raf alanı ve karşılaştırılabilir mağaza sinyallerini test eden B2B rehber.",
+          "intro": "Renk testi, görsel tercihi ürün kimliğinden ve mağaza kanıtından ayırdığında işe yarar.",
+          "category": "B2B PERAKENDE RENK TESTİ",
+          "coverAlt": "Alıcının mağaza rafında farklı renklerde yeniden kullanılabilir şişeleri düzenlemesi.",
+          "sections": [
+            {
+              "heading": "Renkleri seçmeden önce testi tanımlayın",
+              "paragraph": "Küçük test mevcut her rengi istemek değildir. Soru şudur: bu mağaza, müşteri ve raf için hangi model-renk kombinasyonu yenilenmeye değer? Raf alanını, müşteri grubunu, fiyatı, model ve renk sayısını ve yeniden sipariş kanıtını önceden yazın. Model 2095 ile Model 2400 yalnız spor kategorisinde oldukları için aynı değildir. Test bir merchandising sorusunu cevaplamalı, kontrolsüz katalog oluşturmamalıdır."
+            },
+            {
+              "heading": "Her SKU'ya net bir rol verin",
+              "paragraph": "Her kombinasyona temel renk, dikkat rengi veya yerel test rolü verin. Rolü SKU yanında yazın; sonucu renk, model, fiyat, konum veya talep etkisinden ayırın. Kapasite ve kapağı görünür tutun. Tedarikçinin doğruladığı MOQ veya renk dağıtım kuralını ayrıca kaydedin. Beğenilen renk de program koşulları içinde tekrar üretilebilir olmalıdır."
+            },
+            {
+              "heading": "Renk çekiciliğini ürün kanıtından ayırın",
+              "paragraph": "Renk dikkat çekebilir ama sızıntı, malzeme, dekorasyon veya bakım kanıtı değildir. Mağaza gözlemi ile ürün doğrulaması için ayrı alan kullanın. Müşteri sorusu, etiket netliği ve raf dengesi gibi gözlemleri yazın. Kanıtı doğrulanmış kayıt, onaylı tasarım veya numuneden alın. Model 2501 karşılaştırmasında tedarikçi fark doğrulamadıkça kapak ve malzemeyi değiştirmeyin."
+            },
+            {
+              "heading": "Gözlem süresini belirleyin",
+              "paragraph": "Tek bir yoğun saat veya fotoğrafla karar vermeyin. Süreyi ve her renk için aynı alanları belirleyin: yerleştirilen birim, varsa satış/transfer, sorular, iade, stok yokluğu ve raf yeri. Satış verisi yoksa bunu açıkça yazın ve sınırlı kanıt kullanın. İadeyi renk çekiciliğinden ayırın. Amaç sonraki kararı alıcı, tedarikçi ve mağaza yöneticisine açıklayabilmektir."
+            },
+            {
+              "heading": "Raf ve koli sınırlarını kullanın",
+              "paragraph": "Renk grubu mağaza operasyonuna sığmayabilir. Seçimi kapatmadan genişlik, yüz sayısı, yükseklik ve yenileme erişimini ölçün. Askı, bölücü veya farklı koli açılışı gerekip gerekmediğini yazın. Üç renk, iki kapasitede üç renk ile aynı değildir. Dosyada model, renk, kapasite, kapak, renk başına adet ve onaylı ambalaj bulunmalıdır."
+            },
+            {
+              "heading": "Küçük örnekten talep sonucu çıkarmayın",
+              "paragraph": "Aynı süre, raf, fiyat, etiket ve satış tanımını karşılaştırın. Kampanya, stok yokluğu, rakip ve teşhir değişikliğini not edin. Kontrol listesi olguları düzenler, Pareto iş yükünü gösterir; hiçbiri küçük örnekten garanti tahmin üretmez. Sinyal karışıksa temel rengi yenileyin, veri isteyin veya başka model test edin; her rengi büyütmeyin."
+            },
+            {
+              "heading": "Testi yazılı kuralla kapatın",
+              "paragraph": "Sonuç, başka alıcının anlayacağı bir kural söylemeli: model/renk, kanıt, açık kalan konu ve sipariş öncesi kontrol. Temel renk tutulup test rengi çıkarılırsa bunu mağaza gözlemi olarak yazın. Kapasite, kapak, dekorasyon veya ambalaj değişirse yeni varyant kontrolü yapın. İsimleri, referans fotoğrafları, SKU'yu ve tedarikçi sorularını yenileme dosyasında saklayın."
+            }
+          ],
+          "checklist": [
+            "Rafı, müşteriyi ve yenileme sorusunu yazın.",
+            "Her model ve renge net rol verin.",
+            "Kapasite, kapak ve malzemeyi görünür tutun.",
+            "Görsel çekicilik ile ürün kanıtını ayırın.",
+            "Doğrulanmış MOQ veya renk dağıtımını kaydedin.",
+            "Her renk için aynı gözlem alanlarını kullanın.",
+            "Fiyat, kampanya, stok ve konumu not edin.",
+            "Siparişten önce raf ve koliyi karşılaştırın.",
+            "Küçük pilotu garanti yüzdesine çevirmeyin.",
+            "Sonraki kuralı ve sorumluyu yazın."
+          ],
+          "faqs": [
+            [
+              "Küçük pilot kaç renk içermeli?",
+              "Rafa sığan ve belirlenen soruyu cevaplayan sayıda. Küçük ve düzenli grup daha kolay karşılaştırılır."
+            ],
+            [
+              "Renk tercihi şişenin uygunluğunu kanıtlar mı?",
+              "Hayır. Bu mağaza gözlemidir; malzeme, kapak, bakım, dekorasyon ve kapasite ayrı kanıt ister."
+            ],
+            [
+              "Mağaza neyi kaydetmeli?",
+              "Her renk için birim, varsa satış/transfer, sorular, iadeler, stok, raf yeri ve değişiklikleri aynı alanlarla kaydedin."
+            ],
+            [
+              "Test rengi ne zaman yeniden sipariş edilir?",
+              "Kural model ve rengi belirlediğinde, kanıt karşılaştırılabildiğinde, operasyon sınırları kontrol edildiğinde ve açık sorular atandığında."
+            ]
+          ],
+          "matrix": {
+            "title": "Renk yenileme karar matrisi",
+            "intro": "Pilot, sonraki işlem görünür bir kurala bağlıysa değerlidir.",
+            "head": [
+              "Alan",
+              "Karşılaştırılacak kanıt",
+              "Yenileme etkisi"
+            ],
+            "rows": [
+              [
+                "Renk rolü",
+                "Temel, dikkat, sezon veya yerel test",
+                "Karara hizmet eden rolü koruyun."
+              ],
+              [
+                "Ürün kimliği",
+                "Model, kapasite, kapak ve SKU uyumu",
+                "Değişikliği yeni kontrol sayın."
+              ],
+              [
+                "Operasyon",
+                "Raf yüzü, etiket, erişim ve ölçü",
+                "Siparişten önce grup veya ambalajı düzeltin."
+              ],
+              [
+                "Talep sinyali",
+                "Dönem, satış/soru ve stok yokluğu",
+                "Yön gösterici kullanın, tahmin değil."
+              ],
+              [
+                "Tedarik imkânı",
+                "İsim, MOQ/dağıtım ve koli doğrulandı",
+                "Soruları yenilemeden önce çözün."
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Renk testi görsel tercihi, ürün kimliğini ve mağaza kanıtını ayırdığında yenilemeye destek olur.",
+            "next_step": "Her renk için aynı kontrol listesini kullanın ve pilot bitmeden yenileme kuralını yazın.",
+            "sources": [
+              {
+                "label": "ASQ Check Sheet",
+                "url": "https://asq.org/quality-resources/check-sheet"
+              },
+              {
+                "label": "ASQ Pareto Chart",
+                "url": "https://asq.org/quality-resources/pareto"
+              },
+              {
+                "label": "ASQ PDCA Cycle",
+                "url": "https://asq.org/quality-resources/pdca-cycle"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "ASQ Kontrol Listesi",
+            "ASQ Pareto Diyagramı",
+            "ASQ PDCA Döngüsü"
+          ],
+          "ui": {
+            "home": "Ana sayfa",
+            "blog": "Blog",
+            "buyingGuide": "Satın alma rehberi",
+            "inThisGuide": "BU REHBERDE",
+            "articleSections": "Makale bölümleri",
+            "discussProject": "Projenizi görüşün →",
+            "authorByline": "XUYI Bottles · Ürün tedarik editör ekibi",
+            "beforeOrder": "Toptan siparişi onaylamadan önce",
+            "sourceCheckedNotes": "KAYNAKLI ALICI NOTLARI",
+            "practicalNextStep": "Uygulanabilir sonraki adım:",
+            "primaryReferences": "Temel kaynaklar",
+            "evidenceCaveat": "Bu bağımsız kaynaklar yöntem veya gereklilik açıklar; belirli bir XUYI şişesini, fabrikayı, malzemeyi ya da testi onaylamaz. Kesin model, hedef pazar ve güncel şartları doğrulayın.",
+            "matrixNote": "Alıcı karar ölçütleridir; yayımlanmış MOQ veya garanti edilmiş teslim süresi değildir. Kesin modeli ve pazar şartlarını doğrulayın.",
+            "buyerChecklist": "Alıcı kontrol listesi",
+            "faqHeading": "Sık sorulan sorular",
+            "quoteHeading": "Belirli bir model için teklif mi gerekiyor?",
+            "quoteBody": "Ekibin doğrulanmış kapsamı incelemesi için modeli, tahmini miktarı, özelleştirmeyi ve hedef pazarı gönderin.",
+            "quoteButton": "Plastik şişe teklifi isteyin →",
+            "continueReading": "OKUMAYA DEVAM",
+            "relatedGuides": "İlgili satın alma rehberleri",
+            "readArticle": "Makaleyi oku →"
+          }
+        }
+      },
+      "localized_related": {
+        "es": {
+          "how-should-wholesalers-build-a-multi-capacity-water-bottle-assortment-for-retail-shelves": {
+            "title": "¿Cómo crear una gama de botellas con varias capacidades para estanterías?",
+            "description": "Guía para planificar una gama minorista."
+          },
+          "how-should-distributors-measure-water-bottle-sell-through-before-reordering": {
+            "title": "¿Cómo medir el ritmo de venta antes de reponer botellas?",
+            "description": "Guía sobre datos de reposición."
+          },
+          "custom-water-bottle-color-capacity-logo-matrix": {
+            "title": "Matriz de color, capacidad y logotipo para botellas personalizadas",
+            "description": "Guía para ordenar variantes."
+          }
+        },
+        "pt": {
+          "how-should-wholesalers-build-a-multi-capacity-water-bottle-assortment-for-retail-shelves": {
+            "title": "Como criar uma gama de várias capacidades para a prateleira?",
+            "description": "Guia para planear uma gama de retalho."
+          },
+          "how-should-distributors-measure-water-bottle-sell-through-before-reordering": {
+            "title": "Como medir a saída antes de repor garrafas?",
+            "description": "Guia sobre dados de reposição."
+          },
+          "custom-water-bottle-color-capacity-logo-matrix": {
+            "title": "Matriz de cor, capacidade e logótipo para garrafas personalizadas",
+            "description": "Guia para organizar variantes."
+          }
+        },
+        "ru": {
+          "how-should-wholesalers-build-a-multi-capacity-water-bottle-assortment-for-retail-shelves": {
+            "title": "Как собрать линейку бутылок разных объёмов для полки?",
+            "description": "Руководство по планированию розничной линейки."
+          },
+          "how-should-distributors-measure-water-bottle-sell-through-before-reordering": {
+            "title": "Как измерять продажи бутылок перед повторным заказом?",
+            "description": "Руководство по данным пополнения."
+          },
+          "custom-water-bottle-color-capacity-logo-matrix": {
+            "title": "Матрица цвета, объёма и логотипа для кастомных бутылок",
+            "description": "Руководство по вариантам."
+          }
+        },
+        "tr": {
+          "how-should-wholesalers-build-a-multi-capacity-water-bottle-assortment-for-retail-shelves": {
+            "title": "Perakende rafı için çok kapasiteli şişe grubu nasıl kurulur?",
+            "description": "Perakende ürün grubu planlama rehberi."
+          },
+          "how-should-distributors-measure-water-bottle-sell-through-before-reordering": {
+            "title": "Yeniden siparişten önce şişe satış hızı nasıl ölçülür?",
+            "description": "Yenileme verisi rehberi."
+          },
+          "custom-water-bottle-color-capacity-logo-matrix": {
+            "title": "Özel şişe renk, kapasite ve logo matrisi",
+            "description": "Varyant düzenleme rehberi."
+          }
+        }
+      }
+    }
+  ],
+  "media": [
+    {
+      "path": "/media/blog/after-sales-service-policy-20261212.webp",
+      "sourcePath": "publish-20261212/images/after-sales-service-policy.webp",
+      "sha256": "ec5c8de8d1476e5fe979c2dd62d26bcfa48460489504d2975df6bd73da177ac0",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "/media/blog/marketplace-product-data-20261212.webp",
+      "sourcePath": "publish-20261212/images/marketplace-product-data.webp",
+      "sha256": "1dab6968b2c66ff2683bc7f3dbdfb94d85ba92ee7aa8beb26e49b47eafd3c9fb",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "/media/blog/retail-color-range-test-20261212.webp",
+      "sourcePath": "publish-20261212/images/retail-color-range-test.webp",
+      "sha256": "c9ca4acbc25a95e1a05e4bfa70417aecf70afaefa409a8d38620482a5693be18",
+      "contentType": "image/webp"
+    }
+  ],
+  "publicationEvidence": {
+    "requestedBy": "site owner",
+    "publishPath": "R2 first then D1 via scripts/publish_blog_batch.py",
+    "sourceOfTruth": "D1/CMS for content; R2 for media",
+    "staticDelivery": "default static build with explicit dynamic fallback only",
+    "preservePublishedAt": true
+  }
+}

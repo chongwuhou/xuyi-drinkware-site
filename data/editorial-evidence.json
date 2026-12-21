@@ -1,0 +1,291 @@
+{
+  "plastic-bottle-material-selection": {
+    "title": "Food-contact evidence: what buyers can actually check",
+    "insight": "A bottle is an assembly, not a single resin label. For a US-destination SKU, request the component formulation or material declarations, intended food-contact conditions and the applicable regulatory basis. FDA explains that the status of each food-contact substance matters; its published guidance does not certify any XUYI product.",
+    "next_step": "Request separate evidence for the bottle body, cap, straw, flexible seal, colorants and any food-contact decoration. Match each document to the product revision and intended use temperature.",
+    "sources": [
+      {
+        "label": "US FDA: Determining the Regulatory Status of Components of a Food Contact Material",
+        "url": "https://www.fda.gov/food/packaging-food-contact-substances-fcs/determining-regulatory-status-components-food-contact-material"
+      },
+      {
+        "label": "EU Commission Regulation (EU) 2025/351, amendments to plastic food-contact rules",
+        "url": "https://eur-lex.europa.eu/eli/reg/2025/351/oj/eng"
+      }
+    ]
+  },
+  "tritan-vs-pp-petg-pc": {
+    "title": "Why PC and BPA-free cannot simply be assumed together",
+    "insight": "A trade name or generic plastic abbreviation does not establish the chemical composition of a finished food-contact article. The EU has a specific BPA regulation updated in 2026. Check the currently applicable provisions and any transitional rules for your article and sale date; this is not evidence that a particular XUYI bottle meets them.",
+    "next_step": "Require exact resin grades and finished-article documents before replacing a PC specification with Tritan, PETG or another material. Review the product's components and intended contact conditions.",
+    "sources": [
+      {
+        "label": "EU Regulation 2024/3190, consolidated text as of 23 February 2026",
+        "url": "https://eur-lex.europa.eu/eli/reg/2024/3190"
+      },
+      {
+        "label": "US FDA: Regulatory status of food-contact material components",
+        "url": "https://www.fda.gov/food/packaging-food-contact-substances-fcs/determining-regulatory-status-components-food-contact-material"
+      }
+    ]
+  },
+  "bpa-free-plastic-water-bottle-sourcing": {
+    "title": "Check the market and the full assembly, not a BPA-free sticker",
+    "insight": "The EU's BPA regulation covers several classes of food-contact material, including plastics, and has been amended since its original publication. A BPA-free claim for a finished bottle must be verified against the actual applicable rules and supporting material evidence, not inferred from a photograph or a supplier's unrelated test report.",
+    "next_step": "For an EU inquiry, request the exact component materials, declaration of compliance and supporting information for the required market and use conditions; confirm the regulatory transition timetable for the product and transaction date.",
+    "sources": [
+      {
+        "label": "EUR-Lex: Regulation (EU) 2024/3190 on BPA in food-contact materials (current consolidated text)",
+        "url": "https://eur-lex.europa.eu/eli/reg/2024/3190"
+      },
+      {
+        "label": "EUR-Lex: Regulation (EU) 2025/351, plastic food-contact requirements",
+        "url": "https://eur-lex.europa.eu/eli/reg/2025/351/oj/eng"
+      }
+    ]
+  },
+  "kids-water-bottle-procurement": {
+    "title": "Children's bottle purchasing needs an end-use and market definition",
+    "insight": "A bottle sold for children is not proven suitable merely because it has a colorful design or a straw lid. Where food-contact requirements apply, the regulatory evaluation concerns the actual materials, their components and their intended use. Additional age- and jurisdiction-specific rules may also apply.",
+    "next_step": "Include intended user age, market, cap and strap components, cleaning instructions, material list and requested finished-product testing in the RFQ. Ask for SKU-specific reports rather than general factory certificates.",
+    "sources": [
+      {
+        "label": "US FDA: Determining regulatory status of food-contact components",
+        "url": "https://www.fda.gov/food/packaging-food-contact-substances-fcs/determining-regulatory-status-components-food-contact-material"
+      },
+      {
+        "label": "EUR-Lex: 2025/351 update to EU plastic food-contact rules",
+        "url": "https://eur-lex.europa.eu/eli/reg/2025/351/oj/eng"
+      }
+    ]
+  },
+  "water-bottle-quality-control-checklist": {
+    "title": "AQL is a sampling method, not a claim of zero defects",
+    "insight": "ISO 2859-1:2026 defines acceptance-sampling schemes for inspection by attributes. It helps specify an agreed sample plan; it does not prove that a factory is ISO-certified or that every bottle in a shipment is flawless. Quality acceptance also needs separately defined critical product and functional checks.",
+    "next_step": "Agree lot definition, severity of defects, inspection level, sample plan, cap/leak test method, carton acceptance and record of deviations before the pre-shipment inspection. Never insert arbitrary AQL thresholds into a quote.",
+    "sources": [
+      {
+        "label": "ISO 2859-1:2026 — sampling schemes indexed by acceptance quality limit",
+        "url": "https://www.iso.org/cms/live/live/en/sites/isoorg/contents/data/standard/08/54/85464.html"
+      },
+      {
+        "label": "US FDA: food-contact components and regulatory verification",
+        "url": "https://www.fda.gov/food/packaging-food-contact-substances-fcs/determining-regulatory-status-components-food-contact-material"
+      }
+    ]
+  },
+  "water-bottle-lid-leakproof-testing": {
+    "title": "Distinguish sampling plans from an actual lid leak test",
+    "insight": "ISO 2859-1 addresses attribute sampling, not a universal leakproof threshold or a prescribed bottle test orientation. The test method must define the SKU, lid assembly, fill level, water temperature, dwell time, orientation and pass/fail condition separately.",
+    "next_step": "Ask the supplier to document the leak-check procedure on a production-representative sample, record the gasket and closure design, and agree the inspection sampling plan for the lot.",
+    "sources": [
+      {
+        "label": "ISO 2859-1:2026 — acceptance sampling for attributes",
+        "url": "https://www.iso.org/cms/live/live/en/sites/isoorg/contents/data/standard/08/54/85464.html"
+      }
+    ]
+  },
+  "tritan-bottle-yellowing-causes-prevention": {
+    "title": "What Eastman's published Tritan data supports",
+    "insight": "Eastman's published Tritan materials describe excellent clarity, chemical resistance, heat resistance and dishwasher durability, and its processing guidance notes that versions of Tritan can use additive packages such as UV. These are material-level references, not proof that a specific XUYI bottle will never discolor under every exposure condition.",
+    "next_step": "Ask the supplier for the exact resin grade, formulation and finished-bottle test conditions. If UV exposure is commercially important, define the exposure method and acceptance criteria instead of treating the Tritan trade name as a lifetime-clarity guarantee.",
+    "sources": [
+      {
+        "label": "Eastman Tritan TX1000 copolyester — product attributes and dishwasher durability",
+        "url": "https://www.eastman.com/en/products/product-detail/71068024/eastman-tritan-tx1000-copolyester"
+      },
+      {
+        "label": "Eastman Tritan copolyester — drying and processing guidelines",
+        "url": "https://www.eastman.com/content/dam/eastman/corporate/en/literature/t/trsmed244.pdf"
+      }
+    ]
+  },
+  "plastic-water-bottle-food-contact-compliance-checklist": {
+    "title": "Official references for food-contact documentation",
+    "insight": "US food-contact status depends on relevant substances and authorized conditions of use; EU plastic food-contact rules have their own documentation requirements. Neither a resin name nor a generic marketing badge establishes that every finished configuration is covered.",
+    "next_step": "Request evidence tied to the exact bottle, components, intended use and destination market.",
+    "sources": [
+      {
+        "label": "FDA: Determining the regulatory status of food-contact material components",
+        "url": "https://www.fda.gov/food/packaging-food-contact-substances-fcs/determining-regulatory-status-components-food-contact-material"
+      },
+      {
+        "label": "EUR-Lex: Commission Regulation (EU) No 10/2011, current consolidated text",
+        "url": "https://eur-lex.europa.eu/eli/reg/2011/10"
+      }
+    ]
+  },
+  "custom-water-bottle-mold-cost-lead-time": {
+    "title": "Reference on design rights and ownership",
+    "insight": "Patent and design rights are legal rights that differ from the physical mold itself. Buyers should document the tool's ownership, permitted use, storage and transfer in the supply agreement, and review intellectual-property issues separately.",
+    "next_step": "Put the physical tool terms in the quotation and contract, and seek qualified legal advice for jurisdiction-specific rights.",
+    "sources": [
+      {
+        "label": "USPTO: Patent basics and managing patent ownership",
+        "url": "https://www.uspto.gov/patents/basics/manage"
+      },
+      {
+        "label": "USPTO: Design patent application guide",
+        "url": "https://www.uspto.gov/patents/basics/apply/design-patent"
+      }
+    ]
+  },
+  "custom-water-bottle-color-matching-pantone-guide": {
+    "title": "Pantone references for plastic color communication",
+    "insight": "Pantone provides plastic chips designed to communicate and evaluate color on plastic products. A reference system helps align expectations, but the actual molded component and its finish still need to be reviewed.",
+    "next_step": "Choose the reference system, identify each component and approve a physical sample before authorizing bulk production.",
+    "sources": [
+      {
+        "label": "Pantone: Plastic Standard Chips",
+        "url": "https://www.pantone.com/products/fashion-home-interiors/pantone-plastic-standard-chips"
+      },
+      {
+        "label": "Pantone: Plastics standards explained",
+        "url": "https://www.pantone.com/hk/en-hk/articles/uses-and-best-practices/did-you-know-pantone-plastics-standards-explained"
+      }
+    ]
+  },
+  "can-you-put-hot-water-in-plastic-water-bottle": {
+    "title": "Temperature-related food-contact references",
+    "insight": "FDA conditions of use depend on temperature and exposure; statements about Tritan as a material do not certify every assembled bottle.",
+    "next_step": "Obtain exact-model evidence before describing a bottle as suitable for boiling or hot water.",
+    "sources": [
+      {
+        "label": "FDA food-contact conditions of use",
+        "url": "https://www.fda.gov/food/packaging-food-contact-substances-fcs/food-types-conditions-use-food-contact-substances"
+      },
+      {
+        "label": "Eastman Tritan FAQs",
+        "url": "https://www.eastman.com/en/products/brands/tritan/about/faqs"
+      }
+    ]
+  },
+  "are-plastic-water-bottles-dishwasher-safe": {
+    "title": "Dishwasher material and product-care evidence",
+    "insight": "A durable resin is not proof that a specific bottle lid, seal or print survives the proposed dishwasher cycle.",
+    "next_step": "Ask for care restrictions and documented repeated-wash results for the decorated assembly.",
+    "sources": [
+      {
+        "label": "Eastman Tritan dishwasher FAQs",
+        "url": "https://www.eastman.com/en/products/brands/tritan/about/faqs"
+      },
+      {
+        "label": "FDA Food Code on cleanability",
+        "url": "https://www.fda.gov/media/164194/download"
+      }
+    ]
+  },
+  "why-does-reusable-water-bottle-smell-bad": {
+    "title": "Cleaning evidence for odor and damp bottle parts",
+    "insight": "Clinical guidance points to moisture and residue in removable seals and straw assemblies; finished-product odor claims require model-specific tests.",
+    "next_step": "Inspect lid passages and approved cleaning methods; keep material and lot records for recurring complaints.",
+    "sources": [
+      {
+        "label": "Cleveland Clinic reusable-bottle hygiene guidance",
+        "url": "https://health.clevelandclinic.org/mold-in-water-bottle"
+      },
+      {
+        "label": "Eastman Tritan hydration application overview",
+        "url": "https://www.eastman.com/en/products/brands/tritan/applications/hydration/water-bottles"
+      }
+    ]
+  },
+  "wholesale-reusable-bottle-retail-assortment-checklist": {
+    "title": "Retail SKU identity and food-contact documentation",
+    "insight": "A retail range is easier to maintain when each sellable variant is identified and product claims are tied to documentation for the exact item and market. GS1 guidance addresses product identifiers; the European Commission describes the food-contact framework. Neither source certifies an XUYI SKU.",
+    "next_step": "Have the brand owner confirm GTIN assignment before packaging is printed. Separately request model- and component-specific documents for any food-contact claim that applies to the destination market.",
+    "sources": [
+      {
+        "label": "GS1: GTINs for products with many sizes and colours",
+        "url": "https://support.gs1.org/support/solutions/articles/43000734083-how-many-gs1-gtins-do-i-need-when-i-have-a-product-with-many-sizes-and-colours-"
+      },
+      {
+        "label": "European Commission: Food Contact Materials",
+        "url": "https://food.ec.europa.eu/food-safety/chemical-safety/food-contact-materials_en"
+      }
+    ]
+  },
+  "sports-retail-reusable-water-bottle-bulk-reorder-testing": {
+    "title": "Product-specific documents and market requirements",
+    "insight": "A buyer's handling check is limited to the sample and method used. Food-contact documentation and use statements must match the material, finished article and destination market.",
+    "next_step": "Ask the supplier for exact-model care and material documents; review current rules for the destination rather than treating a generic certificate or sample check as proof.",
+    "sources": [
+      {
+        "label": "European Commission: Food Contact Materials legislation",
+        "url": "https://food.ec.europa.eu/food-safety/chemical-safety/food-contact-materials/legislation_en"
+      },
+      {
+        "label": "U.S. FDA: Regulatory status of food-contact material components",
+        "url": "https://www.fda.gov/food/packaging-food-contact-substances-fcs/determining-regulatory-status-components-food-contact-material"
+      }
+    ]
+  },
+  "wholesale-water-bottle-refill-station-fit-checklist": {
+    "title": "Market documents and model references",
+    "insight": "A refill demonstration checks physical fit at one site. It does not establish material compliance or validate an untested model. Match documents to the exact components, intended use and destination market.",
+    "next_step": "Keep the facility equipment manual beside the bottle measurement sheet, and request material and care evidence for the selected SKU before approving a purchase.",
+    "sources": [
+      {
+        "label": "European Commission: Food Contact Materials legislation",
+        "url": "https://food.ec.europa.eu/food-safety/chemical-safety/food-contact-materials/legislation_en"
+      },
+      {
+        "label": "U.S. FDA: Regulatory status of food-contact material components",
+        "url": "https://www.fda.gov/food/packaging-food-contact-substances-fcs/determining-regulatory-status-components-food-contact-material"
+      }
+    ]
+  },
+  "wholesale-water-bottle-purchase-order-approved-sample-substitution": {
+    "title": "A purchase order is safer when product identity, approved sample scope and change control are written together",
+    "insight": "A purchase order is safer when product identity, approved sample scope and change control are written together. GS1 guidance helps buyers think about item identity across sizes and colours; food-contact evidence still needs to match the exact finished article and destination market.",
+    "next_step": "Attach the exact model, component list, variant record, sample reference and any destination-market documents to the order. Treat a proposed substitution as a new decision, not as an automatic equivalent.",
+    "sources": [
+      {
+        "label": "GS1: GTINs for products with many sizes and colours",
+        "url": "https://support.gs1.org/support/solutions/articles/43000734083-how-many-gs1-gtins-do-i-need-when-i-have-a-product-with-many-sizes-and-colours-"
+      },
+      {
+        "label": "US FDA: food-contact material components",
+        "url": "https://www.fda.gov/food/packaging-food-contact-substances-fcs/determining-regulatory-status-components-food-contact-material"
+      }
+    ]
+  },
+  "distributor-bottle-component-change-control-checklist": {
+    "title": "A component change must be checked against the complete finished assembly and its intended market",
+    "insight": "A component change must be checked against the complete finished assembly and its intended market. ISO sampling guidance can structure a buyer inspection plan, while food-contact authorities describe the need to consider the relevant components and conditions of use.",
+    "next_step": "Ask for the changed part, revised assembly, exact material information and destination-market evidence. Keep the old and new revision records separate until the buyer has made a documented decision.",
+    "sources": [
+      {
+        "label": "ISO 2859-1: sampling schemes indexed by acceptance quality limit",
+        "url": "https://www.iso.org/cms/live/live/en/sites/isoorg/contents/data/standard/08/54/85464.html"
+      },
+      {
+        "label": "US FDA: food-contact material components",
+        "url": "https://www.fda.gov/food/packaging-food-contact-substances-fcs/determining-regulatory-status-components-food-contact-material"
+      },
+      {
+        "label": "European Commission: Food Contact Materials legislation",
+        "url": "https://food.ec.europa.eu/food-safety/chemical-safety/food-contact-materials/legislation_en"
+      }
+    ]
+  },
+  "retail-custom-water-bottle-color-variant-reorder-control": {
+    "title": "Colour and variant control benefits from a physical reference, a clear item identity and a record of which component was approved",
+    "insight": "Colour and variant control benefits from a physical reference, a clear item identity and a record of which component was approved. GS1 explains that products with different sizes or colours may need separate identifiers under the brand owner's rules; Pantone provides plastic standards for communicating colour, but neither source certifies a finished XUYI product.",
+    "next_step": "Choose the reference system, approve the actual assembled variant and keep colour, packaging and identifier decisions in the same reorder record.",
+    "sources": [
+      {
+        "label": "Pantone: Plastic Standard Chips",
+        "url": "https://www.pantone.com/products/fashion-home-interiors/pantone-plastic-standard-chips"
+      },
+      {
+        "label": "GS1: GTINs for products with many sizes and colours",
+        "url": "https://support.gs1.org/support/solutions/articles/43000734083-how-many-gs1-gtins-do-i-need-when-i-have-a-product-with-many-sizes-and-colours-"
+      },
+      {
+        "label": "Pantone: plastics standards explained",
+        "url": "https://www.pantone.com/hk/en-hk/articles/uses-and-best-practices/did-you-know-pantone-plastics-standards-explained"
+      }
+    ]
+  }
+}
