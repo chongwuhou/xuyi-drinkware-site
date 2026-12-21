@@ -1290,9 +1290,9 @@
         }
       ],
       "related": [
-        "how-should-distributors-test-reusable-water-bottle-stability-before-a-wholesale-order",
-        "what-should-wholesale-buyers-put-in-a-custom-water-bottle-rfq",
-        "how-should-buyers-plan-custom-water-bottle-packaging-for-events"
+        "how-should-buyers-approve-a-wholesale-water-bottle-sample-before-mass-production",
+        "bottle-factory-rfq-template",
+        "custom-water-bottle-export-packaging"
       ],
       "locales": {
         "es": {
@@ -1874,59 +1874,59 @@
       },
       "localized_related": {
         "es": {
-          "how-should-distributors-test-reusable-water-bottle-stability-before-a-wholesale-order": {
-            "title": "Cómo probar una botella reutilizable antes de un pedido mayorista",
-            "description": "Muestra, cierre y recepción para una compra repetible."
+          "how-should-buyers-approve-a-wholesale-water-bottle-sample-before-mass-production": {
+            "title": "Cómo aprobar una muestra mayorista antes de producir en masa",
+            "description": "Puntos de control para cuerpo, tapa, capacidad, arte y embalaje."
           },
-          "what-should-wholesale-buyers-put-in-a-custom-water-bottle-rfq": {
-            "title": "Qué debe incluir un RFQ de botellas personalizadas",
-            "description": "Campos para comparar cotizaciones sin ocultar supuestos."
+          "bottle-factory-rfq-template": {
+            "title": "Plantilla RFQ para una fábrica de botellas",
+            "description": "Campos de compra para comparar una cotización de fábrica."
           },
-          "how-should-buyers-plan-custom-water-bottle-packaging-for-events": {
-            "title": "Cómo planificar embalaje de botellas personalizadas para eventos",
-            "description": "Cajas, etiquetas, destinos y control de recepción."
+          "custom-water-bottle-export-packaging": {
+            "title": "Embalaje de exportación para botellas personalizadas",
+            "description": "Qué registrar en cajas, etiquetas, dimensiones y destino."
           }
         },
         "pt": {
-          "how-should-distributors-test-reusable-water-bottle-stability-before-a-wholesale-order": {
-            "title": "Como testar uma garrafa reutilizável antes de um pedido grossista",
-            "description": "Amostra, fecho e receção para uma compra repetível."
+          "how-should-buyers-approve-a-wholesale-water-bottle-sample-before-mass-production": {
+            "title": "Como aprovar uma amostra grossista antes da produção em massa",
+            "description": "Pontos de controlo para corpo, tampa, capacidade, grafismo e embalagem."
           },
-          "what-should-wholesale-buyers-put-in-a-custom-water-bottle-rfq": {
-            "title": "O que deve incluir um RFQ de garrafas personalizadas",
-            "description": "Campos para comparar cotações sem esconder pressupostos."
+          "bottle-factory-rfq-template": {
+            "title": "Modelo RFQ para uma fábrica de garrafas",
+            "description": "Campos de compra para comparar uma cotação de fábrica."
           },
-          "how-should-buyers-plan-custom-water-bottle-packaging-for-events": {
-            "title": "Como planear a embalagem de garrafas personalizadas para eventos",
-            "description": "Caixas, etiquetas, destinos e controlo da receção."
+          "custom-water-bottle-export-packaging": {
+            "title": "Embalagem de exportação para garrafas personalizadas",
+            "description": "O que registar em caixas, etiquetas, medidas e destino."
           }
         },
         "ru": {
-          "how-should-distributors-test-reusable-water-bottle-stability-before-a-wholesale-order": {
-            "title": "Как проверить многоразовую бутылку до оптового заказа",
-            "description": "Образец, крышка и приёмка для повторяемой закупки."
+          "how-should-buyers-approve-a-wholesale-water-bottle-sample-before-mass-production": {
+            "title": "Как согласовать оптовый образец до массового производства",
+            "description": "Проверка корпуса, крышки, объёма, макета и упаковки."
           },
-          "what-should-wholesale-buyers-put-in-a-custom-water-bottle-rfq": {
-            "title": "Что включить в RFQ на брендированные бутылки",
-            "description": "Поля для сравнения предложений без скрытых допущений."
+          "bottle-factory-rfq-template": {
+            "title": "Шаблон RFQ для фабрики бутылок",
+            "description": "Поля закупки для сопоставления фабричных предложений."
           },
-          "how-should-buyers-plan-custom-water-bottle-packaging-for-events": {
-            "title": "Как планировать упаковку брендированных бутылок для мероприятий",
-            "description": "Короба, этикетки, адреса и контроль приёмки."
+          "custom-water-bottle-export-packaging": {
+            "title": "Экспортная упаковка брендированных бутылок",
+            "description": "Что записать о коробах, этикетках, размерах и адресе."
           }
         },
         "tr": {
-          "how-should-distributors-test-reusable-water-bottle-stability-before-a-wholesale-order": {
-            "title": "Toptan siparişten önce yeniden kullanılabilir şişe nasıl test edilir?",
-            "description": "Tekrarlanabilir satın alma için numune, kapak ve teslim kontrolü."
+          "how-should-buyers-approve-a-wholesale-water-bottle-sample-before-mass-production": {
+            "title": "Seri üretimden önce toptan şişe numunesi nasıl onaylanır?",
+            "description": "Gövde, kapak, kapasite, tasarım ve ambalaj kontrol noktaları."
           },
-          "what-should-wholesale-buyers-put-in-a-custom-water-bottle-rfq": {
-            "title": "Özel şişe RFQ'sunda toptan alıcılar ne yazmalı?",
-            "description": "Varsayımları gizlemeden teklifleri karşılaştıracak alanlar."
+          "bottle-factory-rfq-template": {
+            "title": "Şişe fabrikası için RFQ şablonu",
+            "description": "Fabrika tekliflerini karşılaştıracak satın alma alanları."
           },
-          "how-should-buyers-plan-custom-water-bottle-packaging-for-events": {
-            "title": "Etkinlikler için özel şişe ambalajı nasıl planlanır?",
-            "description": "Koli, etiket, adres ve teslim kabulü."
+          "custom-water-bottle-export-packaging": {
+            "title": "Özel şişeler için ihracat ambalajı",
+            "description": "Koli, etiket, ölçü ve adres bilgileri nasıl yazılır?"
           }
         }
       },
@@ -2144,9 +2144,9 @@
         }
       ],
       "related": [
-        "how-should-buyers-request-a-custom-water-bottle-sample-before-bulk-production",
-        "what-should-wholesale-buyers-put-in-a-custom-water-bottle-rfq",
-        "how-can-buyers-compare-wholesale-water-bottle-closure-cleaning-routines"
+        "custom-water-bottle-logo-printing-methods-bulk-order",
+        "what-should-buyers-check-on-a-curved-plastic-water-bottle-before-approving-a-printed-logo",
+        "wholesale-water-bottle-artwork-proof-approval-checklist"
       ],
       "locales": {
         "es": {
@@ -2728,59 +2728,59 @@
       },
       "localized_related": {
         "es": {
-          "how-should-buyers-request-a-custom-water-bottle-sample-before-bulk-production": {
-            "title": "Cómo pedir una muestra antes de producir botellas en volumen",
-            "description": "Qué revisar en cuerpo, tapa, arte y embalaje."
+          "custom-water-bottle-logo-printing-methods-bulk-order": {
+            "title": "Métodos de impresión de logotipo para pedidos grandes",
+            "description": "Cómo comparar superficie, arte, prueba y proceso."
           },
-          "what-should-wholesale-buyers-put-in-a-custom-water-bottle-rfq": {
-            "title": "Qué debe incluir un RFQ de botellas personalizadas",
-            "description": "Campos para comparar cotizaciones sin ocultar supuestos."
+          "what-should-buyers-check-on-a-curved-plastic-water-bottle-before-approving-a-printed-logo": {
+            "title": "Qué revisar en una botella curva antes de aprobar el logotipo",
+            "description": "Lista para alineación, curva, contraste y muestra física."
           },
-          "how-can-buyers-compare-wholesale-water-bottle-closure-cleaning-routines": {
-            "title": "Cómo comparar rutinas de limpieza de cierres de botellas",
-            "description": "Lista de comprobación para tapa, junta, boquilla y cuidados."
+          "wholesale-water-bottle-artwork-proof-approval-checklist": {
+            "title": "Lista de aprobación de pruebas de arte para botellas mayoristas",
+            "description": "Campos de revisión para arte, color, SKU y fecha."
           }
         },
         "pt": {
-          "how-should-buyers-request-a-custom-water-bottle-sample-before-bulk-production": {
-            "title": "Como pedir uma amostra antes de produzir garrafas em volume",
-            "description": "O que verificar no corpo, tampa, grafismo e embalagem."
+          "custom-water-bottle-logo-printing-methods-bulk-order": {
+            "title": "Métodos de impressão de logótipo para pedidos grandes",
+            "description": "Como comparar superfície, grafismo, prova e processo."
           },
-          "what-should-wholesale-buyers-put-in-a-custom-water-bottle-rfq": {
-            "title": "O que deve incluir um RFQ de garrafas personalizadas",
-            "description": "Campos para comparar cotações sem esconder pressupostos."
+          "what-should-buyers-check-on-a-curved-plastic-water-bottle-before-approving-a-printed-logo": {
+            "title": "O que verificar numa garrafa curva antes de aprovar o logótipo",
+            "description": "Checklist para alinhamento, curva, contraste e amostra física."
           },
-          "how-can-buyers-compare-wholesale-water-bottle-closure-cleaning-routines": {
-            "title": "Como comparar rotinas de limpeza de fechos de garrafas",
-            "description": "Checklist para tampa, vedante, bocal e cuidados."
+          "wholesale-water-bottle-artwork-proof-approval-checklist": {
+            "title": "Checklist de aprovação de provas de arte para garrafas grossistas",
+            "description": "Campos de revisão para arte, cor, SKU e data."
           }
         },
         "ru": {
-          "how-should-buyers-request-a-custom-water-bottle-sample-before-bulk-production": {
-            "title": "Как запросить образец до массового производства бутылок",
-            "description": "Что проверить в корпусе, крышке, макете и упаковке."
+          "custom-water-bottle-logo-printing-methods-bulk-order": {
+            "title": "Методы печати логотипа для крупного заказа",
+            "description": "Как сравнить поверхность, макет, образец и процесс."
           },
-          "what-should-wholesale-buyers-put-in-a-custom-water-bottle-rfq": {
-            "title": "Что включить в RFQ на брендированные бутылки",
-            "description": "Поля для сравнения предложений без скрытых допущений."
+          "what-should-buyers-check-on-a-curved-plastic-water-bottle-before-approving-a-printed-logo": {
+            "title": "Что проверить на изогнутой бутылке до согласования логотипа",
+            "description": "Проверка совмещения, изгиба, контраста и физического образца."
           },
-          "how-can-buyers-compare-wholesale-water-bottle-closure-cleaning-routines": {
-            "title": "Как сравнить уход и очистку крышек бутылок",
-            "description": "Чеклист для крышки, уплотнителя, носика и ухода."
+          "wholesale-water-bottle-artwork-proof-approval-checklist": {
+            "title": "Чеклист согласования макета оптовой бутылки",
+            "description": "Поля проверки макета, цвета, SKU и даты."
           }
         },
         "tr": {
-          "how-should-buyers-request-a-custom-water-bottle-sample-before-bulk-production": {
-            "title": "Seri üretimden önce özel şişe numunesi nasıl istenir?",
-            "description": "Gövde, kapak, tasarım ve ambalajda kontrol edilecekler."
+          "custom-water-bottle-logo-printing-methods-bulk-order": {
+            "title": "Büyük siparişlerde logo baskı yöntemleri",
+            "description": "Yüzey, tasarım, prova ve süreci karşılaştırın."
           },
-          "what-should-wholesale-buyers-put-in-a-custom-water-bottle-rfq": {
-            "title": "Özel şişe RFQ'sunda toptan alıcılar ne yazmalı?",
-            "description": "Varsayımları gizlemeden teklifleri karşılaştıracak alanlar."
+          "what-should-buyers-check-on-a-curved-plastic-water-bottle-before-approving-a-printed-logo": {
+            "title": "Baskılı logoyu onaylamadan önce eğri plastik şişede ne kontrol edilir?",
+            "description": "Hizalama, eğri, kontrast ve fiziksel numune kontrolü."
           },
-          "how-can-buyers-compare-wholesale-water-bottle-closure-cleaning-routines": {
-            "title": "Toptan şişe kapaklarının temizlik rutinleri nasıl karşılaştırılır?",
-            "description": "Kapak, conta, ağızlık ve bakım için kontrol listesi."
+          "wholesale-water-bottle-artwork-proof-approval-checklist": {
+            "title": "Toptan şişe tasarım prova onay kontrol listesi",
+            "description": "Tasarım, renk, SKU ve tarih için revizyon alanları."
           }
         }
       },
