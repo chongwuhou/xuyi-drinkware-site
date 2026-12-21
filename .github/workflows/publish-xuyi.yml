@@ -141,21 +141,6 @@ jobs:
           batch_path="${{ inputs.blog_batch_path }}"
           if [ -z "$batch_path" ]; then echo "A reviewed batch path is required for manual Blog publishing" >&2; exit 2; fi
           python scripts/publish_blog_batch.py "$batch_path"
-      - name: Source / Repair reviewed Blog media aliases
-        if: steps.credential.outputs.ready == 'true' && github.event_name == 'push' && hashFiles('_local_ops/repair-20261221-media.json') != ''
-        shell: bash
-        run: |
-          set -euo pipefail
-          python - <<'PY'
-          import json, os, sys
-          from pathlib import Path
-          sys.path.insert(0, "scripts")
-          from blog_batch_input import resolve_media
-          from blog_batch_transport import publish_media
-          batch_path = "_local_ops/repair-20261221-media.json"
-          media = resolve_media(json.loads(Path(batch_path).read_text(encoding="utf-8")), batch_path)
-          publish_media(os.environ["CLOUDFLARE_API_TOKEN"], media)
-          PY
       - name: Source / Prepare stable IndexNow ownership key
         if: steps.credential.outputs.ready == 'true'
         shell: bash
