@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "batchId": "2026-12-21-b2b-procurement-guides",
+  "purpose": "Reviewed five-locale B2B procurement Blog publication and online verification record.",
+  "posts": [
+    {
+      "slug": "how-should-construction-companies-source-custom-water-bottles-for-job-site-crews",
+      "title": "How Should Construction Companies Source Custom Water Bottles for Job-Site Crews?",
+      "locales": [
+        "en",
+        "es",
+        "pt",
+        "ru",
+        "tr"
+      ],
+      "cover": "/media/blog/construction-crew-custom-reusable-water-bottles-20261221.webp",
+      "sha256": "44e49d0656f7bc4471f8c7c7e6a2754d9aca8b04e095b507966ea28cdfc06e4b"
+    },
+    {
+      "slug": "what-should-race-organizers-check-before-ordering-custom-5k-water-bottles",
+      "title": "What Should Race Organizers Check Before Ordering Custom 5K Water Bottles?",
+      "locales": [
+        "en",
+        "es",
+        "pt",
+        "ru",
+        "tr"
+      ],
+      "cover": "/media/blog/5k-race-custom-water-bottles-runner-packets-20261221.webp",
+      "sha256": "ad5085d80b688e993c08f028af9e5f373be04b7cb6ad350ce96de351221ab8b8"
+    },
+    {
+      "slug": "how-should-buyers-compare-logo-printing-methods-for-custom-plastic-water-bottles",
+      "title": "How Should Buyers Compare Logo Printing Methods for Custom Plastic Water Bottles?",
+      "locales": [
+        "en",
+        "es",
+        "pt",
+        "ru",
+        "tr"
+      ],
+      "cover": "/media/blog/custom-plastic-water-bottle-logo-printing-proof-20261221.webp",
+      "sha256": "0a9b6666b2743953795a914a65963e0cb60e3fc23a5aaa2ac25b572a69520d83"
+    }
+  ],
+  "publication": {
+    "initialCommit": "e91c755cd168ff6526005f66b8ffb6c3ce7bffe8",
+    "initialRun": 1374,
+    "initialRunResult": "failed before D1/R2 write because one related slug was no longer in the reviewed D1 catalog",
+    "correctedSourceCommit": "bec717a12df496d1bc08b226918f75e3d53b1e14",
+    "successfulRun": 1376,
+    "successfulPublishRevision": 1145
+  },
+  "cleanup": {
+    "oneShotBridgeRemovedCommit": "542dc67b0fb504a1839f575d0f7efabcd9c7bf36",
+    "mediaAliasRepairCommit": "c6a747eecd3d5b1a3c32611a680c5247dc1ab3ad",
+    "mediaAliasCleanupCommit": "d01d4fae1b28b257ba28664886b32fb5d572ca8a",
+    "mediaAliasRepairRun": 1378,
+    "finalCleanupRun": 1379,
+    "d1WriteAfterInitialPublication": false,
+    "finalD1PublishRevision": 1145
+  },
+  "onlineVerification": {
+    "finalVerifiedRun": 1379,
+    "detailPages": 15,
+    "detailPagesHttp200": 15,
+    "locales": [
+      "en",
+      "es",
+      "pt",
+      "ru",
+      "tr"
+    ],
+    "selfCanonical": "15/15",
+    "hreflangSet": "15/15 with six alternates",
+    "faqPageJsonLd": "15/15",
+    "sitemapCoverage": "all three slugs present in all five locale sitemaps",
+    "media": "3/3 dated cover URLs HTTP 200 image/webp",
+    "sourceRevisionBeforeAudit": "d01d4fae1b28b257ba28664886b32fb5d572ca8a"
+  },
+  "editorialNotes": [
+    "Topics were selected against the existing site catalog and current public buyer-intent references; no MOQ, price, lead-time, certification, customer case, or test result was invented.",
+    "Each post uses seven sections, ten checklist items, four FAQs, three product notes, three distinct related guides, and a reviewed 1200x800 WebP cover.",
+    "The first failed run did not write D1 or R2. The later media repair only added the three missing dated R2 aliases; it did not alter article text, slugs, or publication dates."
+  ]
+}
