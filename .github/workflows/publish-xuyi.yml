@@ -136,14 +136,10 @@ jobs:
             echo "::warning::XUYI Pages publication requires its independent Cloudflare GitHub Actions secrets."
           fi
       - name: Source / Publish reviewed Blog batch to D1 and R2
-        if: steps.credential.outputs.ready == 'true' && ((github.event_name == 'workflow_dispatch' && inputs.blog_batch_path != '') || (github.event_name == 'push' && hashFiles('_local_ops/publish-20261221/batch.json') != ''))
+        if: steps.credential.outputs.ready == 'true' && github.event_name == 'workflow_dispatch' && inputs.blog_batch_path != ''
         run: |
-          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
-            batch_path="_local_ops/publish-20261221/batch.json"
-          else
-            batch_path="${{ inputs.blog_batch_path }}"
-          fi
-          if [ -z "$batch_path" ]; then echo "A reviewed batch path is required for Blog publishing" >&2; exit 2; fi
+          batch_path="${{ inputs.blog_batch_path }}"
+          if [ -z "$batch_path" ]; then echo "A reviewed batch path is required for manual Blog publishing" >&2; exit 2; fi
           python scripts/publish_blog_batch.py "$batch_path"
       - name: Source / Prepare stable IndexNow ownership key
         if: steps.credential.outputs.ready == 'true'
