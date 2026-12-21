@@ -1149,6 +1149,90 @@
       },
       "reviewDecision": "visually-reviewed-approved",
       "visualReview": "generated-image-and-article-compared"
+    },
+    {
+      "slug": "how-should-construction-companies-source-custom-water-bottles-for-job-site-crews",
+      "visualScene": "Construction crew members checking reusable plastic water bottle samples beside a site cooler and safety equipment.",
+      "buyerContext": "Construction companies, site managers and procurement buyers sourcing crew drinkware.",
+      "articleUse": "Job-site crew allocation, sample approval, packaging and repeat-order planning.",
+      "sceneMatch": "The workers, site cooler, bottle samples and safety context directly match the article's job-site purchasing decisions without claiming a pictured XUYI customer or site.",
+      "topicAnchors": [
+        "construction crew",
+        "job site",
+        "sample approval"
+      ],
+      "productVisibility": "clearly-visible",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "articleTitle": "How Should Construction Companies Source Custom Water Bottles for Job-Site Crews?",
+      "cover": "/media/blog/construction-crew-custom-reusable-water-bottles.webp",
+      "source": "assets/blog/construction-crew-custom-reusable-water-bottles.webp",
+      "sha256": "44e49d0656f7bc4471f8c7c7e6a2754d9aca8b04e095b507966ea28cdfc06e4b",
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "actual-image-and-article-compared",
+      "provenance": "AI-generated natural editorial illustration reviewed for this article; no logos or readable overlay text; not an exact SKU, customer or factory-line claim.",
+      "usageDisclosure": "Contextual editorial illustration, not a verified XUYI product, customer, factory, order or performance test."
+    },
+    {
+      "slug": "what-should-race-organizers-check-before-ordering-custom-5k-water-bottles",
+      "visualScene": "Race volunteers sorting reusable bottle samples into runner packets at a realistic 5K registration table.",
+      "buyerContext": "Race organisers, event agencies and wholesale buyers preparing participant packets.",
+      "articleUse": "5K packet delivery, artwork approval, carton sorting and leftover planning.",
+      "sceneMatch": "The registration table, volunteers, runner packets and bottle samples match the article's event procurement workflow without claiming a pictured XUYI race or sponsor.",
+      "topicAnchors": [
+        "5K race",
+        "runner packets",
+        "event procurement"
+      ],
+      "productVisibility": "clearly-visible",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "articleTitle": "What Should Race Organizers Check Before Ordering Custom 5K Water Bottles?",
+      "cover": "/media/blog/5k-race-custom-water-bottles-runner-packets.webp",
+      "source": "assets/blog/5k-race-custom-water-bottles-runner-packets.webp",
+      "sha256": "ad5085d80b688e993c08f028af9e5f373be04b7cb6ad350ce96de351221ab8b8",
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "actual-image-and-article-compared",
+      "provenance": "AI-generated natural editorial illustration reviewed for this article; no logos or readable overlay text; not an exact SKU, customer or factory-line claim.",
+      "usageDisclosure": "Contextual editorial illustration, not a verified XUYI product, customer, factory, order or performance test."
+    },
+    {
+      "slug": "how-should-buyers-compare-logo-printing-methods-for-custom-plastic-water-bottles",
+      "visualScene": "Production operator checking colour alignment and logo placement on reusable plastic bottle samples at a clean workbench.",
+      "buyerContext": "Brand buyers, OEM sourcing teams and wholesale purchasers comparing bottle decoration methods.",
+      "articleUse": "Surface and artwork comparison, physical proof approval, care instructions and repeat-order control.",
+      "sceneMatch": "The operator, workbench, bottle samples and print inspection directly match the article's logo-method buying workflow without claiming a pictured XUYI production line.",
+      "topicAnchors": [
+        "logo printing",
+        "plastic bottle",
+        "physical proof"
+      ],
+      "productVisibility": "clearly-visible",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "articleTitle": "How Should Buyers Compare Logo Printing Methods for Custom Plastic Water Bottles?",
+      "cover": "/media/blog/custom-plastic-water-bottle-logo-printing-proof.webp",
+      "source": "assets/blog/custom-plastic-water-bottle-logo-printing-proof.webp",
+      "sha256": "0a9b6666b2743953795a914a65963e0cb60e3fc23a5aaa2ac25b572a69520d83",
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "actual-image-and-article-compared",
+      "provenance": "AI-generated natural editorial illustration reviewed for this article; no logos or readable overlay text; not an exact SKU, customer or factory-line claim.",
+      "usageDisclosure": "Contextual editorial illustration, not a verified XUYI product, customer, factory, order or performance test."
     }
   ]
 }
