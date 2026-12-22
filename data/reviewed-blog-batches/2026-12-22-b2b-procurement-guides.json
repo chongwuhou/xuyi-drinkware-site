@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "batchId": "2026-12-22-b2b-procurement-guides",
+  "publishedAt": "2026-12-22",
+  "sourceRevision": "540e2ed0c8a7858e32c7a9b8944bfb1c3d7724f9",
+  "publishRevisionBefore": 1146,
+  "publishRevisionAfter": 1147,
+  "locales": [
+    "en",
+    "es",
+    "pt",
+    "ru",
+    "tr"
+  ],
+  "slugs": [
+    "what-should-buyers-check-on-a-custom-water-bottle-care-label-before-retail-launch",
+    "how-should-outdoor-festival-organizers-plan-custom-water-bottles-for-registration-and-volunteers",
+    "what-should-importers-record-when-wholesale-water-bottle-cartons-contain-mixed-skus"
+  ],
+  "media": [
+    {
+      "path": "/media/blog/custom-water-bottle-care-label-retail-launch-20261222.webp",
+      "sha256": "5da028e3d5190099bbfdd2c6fc8a98ac5951a41f30e4aad94a415a1d65ef0077",
+      "dimensions": "1200x800",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "/media/blog/custom-water-bottles-outdoor-festival-registration-20261222.webp",
+      "sha256": "3750ad5eebf0afee8c347a4e1bee8d0f63779d39a2227cb28e6cdf810eb8a374",
+      "dimensions": "1200x800",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "/media/blog/mixed-sku-water-bottle-carton-receiving-20261222.webp",
+      "sha256": "cb36b90ef38730f005f956aa33278eb8b179dfd980f68eb92be86854bdd159b7",
+      "dimensions": "1200x800",
+      "contentType": "image/webp"
+    }
+  ],
+  "workflowRun": {
+    "runNumber": 1385,
+    "runId": 50953103499,
+    "commit": "540e2ed0c8a7858e32c7a9b8944bfb1c3d7724f9",
+    "url": "https://github.com/chongwuhou/xuyi-drinkware-site/actions/runs/50953103499",
+    "buildAndValidate": "success",
+    "deployAndVerify": "success"
+  },
+  "onlineVerification": {
+    "buildMetaSourceRevision": "540e2ed0c8a7858e32c7a9b8944bfb1c3d7724f9",
+    "publishRevision": 1147,
+    "sitemapBlogUrls": 965,
+    "details": "15/15 locale detail URLs returned HTTP 200 with one H1, self canonical, six hreflang links and FAQPage JSON-LD; five locale blog lists each contained all three slugs; three media URLs returned image/webp HTTP 200 with matching SHA-256."
+  },
+  "cleanup": {
+    "oneShotBridgeRemoved": true,
+    "batchInputRemoved": true
+  }
+}
