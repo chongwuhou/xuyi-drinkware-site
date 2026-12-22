@@ -141,6 +141,9 @@ jobs:
           batch_path="${{ inputs.blog_batch_path }}"
           if [ -z "$batch_path" ]; then echo "A reviewed batch path is required for manual Blog publishing" >&2; exit 2; fi
           python scripts/publish_blog_batch.py "$batch_path"
+      - name: Source / Publish this reviewed Blog batch (one-shot push bridge)
+        if: github.event_name == 'push' && hashFiles('_local_ops/publish-20261222/batch.json') != ''
+        run: python scripts/publish_blog_batch.py _local_ops/publish-20261222/batch.json
       - name: Source / Prepare stable IndexNow ownership key
         if: steps.credential.outputs.ready == 'true'
         shell: bash
@@ -425,6 +428,22 @@ jobs:
             sleep 15
           done
           echo "::error::XUYI reviewed Blog batch did not pass the live route gate after bounded propagation retries"
+          exit 1
+      - name: Online / Verify this reviewed Blog batch (one-shot push bridge)
+        if: github.event_name == 'push' && hashFiles('_local_ops/publish-20261222/batch.json') != ''
+        env:
+          XUYI_BATCH_PATH: _local_ops/publish-20261222/batch.json
+        shell: bash
+        run: |
+          set -euo pipefail
+          for n in 1 2 3 4 5 6; do
+            if python scripts/verify_blog_batch_live.py "$XUYI_BATCH_PATH"; then
+              echo "XUYI_BLOG_BATCH_LIVE_VERIFIED"
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "::error::One-shot Blog batch failed the live route gate"
           exit 1
       - name: Online / Apply guarded Blog source migration after Pages deployment
         id: source-migration-after

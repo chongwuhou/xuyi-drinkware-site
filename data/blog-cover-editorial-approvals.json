@@ -1233,6 +1233,90 @@
       "visualReview": "actual-image-and-article-compared",
       "provenance": "AI-generated natural editorial illustration reviewed for this article; no logos or readable overlay text; not an exact SKU, customer or factory-line claim.",
       "usageDisclosure": "Contextual editorial illustration, not a verified XUYI product, customer, factory, order or performance test."
+    },
+    {
+      "slug": "what-should-buyers-check-on-a-custom-water-bottle-care-label-before-retail-launch",
+      "visualScene": "Buyer checking care instructions, barcode data and retail packaging beside reusable plastic water bottles at a clean product review table.",
+      "buyerContext": "Private-label brand buyers, retail importers and wholesale procurement teams approving custom bottle packaging.",
+      "articleUse": "Care-label approval, packaging preflight, barcode and variant reconciliation before retail launch.",
+      "sceneMatch": "The buyer, bottle samples, care information and retail packaging directly match the article's label approval workflow without claiming a pictured XUYI product, customer or factory.",
+      "topicAnchors": [
+        "care label",
+        "private label",
+        "retail packaging"
+      ],
+      "productVisibility": "clearly-visible",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "articleTitle": "What Should Buyers Check on a Custom Water Bottle Care Label Before Retail Launch?",
+      "cover": "/media/blog/custom-water-bottle-care-label-retail-launch-20261222.webp",
+      "source": "assets/blog/custom-water-bottle-care-label-retail-launch.webp",
+      "sha256": "5da028e3d5190099bbfdd2c6fc8a98ac5951a41f30e4aad94a415a1d65ef0077",
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "actual-image-and-article-compared",
+      "provenance": "AI-generated natural editorial illustration reviewed for this article; no logos or readable overlay text; not an exact SKU, customer or factory-line claim.",
+      "usageDisclosure": "Contextual editorial illustration, not a verified XUYI product, customer, factory, order or performance test."
+    },
+    {
+      "slug": "how-should-outdoor-festival-organizers-plan-custom-water-bottles-for-registration-and-volunteers",
+      "visualScene": "Festival volunteers sorting reusable water bottles into registration totes and cartons at a realistic outdoor event handoff table.",
+      "buyerContext": "Festival organizers, event agencies and wholesale buyers planning attendee, volunteer and sponsor bottle distribution.",
+      "articleUse": "Role-based event allocation, decorated sample approval, carton handoff and leftover stock planning.",
+      "sceneMatch": "The volunteers, registration totes, bottle samples and outdoor handoff directly match the article's event procurement workflow without claiming a pictured XUYI event or customer.",
+      "topicAnchors": [
+        "outdoor festival",
+        "registration bottles",
+        "volunteer supplies"
+      ],
+      "productVisibility": "clearly-visible",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "articleTitle": "How Should Outdoor Festival Organizers Plan Custom Water Bottles for Registration and Volunteers?",
+      "cover": "/media/blog/custom-water-bottles-outdoor-festival-registration-20261222.webp",
+      "source": "assets/blog/custom-water-bottles-outdoor-festival-registration.webp",
+      "sha256": "3750ad5eebf0afee8c347a4e1bee8d0f63779d39a2227cb28e6cdf810eb8a374",
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "actual-image-and-article-compared",
+      "provenance": "AI-generated natural editorial illustration reviewed for this article; no logos or readable overlay text; not an exact SKU, customer or factory-line claim.",
+      "usageDisclosure": "Contextual editorial illustration, not a verified XUYI product, customer, factory, order or performance test."
+    },
+    {
+      "slug": "what-should-importers-record-when-wholesale-water-bottle-cartons-contain-mixed-skus",
+      "visualScene": "Warehouse buyer reconciling mixed colour and cap variants in open wholesale water bottle cartons beside a receiving checklist.",
+      "buyerContext": "Importers, 3PL receiving teams and wholesale buyers reconciling mixed water bottle SKUs before inventory acceptance.",
+      "articleUse": "Carton-level receiving, SKU and unit reconciliation, exception records and repeat-order controls.",
+      "sceneMatch": "The open cartons, variant comparison and receiving checklist directly match the article's mixed-SKU receiving workflow without claiming a pictured XUYI shipment or warehouse.",
+      "topicAnchors": [
+        "mixed SKU cartons",
+        "warehouse receiving",
+        "wholesale bottles"
+      ],
+      "productVisibility": "clearly-visible",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "articleTitle": "What Should Importers Record When Wholesale Water Bottle Cartons Contain Mixed SKUs?",
+      "cover": "/media/blog/mixed-sku-water-bottle-carton-receiving-20261222.webp",
+      "source": "assets/blog/mixed-sku-water-bottle-carton-receiving.webp",
+      "sha256": "cb36b90ef38730f005f956aa33278be8b179dfd980f68eb92be86854bdd159b7",
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "actual-image-and-article-compared",
+      "provenance": "AI-generated natural editorial illustration reviewed for this article; no logos or readable overlay text; not an exact SKU, customer or factory-line claim.",
+      "usageDisclosure": "Contextual editorial illustration, not a verified XUYI product, customer, factory, order or performance test."
     }
   ]
 }
