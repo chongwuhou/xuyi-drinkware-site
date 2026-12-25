@@ -1,4 +1,5 @@
 name: XUYI source build and Cloudflare Pages publication
+# reviewed batch correction: keep one-shot bridge until online verification and cleanup
 on:
   push:
     branches: [main]
