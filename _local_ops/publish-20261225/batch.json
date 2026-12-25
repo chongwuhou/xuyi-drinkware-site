@@ -1,10 +1,10 @@
 {
   "batchId": "2026-12-25-b2b-procurement-guides",
-  "createdAt": "2026-12-25T23:29:58.613828Z",
+  "createdAt": "2026-12-25T23:33:20.278102Z",
   "sourceLocale": "en",
   "sourceReview": {
     "batchId": "2026-12-25-b2b-procurement-guides",
-    "createdAt": "2026-12-25T23:29:58.613828Z",
+    "createdAt": "2026-12-25T23:33:20.278102Z",
     "auditedBlogSlugs": [
       "airport-rail-station-travel-retail-water-bottles-wholesale",
       "apartment-resident-welcome-kit-branded-water-bottles-bulk",
@@ -343,7 +343,7 @@
       "related": [
         "what-should-buyers-put-in-a-wholesale-water-bottle-technical-specification-sheet-before-requesting-quotes",
         "how-should-buyers-approve-a-wholesale-water-bottle-sample-before-mass-production",
-        "what-should-buyers-prepare-for-custom-water-bottle-artwork-and-logo-printing-before-a-bulk-order"
+        "wholesale-water-bottle-artwork-proof-approval-checklist"
       ],
       "product_notes": [
         {
@@ -950,9 +950,9 @@
             "title": "Cómo aprobar una muestra de botella al por mayor antes de producir",
             "description": "Pasos de revisión física, datos y liberación antes del pedido masivo."
           },
-          "what-should-buyers-prepare-for-custom-water-bottle-artwork-and-logo-printing-before-a-bulk-order": {
-            "title": "Qué preparar para el arte y logo de botellas personalizadas antes de pedir",
-            "description": "Lista para versiones, posición, método de impresión y revisión del logo."
+          "wholesale-water-bottle-artwork-proof-approval-checklist": {
+            "title": "Checklist de aprobación de pruebas de arte para botellas al por mayor",
+            "description": "Revisión de versión, posición, impresión y muestra antes del pedido."
           }
         },
         "pt": {
@@ -964,9 +964,9 @@
             "title": "Como aprovar uma amostra de garrafa por grosso antes da produção",
             "description": "Revisão física, dados e liberação antes da encomenda em volume."
           },
-          "what-should-buyers-prepare-for-custom-water-bottle-artwork-and-logo-printing-before-a-bulk-order": {
-            "title": "O que preparar para arte e logótipo antes de um pedido de garrafas",
-            "description": "Lista de versões, posição, método de impressão e revisão do logótipo."
+          "wholesale-water-bottle-artwork-proof-approval-checklist": {
+            "title": "Checklist de aprovação de provas de arte para garrafas por grosso",
+            "description": "Revisão de versão, posição, impressão e amostra antes do pedido."
           }
         },
         "ru": {
@@ -978,9 +978,9 @@
             "title": "Как утвердить оптовый образец бутылки до массового производства",
             "description": "Физическая проверка, данные и выпуск в производство до крупного заказа."
           },
-          "what-should-buyers-prepare-for-custom-water-bottle-artwork-and-logo-printing-before-a-bulk-order": {
-            "title": "Что подготовить для макета и логотипа перед оптовым заказом бутылок",
-            "description": "Список версий, позиции, способа нанесения и проверки логотипа."
+          "wholesale-water-bottle-artwork-proof-approval-checklist": {
+            "title": "Чеклист утверждения макета оптовой бутылки",
+            "description": "Проверка версии, положения, печати и образца до заказа."
           }
         },
         "tr": {
@@ -992,9 +992,9 @@
             "title": "Seri üretimden önce toptan şişe numunesi nasıl onaylanmalı?",
             "description": "Büyük siparişten önce fiziksel kontrol, veri ve üretim serbest bırakma adımları."
           },
-          "what-should-buyers-prepare-for-custom-water-bottle-artwork-and-logo-printing-before-a-bulk-order": {
-            "title": "Toplu şişe siparişinden önce tasarım ve logo için ne hazırlanmalı?",
-            "description": "Versiyon, konum, baskı yöntemi ve logo kontrolü için liste."
+          "wholesale-water-bottle-artwork-proof-approval-checklist": {
+            "title": "Toptan su şişesi tasarım prova onay kontrol listesi",
+            "description": "Siparişten önce sürüm, konum, baskı ve numune kontrolü."
           }
         }
       }
@@ -2561,3 +2561,4 @@
     }
   ]
 }
+
