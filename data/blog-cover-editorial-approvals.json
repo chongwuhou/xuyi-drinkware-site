@@ -1317,6 +1317,90 @@
       "visualReview": "actual-image-and-article-compared",
       "provenance": "AI-generated natural editorial illustration reviewed for this article; no logos or readable overlay text; not an exact SKU, customer or factory-line claim.",
       "usageDisclosure": "Contextual editorial illustration, not a verified XUYI product, customer, factory, order or performance test."
+    },
+    {
+      "slug": "what-should-buyers-ask-about-custom-water-bottle-sample-fees-before-an-oem-project",
+      "visualScene": "Two B2B buyers comparing a reusable water bottle sample, a quote sheet, courier packaging and a blank approval card at a bright procurement table.",
+      "buyerContext": "OEM buyers and sourcing teams separating sample, artwork, tooling, packaging and courier conditions before approving a custom bottle project.",
+      "articleUse": "Sample fee scope, approval status, written credit conditions and reorder traceability.",
+      "sceneMatch": "The visible bottle sample, quote sheet, courier pack and buyer review directly match the article's sample-fee procurement workflow without claiming a pictured XUYI quote or project.",
+      "topicAnchors": [
+        "sample",
+        "fees",
+        "project"
+      ],
+      "productVisibility": "clearly-visible",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "articleTitle": "What Should Buyers Ask About Custom Water Bottle Sample Fees Before an OEM Project?",
+      "cover": "/media/blog/custom-water-bottle-sample-fee-oem-project-20261225.webp",
+      "source": "assets/blog/custom-water-bottle-sample-fee-oem-project-20261225.webp",
+      "sha256": "2060301e7da85db7ee052a4f8f4bcc09a58d75704f2403600d993d8991311de2",
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "actual-image-and-article-compared",
+      "provenance": "AI-generated natural editorial illustration reviewed for this article; no logos or readable overlay text; not an exact SKU, customer or factory-line claim.",
+      "usageDisclosure": "Contextual editorial illustration, not a verified XUYI product, customer, factory, order or performance test."
+    },
+    {
+      "slug": "how-should-private-label-brands-plan-product-photos-for-a-reusable-water-bottle-retail-launch",
+      "visualScene": "A product photographer prepares a reusable bottle on a neutral set with a camera, ruler, colour swatches, packaging and a notebook for a retail image brief.",
+      "buyerContext": "Private-label brands, ecommerce teams and wholesale buyers planning product images that match an approved reusable bottle variant.",
+      "articleUse": "Retail image jobs, variant traceability, localized alt text, channel crops and reorder asset control.",
+      "sceneMatch": "The visible bottle, camera, ruler, colour swatches and pack directly match the article's product-photography planning workflow without claiming a pictured XUYI product shoot.",
+      "topicAnchors": [
+        "product",
+        "photos",
+        "retail"
+      ],
+      "productVisibility": "clearly-visible",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "articleTitle": "How Should Private-Label Brands Plan Product Photos for a Reusable Water Bottle Retail Launch?",
+      "cover": "/media/blog/private-label-water-bottle-product-photography-20261225.webp",
+      "source": "assets/blog/private-label-water-bottle-product-photography-20261225.webp",
+      "sha256": "fa56159353b82351bdcdaffee61b36137b1787bd86e68aff60e33255adf791865",
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "actual-image-and-article-compared",
+      "provenance": "AI-generated natural editorial illustration reviewed for this article; no logos or readable overlay text; not an exact SKU, customer or factory-line claim.",
+      "usageDisclosure": "Contextual editorial illustration, not a verified XUYI product, customer, factory, order or performance test."
+    },
+    {
+      "slug": "what-should-buyers-confirm-about-retail-water-bottle-packaging-inserts-before-a-wholesale-order",
+      "visualScene": "A wholesale buyer checks a printed packaging insert beside a clear reusable bottle, retail carton, packing envelope and approval paperwork on a natural office table.",
+      "buyerContext": "Wholesale buyers and private-label packaging teams confirming insert purpose, fit, languages, product facts and reorder versions.",
+      "articleUse": "Retail insert approval, pack fit, barcode or QR handoff, localized text and controlled reorder components.",
+      "sceneMatch": "The visible bottle, insert card, retail carton and buyer paperwork directly match the article's packaging-insert approval workflow without claiming a pictured XUYI package or market.",
+      "topicAnchors": [
+        "retail",
+        "insert",
+        "packaging"
+      ],
+      "productVisibility": "clearly-visible",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "articleTitle": "What Should Buyers Confirm About Retail Water Bottle Packaging Inserts Before a Wholesale Order?",
+      "cover": "/media/blog/retail-water-bottle-packaging-insert-wholesale-20261225.webp",
+      "source": "assets/blog/retail-water-bottle-packaging-insert-wholesale-20261225.webp",
+      "sha256": "8cc832f64aec4ab218b912ef7ad4dbad85e2465eaa9773a1f1dce90eac51ae74",
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "actual-image-and-article-compared",
+      "provenance": "AI-generated natural editorial illustration reviewed for this article; no logos or readable overlay text; not an exact SKU, customer or factory-line claim.",
+      "usageDisclosure": "Contextual editorial illustration, not a verified XUYI product, customer, factory, order or performance test."
     }
   ]
 }

@@ -1,0 +1,2563 @@
+{
+  "batchId": "2026-12-25-b2b-procurement-guides",
+  "createdAt": "2026-12-25T23:29:58.613828Z",
+  "sourceLocale": "en",
+  "sourceReview": {
+    "batchId": "2026-12-25-b2b-procurement-guides",
+    "createdAt": "2026-12-25T23:29:58.613828Z",
+    "auditedBlogSlugs": [
+      "airport-rail-station-travel-retail-water-bottles-wholesale",
+      "apartment-resident-welcome-kit-branded-water-bottles-bulk",
+      "are-plastic-water-bottles-dishwasher-safe",
+      "auto-dealership-branded-water-bottles-bulk",
+      "bicycle-shop-water-bottle-cage-fit-wholesale-buying",
+      "bookstore-author-signing-reusable-bottles-wholesale",
+      "bottle-factory-rfq-template",
+      "bpa-free-plastic-water-bottle-sourcing",
+      "bulk-buyers-compare-plastic-water-bottle-wall-thickness-weight",
+      "bulk-water-bottles-for-school-student-programs",
+      "can-you-put-hot-water-in-plastic-water-bottle",
+      "car-cup-holder-water-bottle-fit-wholesale-checklist",
+      "city-sightseeing-tour-guest-water-bottle-kits-wholesale",
+      "clear-plastic-water-bottle-quality-wholesale-check",
+      "coffee-shop-branded-water-bottles-wholesale",
+      "compare-custom-plastic-water-bottle-suppliers-bulk-order",
+      "compare-oem-water-bottle-quotes-like-for-like",
+      "construction-site-crew-water-bottles-bulk-procurement",
+      "convenience-store-reusable-water-bottle-wholesale-assortment",
+      "corporate-gift-water-bottles-multi-office-rollout-checklist",
+      "corporate-training-workshop-water-bottles-wholesale",
+      "corporate-wellness-water-bottle-bulk-sourcing",
+      "corporate-wellness-water-bottle-capacity-bulk-order",
+      "coworking-space-member-welcome-kit-water-bottles-wholesale",
+      "custom-logo-water-bottle-checklist",
+      "custom-water-bottle-color-capacity-logo-matrix",
+      "custom-water-bottle-color-matching-pantone-guide",
+      "custom-water-bottle-deposit-checklist",
+      "custom-water-bottle-export-carton-packing-planning",
+      "custom-water-bottle-export-packaging",
+      "custom-water-bottle-landed-cost-checklist-importers",
+      "custom-water-bottle-logo-printing-methods-bulk-order",
+      "custom-water-bottle-mold-cost-lead-time",
+      "custom-water-bottle-moq-pricing",
+      "custom-water-bottle-moq-quote-checklist-importers",
+      "custom-water-bottle-reorder-planning-lead-time-buffer",
+      "cycling-race-branded-sports-water-bottles-bulk-procurement",
+      "distributor-bottle-component-change-control-checklist",
+      "ecommerce-private-label-water-bottle-marketplace-launch-checklist",
+      "fitness-studio-branded-shaker-bottle-member-kit-wholesale",
+      "functional-training-gym-member-bottles-wholesale",
+      "golf-club-pro-shop-reusable-water-bottles-wholesale",
+      "homeware-store-reusable-water-bottles-wholesale",
+      "hotel-resort-reusable-water-bottle-guest-amenity-sourcing",
+      "hotel-welcome-kit-water-bottle-sourcing-checklist",
+      "how-can-buyers-compare-wholesale-water-bottle-closure-cleaning-routines",
+      "how-can-buyers-compare-wholesale-water-bottle-samples-without-mixing-variants",
+      "how-can-distributors-build-a-water-bottle-supplier-handover-pack-for-repeat-orders",
+      "how-can-distributors-set-a-wholesale-water-bottle-after-sales-service-policy",
+      "how-can-distributors-write-reusable-water-bottle-defect-returns-policy-before-wholesale-order",
+      "how-can-importers-compare-custom-water-bottle-moq-when-ordering-multiple-colors",
+      "how-can-importers-plan-wholesale-water-bottle-reorder-quantities",
+      "how-can-importers-source-replacement-lids-and-spare-parts-for-wholesale-water-bottles",
+      "how-can-importers-test-water-bottle-label-adhesion-and-logo-durability-before-bulk-production",
+      "how-can-retailers-approve-water-bottle-unit-of-measure-and-case-pack-data-before-erp-upload",
+      "how-can-retailers-reduce-wrong-sku-returns-on-custom-water-bottle-orders",
+      "how-do-retail-buyers-approve-color-logo-and-material-on-a-custom-bottle-sample",
+      "how-do-retailers-plan-a-reusable-water-bottle-launch-with-sample-gates",
+      "how-should-b2b-buyers-build-a-water-bottle-sample-retention-file-for-repeat-orders",
+      "how-should-b2b-buyers-choose-plastic-water-bottle-material-for-hot-climate-distribution",
+      "how-should-buyers-approve-a-wholesale-water-bottle-sample-before-mass-production",
+      "how-should-buyers-run-a-pilot-order-before-private-label-water-bottle-launch",
+      "how-should-buyers-source-wholesale-water-bottles-with-straws-for-gym-and-outdoor-retail",
+      "how-should-distributors-build-a-b2b-water-bottle-sales-sample-kit-for-buyers",
+      "how-should-distributors-measure-water-bottle-sell-through-before-reordering",
+      "how-should-distributors-plan-replacement-lid-stock-for-long-running-bottle-programs",
+      "how-should-distributors-plan-water-bottle-carton-labels-for-retail-and-3pl-receiving",
+      "how-should-distributors-test-reusable-water-bottle-stability-before-a-wholesale-order",
+      "how-should-employers-source-custom-reusable-water-bottles-for-new-hire-onboarding-kits",
+      "how-should-event-rental-companies-source-reusable-water-bottles-for-weddings-and-conferences",
+      "how-should-healthcare-conference-organizers-source-branded-reusable-water-bottles-in-bulk",
+      "how-should-importers-confirm-straw-lid-handle-and-bottle-body-compatibility-before-bulk-order",
+      "how-should-importers-plan-a-mixed-sku-water-bottle-order-for-wholesale",
+      "how-should-importers-test-water-bottle-carry-handles-before-a-wholesale-order",
+      "how-should-importers-use-a-water-bottle-supplier-capability-questionnaire-before-an-oem-order",
+      "how-should-real-estate-brokerages-source-branded-reusable-water-bottles-for-open-houses",
+      "how-should-retailers-source-two-way-drinking-cups-for-convenience-stores",
+      "how-should-retailers-test-a-small-water-bottle-color-range-before-reordering",
+      "how-should-salons-source-custom-reusable-water-bottles-for-client-welcome-kits",
+      "how-should-wholesalers-build-a-multi-capacity-water-bottle-assortment-for-retail-shelves",
+      "how-should-yoga-studios-source-custom-wholesale-water-bottles-for-members-and-retail",
+      "how-to-start-private-label-water-bottle-brand",
+      "how-to-vet-plastic-water-bottle-factory-bulk-order",
+      "importer-carton-pallet-planning-wholesale-water-bottles",
+      "importers-match-wholesale-water-bottle-dimensions-retail-shelves",
+      "kids-water-bottle-procurement",
+      "marathon-race-participant-water-bottles-bulk-procurement",
+      "mixed-color-size-water-bottle-wholesale-order",
+      "multi-size-water-bottle-cap-compatibility-buyer-guide",
+      "museum-gift-shop-custom-water-bottles-wholesale",
+      "music-festival-branded-water-bottles-bulk-merchandise",
+      "nonprofit-fundraiser-custom-water-bottles-wholesale",
+      "oem-plastic-water-bottles-hospitality-event-programs",
+      "oem-two-way-drinking-cup-rfq-comparable-factory-quotes",
+      "oem-vs-odm-plastic-water-bottles",
+      "outdoor-gear-retailer-hiking-water-bottles-wholesale",
+      "outdoor-tour-operator-group-water-bottle-wholesale",
+      "parks-recreation-water-bottle-bulk-procurement",
+      "pilates-studio-private-label-water-bottles-wholesale",
+      "plastic-bottle-material-selection",
+      "plastic-water-bottle-finish-private-label-launch",
+      "plastic-water-bottle-food-contact-compliance-checklist",
+      "private-label-gym-water-bottle-material-selection-guide",
+      "private-label-water-bottle-care-card",
+      "recycled-plastic-water-bottle-food-contact-wholesale",
+      "replacement-water-bottle-lids-bulk",
+      "restaurant-groups-reusable-water-bottles-multi-location-sourcing",
+      "retail-checkout-barcode-scan-proof-curved-water-bottles",
+      "retail-custom-water-bottle-color-variant-reorder-control",
+      "retail-product-data-sheet-custom-water-bottles",
+      "retail-ready-custom-plastic-water-bottle-assortment-playbook",
+      "school-distributor-kids-water-bottle-bulk-procurement",
+      "seasonal-wholesale-water-bottle-storage-release-checklist",
+      "shaker-bottle-wholesale",
+      "shelf-ready-water-bottle-display-tray-store-opening-trial",
+      "soccer-academy-team-water-bottles-bulk-buying",
+      "spa-wellness-retreat-guest-water-bottles-wholesale",
+      "sports-bottle-vs-water-jug",
+      "sports-retail-reusable-water-bottle-bulk-reorder-testing",
+      "sports-water-bottle-customization",
+      "subscription-box-private-label-water-bottle-fulfillment-sourcing",
+      "summer-camp-reusable-water-bottles-group-order",
+      "supplement-brand-shaker-bottle-bundle-oem-sourcing",
+      "sustainable-lifestyle-store-reusable-bottles-wholesale",
+      "tennis-club-team-water-bottles-bulk-buying",
+      "trade-show-promotional-water-bottle-deadline-procurement",
+      "tritan-bottle-yellowing-causes-prevention",
+      "tritan-vs-pp-petg-pc",
+      "university-bookstore-custom-water-bottles-wholesale",
+      "warehouse-staff-custom-water-bottles-bulk-procurement",
+      "water-bottle-cap-types-bulk-guide",
+      "water-bottle-capacity-sizes-wholesale",
+      "water-bottle-dimension-tolerance-sheet-wholesale",
+      "water-bottle-lid-leakproof-testing",
+      "water-bottle-logo-printing-methods",
+      "water-bottle-quality-control-checklist",
+      "water-bottle-sample-approval-checklist",
+      "water-bottle-supplier-change-notice-repeat-order-approval",
+      "what-material-documents-should-buyers-request-for-plastic-water-bottles",
+      "what-should-a-multi-destination-wholesale-water-bottle-allocation-sheet-include",
+      "what-should-a-wholesale-plastic-water-bottle-quality-agreement-include-before-sampling",
+      "what-should-a-wholesale-water-bottle-commercial-invoice-packing-list-include-before-export",
+      "what-should-a-wholesale-water-bottle-supplier-handover-pack-include-before-shipment",
+      "what-should-buyers-check-before-approving-custom-water-bottle-color-and-logo-samples",
+      "what-should-buyers-check-before-ordering-measurement-marked-water-bottles-in-bulk",
+      "what-should-buyers-check-on-a-curved-plastic-water-bottle-before-approving-a-printed-logo",
+      "what-should-buyers-compare-before-ordering-custom-plastic-water-bottles-in-bulk",
+      "what-should-buyers-confirm-about-water-bottle-neck-finish-and-cap-thread-before-a-bulk-order",
+      "what-should-buyers-include-in-wholesale-water-bottle-carton-drop-test-plan-before-shipment",
+      "what-should-buyers-put-in-a-wholesale-water-bottle-technical-specification-sheet-before-requesting-quotes",
+      "what-should-buyers-request-in-a-plastic-water-bottle-coa-and-test-report-before-shipment",
+      "what-should-buyers-test-before-ordering-two-way-drinking-cups-in-bulk",
+      "what-should-buyers-verify-before-approving-a-wholesale-water-bottle-packing-change",
+      "what-should-buyers-verify-before-using-dishwasher-safe-plastic-water-bottle-claims",
+      "what-should-conference-organizers-confirm-before-ordering-custom-water-bottles-for-delegate-kits",
+      "what-should-distributors-confirm-before-using-multilingual-water-bottle-packaging-labels",
+      "what-should-ecommerce-brands-confirm-before-choosing-wholesale-water-bottle-packaging",
+      "what-should-importers-confirm-about-mixed-sku-water-bottle-case-packing-before-shipment",
+      "what-should-importers-confirm-when-water-bottle-artwork-changes-between-markets",
+      "what-should-importers-define-for-water-bottle-surface-finish-and-scratch-acceptance-before-production",
+      "what-should-importers-prepare-before-listing-custom-water-bottles-on-an-online-marketplace",
+      "what-should-importers-record-for-wholesale-water-bottle-batch-traceability",
+      "what-should-restaurant-buyers-check-before-ordering-reusable-water-bottles-for-catering-teams",
+      "what-should-retailers-check-before-ordering-reusable-water-bottles-for-farmers-market-merchandise",
+      "what-should-universities-check-before-ordering-custom-water-bottles-for-orientation",
+      "what-should-wholesale-water-bottle-buyers-check-in-a-pre-shipment-inspection-report",
+      "what-should-wholesale-water-bottle-buyers-prepare-for-gtin-and-case-labels-before-retail-delivery",
+      "which-water-bottle-closure-type-best-wholesale-order",
+      "wholesale-500ml-750ml-water-bottle-order-planning-guide",
+      "wholesale-ecommerce-water-bottle-packaging-fulfillment-guide",
+      "wholesale-plastic-water-bottle-buying-guide",
+      "wholesale-reusable-bottle-retail-assortment-checklist",
+      "wholesale-shaker-kit-missing-component-packout-check",
+      "wholesale-water-bottle-artwork-proof-approval-checklist",
+      "wholesale-water-bottle-cap-opening-force-checklist",
+      "wholesale-water-bottle-carton-label-3pl-retail-checklist",
+      "wholesale-water-bottle-distributor-assortment-planning",
+      "wholesale-water-bottle-handle-strap-test",
+      "wholesale-water-bottle-leak-test-sample-approval-guide",
+      "wholesale-water-bottle-peg-hook-display-strip-store-trial",
+      "wholesale-water-bottle-purchase-order-approved-sample-substitution",
+      "wholesale-water-bottle-quality-control-checklist",
+      "wholesale-water-bottle-receiving-inspection",
+      "wholesale-water-bottle-refill-station-fit-checklist",
+      "wholesale-water-bottle-rfq-oem-pricing-checklist",
+      "why-does-reusable-water-bottle-smell-bad",
+      "workplace-refill-station-reusable-bottle-bulk-sourcing",
+      "how-should-construction-companies-source-custom-water-bottles-for-job-site-crews",
+      "what-should-race-organizers-check-before-ordering-custom-5k-water-bottles",
+      "how-should-buyers-compare-logo-printing-methods-for-custom-plastic-water-bottles",
+      "what-should-buyers-check-on-a-custom-water-bottle-care-label-before-retail-launch",
+      "how-should-outdoor-festival-organizers-plan-custom-water-bottles-for-registration-and-volunteers",
+      "what-should-importers-record-when-wholesale-water-bottle-cartons-contain-mixed-skus"
+    ]
+  },
+  "media": [
+    {
+      "path": "/media/blog/custom-water-bottle-sample-fee-oem-project-20261225.webp",
+      "sourcePath": "../assets/blog/custom-water-bottle-sample-fee-oem-project-20261225.webp",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "/media/blog/private-label-water-bottle-product-photography-20261225.webp",
+      "sourcePath": "../assets/blog/private-label-water-bottle-product-photography-20261225.webp",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "/media/blog/retail-water-bottle-packaging-insert-wholesale-20261225.webp",
+      "sourcePath": "../assets/blog/retail-water-bottle-packaging-insert-wholesale-20261225.webp",
+      "contentType": "image/webp"
+    }
+  ],
+  "posts": [
+    {
+      "slug": "what-should-buyers-ask-about-custom-water-bottle-sample-fees-before-an-oem-project",
+      "title": "What Should Buyers Ask About Custom Water Bottle Sample Fees Before an OEM Project?",
+      "description": "A practical OEM buyer guide to separating sample, artwork, tooling, packaging and courier fees before approving a custom reusable water bottle project.",
+      "intro": "Before an OEM water bottle project starts, ask what the sample fee pays for and what decision the sample is meant to prove. Separate the physical sample from artwork, colour matching, tooling, packaging and courier conditions; then record the exact model, closure, capacity, material, decoration and credit rule. Public supplier guidance commonly separates these fee categories, but the actual amount, refund or credit condition must be confirmed in the current project quote. A clear sample record prevents a stock bottle from being mistaken for production approval.",
+      "category": "OEM WATER BOTTLE SAMPLE FEE PLANNING",
+      "cover": "/media/blog/custom-water-bottle-sample-fee-oem-project-20261225.webp",
+      "coverAlt": "B2B buyer comparing a reusable water bottle sample, a quote sheet and courier packaging before an OEM project",
+      "sections": [
+        {
+          "heading": "1. Ask what the sample fee actually covers",
+          "paragraph": "Before comparing sample fees, ask the supplier to define the item behind the amount. A sample charge may relate to an existing stock bottle, a decorated pre-production sample, artwork preparation, a colour match, a new component, tooling or a courier arrangement. Those are different cost events and they produce different evidence. Put each item on its own RFQ line with the model, closure, capacity, material to be confirmed, colour, decoration method, quantity of physical samples and destination. Ask which parts are refundable, creditable or non-refundable, and under what written condition. Do not treat a low sample fee as a lower project cost if artwork or tooling is simply hidden in another line. A useful comparison is not three totals; it is three scope-matched offers where the buyer can see what will arrive and which decision the payment supports."
+        },
+        {
+          "heading": "2. Separate a stock sample from an OEM approval sample",
+          "paragraph": "A stock sample can answer questions about shape, grip, closure movement and approximate capacity, but it may not represent the final colour, print, packaging or component combination. An OEM approval sample should be tied to the exact configuration that the buyer intends to release: body, cap, seal or straw parts, colour, decoration, pack and any market-specific label or insert. Ask the supplier to mark the sample type on the quotation and on the sample record. If the first sample is only a structure check, record the open decisions instead of calling it production-approved. The sample fee becomes easier to judge when the buyer knows whether it buys a physical product check, an artwork proof, a process trial or a complete release gate. Keep photos and notes linked to the same identifier."
+        },
+        {
+          "heading": "3. Request a fee breakdown that a purchasing team can audit",
+          "paragraph": "A purchasing team needs more than the phrase sample charge. Ask for separate lines for the physical unit, decoration or proof preparation, colour matching if requested, special component or tooling work if applicable, packing and courier. The supplier may quote some lines only after the exact model or artwork is confirmed; that is acceptable if the condition is stated. Ask what is included in the quoted quantity and whether a second colour, second closure or second language pack creates another approval item. Keep external courier charges separate from manufacturing-related work so a change in destination does not look like a product cost change. Never copy a public supplier's sample price into an XUYI budget: public pages can explain common fee categories, but the actual amount, credit rule and lead time must come from the current project quote."
+        },
+        {
+          "heading": "4. Define when a sample fee can be credited",
+          "paragraph": "Credit language is often more important than the initial amount. Ask whether the fee is credited against a later order, which exact order or model it applies to, whether artwork, tooling and courier remain excluded, and whether the credit expires or depends on a minimum order condition. Have the supplier state the trigger in the quotation or pro forma record rather than in a casual message. If the project changes from one bottle family to another, do not assume the original sample payment follows automatically. The buyer should keep the payment reference, sample ID, approved configuration, credit condition and excluded lines together. This protects both sides when a project pauses, changes colour, changes market or proceeds with a different closure."
+        },
+        {
+          "heading": "5. Tie the payment to a sample decision and evidence",
+          "paragraph": "The sample is valuable because it answers a decision, so write that decision before paying. For a body sample, the question may be form, grip, capacity marking and closure fit. For a decoration sample, it may be position, scale, contrast and surface behaviour. For a package sample, it may be box fit, insert position and variant identification. Create a review sheet with the exact model or SKU, sample type, requested changes, photo evidence, material and capacity fields, buyer approver and next action. A model number alone is not enough when a family has several closures or colours. If a field remains pending, carry that status into the next quote and do not let the sample record silently become a specification."
+        },
+        {
+          "heading": "6. Protect the approval boundary before bulk production",
+          "paragraph": "A buyer should be able to tell the difference between sample received, sample reviewed, artwork approved and bulk production released. Use those as separate statuses. Check the physical sample against the quote, the artwork against the approved surface and the packaging against the product record. If the supplier proposes a substitute resin, closure, decoration process or pack, open a new review rather than accepting the old sample by analogy. The approval note should name the exact variant, the evidence checked, the unresolved items and the person allowed to release production. This is especially important when a sample fee covers only one part of a project. Paying for a sample is not the same as authorizing mass production."
+        },
+        {
+          "heading": "7. Put sample economics into the reorder record",
+          "paragraph": "After approval, retain the sample fee scope with the production reference so a repeat buyer does not start from an unexplained old total. Record the sample type, payment or quote reference, credit result, approved model, capacity, closure, colour, decoration, packaging, language and any exceptions. When a reorder starts, compare the new request with the approved sample and ask the supplier to identify every change. If a new sample is needed, the buyer can explain why it is a new decision instead of arguing about an historical fee. This makes the process faster without pretending that every project has the same charge. The right output is a traceable commercial record, not a generic promise that samples are free or always credited."
+        }
+      ],
+      "checklist": [
+        "Sample type and decision purpose written on the RFQ",
+        "Physical unit, artwork, tooling, packing and courier lines separated",
+        "Exact model, closure, capacity and material scope identified",
+        "Colour and decoration method stated or marked pending",
+        "Refund, credit and excluded conditions recorded in writing",
+        "Stock sample separated from OEM approval sample",
+        "Sample ID linked to photos and review notes",
+        "Approval status separated from artwork approval",
+        "Change to model or closure triggers a new review",
+        "Sample economics retained for the next reorder"
+      ],
+      "faqs": [
+        {
+          "question": "Is a custom water bottle sample fee the same as an artwork fee?",
+          "answer": "Not necessarily. Ask the supplier to separate the physical sample, artwork or proof preparation, special components, tooling, packaging and courier conditions so each line has a clear purpose."
+        },
+        {
+          "question": "Can a stock bottle sample approve an OEM order?",
+          "answer": "It can answer basic shape and closure questions, but it does not automatically approve the final colour, decoration, packaging or component combination. Keep those decisions open until the exact configuration is checked."
+        },
+        {
+          "question": "What should a buyer ask about a sample fee credit?",
+          "answer": "Ask which exact model or order the credit applies to, what is excluded, whether a condition or expiry applies, and where the rule is recorded. Do not rely on an informal message."
+        },
+        {
+          "question": "Does paying for a sample authorize mass production?",
+          "answer": "No. Payment, sample receipt, sample approval and bulk production release should be separate statuses with a named approved configuration and unresolved items."
+        }
+      ],
+      "matrix": {
+        "title": "OEM sample fee decision matrix",
+        "intro": "Compare the decision and evidence behind each fee line, not only the total.",
+        "head": [
+          "Fee or stage",
+          "Buyer question",
+          "Evidence to retain"
+        ],
+        "rows": [
+          [
+            "Physical sample",
+            "What configuration will arrive?",
+            "Sample ID and photos"
+          ],
+          [
+            "Artwork or proof",
+            "What decoration decision is included?",
+            "Approved artwork revision"
+          ],
+          [
+            "Tooling or special work",
+            "Is a new component or process involved?",
+            "Scope and quotation condition"
+          ],
+          [
+            "Credit or closeout",
+            "When can the fee be credited?",
+            "Written trigger and order link"
+          ]
+        ]
+      },
+      "evidence": {
+        "insight": "Public buyer and supplier guidance commonly distinguishes sample evaluation, private-label customization and artwork or proof fees. These references support a clearer procurement method, not an XUYI fee, MOQ, credit promise or delivery result.",
+        "next_step": "Send the exact model, closure, capacity, material, decoration, sample quantity and destination with an RFQ that asks for separate fee lines and written credit conditions.",
+        "sources": [
+          {
+            "label": "Custom water bottle sample approval checklist",
+            "url": "https://www.everichhydro.com/water-bottle-sample-approval-checklist/"
+          },
+          {
+            "label": "Customisation options for private-label water bottles",
+            "url": "https://www.macysbottle.com/news/10-key-customization-options-to-consider-when-developing-private-label-water-bottles"
+          },
+          {
+            "label": "Artwork setup fees and proof approval",
+            "url": "https://bottledevents.com/faq/artwork-setup-fees/"
+          },
+          {
+            "label": "XUYI plastic water bottle sample program",
+            "url": "https://xuyibottles.com/request-sample/"
+          }
+        ]
+      },
+      "related": [
+        "what-should-buyers-put-in-a-wholesale-water-bottle-technical-specification-sheet-before-requesting-quotes",
+        "how-should-buyers-approve-a-wholesale-water-bottle-sample-before-mass-production",
+        "what-should-buyers-prepare-for-custom-water-bottle-artwork-and-logo-printing-before-a-bulk-order"
+      ],
+      "product_notes": [
+        {
+          "sku": "2030",
+          "section": 1,
+          "label": {
+            "en": "Model 2030",
+            "es": "Modelo 2030",
+            "pt": "Modelo 2030",
+            "ru": "Модель 2030",
+            "tr": "Model 2030"
+          },
+          "text": {
+            "en": "Keep {product} as a sample-fee comparison candidate only after the buyer has matched the exact body, closure, capacity and decoration scope to the quote.",
+            "es": "Mantenga {product} como candidato para comparar el coste de muestra solo después de relacionar cuerpo, cierre, capacidad y decoración con la cotización.",
+            "pt": "Mantenha {product} como candidato para comparar o custo da amostra apenas depois de ligar corpo, fecho, capacidade e decoração à cotação.",
+            "ru": "Рассматривайте {product} для сравнения стоимости образца только после сверки корпуса, крышки, объёма и декора с предложением.",
+            "tr": "{product} modelini numune maliyetini karşılaştırmak için ancak gövde, kapak, kapasite ve baskı kapsamı teklifle eşleştirildikten sonra kullanın."
+          }
+        },
+        {
+          "sku": "2059",
+          "section": 3,
+          "label": {
+            "en": "Model 2059",
+            "es": "Modelo 2059",
+            "pt": "Modelo 2059",
+            "ru": "Модель 2059",
+            "tr": "Model 2059"
+          },
+          "text": {
+            "en": "Use {product} as a physical-sample reference, not as a promise of a standard fee; confirm the current finish, closure and requested artwork before approval.",
+            "es": "Use {product} como referencia de muestra física, no como promesa de una tarifa estándar; confirme acabado, cierre y arte solicitados antes de aprobar.",
+            "pt": "Use {product} como referência de amostra física, não como promessa de uma taxa padrão; confirme acabamento, fecho e arte pedidos antes de aprovar.",
+            "ru": "Используйте {product} как ориентир физического образца, а не как обещание стандартной платы; до утверждения подтвердите покрытие, крышку и макет.",
+            "tr": "{product} modelini fiziksel numune referansı olarak kullanın, standart ücret vaadi olarak değil; onaydan önce kaplama, kapak ve istenen tasarımı teyit edin."
+          }
+        },
+        {
+          "sku": "2095",
+          "section": 5,
+          "label": {
+            "en": "Model 2095",
+            "es": "Modelo 2095",
+            "pt": "Modelo 2095",
+            "ru": "Модель 2095",
+            "tr": "Model 2095"
+          },
+          "text": {
+            "en": "List {product} in the RFQ only with a clear model and variant record, then ask the supplier to separate sample, artwork, tooling and courier conditions.",
+            "es": "Incluya {product} en el RFQ con un registro claro de modelo y variante, y pida separar las condiciones de muestra, arte, molde y mensajería.",
+            "pt": "Inclua {product} no RFQ com um registo claro de modelo e variante e peça que as condições de amostra, arte, molde e transporte sejam separadas.",
+            "ru": "Включайте {product} в RFQ только с точной записью модели и варианта; попросите отдельно указать образец, макет, оснастку и курьерские условия.",
+            "tr": "{product} modelini RFQ'ya açık model ve varyant kaydıyla ekleyin; numune, tasarım, kalıp ve kurye koşullarının ayrı yazılmasını isteyin."
+          }
+        }
+      ],
+      "buyerDecisionTable": {
+        "title": "OEM sample fee decision matrix",
+        "intro": "Compare the decision and evidence behind each fee line, not only the total.",
+        "head": [
+          "Fee or stage",
+          "Buyer question",
+          "Evidence to retain"
+        ],
+        "rows": [
+          [
+            "Physical sample",
+            "What configuration will arrive?",
+            "Sample ID and photos"
+          ],
+          [
+            "Artwork or proof",
+            "What decoration decision is included?",
+            "Approved artwork revision"
+          ],
+          [
+            "Tooling or special work",
+            "Is a new component or process involved?",
+            "Scope and quotation condition"
+          ],
+          [
+            "Credit or closeout",
+            "When can the fee be credited?",
+            "Written trigger and order link"
+          ]
+        ]
+      },
+      "updated": "2026-12-25",
+      "publishedAt": "2026-12-25",
+      "locales": {
+        "es": {
+          "title": "¿Qué deben preguntar los compradores sobre las tarifas de muestras de botellas personalizadas antes de un proyecto OEM?",
+          "description": "Guía B2B para separar muestra, arte, molde, embalaje y mensajería antes de aprobar un proyecto de botella reutilizable.",
+          "intro": "Antes de iniciar un proyecto OEM, pregunte qué cubre la tarifa de muestra y qué decisión debe demostrar. Separe unidad física, preparación del arte, color, molde, embalaje y mensajería; registre modelo, cierre, capacidad, decoración y regla de crédito. Una tarifa pública no es una cotización de XUYI.",
+          "category": "PLANIFICACIÓN DE TARIFAS DE MUESTRAS OEM",
+          "coverAlt": "Comprador B2B comparando una muestra de botella reutilizable, una cotización y un paquete de mensajería antes de un proyecto OEM",
+          "sections": [
+            {
+              "heading": "1. Pregunte qué cubre realmente la muestra",
+              "paragraph": "Pida que cada coste aparezca separado: unidad, decoración, prueba, color, componente, embalaje y mensajería. Relacione cada línea con el modelo, cierre, capacidad, color y destino. Pregunte qué se reembolsa o acredita y bajo qué condición escrita."
+            },
+            {
+              "heading": "2. Separe muestra de stock y muestra OEM",
+              "paragraph": "Una muestra de stock sirve para revisar forma, agarre y cierre, pero no prueba el color, logo, pack o combinación final. La muestra OEM debe relacionarse con el cuerpo, tapa, componentes, decoración y embalaje que se pretende liberar."
+            },
+            {
+              "heading": "3. Pida un desglose que compras pueda auditar",
+              "paragraph": "No compare solo tres totales. Pida líneas de unidad física, prueba de arte, coincidencia de color, componentes o molde si aplican, embalaje y mensajería. Si una línea depende del modelo o arte final, anote la condición y no invente un precio."
+            },
+            {
+              "heading": "4. Defina cuándo se acredita la tarifa",
+              "paragraph": "Pregunte contra qué modelo u orden se acredita, qué queda excluido, si hay una condición o caducidad y dónde queda escrito. Si cambia la familia de botella, no suponga que el pago sigue automáticamente al nuevo proyecto."
+            },
+            {
+              "heading": "5. Relacione el pago con una decisión",
+              "paragraph": "Escriba qué debe demostrar la muestra: cuerpo, capacidad, cierre, logo, color, caja o inserto. Use una hoja con ID de muestra, fotos, modelo, aprobador, cambios y siguiente paso. Un número de modelo solo no identifica todos los cierres."
+            },
+            {
+              "heading": "6. Proteja la frontera antes de producir",
+              "paragraph": "Separe muestra recibida, muestra revisada, arte aprobado y producción liberada. Compare muestra, cotización, arte y pack. Un cambio de resina, tapa, impresión o embalaje abre otra revisión; pagar una muestra no autoriza la producción masiva."
+            },
+            {
+              "heading": "7. Guarde la economía de la muestra para repetir",
+              "paragraph": "Conserve referencia de pago, alcance, crédito, modelo, capacidad, cierre, color, decoración, pack y excepciones. Al repetir, compare todo con la muestra aprobada y marque cada cambio. Así el proceso se vuelve más rápido sin prometer que todas las muestras tienen la misma tarifa."
+            }
+          ],
+          "checklist": [
+            "Tipo y objetivo de la muestra escritos en el RFQ",
+            "Unidad, arte, molde, pack y mensajería separados",
+            "Modelo, cierre, capacidad y material identificados",
+            "Color y decoración confirmados o marcados pendientes",
+            "Crédito, reembolso y exclusiones por escrito",
+            "Muestra de stock separada de muestra OEM",
+            "ID de muestra vinculado a fotos y notas",
+            "Aprobación de arte separada de liberación de producción",
+            "Cambio de modelo o cierre activa revisión",
+            "Referencia de coste conservada para el reorder"
+          ],
+          "faqs": [
+            {
+              "question": "¿La tarifa de muestra es igual que la tarifa de arte?",
+              "answer": "No necesariamente. Pida separar unidad física, preparación del arte, componentes, molde, embalaje y mensajería para saber qué compra cada línea."
+            },
+            {
+              "question": "¿Una muestra de stock aprueba un pedido OEM?",
+              "answer": "Responde dudas básicas, pero no aprueba automáticamente color, decoración, pack o componentes finales. Mantenga esas decisiones abiertas hasta revisar la configuración exacta."
+            },
+            {
+              "question": "¿Qué preguntar sobre el crédito de la muestra?",
+              "answer": "Pregunte a qué modelo u orden aplica, qué queda excluido, si existe condición o caducidad y dónde queda registrada la regla."
+            },
+            {
+              "question": "¿Pagar la muestra autoriza la producción?",
+              "answer": "No. Pago, recepción, revisión y liberación de producción deben ser estados separados con una variante aprobada y pendientes visibles."
+            }
+          ],
+          "matrix": {
+            "title": "Matriz de decisión de tarifas OEM",
+            "intro": "Compare la decisión y la evidencia detrás de cada línea, no solo el total.",
+            "head": [
+              "Etapa",
+              "Pregunta",
+              "Evidencia"
+            ],
+            "rows": [
+              [
+                "Muestra física",
+                "¿Qué configuración llegará?",
+                "ID y fotos"
+              ],
+              [
+                "Arte o prueba",
+                "¿Qué decisión de decoración incluye?",
+                "Versión aprobada"
+              ],
+              [
+                "Molde o trabajo especial",
+                "¿Hay proceso o componente nuevo?",
+                "Alcance y condición"
+              ],
+              [
+                "Crédito",
+                "¿Cuándo se aplica?",
+                "Regla escrita y orden"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Las guías públicas de compras y proveedores separan evaluación de muestras, personalización de marca propia y tarifas de arte o pruebas. Apoyan el método, no una tarifa, MOQ, crédito o plazo de XUYI.",
+            "next_step": "Envíe modelo, cierre, capacidad, material, decoración, cantidad de muestras y destino; pida líneas separadas y condiciones de crédito por escrito.",
+            "sources": [
+              {
+                "label": "Checklist público de aprobación de muestras de botellas",
+                "url": "https://www.everichhydro.com/water-bottle-sample-approval-checklist/"
+              },
+              {
+                "label": "Opciones de personalización para marca propia",
+                "url": "https://www.macysbottle.com/news/10-key-customization-options-to-consider-when-developing-private-label-water-bottles"
+              },
+              {
+                "label": "Tarifas de preparación de arte y aprobación de pruebas",
+                "url": "https://bottledevents.com/faq/artwork-setup-fees/"
+              },
+              {
+                "label": "Programa de muestras de botellas XUYI",
+                "url": "https://xuyibottles.com/request-sample/"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Checklist de aprobación de muestras",
+            "Opciones de personalización de marca propia",
+            "Tarifas de arte y aprobación",
+            "Programa de muestras XUYI"
+          ]
+        },
+        "pt": {
+          "title": "O que os compradores devem perguntar sobre custos de amostras de garrafas personalizadas antes de um projeto OEM?",
+          "description": "Guia B2B para separar amostra, arte, molde, embalagem e transporte antes de aprovar um projeto de garrafa reutilizável.",
+          "intro": "Antes de começar um projeto OEM, pergunte o que o custo da amostra cobre e que decisão a amostra deve provar. Separe unidade física, preparação da arte, cor, molde, embalagem e transporte; registe modelo, fecho, capacidade, decoração e regra de crédito. Um valor público não é uma cotação da XUYI.",
+          "category": "PLANEAMENTO DE CUSTOS DE AMOSTRAS OEM",
+          "coverAlt": "Comprador B2B a comparar uma amostra de garrafa reutilizável, uma cotação e uma embalagem de transporte antes de um projeto OEM",
+          "sections": [
+            {
+              "heading": "1. Pergunte o que a amostra cobre",
+              "paragraph": "Peça linhas separadas para unidade, decoração, prova, cor, componente, embalagem e transporte. Ligue cada linha ao modelo, fecho, capacidade, cor e destino. Pergunte o que pode ser reembolsado ou creditado e em que condição escrita."
+            },
+            {
+              "heading": "2. Separe amostra de stock e amostra OEM",
+              "paragraph": "Uma amostra de stock ajuda a rever forma, pega e fecho, mas não prova cor, logótipo, pack ou combinação final. A amostra OEM deve estar ligada ao corpo, tampa, componentes, decoração e embalagem que serão libertados."
+            },
+            {
+              "heading": "3. Peça um detalhe auditável",
+              "paragraph": "Não compare apenas totais. Peça linhas para unidade física, prova de arte, cor, componente ou molde se aplicável, embalagem e transporte. Se uma linha depender do modelo ou arte final, registe a condição e não invente o preço."
+            },
+            {
+              "heading": "4. Defina quando o custo tem crédito",
+              "paragraph": "Pergunte a que modelo ou encomenda o crédito se aplica, o que fica excluído, se existe condição ou validade e onde fica escrito. Se a família mudar, não presuma que o pagamento acompanha o novo projeto."
+            },
+            {
+              "heading": "5. Ligue o pagamento a uma decisão",
+              "paragraph": "Escreva o que a amostra deve provar: corpo, capacidade, fecho, logótipo, cor, caixa ou inserto. Use uma folha com ID, fotos, modelo, aprovador, alterações e próximo passo. O número do modelo sozinho pode não identificar todos os fechos."
+            },
+            {
+              "heading": "6. Proteja a libertação para produção",
+              "paragraph": "Separe amostra recebida, revista, arte aprovada e produção libertada. Compare amostra, cotação, arte e pack. Uma mudança de resina, tampa, impressão ou embalagem abre nova revisão; pagar não é autorizar produção em massa."
+            },
+            {
+              "heading": "7. Guarde o histórico para a recompra",
+              "paragraph": "Conserve referência do pagamento, alcance, crédito, modelo, capacidade, fecho, cor, decoração, pack e exceções. Na recompra, compare tudo com a amostra aprovada e marque cada alteração. O processo fica mais rápido sem prometer custos iguais."
+            }
+          ],
+          "checklist": [
+            "Tipo e objetivo da amostra escritos no RFQ",
+            "Unidade, arte, molde, pack e transporte separados",
+            "Modelo, fecho, capacidade e material identificados",
+            "Cor e decoração confirmadas ou pendentes",
+            "Crédito, reembolso e exclusões por escrito",
+            "Amostra de stock separada da amostra OEM",
+            "ID ligado a fotos e notas",
+            "Aprovação de arte separada da produção",
+            "Mudança de modelo ou fecho ativa revisão",
+            "Referência de custo guardada para a recompra"
+          ],
+          "faqs": [
+            {
+              "question": "O custo da amostra é igual ao custo de arte?",
+              "answer": "Não necessariamente. Separe unidade física, preparação da arte, componentes, molde, embalagem e transporte."
+            },
+            {
+              "question": "Uma amostra de stock aprova o pedido OEM?",
+              "answer": "Responde a dúvidas básicas, mas não aprova automaticamente cor, decoração, pack ou componentes finais."
+            },
+            {
+              "question": "O que perguntar sobre crédito?",
+              "answer": "Pergunte a que modelo ou encomenda se aplica, exclusões, validade e onde a regra está registada."
+            },
+            {
+              "question": "Pagar a amostra autoriza a produção?",
+              "answer": "Não. Pagamento, receção, revisão e libertação devem ser estados separados com a variante aprovada."
+            }
+          ],
+          "matrix": {
+            "title": "Matriz de decisão dos custos OEM",
+            "intro": "Compare a decisão e a evidência por linha, não apenas o total.",
+            "head": [
+              "Etapa",
+              "Pergunta",
+              "Evidência"
+            ],
+            "rows": [
+              [
+                "Amostra física",
+                "Que configuração chega?",
+                "ID e fotos"
+              ],
+              [
+                "Arte ou prova",
+                "Que decisão de decoração inclui?",
+                "Versão aprovada"
+              ],
+              [
+                "Molde ou trabalho especial",
+                "Há componente ou processo novo?",
+                "Âmbito e condição"
+              ],
+              [
+                "Crédito",
+                "Quando se aplica?",
+                "Regra escrita e encomenda"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Guias públicos de compra e fornecedores separam avaliação de amostras, personalização de marca própria e custos de arte ou provas. Apoiam o método, não um custo, MOQ, crédito ou prazo da XUYI.",
+            "next_step": "Envie modelo, fecho, capacidade, material, decoração, quantidade de amostras e destino; peça linhas separadas e condições de crédito por escrito.",
+            "sources": [
+              {
+                "label": "Checklist público de aprovação de amostras",
+                "url": "https://www.everichhydro.com/water-bottle-sample-approval-checklist/"
+              },
+              {
+                "label": "Opções de personalização de marca própria",
+                "url": "https://www.macysbottle.com/news/10-key-customization-options-to-consider-when-developing-private-label-water-bottles"
+              },
+              {
+                "label": "Custos de arte e aprovação de prova",
+                "url": "https://bottledevents.com/faq/artwork-setup-fees/"
+              },
+              {
+                "label": "Programa de amostras XUYI",
+                "url": "https://xuyibottles.com/request-sample/"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Checklist de aprovação de amostras",
+            "Opções de marca própria",
+            "Custos de arte e prova",
+            "Programa de amostras XUYI"
+          ]
+        },
+        "ru": {
+          "title": "Что покупателям спросить о стоимости образцов брендированных бутылок до OEM-проекта?",
+          "description": "B2B-гид по разделению образца, макета, оснастки, упаковки и доставки до утверждения проекта многоразовой бутылки.",
+          "intro": "До начала OEM-проекта уточните, что входит в стоимость образца и какое решение он должен подтвердить. Разделите физическую единицу, макет, цвет, оснастку, упаковку и доставку; запишите модель, крышку, объём, декор и правило зачёта. Публичная сумма не является ценой XUYI.",
+          "category": "ПЛАНИРОВАНИЕ СТОИМОСТИ OEM-ОБРАЗЦА",
+          "coverAlt": "B2B-покупатель сравнивает физический образец многоразовой бутылки, предложение и курьерскую упаковку перед OEM-проектом",
+          "sections": [
+            {
+              "heading": "1. Уточните состав стоимости образца",
+              "paragraph": "Попросите отдельные строки для единицы, декора, пробы, цвета, детали, упаковки и доставки. Свяжите каждую строку с моделью, крышкой, объёмом, цветом и направлением. Уточните, что возвращается или засчитывается и при каком письменном условии."
+            },
+            {
+              "heading": "2. Разделите складской и OEM-образец",
+              "paragraph": "Складской образец показывает форму, хват и крышку, но не доказывает финальный цвет, логотип, упаковку или сочетание деталей. OEM-образец должен соответствовать корпусу, крышке, компонентам, декору и упаковке будущего выпуска."
+            },
+            {
+              "heading": "3. Запросите проверяемую разбивку",
+              "paragraph": "Не сравнивайте только три итога. Попросите строки физической единицы, макета, цвета, детали или оснастки, если применимо, упаковки и доставки. Если строка зависит от модели или макета, запишите условие и не придумывайте сумму."
+            },
+            {
+              "heading": "4. Зафиксируйте правило зачёта",
+              "paragraph": "Уточните, к какой модели или заказу относится зачёт, что исключено, есть ли условие или срок и где это записано. При смене семейства бутылки не считайте автоматически, что платёж перейдёт в новый проект."
+            },
+            {
+              "heading": "5. Привяжите оплату к решению",
+              "paragraph": "Заранее напишите, что должен доказать образец: корпус, объём, крышку, логотип, цвет, коробку или вкладыш. Нужен лист с ID, фото, моделью, согласующим, изменениями и следующим шагом. Один номер модели может не описывать все крышки."
+            },
+            {
+              "heading": "6. Защитите границу выпуска",
+              "paragraph": "Разделите статусы: образец получен, проверен, макет утверждён, производство разрешено. Сопоставьте образец, предложение, макет и упаковку. Новая смола, крышка, печать или упаковка требует проверки; оплата не разрешает массовый выпуск."
+            },
+            {
+              "heading": "7. Сохраните экономику образца для повтора",
+              "paragraph": "Храните ссылку на оплату, состав, зачёт, модель, объём, крышку, цвет, декор, упаковку и исключения. При повторе сравните всё с утверждённым образцом и отметьте изменения. Процесс ускорится без обещания одинаковой стоимости."
+            }
+          ],
+          "checklist": [
+            "Тип и цель образца записаны в RFQ",
+            "Единица, макет, оснастка, упаковка и доставка разделены",
+            "Модель, крышка, объём и материал указаны",
+            "Цвет и декор подтверждены или отмечены как ожидающие",
+            "Зачёт, возврат и исключения записаны",
+            "Складской образец отделён от OEM-образца",
+            "ID связан с фото и заметками",
+            "Утверждение макета отделено от выпуска",
+            "Смена модели или крышки запускает проверку",
+            "Стоимость сохранена для повторного заказа"
+          ],
+          "faqs": [
+            {
+              "question": "Стоимость образца равна стоимости макета?",
+              "answer": "Не обязательно. Разделите физическую единицу, подготовку макета, детали, оснастку, упаковку и доставку."
+            },
+            {
+              "question": "Складской образец утверждает OEM-заказ?",
+              "answer": "Он отвечает на базовые вопросы, но не утверждает автоматически цвет, декор, упаковку и финальные детали."
+            },
+            {
+              "question": "Что спросить о зачёте стоимости?",
+              "answer": "Уточните модель или заказ, исключения, срок и место фиксации правила."
+            },
+            {
+              "question": "Оплата образца разрешает производство?",
+              "answer": "Нет. Оплата, получение, проверка и выпуск должны быть отдельными статусами с утверждённой модификацией."
+            }
+          ],
+          "matrix": {
+            "title": "Матрица OEM-стоимости образца",
+            "intro": "Сравнивайте решение и доказательство по каждой строке, а не только итог.",
+            "head": [
+              "Этап",
+              "Вопрос",
+              "Доказательство"
+            ],
+            "rows": [
+              [
+                "Физический образец",
+                "Какая конфигурация придёт?",
+                "ID и фото"
+              ],
+              [
+                "Макет или проба",
+                "Какое решение по декору включено?",
+                "Утверждённая версия"
+              ],
+              [
+                "Оснастка",
+                "Есть ли новая деталь или процесс?",
+                "Объём и условие"
+              ],
+              [
+                "Зачёт",
+                "Когда он применяется?",
+                "Письменное правило и заказ"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Публичные руководства по закупке и поставщикам разделяют оценку образцов, кастомизацию private label и стоимость макета или пробы. Они подтверждают метод, а не тариф, MOQ, зачёт или срок XUYI.",
+            "next_step": "Отправьте модель, крышку, объём, материал, декор, число образцов и направление; попросите отдельные строки и письменное правило зачёта.",
+            "sources": [
+              {
+                "label": "Публичный чеклист утверждения образца бутылки",
+                "url": "https://www.everichhydro.com/water-bottle-sample-approval-checklist/"
+              },
+              {
+                "label": "Кастомизация бутылок private label",
+                "url": "https://www.macysbottle.com/news/10-key-customization-options-to-consider-when-developing-private-label-water-bottles"
+              },
+              {
+                "label": "Стоимость подготовки макета и утверждение пробы",
+                "url": "https://bottledevents.com/faq/artwork-setup-fees/"
+              },
+              {
+                "label": "Программа образцов XUYI",
+                "url": "https://xuyibottles.com/request-sample/"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Чеклист утверждения образца",
+            "Кастомизация private label",
+            "Стоимость макета и пробы",
+            "Программа образцов XUYI"
+          ]
+        },
+        "tr": {
+          "title": "Alıcılar OEM projesinden önce özel su şişesi numune ücretleri hakkında ne sormalı?",
+          "description": "Özel matara projesini onaylamadan önce numune, tasarım, kalıp, ambalaj ve kurye bedellerini ayıran B2B rehberi.",
+          "intro": "Bir OEM projesine başlamadan önce numune ücretinin neyi kapsadığını ve numunenin hangi kararı kanıtlayacağını sorun. Fiziksel ürün, tasarım, renk, kalıp, ambalaj ve kuryeyi ayrı yazın; model, kapak, kapasite, baskı ve kredi kuralını kaydedin. Kamuya açık bir bedel XUYI teklifi değildir.",
+          "category": "OEM NUMUNE ÜCRETİ PLANLAMASI",
+          "coverAlt": "OEM projesi öncesinde yeniden kullanılabilir su şişesi numunesini, teklifi ve kurye paketini karşılaştıran B2B alıcı",
+          "sections": [
+            {
+              "heading": "1. Numune ücretinin kapsamını sorun",
+              "paragraph": "Birim, baskı, prova, renk, parça, ambalaj ve kurye satırlarını ayırın. Her satırı model, kapak, kapasite, renk ve varışla eşleştirin. Hangi kalemin iade veya krediye tabi olduğunu ve yazılı koşulu sorun."
+            },
+            {
+              "heading": "2. Stok ve OEM numunesini ayırın",
+              "paragraph": "Stok numunesi şekil, tutuş ve kapağı gösterir; ancak son renk, logo, paket ve parça birleşimini kanıtlamaz. OEM numunesi üretimde hedeflenen gövde, kapak, parça, baskı ve ambalaja bağlı olmalıdır."
+            },
+            {
+              "heading": "3. Denetlenebilir ücret dökümü isteyin",
+              "paragraph": "Sadece toplamları karşılaştırmayın. Fiziksel birim, tasarım provası, renk, özel parça veya kalıp, ambalaj ve kurye satırlarını isteyin. Model veya tasarıma bağlıysa koşulu yazın ve fiyat uydurmayın."
+            },
+            {
+              "heading": "4. Kredinin ne zaman uygulanacağını yazın",
+              "paragraph": "Kredinin hangi model veya siparişe ait olduğunu, nelerin hariç kaldığını, koşul veya süre olup olmadığını ve nerede yazıldığını sorun. Şişe ailesi değişirse ödeme otomatik olarak yeni projeye taşınmaz."
+            },
+            {
+              "heading": "5. Ödemeyi bir karara bağlayın",
+              "paragraph": "Numunenin gövde, kapasite, kapak, logo, renk, kutu veya insert konusunda neyi göstereceğini yazın. ID, fotoğraf, model, onaylayan, değişiklik ve sonraki adımı kaydedin. Model numarası tüm kapakları anlatmayabilir."
+            },
+            {
+              "heading": "6. Seri üretim sınırını koruyun",
+              "paragraph": "Numune alındı, incelendi, tasarım onaylandı ve üretim serbest bırakıldı durumlarını ayırın. Numune, teklif, tasarım ve paketi karşılaştırın. Reçine, kapak, baskı veya ambalaj değişirse yeni inceleme gerekir."
+            },
+            {
+              "heading": "7. Numune ekonomisini tekrar siparişe taşıyın",
+              "paragraph": "Ödeme, kapsam, kredi, model, kapasite, kapak, renk, baskı, paket ve istisna kaydını saklayın. Tekrarda onaylı numuneyle karşılaştırıp her değişikliği işaretleyin. Böylece aynı ücret sözünü vermeden süreç hızlanır."
+            }
+          ],
+          "checklist": [
+            "Numune türü ve amacı RFQ'da yazılı",
+            "Birim, tasarım, kalıp, paket ve kurye ayrılmış",
+            "Model, kapak, kapasite ve malzeme tanımlı",
+            "Renk ve baskı doğrulanmış veya beklemede",
+            "Kredi, iade ve hariçler yazılı",
+            "Stok numunesi OEM numunesinden ayrı",
+            "ID fotoğraf ve notlara bağlı",
+            "Tasarım onayı üretim serbestisinden ayrı",
+            "Model veya kapak değişikliği inceleme başlatır",
+            "Maliyet referansı tekrar siparişi için saklı"
+          ],
+          "faqs": [
+            {
+              "question": "Numune ücreti tasarım ücretiyle aynı mı?",
+              "answer": "Her zaman değil. Fiziksel birim, tasarım hazırlığı, parça, kalıp, ambalaj ve kuryeyi ayrı isteyin."
+            },
+            {
+              "question": "Stok numunesi OEM siparişini onaylar mı?",
+              "answer": "Temel soruları yanıtlar; son renk, baskı, paket ve parçaları otomatik olarak onaylamaz."
+            },
+            {
+              "question": "Kredi için ne sorulmalı?",
+              "answer": "Hangi model veya siparişe uygulandığını, hariçleri, süreyi ve kuralın nerede yazıldığını sorun."
+            },
+            {
+              "question": "Numuneyi ödemek üretimi başlatır mı?",
+              "answer": "Hayır. Ödeme, teslim, inceleme ve üretim serbestisi ayrı durumlar olmalıdır."
+            }
+          ],
+          "matrix": {
+            "title": "OEM numune ücreti karar matrisi",
+            "intro": "Sadece toplamı değil, her satırın kararını ve kanıtını karşılaştırın.",
+            "head": [
+              "Aşama",
+              "Soru",
+              "Kanıt"
+            ],
+            "rows": [
+              [
+                "Fiziksel numune",
+                "Hangi varyant gelecek?",
+                "ID ve fotoğraf"
+              ],
+              [
+                "Tasarım veya prova",
+                "Hangi baskı kararı dahil?",
+                "Onaylı sürüm"
+              ],
+              [
+                "Kalıp veya özel iş",
+                "Yeni parça ya da süreç var mı?",
+                "Kapsam ve koşul"
+              ],
+              [
+                "Kredi",
+                "Ne zaman uygulanır?",
+                "Yazılı kural ve sipariş"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Kamuya açık satın alma ve tedarikçi rehberleri numune değerlendirmesi, private-label özelleştirme ve tasarım/prova ücretlerini ayırır. Bu kaynaklar yöntemi destekler; XUYI bedeli, MOQ, kredi veya teslim süresi değildir.",
+            "next_step": "Modeli, kapağı, kapasiteyi, malzemeyi, baskıyı, numune adedini ve varışı gönderin; ayrı ücret satırları ve yazılı kredi koşulu isteyin.",
+            "sources": [
+              {
+                "label": "Şişe numunesi onayı için açık kontrol listesi",
+                "url": "https://www.everichhydro.com/water-bottle-sample-approval-checklist/"
+              },
+              {
+                "label": "Private-label şişe özelleştirme seçenekleri",
+                "url": "https://www.macysbottle.com/news/10-key-customization-options-to-consider-when-developing-private-label-water-bottles"
+              },
+              {
+                "label": "Tasarım hazırlık bedelleri ve prova onayı",
+                "url": "https://bottledevents.com/faq/artwork-setup-fees/"
+              },
+              {
+                "label": "XUYI şişe numune programı",
+                "url": "https://xuyibottles.com/request-sample/"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Numune onay kontrol listesi",
+            "Private-label özelleştirme",
+            "Tasarım ve prova bedelleri",
+            "XUYI numune programı"
+          ]
+        }
+      },
+      "localized_related": {
+        "es": {
+          "what-should-buyers-put-in-a-wholesale-water-bottle-technical-specification-sheet-before-requesting-quotes": {
+            "title": "Qué incluir en una ficha técnica de botellas al por mayor antes de pedir cotizaciones",
+            "description": "Campos de modelo, capacidad, cierre, material y personalización para comparar ofertas."
+          },
+          "how-should-buyers-approve-a-wholesale-water-bottle-sample-before-mass-production": {
+            "title": "Cómo aprobar una muestra de botella al por mayor antes de producir",
+            "description": "Pasos de revisión física, datos y liberación antes del pedido masivo."
+          },
+          "what-should-buyers-prepare-for-custom-water-bottle-artwork-and-logo-printing-before-a-bulk-order": {
+            "title": "Qué preparar para el arte y logo de botellas personalizadas antes de pedir",
+            "description": "Lista para versiones, posición, método de impresión y revisión del logo."
+          }
+        },
+        "pt": {
+          "what-should-buyers-put-in-a-wholesale-water-bottle-technical-specification-sheet-before-requesting-quotes": {
+            "title": "O que incluir numa ficha técnica de garrafas por grosso antes de pedir cotações",
+            "description": "Campos de modelo, capacidade, fecho, material e personalização para comparar ofertas."
+          },
+          "how-should-buyers-approve-a-wholesale-water-bottle-sample-before-mass-production": {
+            "title": "Como aprovar uma amostra de garrafa por grosso antes da produção",
+            "description": "Revisão física, dados e liberação antes da encomenda em volume."
+          },
+          "what-should-buyers-prepare-for-custom-water-bottle-artwork-and-logo-printing-before-a-bulk-order": {
+            "title": "O que preparar para arte e logótipo antes de um pedido de garrafas",
+            "description": "Lista de versões, posição, método de impressão e revisão do logótipo."
+          }
+        },
+        "ru": {
+          "what-should-buyers-put-in-a-wholesale-water-bottle-technical-specification-sheet-before-requesting-quotes": {
+            "title": "Что включить в спецификацию оптовой бутылки до запроса цен",
+            "description": "Поля модели, объёма, крышки, материала и кастомизации для сравнения предложений."
+          },
+          "how-should-buyers-approve-a-wholesale-water-bottle-sample-before-mass-production": {
+            "title": "Как утвердить оптовый образец бутылки до массового производства",
+            "description": "Физическая проверка, данные и выпуск в производство до крупного заказа."
+          },
+          "what-should-buyers-prepare-for-custom-water-bottle-artwork-and-logo-printing-before-a-bulk-order": {
+            "title": "Что подготовить для макета и логотипа перед оптовым заказом бутылок",
+            "description": "Список версий, позиции, способа нанесения и проверки логотипа."
+          }
+        },
+        "tr": {
+          "what-should-buyers-put-in-a-wholesale-water-bottle-technical-specification-sheet-before-requesting-quotes": {
+            "title": "Teklif istemeden önce toptan şişe teknik föyüne ne yazılmalı?",
+            "description": "Teklifleri karşılaştırmak için model, kapasite, kapak, malzeme ve özelleştirme alanları."
+          },
+          "how-should-buyers-approve-a-wholesale-water-bottle-sample-before-mass-production": {
+            "title": "Seri üretimden önce toptan şişe numunesi nasıl onaylanmalı?",
+            "description": "Büyük siparişten önce fiziksel kontrol, veri ve üretim serbest bırakma adımları."
+          },
+          "what-should-buyers-prepare-for-custom-water-bottle-artwork-and-logo-printing-before-a-bulk-order": {
+            "title": "Toplu şişe siparişinden önce tasarım ve logo için ne hazırlanmalı?",
+            "description": "Versiyon, konum, baskı yöntemi ve logo kontrolü için liste."
+          }
+        }
+      }
+    },
+    {
+      "slug": "how-should-private-label-brands-plan-product-photos-for-a-reusable-water-bottle-retail-launch",
+      "title": "How Should Private-Label Brands Plan Product Photos for a Reusable Water Bottle Retail Launch?",
+      "description": "A practical B2B photo brief for matching reusable water bottle product images to the approved model, capacity, closure, decoration, packaging and retail listing.",
+      "intro": "For a private-label retail launch, product photography should follow the approved sellable bottle variant. Lock the model, capacity, closure, colour, decoration and pack first; then plan images that answer buyer questions without inventing dimensions, material claims or performance. A strong brief separates hero, scale, closure, detail, colour, packaging and use-case images, records the exact sample used and produces localized alt text from the same product data.",
+      "category": "PRIVATE-LABEL WATER BOTTLE PRODUCT PHOTOGRAPHY",
+      "cover": "/media/blog/private-label-water-bottle-product-photography-20261225.webp",
+      "coverAlt": "Product photographer preparing a reusable water bottle, camera and colour swatches for a private-label retail listing",
+      "sections": [
+        {
+          "heading": "1. Build the photo brief from the approved sellable variant",
+          "paragraph": "A retail photo set should represent the item a customer will actually receive, not a generic bottle family. Start the brief with the exact model or SKU, body material to be confirmed, capacity in ml and the approximate oz class if needed, closure, colour, finish, decoration and retail pack. Attach the approved sample or a controlled reference image and list every unresolved field. If the buyer is still choosing between two lids or capacities, create separate rows instead of asking a photographer to make one image cover both. This sounds administrative, but it prevents a common listing failure: a polished image shows a body and cap combination that is not the configuration in the quote or carton. The supplier and the content team should sign off the same variant record."
+        },
+        {
+          "heading": "2. Define the image jobs a wholesale listing needs",
+          "paragraph": "A buyer-friendly product page rarely depends on one hero image. Plan the jobs separately: a clean front or three-quarter hero view, a scale or capacity view, a closure close-up, a material or finish detail, a colour-lineup image where the colours are confirmed, a packaging or pack-count view, and a real-use scene that does not imply an unsupported performance claim. Each job should state what the image must prove and what it must not imply. A capacity visual can show the approved volume but should not invent a fill line; a lid close-up can show shape but not prove leak resistance. Treat the set as product evidence and merchandising, then keep a note of which claims still require written specifications or testing."
+        },
+        {
+          "heading": "3. Match the camera list to buyer questions",
+          "paragraph": "Private-label buyers, distributors and ecommerce teams ask different questions in the same listing. A marketplace buyer may need a clean hero, dimensions, capacity, closure and pack information. A retail buyer may also need the front, back, side, barcode area and carton or insert view. A procurement team needs the image to match the sample, quote and item master. Write the questions beside each planned shot: What is the capacity? Which lid is included? Where is the decoration? Is the colour consistent? What does the individual pack contain? If the answer is not visible, link the image to a product-data field rather than adding text that has not been approved. The photography brief then becomes a controlled handoff between sourcing, quality, design and listing teams."
+        },
+        {
+          "heading": "4. Show scale and detail without creating fake specifications",
+          "paragraph": "Product photography can clarify scale, but it can also create misleading certainty. Use a ruler, neutral reference or approved dimension drawing only when the measurement belongs to the exact variant. Do not place a bottle beside a common object and call the result a dimension. Do not add a capacity number, material claim or heat statement to the graphic unless the buyer has an approved source. Photograph the closure seam, gasket, handle, straw or printed area when those parts matter to the purchase, but describe what is visibly present rather than promising performance. Keep the original files and the selected crop tied to the same SKU, and preserve enough context for the reviewer to identify the sample used."
+        },
+        {
+          "heading": "5. Plan channel crops and accessibility together",
+          "paragraph": "A retail launch may need a marketplace square, a product-page landscape image, mobile crops, social cut-downs and a distributor PDF. Decide the master aspect ratio and the safe area before shooting so the bottle, cap and decoration are not lost when a channel crops the image. Keep the actual model visible in the master, then make derivative crops from the approved master rather than changing the product between channels. Write descriptive alt text that names the product context and visible action without stuffing keywords or claiming an unseen feature. Localized listings need localized alt text and titles, but the underlying bottle, capacity and closure must remain the same approved variant. Store the source, crop, revision and language relationship in the content record."
+        },
+        {
+          "heading": "6. Approve the complete image set against product data",
+          "paragraph": "Before a listing goes live, compare the hero, detail and packaging images against the approved sample, product record, artwork and pack configuration. Check cap colour, body tint, logo position, capacity marking, component count, insert and box; then check that the image order answers the buyer's first questions. If a photographer used a sample from an earlier revision, mark the set as needing replacement. If an image contains a prop, background or lifestyle action that can be misunderstood as a product guarantee, rewrite the caption or remove the frame. Record the reviewer, date, source sample, image revision and unresolved points. A beautiful image set is not approved until it is traceable to the sellable item."
+        },
+        {
+          "heading": "7. Keep the image library reusable for reorders",
+          "paragraph": "The most useful photo library is organized around stable product facts, not around a single campaign. Keep the approved master, channel crops, alt text, model and variant, capacity, colour, closure, decoration revision and packaging version together. When the cap, colour, material, print or pack changes, mark the affected images for review instead of silently reusing them. Keep a separate status for source photo, edited image, localized card and published listing. This lets a private-label brand reuse accurate assets for a reorder while preventing an old lifestyle frame from making a new configuration look approved. Ask the supplier to identify the exact sample or production reference used for any new image set before publishing it."
+        }
+      ],
+      "checklist": [
+        "Approved model and sellable variant attached to the photo brief",
+        "Capacity, closure, colour and decoration fields reconciled",
+        "Hero, scale, closure, detail and pack image jobs separated",
+        "Visible evidence kept separate from unsupported performance claims",
+        "Master aspect ratio and channel crops planned",
+        "Localized titles and alt text tied to the same variant",
+        "Source sample and image revision recorded",
+        "Packaging and component count checked in the image set",
+        "Reviewer and unresolved points recorded before launch",
+        "Reorder changes trigger an image-library review"
+      ],
+      "faqs": [
+        {
+          "question": "How many product photos does a wholesale bottle listing need?",
+          "answer": "There is no universal number. Plan the image jobs that answer the channel's real questions: the product view, capacity or scale, closure, material or finish, colours, pack and any use scene that does not imply an unsupported claim."
+        },
+        {
+          "question": "Can one photo represent several bottle variants?",
+          "answer": "Only when the buyer has confirmed that the visible body, closure, colour, decoration and pack are the same. Otherwise, separate the variants and keep each image set tied to its own product record."
+        },
+        {
+          "question": "Should a lifestyle image prove that a bottle is leakproof or dishwasher-safe?",
+          "answer": "No. A lifestyle image shows context. Performance or care claims need evidence for the exact assembly, decoration and market, and should not be inferred from the scene."
+        },
+        {
+          "question": "What should private-label brands give the photographer?",
+          "answer": "Provide the approved sample or reference, model and SKU, capacity, closure, colour, decoration, pack, channel crops, prohibited claims, desired image jobs and the reviewer who can approve the final set."
+        }
+      ],
+      "matrix": {
+        "title": "Retail bottle photography decision matrix",
+        "intro": "Give every image a buyer question and a traceable product source.",
+        "head": [
+          "Image job",
+          "Question it answers",
+          "Control to retain"
+        ],
+        "rows": [
+          [
+            "Hero view",
+            "What is the sellable item?",
+            "Approved model and sample"
+          ],
+          [
+            "Capacity or scale",
+            "How large is the variant?",
+            "Confirmed measurement source"
+          ],
+          [
+            "Closure detail",
+            "What lid or drinking part is included?",
+            "Component and revision record"
+          ],
+          [
+            "Pack view",
+            "What arrives in the retail unit?",
+            "Packing and insert approval"
+          ]
+        ]
+      },
+      "evidence": {
+        "insight": "Public retail and product-photography guidance separates hero views, detail views, capacity or scale information, colour presentation and packaging context. Those references support a controlled image brief, not an XUYI measurement, product claim or retail result.",
+        "next_step": "Send the photographer the approved model record, physical sample reference, image jobs, prohibited claims, channel crops and the reviewer responsible for the final listing.",
+        "sources": [
+          {
+            "label": "Product photo ideas for reusable water bottle sellers",
+            "url": "https://www.rewarx.com/blogs/product-photo-ideas-for-reusable-water-bottle-sellers"
+          },
+          {
+            "label": "Retail private-label water bottle programme",
+            "url": "https://waterbottleworks.com/applications/retail-private-label/"
+          },
+          {
+            "label": "Custom water bottle packaging guide",
+            "url": "https://waterbottleworks.com/guide/customization/water-bottle-packaging/"
+          },
+          {
+            "label": "XUYI product catalogue",
+            "url": "https://xuyibottles.com/products/"
+          }
+        ]
+      },
+      "related": [
+        "ecommerce-private-label-water-bottle-marketplace-launch-checklist",
+        "retail-product-data-sheet-custom-water-bottles",
+        "what-should-importers-prepare-before-listing-custom-water-bottles-on-an-online-marketplace"
+      ],
+      "product_notes": [
+        {
+          "sku": "2030",
+          "section": 1,
+          "label": {
+            "en": "Model 2030",
+            "es": "Modelo 2030",
+            "pt": "Modelo 2030",
+            "ru": "Модель 2030",
+            "tr": "Model 2030"
+          },
+          "text": {
+            "en": "Use {product} as a photography candidate only after the exact body, closure, capacity and colour are fixed; the image brief must follow the approved sample.",
+            "es": "Use {product} para la fotografía solo después de fijar cuerpo, cierre, capacidad y color; el briefing debe seguir la muestra aprobada.",
+            "pt": "Use {product} para fotografar apenas depois de fixar corpo, fecho, capacidade e cor; o briefing deve seguir a amostra aprovada.",
+            "ru": "Используйте {product} для съёмки только после фиксации корпуса, крышки, объёма и цвета; бриф должен соответствовать утверждённому образцу.",
+            "tr": "{product} modelini fotoğraf adayı olarak ancak gövde, kapak, kapasite ve renk kesinleşince kullanın; çekim brifi onaylı numuneyi izlemelidir."
+          }
+        },
+        {
+          "sku": "2059",
+          "section": 3,
+          "label": {
+            "en": "Model 2059",
+            "es": "Modelo 2059",
+            "pt": "Modelo 2059",
+            "ru": "Модель 2059",
+            "tr": "Model 2059"
+          },
+          "text": {
+            "en": "Compare {product} in the image plan as a complete sellable variant, including its lid and decoration; do not photograph a family name as if it were one product.",
+            "es": "Compare {product} en el plan de imágenes como variante vendible completa, con tapa y decoración; no fotografíe el nombre de una familia como un solo producto.",
+            "pt": "Compare {product} no plano de imagens como variante vendável completa, incluindo tampa e decoração; não trate o nome de uma família como um produto único.",
+            "ru": "Сравнивайте {product} в плане изображений как полную продаваемую модификацию с крышкой и декором; название семейства не заменяет товар.",
+            "tr": "{product} modelini görsel planında kapak ve baskı dahil satılabilir tam varyant olarak karşılaştırın; seri adını tek ürün gibi çekmeyin."
+          }
+        },
+        {
+          "sku": "2095",
+          "section": 5,
+          "label": {
+            "en": "Model 2095",
+            "es": "Modelo 2095",
+            "pt": "Modelo 2095",
+            "ru": "Модель 2095",
+            "tr": "Model 2095"
+          },
+          "text": {
+            "en": "Keep {product} in the listing brief only as a traceable reference and confirm the current material, capacity, colour and pack before publishing images.",
+            "es": "Mantenga {product} en el briefing de la ficha como referencia trazable y confirme material, capacidad, color y pack actuales antes de publicar imágenes.",
+            "pt": "Mantenha {product} no briefing da ficha como referência rastreável e confirme material, capacidade, cor e pack atuais antes de publicar imagens.",
+            "ru": "Оставьте {product} в брифе карточки как проверяемый ориентир и до публикации подтвердите материал, объём, цвет и упаковку.",
+            "tr": "{product} modelini listeleme brifinde izlenebilir referans olarak tutun; görselleri yayınlamadan önce malzeme, kapasite, renk ve paketi teyit edin."
+          }
+        }
+      ],
+      "buyerDecisionTable": {
+        "title": "Retail bottle photography decision matrix",
+        "intro": "Give every image a buyer question and a traceable product source.",
+        "head": [
+          "Image job",
+          "Question it answers",
+          "Control to retain"
+        ],
+        "rows": [
+          [
+            "Hero view",
+            "What is the sellable item?",
+            "Approved model and sample"
+          ],
+          [
+            "Capacity or scale",
+            "How large is the variant?",
+            "Confirmed measurement source"
+          ],
+          [
+            "Closure detail",
+            "What lid or drinking part is included?",
+            "Component and revision record"
+          ],
+          [
+            "Pack view",
+            "What arrives in the retail unit?",
+            "Packing and insert approval"
+          ]
+        ]
+      },
+      "updated": "2026-12-25",
+      "publishedAt": "2026-12-25",
+      "locales": {
+        "es": {
+          "title": "¿Cómo deben planificar las marcas propias las fotos de producto para lanzar una botella reutilizable en retail?",
+          "description": "Brief B2B para relacionar las imágenes con el modelo, capacidad, cierre, decoración, embalaje y ficha aprobados.",
+          "intro": "Para un lanzamiento de marca propia, las fotos deben representar la variante que recibirá el cliente. Fije modelo, capacidad, cierre, color, decoración y pack; después planifique imágenes que respondan preguntas sin inventar medidas ni prestaciones. Registre la muestra y cree ALT localizado desde los mismos datos.",
+          "category": "FOTOGRAFÍA DE BOTELLAS PARA MARCA PROPIA",
+          "coverAlt": "Fotógrafo preparando una botella reutilizable, cámara y muestras de color para una ficha retail de marca propia",
+          "sections": [
+            {
+              "heading": "1. Empiece por la variante aprobada",
+              "paragraph": "El briefing debe incluir SKU, modelo, capacidad, cierre, color, decoración y pack. Adjunte la muestra aprobada y marque campos pendientes. Si aún se eligen dos tapas, cree dos filas: una foto genérica no puede aprobar ambas."
+            },
+            {
+              "heading": "2. Separe los trabajos de cada imagen",
+              "paragraph": "Planifique portada, capacidad o escala, detalle de cierre, material o acabado, gama de colores, pack y uso real. Cada imagen debe decir qué pregunta responde y qué no demuestra. Una foto de tapa no prueba estanqueidad."
+            },
+            {
+              "heading": "3. Relacione fotos con preguntas del comprador",
+              "paragraph": "Marketplace, retail y compras piden datos distintos. Escriba junto a cada toma la pregunta: capacidad, tapa, decoración, color o contenido del pack. Si la respuesta no es visible, enlace la imagen a un campo de producto aprobado."
+            },
+            {
+              "heading": "4. Muestre escala sin inventar especificaciones",
+              "paragraph": "Use regla o dibujo dimensional solo si la medida pertenece a la variante exacta. No convierta un objeto común en una medida. Muestre junta, asa o impresión cuando importe, pero describa lo visible y conserve el archivo original vinculado al SKU."
+            },
+            {
+              "heading": "5. Planifique recortes y accesibilidad",
+              "paragraph": "Defina una master y sus recortes para marketplace, móvil, ficha y PDF. Mantenga botella, tapa y decoración dentro del área segura. El ALT debe describir contexto visible sin rellenar palabras clave ni prometer una función no demostrada."
+            },
+            {
+              "heading": "6. Apruebe el conjunto contra los datos",
+              "paragraph": "Compare hero, detalle y pack con muestra, arte y ficha. Revise tapa, tono, logo, capacidad, número de piezas y caja. Registre revisor, fecha, muestra y pendientes; una imagen bonita solo está aprobada cuando es trazable."
+            },
+            {
+              "heading": "7. Mantenga una biblioteca reutilizable",
+              "paragraph": "Guarde master, recortes, ALT, variante, capacidad, color, cierre, arte y pack juntos. Si cambia una pieza o embalaje, marque las imágenes afectadas. Separe foto fuente, edición, tarjeta localizada y ficha publicada."
+            }
+          ],
+          "checklist": [
+            "Variante aprobada adjunta al briefing",
+            "Capacidad, cierre, color y decoración conciliados",
+            "Trabajos de portada, escala, cierre, detalle y pack separados",
+            "Lo visible separado de prestaciones no demostradas",
+            "Master y recortes de canal planificados",
+            "ALT localizado ligado a la misma variante",
+            "Muestra fuente y revisión registrados",
+            "Pack y piezas comprobados",
+            "Revisor y pendientes anotados",
+            "Cambio de reorder activa revisión de imágenes"
+          ],
+          "faqs": [
+            {
+              "question": "¿Cuántas fotos necesita una ficha mayorista?",
+              "answer": "No hay un número universal. Planifique las tomas que respondan las preguntas del canal: producto, capacidad, cierre, acabado, colores, pack y uso sin promesas no demostradas."
+            },
+            {
+              "question": "¿Una foto sirve para varias variantes?",
+              "answer": "Solo si cuerpo, tapa, color, decoración y pack son realmente iguales. Si no, cada variante necesita su propio conjunto y registro."
+            },
+            {
+              "question": "¿Una escena demuestra que la botella no tiene fugas?",
+              "answer": "No. La escena muestra contexto; una afirmación de rendimiento requiere evidencia de la configuración y mercado exactos."
+            },
+            {
+              "question": "¿Qué recibe el fotógrafo?",
+              "answer": "Muestra, SKU, modelo, capacidad, cierre, color, arte, pack, recortes, claims prohibidos, tomas deseadas y el revisor final."
+            }
+          ],
+          "matrix": {
+            "title": "Matriz de fotografía retail",
+            "intro": "Asigne a cada imagen una pregunta y un origen de producto.",
+            "head": [
+              "Trabajo",
+              "Pregunta",
+              "Control"
+            ],
+            "rows": [
+              [
+                "Portada",
+                "¿Qué se vende?",
+                "Modelo y muestra"
+              ],
+              [
+                "Escala",
+                "¿Qué tamaño tiene?",
+                "Fuente confirmada"
+              ],
+              [
+                "Cierre",
+                "¿Qué tapa incluye?",
+                "Registro de pieza"
+              ],
+              [
+                "Pack",
+                "¿Qué llega?",
+                "Aprobación de embalaje"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Las guías públicas de retail y fotografía separan vistas de portada, detalles, capacidad o escala, colores y embalaje. Apoyan un briefing controlado, no una medida, prestación o resultado retail de XUYI.",
+            "next_step": "Envíe modelo, muestra, trabajos de imagen, claims prohibidos, recortes de canal y responsable de aprobación.",
+            "sources": [
+              {
+                "label": "Ideas de fotos para vendedores de botellas reutilizables",
+                "url": "https://www.rewarx.com/blogs/product-photo-ideas-for-reusable-water-bottle-sellers"
+              },
+              {
+                "label": "Programa retail de marca propia",
+                "url": "https://waterbottleworks.com/applications/retail-private-label/"
+              },
+              {
+                "label": "Guía de embalaje para botellas personalizadas",
+                "url": "https://waterbottleworks.com/guide/customization/water-bottle-packaging/"
+              },
+              {
+                "label": "Catálogo de productos XUYI",
+                "url": "https://xuyibottles.com/products/"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Ideas de fotografía de producto",
+            "Programa retail de marca propia",
+            "Guía de embalaje personalizada",
+            "Catálogo de productos XUYI"
+          ]
+        },
+        "pt": {
+          "title": "Como devem as marcas próprias planear fotos de produto para lançar uma garrafa reutilizável no retalho?",
+          "description": "Brief B2B para ligar imagens ao modelo, capacidade, fecho, decoração, embalagem e ficha aprovados.",
+          "intro": "Num lançamento de marca própria, as fotos devem representar a variante que o cliente receberá. Fixe modelo, capacidade, fecho, cor, decoração e pack; depois planeie imagens que respondam às perguntas sem inventar medidas ou desempenho. Registe a amostra e crie ALT localizado a partir dos mesmos dados.",
+          "category": "FOTOGRAFIA DE GARRAFAS PARA MARCA PRÓPRIA",
+          "coverAlt": "Fotógrafo a preparar uma garrafa reutilizável, câmara e amostras de cor para uma ficha de retalho",
+          "sections": [
+            {
+              "heading": "1. Comece pela variante aprovada",
+              "paragraph": "O briefing deve ter SKU, modelo, capacidade, fecho, cor, decoração e pack. Anexe a amostra e marque campos pendentes. Se ainda escolhe duas tampas, faça duas linhas; uma foto genérica não aprova ambas."
+            },
+            {
+              "heading": "2. Separe os trabalhos de imagem",
+              "paragraph": "Planeie capa, capacidade ou escala, detalhe do fecho, material, cores, pack e uso real. Cada imagem deve indicar a pergunta e o que não prova. Uma foto da tampa não prova estanquidade."
+            },
+            {
+              "heading": "3. Ligue as fotos às perguntas do comprador",
+              "paragraph": "Marketplace, retalho e compras pedem dados diferentes. Escreva junto de cada foto a pergunta sobre capacidade, tampa, decoração, cor ou pack. Se não estiver visível, ligue a um campo de produto aprovado."
+            },
+            {
+              "heading": "4. Mostre escala sem inventar dados",
+              "paragraph": "Use régua ou desenho apenas se a medida pertence à variante exata. Não transforme um objeto comum em medida. Mostre junta, pega ou impressão quando importa, descrevendo apenas o visível e ligando o original ao SKU."
+            },
+            {
+              "heading": "5. Planeie cortes e acessibilidade",
+              "paragraph": "Defina master e cortes para marketplace, telemóvel, ficha e PDF. Mantenha garrafa, tampa e decoração na área segura. O ALT deve descrever o contexto sem encher palavras-chave ou prometer função não provada."
+            },
+            {
+              "heading": "6. Aprove o conjunto contra os dados",
+              "paragraph": "Compare capa, detalhe e pack com amostra, arte e ficha. Verifique tampa, tom, logótipo, capacidade, peças e caixa. Registe revisor, data, amostra e pendências; uma boa foto precisa de rastreabilidade."
+            },
+            {
+              "heading": "7. Guarde uma biblioteca reutilizável",
+              "paragraph": "Guarde master, cortes, ALT, variante, capacidade, cor, fecho, arte e pack juntos. Se uma peça ou embalagem mudar, marque as fotos. Separe fonte, edição, cartão localizado e ficha publicada."
+            }
+          ],
+          "checklist": [
+            "Variante aprovada anexada ao briefing",
+            "Capacidade, fecho, cor e decoração conciliados",
+            "Capa, escala, fecho, detalhe e pack separados",
+            "Visível separado de desempenho não provado",
+            "Master e cortes de canal planeados",
+            "ALT localizado ligado à variante",
+            "Amostra e revisão registadas",
+            "Pack e peças conferidos",
+            "Revisor e pendências anotados",
+            "Mudança de recompra ativa revisão de imagens"
+          ],
+          "faqs": [
+            {
+              "question": "Quantas fotos precisa uma ficha grossista?",
+              "answer": "Não há número universal. Planeie as imagens que respondem ao canal: produto, capacidade, fecho, acabamento, cores, pack e uso sem promessas não provadas."
+            },
+            {
+              "question": "Uma foto pode representar várias variantes?",
+              "answer": "Só se corpo, tampa, cor, decoração e pack forem realmente iguais. Caso contrário, cada variante precisa do seu conjunto."
+            },
+            {
+              "question": "Uma cena prova que não há fugas?",
+              "answer": "Não. A cena mostra contexto; o desempenho exige evidência da configuração e mercado exatos."
+            },
+            {
+              "question": "O que deve receber o fotógrafo?",
+              "answer": "Amostra, SKU, modelo, capacidade, fecho, cor, arte, pack, cortes, claims proibidos, fotos desejadas e revisor."
+            }
+          ],
+          "matrix": {
+            "title": "Matriz de fotografia de retalho",
+            "intro": "Dê a cada imagem uma pergunta e uma origem de produto.",
+            "head": [
+              "Trabalho",
+              "Pergunta",
+              "Controlo"
+            ],
+            "rows": [
+              [
+                "Capa",
+                "O que é vendido?",
+                "Modelo e amostra"
+              ],
+              [
+                "Escala",
+                "Que tamanho tem?",
+                "Fonte confirmada"
+              ],
+              [
+                "Fecho",
+                "Que tampa inclui?",
+                "Registo da peça"
+              ],
+              [
+                "Pack",
+                "O que chega?",
+                "Aprovação da embalagem"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Guias públicos de retalho e fotografia separam capa, detalhes, capacidade ou escala, cores e embalagem. Apoiam um briefing controlado, não uma medida, desempenho ou resultado de retalho da XUYI.",
+            "next_step": "Envie modelo, amostra, trabalhos de imagem, claims proibidos, cortes de canal e responsável pela aprovação.",
+            "sources": [
+              {
+                "label": "Ideias de fotos para vendedores de garrafas reutilizáveis",
+                "url": "https://www.rewarx.com/blogs/product-photo-ideas-for-reusable-water-bottle-sellers"
+              },
+              {
+                "label": "Programa de retalho de marca própria",
+                "url": "https://waterbottleworks.com/applications/retail-private-label/"
+              },
+              {
+                "label": "Guia de embalagem de garrafas personalizadas",
+                "url": "https://waterbottleworks.com/guide/customization/water-bottle-packaging/"
+              },
+              {
+                "label": "Catálogo de produtos XUYI",
+                "url": "https://xuyibottles.com/products/"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Ideias de fotografia",
+            "Programa de retalho de marca própria",
+            "Guia de embalagem personalizada",
+            "Catálogo XUYI"
+          ]
+        },
+        "ru": {
+          "title": "Как брендам private label спланировать фото многоразовой бутылки для выхода в розницу?",
+          "description": "B2B-бриф для связи изображений с утверждёнными моделью, объёмом, крышкой, декором, упаковкой и карточкой.",
+          "intro": "При запуске private label фотографии должны показывать товар, который получит покупатель. Зафиксируйте модель, объём, крышку, цвет, декор и упаковку; затем запланируйте изображения, которые отвечают на вопросы без выдуманных размеров и свойств. Запишите образец и создайте локализованный ALT из тех же данных.",
+          "category": "ФОТОГРАФИЯ БУТЫЛКИ PRIVATE LABEL",
+          "coverAlt": "Фотограф готовит многоразовую бутылку, камеру и образцы цвета для розничной карточки private label",
+          "sections": [
+            {
+              "heading": "1. Начните с утверждённой модификации",
+              "paragraph": "В брифе укажите SKU, модель, объём, крышку, цвет, декор и упаковку. Приложите образец и отметьте ожидающие поля. Если выбираются две крышки, сделайте две строки; одна общая фотография не утверждает обе."
+            },
+            {
+              "heading": "2. Разделите задачи изображений",
+              "paragraph": "Запланируйте обложку, объём или масштаб, деталь крышки, материал, цвета, упаковку и использование. Для каждого кадра напишите вопрос и то, чего он не доказывает. Фото крышки не подтверждает герметичность."
+            },
+            {
+              "heading": "3. Свяжите кадры с вопросами покупателя",
+              "paragraph": "Маркетплейс, розница и закупка нуждаются в разных данных. Рядом с кадром укажите вопрос об объёме, крышке, декоре, цвете или составе упаковки. Если ответ не виден, свяжите его с утверждённым полем товара."
+            },
+            {
+              "heading": "4. Покажите масштаб без выдуманных характеристик",
+              "paragraph": "Используйте линейку или чертёж только для точной модификации. Обычный предмет не является размером. Покажите прокладку, ручку или печать, если это важно, описывая видимое и связывая оригинал с SKU."
+            },
+            {
+              "heading": "5. Планируйте кадрирование и доступность",
+              "paragraph": "Определите мастер и кадры для маркетплейса, телефона, карточки и PDF. Бутылка, крышка и декор должны оставаться в безопасной зоне. ALT описывает видимый контекст, а не набивает ключевые слова и не обещает непроверенное свойство."
+            },
+            {
+              "heading": "6. Утвердите набор по данным",
+              "paragraph": "Сравните обложку, детали и упаковку с образцом, макетом и карточкой. Проверьте крышку, оттенок, логотип, объём, детали и коробку. Запишите проверяющего, дату, образец и вопросы; красивый кадр должен быть проверяемым."
+            },
+            {
+              "heading": "7. Сохраните библиотеку для повторов",
+              "paragraph": "Храните мастер, кадры, ALT, вариант, объём, цвет, крышку, макет и упаковку вместе. При изменении детали или коробки отметьте затронутые фото. Разделяйте исходник, редакцию, локальную карточку и опубликованную страницу."
+            }
+          ],
+          "checklist": [
+            "Утверждённая модификация приложена к брифу",
+            "Объём, крышка, цвет и декор сверены",
+            "Обложка, масштаб, крышка, детали и упаковка разделены",
+            "Видимое отделено от непроверенных свойств",
+            "Мастер и канальные кадры запланированы",
+            "Локальный ALT связан с вариантом",
+            "Образец и версия записаны",
+            "Упаковка и детали проверены",
+            "Проверяющий и вопросы записаны",
+            "Изменение при повторе запускает проверку фото"
+          ],
+          "faqs": [
+            {
+              "question": "Сколько фото нужно оптовой карточке?",
+              "answer": "Универсального числа нет. Планируйте кадры по вопросам канала: товар, объём, крышка, отделка, цвета, упаковка и контекст без непроверенных обещаний."
+            },
+            {
+              "question": "Может ли одно фото представлять несколько вариантов?",
+              "answer": "Только если корпус, крышка, цвет, декор и упаковка действительно одинаковы. Иначе нужен отдельный набор и запись."
+            },
+            {
+              "question": "Доказывает ли сюжет герметичность?",
+              "answer": "Нет. Сюжет показывает контекст; свойство требует данных для точной сборки и рынка."
+            },
+            {
+              "question": "Что передать фотографу?",
+              "answer": "Образец, SKU, модель, объём, крышку, цвет, макет, упаковку, кадры, запрещённые claims и согласующего."
+            }
+          ],
+          "matrix": {
+            "title": "Матрица розничной фотографии",
+            "intro": "Для каждого изображения задайте вопрос и источник товара.",
+            "head": [
+              "Задача",
+              "Вопрос",
+              "Контроль"
+            ],
+            "rows": [
+              [
+                "Обложка",
+                "Что продаётся?",
+                "Модель и образец"
+              ],
+              [
+                "Масштаб",
+                "Каков размер?",
+                "Подтверждённый источник"
+              ],
+              [
+                "Крышка",
+                "Что входит?",
+                "Запись детали"
+              ],
+              [
+                "Упаковка",
+                "Что получит клиент?",
+                "Утверждение упаковки"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Публичные руководства по рознице и фотографии разделяют обложку, детали, объём или масштаб, цвета и упаковку. Они поддерживают контрольный бриф, а не размер, свойство или результат XUYI.",
+            "next_step": "Передайте модель, образец, задачи изображений, запрещённые claims, канальные кадры и ответственного за утверждение.",
+            "sources": [
+              {
+                "label": "Идеи фото для продавцов многоразовых бутылок",
+                "url": "https://www.rewarx.com/blogs/product-photo-ideas-for-reusable-water-bottle-sellers"
+              },
+              {
+                "label": "Розничная программа private label",
+                "url": "https://waterbottleworks.com/applications/retail-private-label/"
+              },
+              {
+                "label": "Руководство по упаковке бутылки",
+                "url": "https://waterbottleworks.com/guide/customization/water-bottle-packaging/"
+              },
+              {
+                "label": "Каталог продукции XUYI",
+                "url": "https://xuyibottles.com/products/"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Идеи предметной фотографии",
+            "Программа private label",
+            "Руководство по упаковке",
+            "Каталог XUYI"
+          ]
+        },
+        "tr": {
+          "title": "Özel markalı firmalar yeniden kullanılabilir su şişesi perakende lansmanı için ürün fotoğraflarını nasıl planlamalı?",
+          "description": "Onaylı model, kapasite, kapak, baskı, ambalaj ve ürün kartına bağlı B2B fotoğraf brifi.",
+          "intro": "Özel marka lansmanında fotoğraflar müşterinin alacağı varyantı göstermelidir. Model, kapasite, kapak, renk, baskı ve paketi kesinleştirin; sonra ölçü veya performans uydurmadan soruları yanıtlayan görseller planlayın. Numuneyi kaydedin ve ALT metnini aynı ürün verisinden yerelleştirin.",
+          "category": "ÖZEL MARKA SU ŞİŞESİ ÜRÜN FOTOĞRAFI",
+          "coverAlt": "Özel marka perakende listesi için yeniden kullanılabilir şişe, kamera ve renk örneklerini hazırlayan fotoğrafçı",
+          "sections": [
+            {
+              "heading": "1. Onaylı satılabilir varyantla başlayın",
+              "paragraph": "Brifte SKU, model, kapasite, kapak, renk, baskı ve paket yer alsın. Onaylı numuneyi ekleyin, bekleyen alanları işaretleyin. İki kapak seçiliyorsa iki satır açın; genel bir görsel ikisini onaylamaz."
+            },
+            {
+              "heading": "2. Her görselin işini ayırın",
+              "paragraph": "Kapak, kapasite veya ölçek, kapak detayı, malzeme, renk, paket ve kullanım görüntülerini ayrı planlayın. Görselin yanına hangi soruyu yanıtladığını yazın. Kapak fotoğrafı sızdırmazlığı kanıtlamaz."
+            },
+            {
+              "heading": "3. Görselleri alıcı sorularına bağlayın",
+              "paragraph": "Pazaryeri, perakende ve satın alma farklı veri ister. Her çekimde kapasite, kapak, baskı, renk veya paket sorusunu yazın. Yanıt görünmüyorsa onaylı ürün alanına bağlayın."
+            },
+            {
+              "heading": "4. Sahte ölçü oluşturmadan ölçek gösterin",
+              "paragraph": "Cetvel veya ölçü çizimini yalnızca doğru varyantın kaynağı varsa kullanın. Sıradan nesne ölçü değildir. Conta, sap veya baskıyı gösterin; görüneni tarif edin ve orijinali SKU'ya bağlayın."
+            },
+            {
+              "heading": "5. Kanal kırpma ve erişilebilirliği planlayın",
+              "paragraph": "Pazaryeri, mobil, ürün sayfası ve PDF için bir ana görsel ve türevler belirleyin. Şişe, kapak ve baskı güvenli alanda kalsın. ALT metni görünür bağlamı anlatsın, anahtar kelime doldurmasın."
+            },
+            {
+              "heading": "6. Seti ürün verisiyle onaylayın",
+              "paragraph": "Kapak, renk tonu, logo, kapasite, parça ve kutuyu numune, tasarım ve kartla karşılaştırın. İnceleyen, tarih, kaynak numune ve bekleyenleri kaydedin. Güzel görsel izlenebilir değilse onaylı değildir."
+            },
+            {
+              "heading": "7. Kütüphaneyi tekrar siparişe hazır tutun",
+              "paragraph": "Ana dosya, kırpmalar, ALT, varyant, kapasite, renk, kapak, baskı ve paketi birlikte saklayın. Parça veya paket değişirse görselleri incelemeye alın. Kaynak, düzenleme, yerel kart ve yayını ayırın."
+            }
+          ],
+          "checklist": [
+            "Onaylı varyant brife ekli",
+            "Kapasite, kapak, renk ve baskı eşleştirildi",
+            "Kapak, ölçek, detay ve paket işleri ayrıldı",
+            "Görünen ile kanıtlanmamış özellik ayrıldı",
+            "Ana görsel ve kanal kırpmaları planlandı",
+            "Yerel ALT aynı varyanta bağlı",
+            "Numune ve sürüm kaydedildi",
+            "Paket ve parçalar kontrol edildi",
+            "İnceleyen ve bekleyenler yazıldı",
+            "Tekrar siparişte görsel incelemesi açılıyor"
+          ],
+          "faqs": [
+            {
+              "question": "Toptan ürün kartında kaç fotoğraf gerekir?",
+              "answer": "Evrensel sayı yoktur. Kanalın gerçek sorularına göre ürün, kapasite, kapak, yüzey, renk, paket ve kanıtlanmamış vaat içermeyen kullanım görsellerini planlayın."
+            },
+            {
+              "question": "Bir fotoğraf birkaç varyantı gösterebilir mi?",
+              "answer": "Gövde, kapak, renk, baskı ve paket gerçekten aynıysa. Aksi halde her varyantın ayrı seti ve kaydı gerekir."
+            },
+            {
+              "question": "Kullanım sahnesi sızdırmazlığı kanıtlar mı?",
+              "answer": "Hayır. Sahne bağlam gösterir; performans iddiası tam montaj ve pazar için kanıt ister."
+            },
+            {
+              "question": "Fotoğrafçıya ne verilmeli?",
+              "answer": "Numune, SKU, model, kapasite, kapak, renk, tasarım, paket, çekimler, yasak iddialar ve son onaylayıcı."
+            }
+          ],
+          "matrix": {
+            "title": "Perakende fotoğraf karar matrisi",
+            "intro": "Her görsele bir alıcı sorusu ve ürün kaynağı verin.",
+            "head": [
+              "Görsel işi",
+              "Soru",
+              "Kontrol"
+            ],
+            "rows": [
+              [
+                "Ana görsel",
+                "Ne satılıyor?",
+                "Model ve numune"
+              ],
+              [
+                "Ölçek",
+                "Boyutu nedir?",
+                "Doğrulanmış kaynak"
+              ],
+              [
+                "Kapak",
+                "Hangi kapak var?",
+                "Parça kaydı"
+              ],
+              [
+                "Paket",
+                "Ne teslim edilir?",
+                "Ambalaj onayı"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Kamuya açık perakende ve ürün fotoğrafı rehberleri ana görsel, detay, kapasite veya ölçek, renk ve ambalajı ayırır. Bu kaynaklar kontrollü brifi destekler; XUYI ölçüsü, performansı veya perakende sonucu değildir.",
+            "next_step": "Modeli, numuneyi, görsel işlerini, yasak iddiaları, kanal kırpmalarını ve onay sorumlusunu gönderin.",
+            "sources": [
+              {
+                "label": "Yeniden kullanılabilir şişe satıcıları için fotoğraf fikirleri",
+                "url": "https://www.rewarx.com/blogs/product-photo-ideas-for-reusable-water-bottle-sellers"
+              },
+              {
+                "label": "Özel marka perakende programı",
+                "url": "https://waterbottleworks.com/applications/retail-private-label/"
+              },
+              {
+                "label": "Özel su şişesi ambalaj rehberi",
+                "url": "https://waterbottleworks.com/guide/customization/water-bottle-packaging/"
+              },
+              {
+                "label": "XUYI ürün kataloğu",
+                "url": "https://xuyibottles.com/products/"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Ürün fotoğraf fikirleri",
+            "Özel marka perakende programı",
+            "Ambalaj rehberi",
+            "XUYI ürün kataloğu"
+          ]
+        }
+      },
+      "localized_related": {
+        "es": {
+          "ecommerce-private-label-water-bottle-marketplace-launch-checklist": {
+            "title": "Checklist de lanzamiento de botellas de marca propia en marketplace",
+            "description": "Control de datos, imágenes, variantes y pack antes de publicar."
+          },
+          "retail-product-data-sheet-custom-water-bottles": {
+            "title": "Ficha de producto retail para botellas personalizadas",
+            "description": "Campos claros para datos de producto y compra."
+          },
+          "what-should-importers-prepare-before-listing-custom-water-bottles-on-an-online-marketplace": {
+            "title": "Qué deben preparar los importadores antes de listar botellas personalizadas",
+            "description": "Datos, imágenes, códigos y variantes para una ficha comercial."
+          }
+        },
+        "pt": {
+          "ecommerce-private-label-water-bottle-marketplace-launch-checklist": {
+            "title": "Checklist de lançamento de garrafas de marca própria no marketplace",
+            "description": "Controlo de dados, imagens, variantes e pack antes de publicar."
+          },
+          "retail-product-data-sheet-custom-water-bottles": {
+            "title": "Ficha de produto de retalho para garrafas personalizadas",
+            "description": "Campos claros para dados do produto e compra."
+          },
+          "what-should-importers-prepare-before-listing-custom-water-bottles-on-an-online-marketplace": {
+            "title": "O que os importadores devem preparar antes de listar garrafas personalizadas",
+            "description": "Dados, imagens, códigos e variantes para uma ficha comercial."
+          }
+        },
+        "ru": {
+          "ecommerce-private-label-water-bottle-marketplace-launch-checklist": {
+            "title": "Чеклист запуска брендированных бутылок на маркетплейсе",
+            "description": "Проверка данных, изображений, вариантов и упаковки до публикации."
+          },
+          "retail-product-data-sheet-custom-water-bottles": {
+            "title": "Карточка товара для брендированных бутылок в рознице",
+            "description": "Понятные поля для товара и закупки."
+          },
+          "what-should-importers-prepare-before-listing-custom-water-bottles-on-an-online-marketplace": {
+            "title": "Что импортёрам подготовить до размещения брендированных бутылок",
+            "description": "Данные, изображения, коды и варианты для карточки товара."
+          }
+        },
+        "tr": {
+          "ecommerce-private-label-water-bottle-marketplace-launch-checklist": {
+            "title": "Özel markalı şişeyi pazaryerinde yayına alma kontrol listesi",
+            "description": "Yayın öncesi veri, görsel, varyant ve paket kontrolü."
+          },
+          "retail-product-data-sheet-custom-water-bottles": {
+            "title": "Özel üretim şişeler için perakende ürün bilgi formu",
+            "description": "Ürün ve satın alma verileri için açık alanlar."
+          },
+          "what-should-importers-prepare-before-listing-custom-water-bottles-on-an-online-marketplace": {
+            "title": "İthalatçılar özel şişeleri listelemeden önce ne hazırlamalı?",
+            "description": "Ürün kartı için veri, görsel, kod ve varyant bilgileri."
+          }
+        }
+      }
+    },
+    {
+      "slug": "what-should-buyers-confirm-about-retail-water-bottle-packaging-inserts-before-a-wholesale-order",
+      "title": "What Should Buyers Confirm About Retail Water Bottle Packaging Inserts Before a Wholesale Order?",
+      "description": "A practical wholesale checklist for matching bottle packaging inserts to the exact retail pack, product facts, languages, barcode data and reorder version.",
+      "intro": "Before a wholesale water bottle order is released, define what the retail insert must do and match it to the exact bottle and pack. Separate care instructions, support details, brand language and marketing copy; confirm fit, languages, product facts, barcode or QR destinations and the final printed sample. An insert is part of the sellable configuration, so its revision should stay linked to the model, capacity, closure, packaging and destination market instead of being reused by filename alone.",
+      "category": "RETAIL WATER BOTTLE PACKAGING INSERTS",
+      "cover": "/media/blog/retail-water-bottle-packaging-insert-wholesale-20261225.webp",
+      "coverAlt": "Buyer checking a printed packaging insert beside a reusable water bottle and retail carton before a wholesale order",
+      "sections": [
+        {
+          "heading": "1. Decide what the insert is supposed to do",
+          "paragraph": "A packaging insert can be a care card, quick-start instruction, brand story, warranty or support card, language sheet, product registration prompt or a simple thank-you note. These jobs should not be mixed into one vague request because each needs different text, space and approval. Start by writing the buyer action the insert should support: explain care, identify the model, direct a customer to support, or complete a retail presentation. Then connect that action to the exact bottle, closure, capacity, material wording, decoration and pack. If the insert is only needed for one market or one channel, keep it separate from the permanent product record. The supplier should quote the insert as a defined component, not assume that a card, leaflet or box print all mean the same thing."
+        },
+        {
+          "heading": "2. Match the insert to the exact retail pack",
+          "paragraph": "An insert that fits an empty carton may not fit once the bottle, cap, sleeve, protective bag or other components are inside. Confirm the individual retail pack, internal clearance, folded size, material, print sides, attachment method and whether the card can move during transport. Check whether the insert should sit beside the bottle, under a tray, inside a sleeve or outside the pack. Ask for a physical or production-representative pack check when the fit affects presentation. Keep the pack drawing or sample reference with the insert revision. A generic card specification cannot prove that the final card will not cover a product view, interfere with a lid, hide a barcode or become damaged by the bottle during shipping."
+        },
+        {
+          "heading": "3. Separate product facts from marketing language",
+          "paragraph": "The insert often becomes the place where unsupported claims quietly appear. Separate facts that identify the product from optional marketing language. Product facts may include the model, approved capacity, care direction, component names, brand owner or support route. Claims such as leakproof, dishwasher-safe, heat-resistant, food-contact compliant or BPA-free need the correct evidence for the exact assembly and destination market. If the evidence is pending, use neutral wording or leave the claim out. Do not copy a sentence from an older bottle or another closure. Keep a source column for every factual line and let the buyer approve the final language, translation and symbols against the same product record used for the label and online listing."
+        },
+        {
+          "heading": "4. Plan languages, market handoff and version control",
+          "paragraph": "A multilingual insert is not finished when the words have been translated. List the destination countries, required languages, reading order, units, importer or brand fields, support contact and the revision that was reviewed. Keep the source text, translation and final artwork linked, and check that a translated instruction does not become a stronger safety or performance promise. Decide whether one multilingual card is practical or whether separate cards are needed for different packs. Mark the language set on the carton or internal packing record so the warehouse can tell which pack is being received. If the market changes, open a content review rather than reusing an insert that names the wrong contact, unit convention, product variant or regulatory context."
+        },
+        {
+          "heading": "5. Reconcile insert, label, barcode and product page",
+          "paragraph": "The insert is one part of a retail information system. Compare its model or SKU, capacity, colour or variant language, care text, barcode references and support details with the bottle label, retail box, carton mark and online product page. A QR code or URL should be tested and assigned to the intended market or product record; a readable code is not proof that it resolves to the correct destination. Do not let the insert describe a bundle that the carton does not contain. Keep the approval file with the artwork revision, product data revision, barcode owner, language approval and sample photo. This cross-check is especially useful when a private-label brand uses one product family across several pack configurations."
+        },
+        {
+          "heading": "6. Check print, placement and receiving evidence",
+          "paragraph": "Review the printed insert with the actual or production-representative retail pack. Check paper or card thickness, fold direction, print contrast, language order, trimming, scuff risk, legibility, barcode or QR placement, and whether the card blocks or rubs against the bottle. Photograph the approved card inside the approved pack and record the sample or pack identifier. A PDF proof can approve content and layout, but it cannot prove fit or transport behaviour. Give the warehouse the final insert revision and a short exception rule: if the insert, label, bottle or carton is from a different revision, hold the affected pack for a buyer decision instead of silently mixing it into stock."
+        },
+        {
+          "heading": "7. Freeze the insert as a reorder component",
+          "paragraph": "For repeat wholesale orders, save the insert as a controlled component with the bottle variant, retail pack, language set, artwork revision and approval status. If the cap, capacity, material wording, care instruction, support link, barcode, market or pack changes, review the insert before production. Keep old versions for traceability but mark which one is current so the warehouse and supplier do not choose by filename alone. Ask for the final packing list to identify the insert version where it affects a market or SKU. This gives a buyer a simple reorder test: same product record, same pack, same approved insert, or a documented change review. It is safer and faster than trusting that an old card remains correct forever."
+        }
+      ],
+      "checklist": [
+        "Insert purpose and buyer action written clearly",
+        "Exact bottle, closure, capacity and retail pack identified",
+        "Insert size, fold, material and placement checked",
+        "Product facts separated from unsupported marketing claims",
+        "Languages, markets, units and support fields approved",
+        "Insert, label, barcode and product page reconciled",
+        "QR or support link tested for the intended destination",
+        "Printed insert reviewed inside the actual pack",
+        "Warehouse receives the current insert revision",
+        "Reorder changes trigger insert review before production"
+      ],
+      "faqs": [
+        {
+          "question": "Does every retail water bottle need a packaging insert?",
+          "answer": "No. The right component depends on the channel, market, product information and buyer service plan. Define the insert's job before adding it to the pack or quote."
+        },
+        {
+          "question": "Can the same insert be used for several bottle variants?",
+          "answer": "Only if the product facts, care instructions, components, pack and destination markets are genuinely the same. Otherwise, keep separate records or make the differences explicit."
+        },
+        {
+          "question": "Can an insert claim that a bottle is dishwasher-safe?",
+          "answer": "Only when the claim has been approved for the exact assembly, decoration and market. A card is not evidence by itself, so use neutral care wording while evidence is pending."
+        },
+        {
+          "question": "What should be checked before approving the printed insert?",
+          "answer": "Check content, translation, revision, fit, fold, print quality, barcode or QR destination, placement, rubbing risk and the product and packaging records beside the physical pack."
+        }
+      ],
+      "matrix": {
+        "title": "Retail insert approval decision matrix",
+        "intro": "Treat the insert as a controlled component of the sellable pack.",
+        "head": [
+          "Approval area",
+          "Main question",
+          "Evidence to retain"
+        ],
+        "rows": [
+          [
+            "Purpose",
+            "What customer action does it support?",
+            "Approved content brief"
+          ],
+          [
+            "Fit",
+            "Does it sit safely in the actual pack?",
+            "Pack sample and photo"
+          ],
+          [
+            "Product facts",
+            "Does it match the exact variant?",
+            "Product data and label check"
+          ],
+          [
+            "Version",
+            "Will a reorder use the right card?",
+            "Revision and packing record"
+          ]
+        ]
+      },
+      "evidence": {
+        "insight": "Public packaging and private-label guidance treats inserts, labels, retail packs, product data and artwork as connected components that require approval together. These references support the control method, not an XUYI packaging specification, compliance result or market guarantee.",
+        "next_step": "Send the exact bottle and retail-pack record with the insert purpose, languages, artwork revision, barcode or QR destination and physical-fit requirement before requesting a quote.",
+        "sources": [
+          {
+            "label": "Custom water bottle packaging guide",
+            "url": "https://waterbottleworks.com/guide/customization/water-bottle-packaging/"
+          },
+          {
+            "label": "Customisation options for private-label water bottles",
+            "url": "https://www.macysbottle.com/news/10-key-customization-options-to-consider-when-developing-private-label-water-bottles"
+          },
+          {
+            "label": "Retail private-label water bottle programme",
+            "url": "https://waterbottleworks.com/applications/retail-private-label/"
+          },
+          {
+            "label": "XUYI plastic water bottle sample program",
+            "url": "https://xuyibottles.com/request-sample/"
+          }
+        ]
+      },
+      "related": [
+        "custom-water-bottle-export-packaging",
+        "what-should-distributors-confirm-before-using-multilingual-water-bottle-packaging-labels",
+        "what-should-ecommerce-brands-confirm-before-choosing-wholesale-water-bottle-packaging"
+      ],
+      "product_notes": [
+        {
+          "sku": "2030",
+          "section": 1,
+          "label": {
+            "en": "Model 2030",
+            "es": "Modelo 2030",
+            "pt": "Modelo 2030",
+            "ru": "Модель 2030",
+            "tr": "Model 2030"
+          },
+          "text": {
+            "en": "Keep {product} as a packaging-insert candidate only after the exact closure, capacity, material and retail pack are confirmed together.",
+            "es": "Mantenga {product} como candidato para el inserto solo después de confirmar juntos cierre, capacidad, material y pack minorista exactos.",
+            "pt": "Mantenha {product} como candidato para o inserto apenas depois de confirmar em conjunto o fecho, a capacidade, o material e o pack de retalho.",
+            "ru": "Рассматривайте {product} для вкладыша только после совместного подтверждения точной крышки, объёма, материала и розничной упаковки.",
+            "tr": "{product} modelini insert adayı olarak ancak tam kapak, kapasite, malzeme ve perakende paketi birlikte teyit edildikten sonra tutun."
+          }
+        },
+        {
+          "sku": "2059",
+          "section": 3,
+          "label": {
+            "en": "Model 2059",
+            "es": "Modelo 2059",
+            "pt": "Modelo 2059",
+            "ru": "Модель 2059",
+            "tr": "Model 2059"
+          },
+          "text": {
+            "en": "Use {product} to compare an insert against the physical retail pack, but do not let a model reference replace the approved care, language or barcode record.",
+            "es": "Use {product} para comparar el inserto con el pack físico, pero no sustituya el registro aprobado de cuidados, idioma o código de barras.",
+            "pt": "Use {product} para comparar o inserto com o pack físico, mas não substitua o registo aprovado de cuidados, idioma ou código de barras.",
+            "ru": "Используйте {product} для сравнения вкладыша с физической упаковкой, но не заменяйте им утверждённые данные об уходе, языке или штрихкоде.",
+            "tr": "{product} modelini inserti fiziksel perakende paketiyle karşılaştırmak için kullanın; bakım, dil veya barkod kaydının yerine koymayın."
+          }
+        },
+        {
+          "sku": "2095",
+          "section": 5,
+          "label": {
+            "en": "Model 2095",
+            "es": "Modelo 2095",
+            "pt": "Modelo 2095",
+            "ru": "Модель 2095",
+            "tr": "Model 2095"
+          },
+          "text": {
+            "en": "List {product} in the packing brief only after the supplier confirms the current product data and the buyer confirms the destination-market insert wording.",
+            "es": "Incluya {product} en el briefing de empaque solo tras confirmar los datos actuales y el texto del inserto para el mercado de destino.",
+            "pt": "Inclua {product} no briefing de embalagem apenas depois de confirmar os dados atuais e o texto do inserto para o mercado de destino.",
+            "ru": "Включайте {product} в упаковочный бриф после подтверждения актуальных данных и текста вкладыша для целевого рынка.",
+            "tr": "{product} modelini ambalaj brifine ancak güncel ürün verisi ve hedef pazar insert metni onaylandıktan sonra ekleyin."
+          }
+        }
+      ],
+      "buyerDecisionTable": {
+        "title": "Retail insert approval decision matrix",
+        "intro": "Treat the insert as a controlled component of the sellable pack.",
+        "head": [
+          "Approval area",
+          "Main question",
+          "Evidence to retain"
+        ],
+        "rows": [
+          [
+            "Purpose",
+            "What customer action does it support?",
+            "Approved content brief"
+          ],
+          [
+            "Fit",
+            "Does it sit safely in the actual pack?",
+            "Pack sample and photo"
+          ],
+          [
+            "Product facts",
+            "Does it match the exact variant?",
+            "Product data and label check"
+          ],
+          [
+            "Version",
+            "Will a reorder use the right card?",
+            "Revision and packing record"
+          ]
+        ]
+      },
+      "updated": "2026-12-25",
+      "publishedAt": "2026-12-25",
+      "locales": {
+        "es": {
+          "title": "¿Qué deben confirmar los compradores sobre los insertos del envase de botellas antes de un pedido mayorista?",
+          "description": "Checklist B2B para relacionar el inserto con el pack retail, los datos, los idiomas, el código y la versión de reposición.",
+          "intro": "Antes de liberar un pedido mayorista, defina qué debe hacer el inserto y relaciónelo con la botella y el pack exactos. Separe cuidados, soporte, marca y marketing; compruebe ajuste, idiomas, datos, código o QR y la muestra impresa. La versión del inserto debe acompañar al SKU, capacidad, cierre, envase y mercado.",
+          "category": "INSERTOS PARA ENVASES RETAIL DE BOTELLAS",
+          "coverAlt": "Comprador revisando un inserto impreso junto a una botella reutilizable y una caja retail antes de un pedido mayorista",
+          "sections": [
+            {
+              "heading": "1. Defina el trabajo del inserto",
+              "paragraph": "Puede ser tarjeta de cuidados, inicio rápido, historia de marca, soporte o registro. Escriba la acción que debe apoyar y relaciónela con modelo, cierre, capacidad, material, decoración y pack. Una tarjeta y la impresión de caja no son lo mismo."
+            },
+            {
+              "heading": "2. Relaciónelo con el pack exacto",
+              "paragraph": "Confirme tamaño, pliegue, material, lados, ubicación y riesgo de movimiento dentro del pack. Compruebe si va junto a la botella, bajo una bandeja o en una funda. Un cartón vacío no prueba el ajuste con todas las piezas."
+            },
+            {
+              "heading": "3. Separe hechos y marketing",
+              "paragraph": "Los datos del producto no deben mezclarse con afirmaciones de lavavajillas, calor, estanqueidad o contacto alimentario sin evidencia de la configuración exacta. Guarde una fuente para cada línea y apruebe texto, símbolos y traducción con el mismo registro."
+            },
+            {
+              "heading": "4. Planifique idiomas y versiones",
+              "paragraph": "Liste mercados, idiomas, unidades, responsable de marca, soporte y revisión. Relacione texto fuente, traducción y arte. Si cambia el mercado o contacto, abra revisión; no reutilice una tarjeta que nombra otro producto o contexto."
+            },
+            {
+              "heading": "5. Concilie inserto, etiqueta y código",
+              "paragraph": "Compare modelo, SKU, capacidad, color, cuidados, código y soporte con botella, caja, cartón y ficha online. Pruebe QR o URL para el destino correcto. No describa un kit que la caja no contiene."
+            },
+            {
+              "heading": "6. Revise impresión y recepción",
+              "paragraph": "Mire el inserto dentro del pack real: grosor, pliegue, contraste, corte, rozamiento, código y colocación. Fotografíe el conjunto aprobado. Una prueba PDF aprueba contenido, no ajuste. El almacén debe recibir la revisión vigente."
+            },
+            {
+              "heading": "7. Conviértalo en componente de reposición",
+              "paragraph": "Guarde inserto, variante, pack, idiomas, arte y estado. Si cambia tapa, capacidad, cuidados, enlace, código o mercado, revise antes de producir. Conserve versiones antiguas, pero marque cuál es actual y en qué pack se usa."
+            }
+          ],
+          "checklist": [
+            "Objetivo del inserto escrito",
+            "Botella, cierre, capacidad y pack identificados",
+            "Tamaño, pliegue, material y colocación comprobados",
+            "Hechos de producto separados de claims no probados",
+            "Idiomas, mercados y soporte aprobados",
+            "Inserto, etiqueta, código y ficha conciliados",
+            "QR o URL probados para el destino",
+            "Muestra impresa revisada dentro del pack",
+            "Almacén recibe la versión vigente",
+            "Cambios de reposición activan revisión"
+          ],
+          "faqs": [
+            {
+              "question": "¿Toda botella retail necesita inserto?",
+              "answer": "No. Depende del canal, mercado, información y plan de soporte. Defina primero su función."
+            },
+            {
+              "question": "¿Se puede usar el mismo inserto para varias variantes?",
+              "answer": "Solo si datos, cuidados, piezas, pack y mercado son realmente iguales. Si no, separe registros o haga visibles las diferencias."
+            },
+            {
+              "question": "¿Puede decir que es apta para lavavajillas?",
+              "answer": "Solo con evidencia aprobada para la configuración y mercado exactos. El inserto por sí solo no es evidencia."
+            },
+            {
+              "question": "¿Qué se revisa antes de imprimir?",
+              "answer": "Contenido, traducción, versión, ajuste, pliegue, impresión, código o QR, colocación, rozamiento y registros de producto y pack."
+            }
+          ],
+          "matrix": {
+            "title": "Matriz de aprobación del inserto",
+            "intro": "Trate el inserto como componente controlado del pack vendible.",
+            "head": [
+              "Área",
+              "Pregunta",
+              "Evidencia"
+            ],
+            "rows": [
+              [
+                "Objetivo",
+                "¿Qué acción apoya?",
+                "Brief aprobado"
+              ],
+              [
+                "Ajuste",
+                "¿Cabe en el pack real?",
+                "Muestra y foto"
+              ],
+              [
+                "Datos",
+                "¿Coincide con la variante?",
+                "Ficha y etiqueta"
+              ],
+              [
+                "Versión",
+                "¿Qué tarjeta se repone?",
+                "Revisión y packing"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "La orientación pública sobre packaging y marca propia relaciona insertos, etiquetas, packs, datos y arte como componentes que deben aprobarse juntos. Apoya el método, no una especificación, cumplimiento o garantía de mercado de XUYI.",
+            "next_step": "Envíe la botella, el pack, el objetivo del inserto, idiomas, arte, código o QR y requisito de ajuste antes de pedir la cotización.",
+            "sources": [
+              {
+                "label": "Guía de embalaje para botellas personalizadas",
+                "url": "https://waterbottleworks.com/guide/customization/water-bottle-packaging/"
+              },
+              {
+                "label": "Opciones de personalización de marca propia",
+                "url": "https://www.macysbottle.com/news/10-key-customization-options-to-consider-when-developing-private-label-water-bottles"
+              },
+              {
+                "label": "Programa retail de marca propia",
+                "url": "https://waterbottleworks.com/applications/retail-private-label/"
+              },
+              {
+                "label": "Programa de muestras de botellas XUYI",
+                "url": "https://xuyibottles.com/request-sample/"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Guía de embalaje personalizada",
+            "Opciones de marca propia",
+            "Programa retail",
+            "Programa de muestras XUYI"
+          ]
+        },
+        "pt": {
+          "title": "O que os compradores devem confirmar sobre insertos de embalagem de garrafas antes de um pedido por grosso?",
+          "description": "Checklist B2B para ligar o inserto ao pack de retalho, dados, idiomas, código e versão de recompra.",
+          "intro": "Antes de libertar um pedido por grosso, defina o trabalho do inserto e ligue-o à garrafa e ao pack exatos. Separe cuidados, suporte, marca e marketing; confirme ajuste, idiomas, dados, código ou QR e amostra impressa. A versão do inserto deve acompanhar SKU, capacidade, fecho, embalagem e mercado.",
+          "category": "INSERTOS PARA EMBALAGEM DE GARRAFAS DE RETALHO",
+          "coverAlt": "Comprador a rever um inserto impresso junto de uma garrafa reutilizável e caixa de retalho antes de um pedido por grosso",
+          "sections": [
+            {
+              "heading": "1. Defina o trabalho do inserto",
+              "paragraph": "Pode ser cartão de cuidados, início rápido, história da marca, suporte ou registo. Escreva a ação e ligue-a ao modelo, fecho, capacidade, material, decoração e pack. Um cartão e a impressão da caixa são componentes diferentes."
+            },
+            {
+              "heading": "2. Ligue-o ao pack exato",
+              "paragraph": "Confirme tamanho, dobra, material, lados, posição e movimento dentro do pack. Veja se fica junto à garrafa, sob uma bandeja ou numa cinta. Uma caixa vazia não prova o ajuste com todas as peças."
+            },
+            {
+              "heading": "3. Separe factos e marketing",
+              "paragraph": "Dados do produto não devem misturar alegações de máquina de lavar, calor, estanquidade ou contacto alimentar sem evidência da configuração exata. Guarde fonte para cada linha e aprove texto, símbolos e tradução pelo mesmo registo."
+            },
+            {
+              "heading": "4. Planeie idiomas e versões",
+              "paragraph": "Liste mercados, idiomas, unidades, responsável da marca, suporte e revisão. Ligue texto fonte, tradução e arte. Ao mudar mercado ou contacto, abra revisão em vez de reutilizar um cartão de outro produto."
+            },
+            {
+              "heading": "5. Concilie inserto, rótulo e código",
+              "paragraph": "Compare modelo, SKU, capacidade, cor, cuidados, código e suporte com garrafa, caixa, cartão e ficha online. Teste QR ou URL para o destino certo. Não descreva um kit que a caixa não contém."
+            },
+            {
+              "heading": "6. Reveja impressão e receção",
+              "paragraph": "Veja o inserto dentro do pack: espessura, dobra, contraste, corte, fricção, código e posição. Fotografe o conjunto. Um PDF aprova conteúdo, não ajuste. O armazém deve receber a revisão atual."
+            },
+            {
+              "heading": "7. Trate-o como componente de recompra",
+              "paragraph": "Guarde inserto, variante, pack, idiomas, arte e estado. Se mudar tampa, capacidade, cuidados, ligação, código ou mercado, reveja antes de produzir. Conserve versões antigas e marque a atual e o pack."
+            }
+          ],
+          "checklist": [
+            "Objetivo do inserto escrito",
+            "Garrafa, fecho, capacidade e pack identificados",
+            "Tamanho, dobra, material e posição conferidos",
+            "Factos separados de claims não provados",
+            "Idiomas, mercados e suporte aprovados",
+            "Inserto, rótulo, código e ficha conciliados",
+            "QR ou URL testado",
+            "Amostra impressa revista no pack",
+            "Armazém recebe versão atual",
+            "Mudança ativa revisão"
+          ],
+          "faqs": [
+            {
+              "question": "Todas as garrafas de retalho precisam de inserto?",
+              "answer": "Não. Depende do canal, mercado, informação e suporte. Defina primeiro a função."
+            },
+            {
+              "question": "O mesmo inserto serve várias variantes?",
+              "answer": "Só se dados, cuidados, peças, pack e mercado forem iguais. Caso contrário, separe registos ou mostre as diferenças."
+            },
+            {
+              "question": "O inserto pode dizer que é apto para máquina?",
+              "answer": "Só com evidência aprovada para a configuração e mercado exatos. O cartão não é prova sozinho."
+            },
+            {
+              "question": "O que rever antes de imprimir?",
+              "answer": "Conteúdo, tradução, versão, ajuste, dobra, impressão, código ou QR, posição, fricção e registos do produto e pack."
+            }
+          ],
+          "matrix": {
+            "title": "Matriz de aprovação do inserto",
+            "intro": "Trate o inserto como componente controlado do pack vendável.",
+            "head": [
+              "Área",
+              "Pergunta",
+              "Evidência"
+            ],
+            "rows": [
+              [
+                "Objetivo",
+                "Que ação apoia?",
+                "Brief aprovado"
+              ],
+              [
+                "Ajuste",
+                "Cabe no pack real?",
+                "Amostra e foto"
+              ],
+              [
+                "Dados",
+                "Coincide com a variante?",
+                "Ficha e rótulo"
+              ],
+              [
+                "Versão",
+                "Qual cartão será repetido?",
+                "Revisão e packing"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Orientações públicas de embalagem e marca própria ligam insertos, rótulos, packs, dados e arte como componentes a aprovar em conjunto. Apoiam o método, não uma especificação, conformidade ou garantia de mercado da XUYI.",
+            "next_step": "Envie garrafa, pack, função do inserto, idiomas, arte, código ou QR e requisito de ajuste antes de pedir cotação.",
+            "sources": [
+              {
+                "label": "Guia de embalagem de garrafas personalizadas",
+                "url": "https://waterbottleworks.com/guide/customization/water-bottle-packaging/"
+              },
+              {
+                "label": "Opções de personalização de marca própria",
+                "url": "https://www.macysbottle.com/news/10-key-customization-options-to-consider-when-developing-private-label-water-bottles"
+              },
+              {
+                "label": "Programa de retalho de marca própria",
+                "url": "https://waterbottleworks.com/applications/retail-private-label/"
+              },
+              {
+                "label": "Programa de amostras XUYI",
+                "url": "https://xuyibottles.com/request-sample/"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Guia de embalagem personalizada",
+            "Opções de marca própria",
+            "Programa de retalho",
+            "Programa de amostras XUYI"
+          ]
+        },
+        "ru": {
+          "title": "Что покупателям проверить во вкладыше упаковки бутылки до оптового заказа?",
+          "description": "B2B-чеклист связи вкладыша с розничной упаковкой, данными, языками, кодом и версией для повтора.",
+          "intro": "До выпуска оптового заказа определите назначение вкладыша и свяжите его с точной бутылкой и упаковкой. Разделите уход, поддержку, бренд и маркетинг; проверьте посадку, языки, данные, код или QR и печатный образец. Версия вкладыша должна быть связана с SKU, объёмом, крышкой, упаковкой и рынком.",
+          "category": "ВКЛАДЫШИ РОЗНИЧНОЙ УПАКОВКИ БУТЫЛКИ",
+          "coverAlt": "Покупатель проверяет печатный вкладыш рядом с многоразовой бутылкой и розничной коробкой перед оптовым заказом",
+          "sections": [
+            {
+              "heading": "1. Определите назначение вкладыша",
+              "paragraph": "Это может быть карточка ухода, инструкция, история бренда, поддержка или регистрация. Запишите действие и свяжите его с моделью, крышкой, объёмом, материалом, декором и упаковкой. Карточка и печать на коробке — разные компоненты."
+            },
+            {
+              "heading": "2. Сопоставьте его с точной упаковкой",
+              "paragraph": "Проверьте размер, сгиб, материал, стороны, положение и движение внутри упаковки. Уточните, лежит ли он рядом с бутылкой, под лотком или в чехле. Пустая коробка не доказывает посадку всех деталей."
+            },
+            {
+              "heading": "3. Отделите факты от маркетинга",
+              "paragraph": "Не добавляйте моющие, температурные, герметичные или пищевые заявления без данных для точной сборки. Сохраните источник каждой строки и утвердите текст, символы и перевод по одной записи товара."
+            },
+            {
+              "heading": "4. Запланируйте языки и версии",
+              "paragraph": "Перечислите рынки, языки, единицы, владельца бренда, поддержку и ревизию. Свяжите исходный текст, перевод и макет. При смене рынка или контакта запускайте проверку, а не используйте старую карточку."
+            },
+            {
+              "heading": "5. Сверьте вкладыш, этикетку и код",
+              "paragraph": "Сравните модель, SKU, объём, цвет, уход, код и поддержку с бутылкой, коробкой, маркировкой и онлайн-карточкой. Проверьте QR или URL для нужного направления. Не описывайте набор, которого нет в коробке."
+            },
+            {
+              "heading": "6. Проверьте печать и приёмку",
+              "paragraph": "Посмотрите вкладыш внутри упаковки: толщину, сгиб, контраст, обрезку, трение, код и положение. Сфотографируйте набор. PDF утверждает содержание, но не посадку. Склада должен получить текущую ревизию."
+            },
+            {
+              "heading": "7. Сделайте его компонентом повтора",
+              "paragraph": "Храните вкладыш, вариант, упаковку, языки, макет и статус. При смене крышки, объёма, ухода, ссылки, кода или рынка проверьте его до производства. Старые версии сохраните, но явно обозначьте текущую."
+            }
+          ],
+          "checklist": [
+            "Назначение вкладыша записано",
+            "Бутылка, крышка, объём и упаковка указаны",
+            "Размер, сгиб, материал и положение проверены",
+            "Факты отделены от непроверенных claims",
+            "Языки, рынки и поддержка утверждены",
+            "Вкладыш, этикетка, код и карточка сверены",
+            "QR или URL проверен",
+            "Печатный образец проверен в упаковке",
+            "Склад получил текущую версию",
+            "Изменение запускает проверку"
+          ],
+          "faqs": [
+            {
+              "question": "Нужен ли вкладыш каждой розничной бутылке?",
+              "answer": "Нет. Это зависит от канала, рынка, информации и поддержки. Сначала определите его задачу."
+            },
+            {
+              "question": "Можно ли один вкладыш использовать для нескольких вариантов?",
+              "answer": "Только при одинаковых данных, уходе, деталях, упаковке и рынке. Иначе нужны отдельные записи или явные различия."
+            },
+            {
+              "question": "Можно ли написать, что бутылка подходит для посудомоечной машины?",
+              "answer": "Только при утверждённых данных для точной сборки и рынка. Сам вкладыш доказательством не является."
+            },
+            {
+              "question": "Что проверять до печати?",
+              "answer": "Содержание, перевод, версию, посадку, сгиб, печать, код или QR, положение, трение и записи товара и упаковки."
+            }
+          ],
+          "matrix": {
+            "title": "Матрица утверждения вкладыша",
+            "intro": "Считайте вкладыш контролируемым компонентом продаваемой упаковки.",
+            "head": [
+              "Область",
+              "Вопрос",
+              "Доказательство"
+            ],
+            "rows": [
+              [
+                "Назначение",
+                "Какое действие поддерживает?",
+                "Утверждённый бриф"
+              ],
+              [
+                "Посадка",
+                "Входит ли в упаковку?",
+                "Образец и фото"
+              ],
+              [
+                "Данные",
+                "Совпадает ли с вариантом?",
+                "Карточка и этикетка"
+              ],
+              [
+                "Версия",
+                "Какую карточку повторять?",
+                "Ревизия и packing"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Публичные руководства по упаковке и private label связывают вкладыши, этикетки, упаковку, данные и макеты как компоненты для совместного утверждения. Они подтверждают метод, а не спецификацию, соответствие или гарантию рынка XUYI.",
+            "next_step": "Передайте бутылку, упаковку, назначение вкладыша, языки, макет, код или QR и требование по посадке до запроса цены.",
+            "sources": [
+              {
+                "label": "Руководство по упаковке брендированных бутылок",
+                "url": "https://waterbottleworks.com/guide/customization/water-bottle-packaging/"
+              },
+              {
+                "label": "Кастомизация бутылок private label",
+                "url": "https://www.macysbottle.com/news/10-key-customization-options-to-consider-when-developing-private-label-water-bottles"
+              },
+              {
+                "label": "Розничная программа private label",
+                "url": "https://waterbottleworks.com/applications/retail-private-label/"
+              },
+              {
+                "label": "Программа образцов XUYI",
+                "url": "https://xuyibottles.com/request-sample/"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Руководство по упаковке",
+            "Кастомизация private label",
+            "Розничная программа",
+            "Программа образцов XUYI"
+          ]
+        },
+        "tr": {
+          "title": "Alıcılar toptan siparişten önce perakende su şişesi ambalaj inserti hakkında neyi doğrulamalı?",
+          "description": "Inserti perakende paketi, ürün verisi, dil, kod ve tekrar sipariş sürümüyle eşleştiren B2B kontrol listesi.",
+          "intro": "Toptan siparişi serbest bırakmadan önce insertin ne yapacağını tanımlayın ve tam şişe ile paketle eşleştirin. Bakım, destek, marka ve pazarlama metnini ayırın; uyumu, dilleri, veriyi, kod veya QR'ı ve basılı numuneyi kontrol edin. Insert sürümü SKU, kapasite, kapak, ambalaj ve pazarla birlikte tutulmalıdır.",
+          "category": "PERAKENDE SU ŞİŞESİ AMBALAJ İNSERTLERİ",
+          "coverAlt": "Toptan sipariş öncesinde yeniden kullanılabilir şişe ve perakende kutusu yanında basılı inserti kontrol eden alıcı",
+          "sections": [
+            {
+              "heading": "1. Insertin işini tanımlayın",
+              "paragraph": "Bakım kartı, hızlı başlangıç, marka hikâyesi, destek veya kayıt olabilir. Müşteri eylemini yazın ve model, kapak, kapasite, malzeme, baskı ve paketle eşleştirin. Kart ile kutu baskısı aynı bileşen değildir."
+            },
+            {
+              "heading": "2. Tam perakende paketiyle eşleştirin",
+              "paragraph": "Boyut, katlama, malzeme, yüz, konum ve pakette hareketi doğrulayın. Şişenin yanında mı, tepsi altında mı, kılıfta mı olduğunu sorun. Boş kutu tüm parçalarla uyumu kanıtlamaz."
+            },
+            {
+              "heading": "3. Ürün gerçeğini pazarlamadan ayırın",
+              "paragraph": "Bulaşık makinesi, ısı, sızdırmazlık veya gıda teması iddialarını tam montaj verisi olmadan eklemeyin. Her satır için kaynak saklayın; metin, sembol ve çeviriyi aynı ürün kaydıyla onaylayın."
+            },
+            {
+              "heading": "4. Dil ve sürümleri planlayın",
+              "paragraph": "Pazar, dil, birim, marka sahibi, destek ve sürümü listeleyin. Kaynak metin, çeviri ve tasarımı bağlayın. Pazar veya iletişim değişirse eski kartı kullanmak yerine inceleme açın."
+            },
+            {
+              "heading": "5. Inserti etiket, barkod ve kartla eşleştirin",
+              "paragraph": "Model, SKU, kapasite, renk, bakım, kod ve desteği şişe, kutu, koli ve çevrimiçi kartla karşılaştırın. QR veya URL'yi doğru hedefte test edin. Kutuda olmayan kiti anlatmayın."
+            },
+            {
+              "heading": "6. Baskı ve teslim alma kanıtını kontrol edin",
+              "paragraph": "Inserti gerçek pakette inceleyin: kalınlık, kat, kontrast, kesim, sürtünme, kod ve konum. Onaylı paketi fotoğraflayın. PDF içerik onaylar, uyumu değil. Depoya güncel sürüm gitmelidir."
+            },
+            {
+              "heading": "7. Tekrar sipariş bileşeni olarak dondurun",
+              "paragraph": "Insert, varyant, paket, dil, tasarım ve durumu birlikte saklayın. Kapak, kapasite, bakım, bağlantı, kod veya pazar değişirse üretimden önce kontrol edin. Eski sürümleri saklayın, güncel olanı açıkça işaretleyin."
+            }
+          ],
+          "checklist": [
+            "Insert amacı yazılı",
+            "Şişe, kapak, kapasite ve paket tanımlı",
+            "Boyut, katlama, malzeme ve konum kontrol edildi",
+            "Ürün gerçeği kanıtlanmamış iddialardan ayrı",
+            "Dil, pazar ve destek onaylı",
+            "Insert, etiket, kod ve ürün kartı eşleşiyor",
+            "QR veya URL hedefte test edildi",
+            "Basılı numune pakette incelendi",
+            "Depoya güncel sürüm verildi",
+            "Tekrar sipariş değişikliği inceleme açıyor"
+          ],
+          "faqs": [
+            {
+              "question": "Her perakende şişede insert gerekir mi?",
+              "answer": "Hayır. Kanal, pazar, bilgi ve destek planına bağlıdır. Önce insertin görevini tanımlayın."
+            },
+            {
+              "question": "Aynı insert birkaç varyantta kullanılabilir mi?",
+              "answer": "Veri, bakım, parçalar, paket ve pazar aynıysa. Değilse kayıtları ayırın veya farkları açıkça gösterin."
+            },
+            {
+              "question": "Insert bulaşık makinesi iddiası taşıyabilir mi?",
+              "answer": "Tam montaj ve pazar için onaylı kanıt varsa. Kart tek başına kanıt değildir."
+            },
+            {
+              "question": "Baskıdan önce ne kontrol edilir?",
+              "answer": "İçerik, çeviri, sürüm, uyum, kat, baskı, kod veya QR, konum, sürtünme ve ürün-paket kayıtları."
+            }
+          ],
+          "matrix": {
+            "title": "Perakende insert onay matrisi",
+            "intro": "Inserti satılabilir paketin kontrollü bir bileşeni olarak ele alın.",
+            "head": [
+              "Alan",
+              "Soru",
+              "Kanıt"
+            ],
+            "rows": [
+              [
+                "Amaç",
+                "Hangi eylemi destekler?",
+                "Onaylı brief"
+              ],
+              [
+                "Uyum",
+                "Gerçek pakete sığıyor mu?",
+                "Numune ve fotoğraf"
+              ],
+              [
+                "Veri",
+                "Varyantla eşleşiyor mu?",
+                "Ürün kartı ve etiket"
+              ],
+              [
+                "Sürüm",
+                "Hangi kart tekrarlanacak?",
+                "Sürüm ve packing"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Kamuya açık ambalaj ve özel marka rehberleri insert, etiket, paket, veri ve tasarımı birlikte onaylanacak bileşenler olarak ele alır. Bu kaynaklar yöntemi destekler; XUYI spesifikasyonu, uygunluk veya pazar garantisi değildir.",
+            "next_step": "Teklifi istemeden önce şişeyi, paketi, insert amacını, dilleri, tasarımı, kod veya QR hedefini ve uyum gereğini gönderin.",
+            "sources": [
+              {
+                "label": "Özel üretim şişe ambalaj rehberi",
+                "url": "https://waterbottleworks.com/guide/customization/water-bottle-packaging/"
+              },
+              {
+                "label": "Özel marka şişe özelleştirme seçenekleri",
+                "url": "https://www.macysbottle.com/news/10-key-customization-options-to-consider-when-developing-private-label-water-bottles"
+              },
+              {
+                "label": "Özel marka perakende programı",
+                "url": "https://waterbottleworks.com/applications/retail-private-label/"
+              },
+              {
+                "label": "XUYI numune programı",
+                "url": "https://xuyibottles.com/request-sample/"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Ambalaj rehberi",
+            "Özel marka seçenekleri",
+            "Perakende programı",
+            "XUYI numune programı"
+          ]
+        }
+      },
+      "localized_related": {
+        "es": {
+          "custom-water-bottle-export-packaging": {
+            "title": "Embalaje de exportación para botellas personalizadas",
+            "description": "Puntos de control de pack, cartón y documentación."
+          },
+          "what-should-distributors-confirm-before-using-multilingual-water-bottle-packaging-labels": {
+            "title": "Qué confirmar antes de usar etiquetas multilingües para botellas",
+            "description": "Control de idioma, datos, variante y mercado del envase."
+          },
+          "what-should-ecommerce-brands-confirm-before-choosing-wholesale-water-bottle-packaging": {
+            "title": "Qué confirmar antes de elegir el embalaje mayorista de botellas",
+            "description": "Criterios de pack, canal, datos y recepción para ecommerce."
+          }
+        },
+        "pt": {
+          "custom-water-bottle-export-packaging": {
+            "title": "Embalagem de exportação para garrafas personalizadas",
+            "description": "Pontos de controlo do pack, cartão e documentação."
+          },
+          "what-should-distributors-confirm-before-using-multilingual-water-bottle-packaging-labels": {
+            "title": "O que confirmar antes de usar rótulos multilingues em garrafas",
+            "description": "Controlo do idioma, dados, variante e mercado da embalagem."
+          },
+          "what-should-ecommerce-brands-confirm-before-choosing-wholesale-water-bottle-packaging": {
+            "title": "O que confirmar antes de escolher a embalagem grossista de garrafas",
+            "description": "Critérios de pack, canal, dados e receção para ecommerce."
+          }
+        },
+        "ru": {
+          "custom-water-bottle-export-packaging": {
+            "title": "Экспортная упаковка для брендированных бутылок",
+            "description": "Контроль розничного пакета, короба и документов."
+          },
+          "what-should-distributors-confirm-before-using-multilingual-water-bottle-packaging-labels": {
+            "title": "Что проверить перед многоязычной этикеткой бутылки",
+            "description": "Контроль языка, данных, варианта и рынка упаковки."
+          },
+          "what-should-ecommerce-brands-confirm-before-choosing-wholesale-water-bottle-packaging": {
+            "title": "Что проверить до выбора оптовой упаковки для бутылок",
+            "description": "Критерии упаковки, канала, данных и приёмки для ecommerce."
+          }
+        },
+        "tr": {
+          "custom-water-bottle-export-packaging": {
+            "title": "Özel üretim şişeler için ihracat ambalajı",
+            "description": "Perakende paket, koli ve belge kontrol noktaları."
+          },
+          "what-should-distributors-confirm-before-using-multilingual-water-bottle-packaging-labels": {
+            "title": "Çok dilli şişe etiketini kullanmadan önce ne doğrulanmalı?",
+            "description": "Ambalaj dili, veri, varyant ve pazar kontrolü."
+          },
+          "what-should-ecommerce-brands-confirm-before-choosing-wholesale-water-bottle-packaging": {
+            "title": "Toptan şişe ambalajı seçmeden önce ne doğrulanmalı?",
+            "description": "E-ticaret için paket, kanal, veri ve teslim alma ölçütleri."
+          }
+        }
+      }
+    }
+  ]
+}
