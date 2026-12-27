@@ -17,6 +17,15 @@ _H2_RE = re.compile(r"<h2\b[^>]*>(.*?)</h2>", re.IGNORECASE | re.DOTALL)
 _P_RE = re.compile(r"<p\b[^>]*>(.*?)</p>", re.IGNORECASE | re.DOTALL)
 _HREF_RE = re.compile(r"<a\b[^>]*\bhref=[\"']([^\"']+)[\"']", re.IGNORECASE)
 
+# These are source-locale fallbacks.  A reviewed non-English batch must supply
+# its own UI copy instead of letting a missing locale value leak into HTML.
+_ENGLISH_DEFAULT_UI_TEXT = (
+    "Buyer decision criteria, not XUYI certification, published MOQ or guaranteed delivery times. Verify the exact model and market requirements.",
+    "Need a quote for a specific model?",
+    "Send the model, expected order quantity, customization and destination market so the sourcing team can review the confirmed scope.",
+    "Request a Plastic Bottle Quote →",
+)
+
 
 def _visible_text(value: str) -> str:
     value = re.sub(
@@ -63,6 +72,13 @@ def validate_blog_html_contract(
         raise ValueError(
             f"{slug} {locale} related href contract failed: expected {expected}, got {hrefs}"
         )
-    if locale != "en" and "Practical next step:" in (html or ""):
-        raise ValueError(f"{slug} {locale} contains English practical-step UI text")
+    if locale != "en":
+        leaked = [text for text in _ENGLISH_DEFAULT_UI_TEXT if text in (html or "")]
+        if leaked:
+            raise ValueError(
+                f"{slug} {locale} contains English default UI text: {leaked[0]}"
+            )
+        if "Practical next step:" in (html or ""):
+            raise ValueError(f"{slug} {locale} contains English practical-step UI text")
     return {"sections": len(sections), "related": len(hrefs)}
+
