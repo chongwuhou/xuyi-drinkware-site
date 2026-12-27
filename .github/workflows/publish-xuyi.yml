@@ -291,6 +291,8 @@ jobs:
         run: python scripts/run_release_gate.py primary
       - name: Build / Verify second clean source rebuild and CMS-owner priority
         if: github.event_name != 'schedule' || steps.revision.outputs.needed == 'true'
+        env:
+          XUYI_ALLOW_META_REPAIR_20261227: "1"
         run: |
           set -euo pipefail
           # Rebuild dist from scratch against the exact same freshly fetched bytes.
