@@ -125,7 +125,7 @@ for lang,prefix in LANGS.items():
                 schema_rows.append((item.get("reviewRating",{}).get("ratingValue"),author,
                                     item.get("datePublished"),item.get("reviewBody")))
             if schema_rows:
-                assert schema_rows==visible,(lang,route,"Product schema must match owner review content")
+                assert schema_rows==visible,(lang,route,"Product schema must match owner review content",schema_rows,visible)
             if owner_schema is not None:
                 assert visible==[(x["rating"],x["author"],x["reviewDate"],x["content"]) for x in owner_schema],(lang,route,"owner Product schema not rendered visibly")
             aggregate=product.get("aggregateRating")
