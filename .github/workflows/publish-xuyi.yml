@@ -142,13 +142,29 @@ jobs:
           batch_path="${{ inputs.blog_batch_path }}"
           if [ -z "$batch_path" ]; then echo "A reviewed batch path is required for manual Blog publishing" >&2; exit 2; fi
           python scripts/publish_blog_batch.py "$batch_path"
-      # XUYI_ONE_SHOT_BLOG_BRIDGE_20261227_START
-      - name: Source / Publish reviewed Blog batch (one-shot bridge 2026-12-27)
-        if: steps.credential.outputs.ready == 'true' && github.event_name == 'push' && github.event.before == '4988bad5725b4a466cee0b7de9a52701ac03e139' && hashFiles('_local_ops/publish-20261227/batch.json') != ''
+      # XUYI_ONE_SHOT_BLOG_META_REPAIR_20261227_START
+      - name: Source / Repair exact localized Blog metadata (one-shot)
+        if: steps.credential.outputs.ready == 'true' && github.event_name == 'push' && github.event.before == 'c9c0ccd7caf5c0b7c0ef0ae215c1a9c326c92ab'
+        shell: bash
         run: |
           set -euo pipefail
-          python scripts/publish_blog_batch.py _local_ops/publish-20261227/batch.json
-      # XUYI_ONE_SHOT_BLOG_BRIDGE_20261227_END
+          curl --fail-with-body --silent --show-error --retry 2 \
+            -X POST \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            -H "Content-Type: application/json" \
+            -H "x-xuyi-publish-intent: explicit-owner-approval" \
+            "$SITE_ORIGIN/api/admin/blog-batch" \
+            --data '{"action":"repair-reviewed-localized-meta-20261227"}' \
+            | tee "$RUNNER_TEMP/xuyi-blog-meta-repair.json"
+          python - "$RUNNER_TEMP/xuyi-blog-meta-repair.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          payload=json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          if payload.get("success") is not True or payload.get("changed") != 16:
+              raise SystemExit("Expected exactly 16 guarded localized Blog metadata updates: "+repr(payload))
+          print("XUYI_LOCALIZED_BLOG_META_REPAIR_PASSED", payload["changed"])
+          PY
+      # XUYI_ONE_SHOT_BLOG_META_REPAIR_20261227_END
       - name: Source / Prepare stable IndexNow ownership key
         if: steps.credential.outputs.ready == 'true'
         shell: bash
@@ -286,8 +302,6 @@ jobs:
           python scripts/build_release.py
       - name: Build / Validate release artifact and inquiry readiness
         if: github.event_name != 'schedule' || steps.revision.outputs.needed == 'true'
-        env:
-          XUYI_ALLOW_META_REPAIR_20261227: "1"
         run: python scripts/run_release_gate.py primary
       - name: Build / Verify second clean source rebuild and CMS-owner priority
         if: github.event_name != 'schedule' || steps.revision.outputs.needed == 'true'
