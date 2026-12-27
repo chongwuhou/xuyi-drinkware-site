@@ -373,3 +373,5 @@ export async function repairReviewedBlogLocalizedContent(db){
  await applyGuardedChanges(db,changes);
  return {success:true,changed:changes.length,repair:"localized-blog-content-20261227"};
 }
+
+// Guarded localized content repair is deployed before its one-shot marker is enabled.
