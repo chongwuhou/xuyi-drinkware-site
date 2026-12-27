@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 from blog_batch_transport import request_json
+from blog_html_contract import validate_blog_html_contract
 
 
 BLOG_BYLINES = {
@@ -205,6 +206,13 @@ def build_batch_payload(document, source_locale, prefixes, targets, batch_path, 
                     raise ValueError(source["slug"] + " missing related translation " + locale + " " + related_slug)
                 data["related"].append({"slug": related_slug, "title": item["title"], "description": item["description"]})
             main, card = render_post(source, locale, data, prefixes, source_locale)
+            validate_blog_html_contract(
+                main,
+                slug=source["slug"],
+                locale=locale,
+                locale_prefix=prefixes.get(locale, "/" + locale),
+                expected_related_slugs=[item["slug"] for item in data["related"]],
+            )
             expected_faqs = len(data.get("faqs", []))
             expected_byline = '<p class="blog-author-byline"><a rel="author" href="' + prefixes.get(locale, "/" + locale) + '/about/">'
             if (

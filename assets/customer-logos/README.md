@@ -1,1 +1,0 @@
-Group website logo assets are provided for use on the XUYI Bottles website by the same group owner. These six marks originate from the group customer/brand display. Keep source URLs in the internal JSON for provenance, not in public pages. Do not present logos as individually endorsed XUYI-direct relationships without evidence.

@@ -6,6 +6,7 @@ from pathlib import Path
 from urllib.error import HTTPError,URLError
 from urllib.parse import quote
 from urllib.request import Request,urlopen
+from blog_html_contract import validate_blog_html_contract
 ORIGIN=os.environ.get("SITE_ORIGIN","https://xuyibottles.com").rstrip("/")
 def get(path,attempts=4):
  last=None
@@ -25,9 +26,9 @@ def prefixes():
   if item.get("public") is False:continue
   code=str(item.get("code") or "").strip()
   if not code:continue
-  p=str(item.get("pathPrefix") or ""); result.append("" if code==source else (p if p.startswith("/") else "/"+(p or code)))
+  p=str(item.get("pathPrefix") or ""); result.append((code, "" if code==source else (p if p.startswith("/") else "/"+(p or code))))
  if not result:raise RuntimeError("D1/config returned no public languages")
- return [p.rstrip("/") for p in result]
+ return [(code, prefix.rstrip("/")) for code, prefix in result]
 def path_for(prefix,route):return prefix+route if prefix else route
 def faq_details(html):
  start=html.find('<section class="blog-faq">')
@@ -46,12 +47,13 @@ def main():
  for post in posts:
   slug=quote(str(post.get("slug","")).strip(),safe="-_"); cover=str(post.get("cover",""))
   if not slug:raise RuntimeError("Blog batch post has no slug")
-  for prefix in langs:
+  for locale,prefix in langs:
    list_path=path_for(prefix,"/blog/"); status,_,raw=get(list_path); html=raw.decode("utf-8","replace"); link=path_for(prefix,"/blog/"+slug+"/")
    if status!=200 or link not in html:raise RuntimeError(f"Blog list missing new slug: {list_path} -> {link}")
    checked["lists"]+=1; status,ctype,raw=get(link); html=raw.decode("utf-8","replace")
    if status!=200 or "text/html" not in ctype.lower():raise RuntimeError(f"Blog detail HTTP contract failed: {link} HTTP {status}")
    if html.count('class="blog-section"')!=7 or faq_details(html)!=4:raise RuntimeError(f"Blog detail content contract failed: {link}")
+   validate_blog_html_contract(html,slug=str(post.get("slug","")).strip(),locale=locale,locale_prefix=prefix,expected_related_slugs=post.get("related") or [])
    if "BreadcrumbList" not in html or 'rel="canonical"' not in html:raise RuntimeError(f"Blog detail SEO contract failed: {link}")
    if cover and cover not in html:raise RuntimeError(f"Blog detail cover mismatch: {link} -> {cover}")
    checked["details"]+=1
