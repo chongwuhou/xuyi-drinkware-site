@@ -46,6 +46,7 @@ POST_MIGRATION_CORE: tuple[tuple[tuple[str, ...], dict[str, str]], ...] = (
     (py("scripts/test_current_blog_seo.py"), {}),
     (node("scripts/test_pages_editor_contract.mjs"), {}),
     (py("scripts/test_turkish_bottle_cap_terminology.py"), {}),
+    (py("scripts/test_blog_html_contract.py"), {}),
 )
 
 
@@ -84,6 +85,7 @@ SUITES: dict[str, tuple[tuple[tuple[str, ...], dict[str, str]], ...]] = {
         (py("scripts/test_editorial_evidence.py"), {}),
         (node("scripts/test_blog_primary_reference_origins.mjs"), {}),
         (py("scripts/test_blog_batch_readback.py"), {}),
+        (py("scripts/test_blog_html_contract.py"), {}),
         (py("scripts/test_editorial_d1_overrides.py"), {}),
         (py("scripts/test_blog_source_migrations.py"), {}),
         (py("scripts/test_blog_catalog_growth.py"), {}),
