@@ -425,7 +425,7 @@ export async function repairReviewedBlogLocalizedMeta(db) {
   const oldTitleHtml = escapeReviewedMetaHtml20261227(oldTitle);
   const oldDescriptionHtml = escapeReviewedMetaHtml20261227(oldDescription);
   if (!current.includes(oldTitleHtml) || !current.includes(oldDescriptionHtml)) {
-   throw Error("Blog index card metadata guard missing: " + slug + " | " + current.slice(0, 1800));
+   const cardTitle = current.match(/<h3>[\s\S]*?<\/h3>/i)?.[0] || ""; const cardDescription = current.match(/<p>[\s\S]*?<\/p>/i)?.[0] || ""; throw Error("Blog index card metadata guard missing: " + slug + " | " + cardTitle.slice(0, 100) + " | " + cardDescription.slice(0, 100));
   }
   const nextCard = current.split(oldTitleHtml).join(escapeReviewedMetaHtml20261227(nextTitle))
     .split(oldDescriptionHtml).join(escapeReviewedMetaHtml20261227(nextDescription));
