@@ -399,6 +399,7 @@ function replaceReviewedMetaHtml20261227(html, oldTitle, oldDescription, nextTit
 }
 export async function repairReviewedBlogLocalizedMeta(db) {
  const changes = [];
+ const oldTitles = new Map();
  for (const [slug, locales] of Object.entries(BLOG_META_REPAIR_20261227)) {
   for (const [locale, meta] of Object.entries(locales)) {
    if (locale === "en") continue;
@@ -409,14 +410,26 @@ export async function repairReviewedBlogLocalizedMeta(db) {
    try { content = JSON.parse(row.translated_json || ""); } catch { throw Error("Invalid localized Blog translation JSON: " + resource + " " + locale); }
    const oldTitle = BLOG_META_OLD_TITLES_20261227[slug][locale];
    if (content.title !== oldTitle || content.description !== BLOG_META_OLD_DESCRIPTION_20261227) throw Error("Blog metadata guard mismatch: " + resource + " " + locale);
+   oldTitles.set(locale + "|" + slug, oldTitle);
    const next = { ...content, title: meta.title, description: meta.description };
    next.mainHtml = replaceReviewedMetaHtml20261227(content.mainHtml, oldTitle, BLOG_META_OLD_DESCRIPTION_20261227, meta.title, meta.description);
    changes.push({ kind: "locale", locale, resource, old: row.translated_json, new: JSON.stringify(next) });
   }
  }
- const indexRows = new Map();
- for (const locale of Object.keys(BLOG_META_REPAIR_20261227.en ? BLOG_META_REPAIR_20261227 : {})) {
-  if (locale === "en") continue;
+ function replaceReviewedIndexCardMeta20261227(html, slug, oldTitle, oldDescription, nextTitle, nextDescription) {
+  const value = String(html || "");
+  const cards = [...value.matchAll(/<article class="news-card">[\s\S]*?<\/article>/gi)];
+  const card = cards.find(item => item[0].includes("/blog/" + slug + "/"));
+  if (!card) throw Error("Blog index card route guard missing: " + slug);
+  const current = card[0];
+  const oldTitleHtml = escapeReviewedMetaHtml20261227(oldTitle);
+  const oldDescriptionHtml = escapeReviewedMetaHtml20261227(oldDescription);
+  if (!current.includes(oldTitleHtml) || !current.includes(oldDescriptionHtml)) {
+   throw Error("Blog index card metadata guard missing: " + slug);
+  }
+  const nextCard = current.split(oldTitleHtml).join(escapeReviewedMetaHtml20261227(nextTitle))
+    .split(oldDescriptionHtml).join(escapeReviewedMetaHtml20261227(nextDescription));
+  return value.slice(0, card.index) + nextCard + value.slice(card.index + current.length);
  }
  for (const locale of ["es", "pt", "ru", "tr"]) {
   const resource = "page:/blog/";
@@ -426,13 +439,12 @@ export async function repairReviewedBlogLocalizedMeta(db) {
   try { content = JSON.parse(row.translated_json || ""); } catch { throw Error("Invalid localized Blog index JSON: " + locale); }
   let html = String(content.mainHtml || "");
   for (const [slug, locales] of Object.entries(BLOG_META_REPAIR_20261227)) {
-   const oldTitle = BLOG_META_OLD_TITLES_20261227[slug][locale];
+   const oldTitle = oldTitles.get(locale + "|" + slug);
    const meta = locales[locale];
-   const oldTitleHtml = escapeReviewedMetaHtml20261227(oldTitle);
-   const oldDescriptionHtml = escapeReviewedMetaHtml20261227(BLOG_META_OLD_DESCRIPTION_20261227);
-   if (!html.includes(oldTitleHtml) || !html.includes(oldDescriptionHtml)) throw Error("Blog index card metadata guard missing: " + locale + " " + slug);
-   html = html.split(oldTitleHtml).join(escapeReviewedMetaHtml20261227(meta.title))
-    .split(oldDescriptionHtml).join(escapeReviewedMetaHtml20261227(meta.description));
+   if (!oldTitle) throw Error("Missing detail metadata guard: " + locale + " " + slug);
+   html = replaceReviewedIndexCardMeta20261227(
+    html, slug, oldTitle, BLOG_META_OLD_DESCRIPTION_20261227, meta.title, meta.description
+   );
   }
   const prior = changes.find(item => item.resource === resource && item.locale === locale);
   if (prior) {
