@@ -381,6 +381,11 @@ def add_at_render(page,route,locale,series=None):
             product,breadcrumb,webpage,faq,product_id,breadcrumb_id,webpage_id=_product_nodes(page,route,locale,row)
             page=_update_existing(page,canonical,locale,title,description,product_id,breadcrumb_id,webpage_id,
                                   str(row.get("model") or ""),product["additionalProperty"],product.get("image",[]))
+            # The generic Product node update must not reintroduce D1 reviews
+            # after an owner-maintained visible review module was reconciled.
+            if 'id="xuyi-customer-reviews"' in page:
+                from product_reviews_source import _sync_product_schema_to_visible_reviews
+                page = _sync_product_schema_to_visible_reviews(page, str(row.get("model") or ""))
             types,_=_existing_schema(page)
             if "Product" not in types:nodes.append(product)
             if "BreadcrumbList" not in types:nodes.append(breadcrumb)
