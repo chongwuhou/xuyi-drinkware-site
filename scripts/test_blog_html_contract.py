@@ -6,7 +6,7 @@ from __future__ import annotations
 from blog_html_contract import validate_blog_html_contract
 
 
-def page(*, empty_index: int | None = None, related=None, english_step=False) -> str:
+def page(*, empty_index: int | None = None, related=None, english_step=False, english_defaults=False) -> str:
     parts = []
     for index in range(7):
         heading = "" if empty_index == index else f"Section {index}"
@@ -17,7 +17,17 @@ def page(*, empty_index: int | None = None, related=None, english_step=False) ->
         )
     links = "".join(f'<article><a href="/es/blog/{slug}/">Guide</a></article>' for slug in (related or []))
     step = "<p>Practical next step:</p>" if english_step else ""
-    return "".join(parts) + step + f'<section class="section blog-related">{links}</section>'
+    defaults = "".join(
+        f"<p>{text}</p>"
+        for text in (
+            "Buyer decision criteria, not XUYI certification, published MOQ or guaranteed delivery times. Verify the exact model and market requirements.",
+            "Need a quote for a specific model?",
+            "Send the model, expected order quantity, customization and destination market so the sourcing team can review the confirmed scope.",
+            "Request a Plastic Bottle Quote →",
+        )
+        if english_defaults
+    )
+    return "".join(parts) + step + defaults + f'<section class="section blog-related">{links}</section>'
 
 
 def test_valid_contract() -> None:
@@ -63,8 +73,24 @@ def test_related_and_ui_rejected() -> None:
         raise AssertionError(f"invalid rendered contract was accepted: {kwargs}")
 
 
+def test_english_default_ui_rejected_for_non_english() -> None:
+    try:
+        validate_blog_html_contract(
+            page(related=["one", "two", "three"], english_defaults=True),
+            slug="fixture",
+            locale="pt",
+            locale_prefix="/pt",
+            expected_related_slugs=["one", "two", "three"],
+        )
+    except ValueError:
+        return
+    raise AssertionError("English default Blog UI leaked into a non-English page")
+
+
 if __name__ == "__main__":
     test_valid_contract()
     test_empty_section_rejected()
     test_related_and_ui_rejected()
+    test_english_default_ui_rejected_for_non_english()
     print("XUYI_BLOG_HTML_CONTRACT_PASSED")
+
