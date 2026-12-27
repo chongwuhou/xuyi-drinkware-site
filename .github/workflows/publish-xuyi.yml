@@ -143,6 +143,22 @@ jobs:
           if [ -z "$batch_path" ]; then echo "A reviewed batch path is required for manual Blog publishing" >&2; exit 2; fi
           python scripts/publish_blog_batch.py "$batch_path"
 
+      # XUYI_ONE_SHOT_BLOG_CONTENT_REPAIR_20261227_START
+      - name: Source / Repair exact localized Blog content (one-shot)
+        if: steps.credential.outputs.ready == 'true' && github.event_name == 'push' && hashFiles('_local_ops/publish-20261227/content-repair.marker') != ''
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --silent --show-error --retry 2             -X POST             -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN"             -H "Content-Type: application/json"             -H "x-xuyi-publish-intent: explicit-owner-approval"             "$SITE_ORIGIN/api/admin/blog-batch"             --data '{"action":"repair-reviewed-localized-content-20261227"}'             | tee "$RUNNER_TEMP/xuyi-blog-content-repair.json"
+          python - "$RUNNER_TEMP/xuyi-blog-content-repair.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          payload=json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          if payload.get("success") is not True or payload.get("changed") != 12:
+              raise SystemExit("Expected exactly 12 guarded localized Blog content updates: "+repr(payload))
+          print("XUYI_LOCALIZED_BLOG_CONTENT_REPAIR_PASSED", payload["changed"])
+          PY
+      # XUYI_ONE_SHOT_BLOG_CONTENT_REPAIR_20261227_END
       - name: Source / Prepare stable IndexNow ownership key
         if: steps.credential.outputs.ready == 'true'
         shell: bash
