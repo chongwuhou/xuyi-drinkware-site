@@ -228,9 +228,14 @@ def _sync_product_schema_to_visible_reviews(markup, model):
             canonical_sku = visible_sku.replace(" (Transparent Variant)", "透明款")
             if canonical_sku != str(model):
                 continue
+            missing = object()
+            old_review = node.get("review", missing)
+            old_aggregate = node.get("aggregateRating", missing)
             node.pop("review", None)
             node.pop("aggregateRating", None)
             node.update(properties)
+            if old_review == node.get("review", missing) and old_aggregate == node.get("aggregateRating", missing):
+                return tag
             updated = True
             encoded = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
             return tag[:first] + encoded + tag[last:]
