@@ -1,0 +1,62 @@
+{
+  "batchDate": "2026-12-18",
+  "batchId": "2026-12-18-b2b-procurement-guides",
+  "type": "b2b-procurement-guides",
+  "sourceRevision": "b985ff3e603143c1c333373f53d92a97f936e6fd",
+  "sourceReview": {
+    "primaryAudience": "B2B buyers sourcing custom reusable water bottles for yoga studios, farmers-market merchandise and salon welcome kits.",
+    "intent": "Three distinct commercial-investigation and procurement questions grounded in existing site catalog and live supplier/industry topic evidence.",
+    "deduplication": "Verified absent from the 178-post English slug set before drafting; no same-intent split or synonym-only rewrite.",
+    "evidenceSources": [
+      "https://www.kodiak-wholesale.com/pages/custom-water-bottles-yoga-studios",
+      "https://www.ecowayhouseware.com/premium/wholesale-yoga-fitness-water-bottles/",
+      "https://kreat.com/yoga-water-bottle/",
+      "https://www.bulletinbottle.com/blog/wholesale-water-bottles-work-for-retail-stores/",
+      "https://fourthwall.com/make-your-own/farmers-market-merch",
+      "https://www.customink.com/blog/custom-drinkware-guide/",
+      "https://www.siratim.com/industries/salons-barber-shops/",
+      "https://bottledevents.com/private-label-water-for-fitness-gyms-and-spas",
+      "https://www.brimdrinkware.com/industries/gyms-studios"
+    ],
+    "qualityNotes": "Answer-first, seven topic sections, ten-point checklist, four-question FAQ set, three product links, three complementary related links, localized title/description/alt/FAQ/copy, no invented MOQ/price/certification/customer/test claim."
+  },
+  "slugs": [
+    "how-should-yoga-studios-source-custom-wholesale-water-bottles-for-members-and-retail",
+    "what-should-retailers-check-before-ordering-reusable-water-bottles-for-farmers-market-merchandise",
+    "how-should-salons-source-custom-reusable-water-bottles-for-client-welcome-kits"
+  ],
+  "media": [
+    {
+      "path": "/media/blog/yoga-studio-wholesale-water-bottles-20261218.webp",
+      "sourcePath": "_local_ops/publish-20261218/yoga-cover.webp",
+      "sha256": "2a0daa91c13a7e97de090be4dbc9045f3fbc50bf7fdd9338e89930b8af222994"
+    },
+    {
+      "path": "/media/blog/farmers-market-reusable-water-bottles-20261218.webp",
+      "sourcePath": "_local_ops/publish-20261218/farmers-cover.webp",
+      "sha256": "464bf60430281867176ae4466df98256a1a9066c4ca1d0f795f86e55a72e907e"
+    },
+    {
+      "path": "/media/blog/salon-client-welcome-kit-water-bottles-20261218.webp",
+      "sourcePath": "_local_ops/publish-20261218/salon-cover.webp",
+      "sha256": "9ce1d078d5d306872dca126c0277fb711890bcb00dbe000ec8a3dabb3f3f8028"
+    }
+  ],
+  "qualityGates": {
+    "sourcePreparation": "passed",
+    "localValidation": "passed",
+    "coverEditorialGate": "passed",
+    "translations": "12/12 passed",
+    "d1ConflictCheck": "passed",
+    "publishedLocales": "5",
+    "expectedDetailPages": "15",
+    "onlineDetailPages": "15/15 HTTP 200",
+    "onlineLists": "5/5 include all three slugs",
+    "onlineMedia": "3/3 HTTP 200 image/webp with matching SHA-256",
+    "onlineSitemap": "15/15 article URLs present",
+    "onlineStructuredData": "15/15 BlogPosting, FAQPage, BreadcrumbList and visible FAQ aligned"
+  },
+  "d1PublishRevisionBefore": 1138,
+  "d1PublishRevisionAfter": 1139,
+  "publishedAt": "2026-12-18T01:02:26.477989+00:00"
+}

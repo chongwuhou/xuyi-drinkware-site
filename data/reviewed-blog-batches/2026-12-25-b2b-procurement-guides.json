@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "batchId": "2026-12-25-b2b-procurement-guides",
+  "publishedAt": "2026-12-25",
+  "sourceRevision": "5395b6172c25f6437d11931ea99bd4bbc7dd12f1",
+  "publishRevisionBefore": 1147,
+  "publishRevisionAfter": 1152,
+  "locales": [
+    "en",
+    "es",
+    "pt",
+    "ru",
+    "tr"
+  ],
+  "slugs": [
+    "what-should-buyers-ask-about-custom-water-bottle-sample-fees-before-an-oem-project",
+    "how-should-private-label-brands-plan-product-photos-for-a-reusable-water-bottle-retail-launch",
+    "what-should-buyers-confirm-about-retail-water-bottle-packaging-inserts-before-a-wholesale-order"
+  ],
+  "media": [
+    {
+      "path": "/media/blog/custom-water-bottle-sample-fee-oem-project-20261225.webp",
+      "sha256": "2060301e7da85db7ee052a4f8f4bcc09a58d75704f2403600d993d8991311de2",
+      "dimensions": "1200x800",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "/media/blog/private-label-water-bottle-product-photography-20261225.webp",
+      "sha256": "fa56159353b82351bdcdaffee61b36137b1787bd86e68aff60e33255adf791865",
+      "dimensions": "1200x800",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "/media/blog/retail-water-bottle-packaging-insert-wholesale-20261225.webp",
+      "sha256": "8cc832f64aec4ab218b912ef7ad4dbad85e2465eaa9773a1f1dce90eac51ae74",
+      "dimensions": "1200x800",
+      "contentType": "image/webp"
+    }
+  ],
+  "workflowRun": {
+    "runNumber": 1407,
+    "runId": 51864932889,
+    "commit": "5395b6172c25f6437d11931ea99bd4bbc7dd12f1",
+    "url": "https://github.com/chongwuhou/xuyi-drinkware-site/actions/runs/51864932889",
+    "buildAndValidate": "success",
+    "deployAndVerify": "success"
+  },
+  "onlineVerification": {
+    "details": "Workflow live gate passed 15/15 localized detail URLs, 15/15 localized Blog list checks and 3/3 media checks. Final independent post-cleanup verification follows."
+  },
+  "cleanup": {
+    "oneShotBridgeRemoved": true,
+    "batchInputRemoved": true
+  }
+}
