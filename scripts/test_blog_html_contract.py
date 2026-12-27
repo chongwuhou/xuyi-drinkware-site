@@ -3,7 +3,7 @@
 # This file is intentionally under scripts/ so the standard release gate runs it.
 from __future__ import annotations
 
-from scripts.blog_html_contract import validate_blog_html_contract
+from blog_html_contract import validate_blog_html_contract
 
 
 def page(*, empty_index: int | None = None, related=None, english_step=False) -> str:
