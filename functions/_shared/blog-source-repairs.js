@@ -425,7 +425,7 @@ export async function repairReviewedBlogLocalizedMeta(db) {
   const oldTitleHtml = escapeReviewedMetaHtml20261227(oldTitle);
   const oldDescriptionHtml = escapeReviewedMetaHtml20261227(oldDescription);
   if (!current.includes(oldTitleHtml) || !current.includes(oldDescriptionHtml)) {
-   throw Error("Blog index card metadata guard missing: " + slug);
+   throw Error("Blog index card metadata guard missing: " + slug + " | " + current.slice(0, 1800));
   }
   const nextCard = current.split(oldTitleHtml).join(escapeReviewedMetaHtml20261227(nextTitle))
     .split(oldDescriptionHtml).join(escapeReviewedMetaHtml20261227(nextDescription));
