@@ -1,0 +1,2565 @@
+{
+  "batchId": "2026-12-27-b2b-procurement-guides",
+  "createdAt": "2026-12-27T00:09:42.365652Z",
+  "sourceLocale": "en",
+  "sourceReview": {
+    "batchId": "2026-12-27-b2b-procurement-guides",
+    "createdAt": "2026-12-27T00:09:42.365652Z",
+    "auditedBlogSlugs": [
+      "airport-rail-station-travel-retail-water-bottles-wholesale",
+      "apartment-resident-welcome-kit-branded-water-bottles-bulk",
+      "are-plastic-water-bottles-dishwasher-safe",
+      "auto-dealership-branded-water-bottles-bulk",
+      "bicycle-shop-water-bottle-cage-fit-wholesale-buying",
+      "bookstore-author-signing-reusable-bottles-wholesale",
+      "bottle-factory-rfq-template",
+      "bpa-free-plastic-water-bottle-sourcing",
+      "bulk-buyers-compare-plastic-water-bottle-wall-thickness-weight",
+      "bulk-water-bottles-for-school-student-programs",
+      "can-you-put-hot-water-in-plastic-water-bottle",
+      "car-cup-holder-water-bottle-fit-wholesale-checklist",
+      "city-sightseeing-tour-guest-water-bottle-kits-wholesale",
+      "clear-plastic-water-bottle-quality-wholesale-check",
+      "coffee-shop-branded-water-bottles-wholesale",
+      "compare-custom-plastic-water-bottle-suppliers-bulk-order",
+      "compare-oem-water-bottle-quotes-like-for-like",
+      "construction-site-crew-water-bottles-bulk-procurement",
+      "convenience-store-reusable-water-bottle-wholesale-assortment",
+      "corporate-gift-water-bottles-multi-office-rollout-checklist",
+      "corporate-training-workshop-water-bottles-wholesale",
+      "corporate-wellness-water-bottle-bulk-sourcing",
+      "corporate-wellness-water-bottle-capacity-bulk-order",
+      "coworking-space-member-welcome-kit-water-bottles-wholesale",
+      "custom-logo-water-bottle-checklist",
+      "custom-water-bottle-color-capacity-logo-matrix",
+      "custom-water-bottle-color-matching-pantone-guide",
+      "custom-water-bottle-deposit-checklist",
+      "custom-water-bottle-export-carton-packing-planning",
+      "custom-water-bottle-export-packaging",
+      "custom-water-bottle-landed-cost-checklist-importers",
+      "custom-water-bottle-logo-printing-methods-bulk-order",
+      "custom-water-bottle-mold-cost-lead-time",
+      "custom-water-bottle-moq-pricing",
+      "custom-water-bottle-moq-quote-checklist-importers",
+      "custom-water-bottle-reorder-planning-lead-time-buffer",
+      "cycling-race-branded-sports-water-bottles-bulk-procurement",
+      "distributor-bottle-component-change-control-checklist",
+      "ecommerce-private-label-water-bottle-marketplace-launch-checklist",
+      "fitness-studio-branded-shaker-bottle-member-kit-wholesale",
+      "functional-training-gym-member-bottles-wholesale",
+      "golf-club-pro-shop-reusable-water-bottles-wholesale",
+      "homeware-store-reusable-water-bottles-wholesale",
+      "hotel-resort-reusable-water-bottle-guest-amenity-sourcing",
+      "hotel-welcome-kit-water-bottle-sourcing-checklist",
+      "how-can-buyers-compare-wholesale-water-bottle-closure-cleaning-routines",
+      "how-can-buyers-compare-wholesale-water-bottle-samples-without-mixing-variants",
+      "how-can-distributors-build-a-water-bottle-supplier-handover-pack-for-repeat-orders",
+      "how-can-distributors-set-a-wholesale-water-bottle-after-sales-service-policy",
+      "how-can-distributors-write-reusable-water-bottle-defect-returns-policy-before-wholesale-order",
+      "how-can-importers-compare-custom-water-bottle-moq-when-ordering-multiple-colors",
+      "how-can-importers-plan-wholesale-water-bottle-reorder-quantities",
+      "how-can-importers-source-replacement-lids-and-spare-parts-for-wholesale-water-bottles",
+      "how-can-importers-test-water-bottle-label-adhesion-and-logo-durability-before-bulk-production",
+      "how-can-retailers-approve-water-bottle-unit-of-measure-and-case-pack-data-before-erp-upload",
+      "how-can-retailers-reduce-wrong-sku-returns-on-custom-water-bottle-orders",
+      "how-do-retail-buyers-approve-color-logo-and-material-on-a-custom-bottle-sample",
+      "how-do-retailers-plan-a-reusable-water-bottle-launch-with-sample-gates",
+      "how-should-b2b-buyers-build-a-water-bottle-sample-retention-file-for-repeat-orders",
+      "how-should-b2b-buyers-choose-plastic-water-bottle-material-for-hot-climate-distribution",
+      "how-should-buyers-approve-a-wholesale-water-bottle-sample-before-mass-production",
+      "how-should-buyers-compare-logo-printing-methods-for-custom-plastic-water-bottles",
+      "how-should-buyers-run-a-pilot-order-before-private-label-water-bottle-launch",
+      "how-should-buyers-source-wholesale-water-bottles-with-straws-for-gym-and-outdoor-retail",
+      "how-should-construction-companies-source-custom-water-bottles-for-job-site-crews",
+      "how-should-distributors-build-a-b2b-water-bottle-sales-sample-kit-for-buyers",
+      "how-should-distributors-measure-water-bottle-sell-through-before-reordering",
+      "how-should-distributors-plan-replacement-lid-stock-for-long-running-bottle-programs",
+      "how-should-distributors-plan-water-bottle-carton-labels-for-retail-and-3pl-receiving",
+      "how-should-distributors-test-reusable-water-bottle-stability-before-a-wholesale-order",
+      "how-should-employers-source-custom-reusable-water-bottles-for-new-hire-onboarding-kits",
+      "how-should-event-rental-companies-source-reusable-water-bottles-for-weddings-and-conferences",
+      "how-should-healthcare-conference-organizers-source-branded-reusable-water-bottles-in-bulk",
+      "how-should-importers-confirm-straw-lid-handle-and-bottle-body-compatibility-before-bulk-order",
+      "how-should-importers-plan-a-mixed-sku-water-bottle-order-for-wholesale",
+      "how-should-importers-test-water-bottle-carry-handles-before-a-wholesale-order",
+      "how-should-importers-use-a-water-bottle-supplier-capability-questionnaire-before-an-oem-order",
+      "how-should-outdoor-festival-organizers-plan-custom-water-bottles-for-registration-and-volunteers",
+      "how-should-private-label-brands-plan-product-photos-for-a-reusable-water-bottle-retail-launch",
+      "how-should-real-estate-brokerages-source-branded-reusable-water-bottles-for-open-houses",
+      "how-should-retailers-source-two-way-drinking-cups-for-convenience-stores",
+      "how-should-retailers-test-a-small-water-bottle-color-range-before-reordering",
+      "how-should-salons-source-custom-reusable-water-bottles-for-client-welcome-kits",
+      "how-should-wholesalers-build-a-multi-capacity-water-bottle-assortment-for-retail-shelves",
+      "how-should-yoga-studios-source-custom-wholesale-water-bottles-for-members-and-retail",
+      "how-to-start-private-label-water-bottle-brand",
+      "how-to-vet-plastic-water-bottle-factory-bulk-order",
+      "importer-carton-pallet-planning-wholesale-water-bottles",
+      "importers-match-wholesale-water-bottle-dimensions-retail-shelves",
+      "kids-water-bottle-procurement",
+      "marathon-race-participant-water-bottles-bulk-procurement",
+      "mixed-color-size-water-bottle-wholesale-order",
+      "multi-size-water-bottle-cap-compatibility-buyer-guide",
+      "museum-gift-shop-custom-water-bottles-wholesale",
+      "music-festival-branded-water-bottles-bulk-merchandise",
+      "nonprofit-fundraiser-custom-water-bottles-wholesale",
+      "oem-plastic-water-bottles-hospitality-event-programs",
+      "oem-two-way-drinking-cup-rfq-comparable-factory-quotes",
+      "oem-vs-odm-plastic-water-bottles",
+      "outdoor-gear-retailer-hiking-water-bottles-wholesale",
+      "outdoor-tour-operator-group-water-bottle-wholesale",
+      "parks-recreation-water-bottle-bulk-procurement",
+      "pilates-studio-private-label-water-bottles-wholesale",
+      "plastic-bottle-material-selection",
+      "plastic-water-bottle-finish-private-label-launch",
+      "plastic-water-bottle-food-contact-compliance-checklist",
+      "private-label-gym-water-bottle-material-selection-guide",
+      "private-label-water-bottle-care-card",
+      "recycled-plastic-water-bottle-food-contact-wholesale",
+      "replacement-water-bottle-lids-bulk",
+      "restaurant-groups-reusable-water-bottles-multi-location-sourcing",
+      "retail-checkout-barcode-scan-proof-curved-water-bottles",
+      "retail-custom-water-bottle-color-variant-reorder-control",
+      "retail-product-data-sheet-custom-water-bottles",
+      "retail-ready-custom-plastic-water-bottle-assortment-playbook",
+      "school-distributor-kids-water-bottle-bulk-procurement",
+      "seasonal-wholesale-water-bottle-storage-release-checklist",
+      "shaker-bottle-wholesale",
+      "shelf-ready-water-bottle-display-tray-store-opening-trial",
+      "soccer-academy-team-water-bottles-bulk-buying",
+      "spa-wellness-retreat-guest-water-bottles-wholesale",
+      "sports-bottle-vs-water-jug",
+      "sports-retail-reusable-water-bottle-bulk-reorder-testing",
+      "sports-water-bottle-customization",
+      "subscription-box-private-label-water-bottle-fulfillment-sourcing",
+      "summer-camp-reusable-water-bottles-group-order",
+      "supplement-brand-shaker-bottle-bundle-oem-sourcing",
+      "sustainable-lifestyle-store-reusable-bottles-wholesale",
+      "tennis-club-team-water-bottles-bulk-buying",
+      "trade-show-promotional-water-bottle-deadline-procurement",
+      "tritan-bottle-yellowing-causes-prevention",
+      "tritan-vs-pp-petg-pc",
+      "university-bookstore-custom-water-bottles-wholesale",
+      "warehouse-staff-custom-water-bottles-bulk-procurement",
+      "water-bottle-cap-types-bulk-guide",
+      "water-bottle-capacity-sizes-wholesale",
+      "water-bottle-dimension-tolerance-sheet-wholesale",
+      "water-bottle-lid-leakproof-testing",
+      "water-bottle-logo-printing-methods",
+      "water-bottle-quality-control-checklist",
+      "water-bottle-sample-approval-checklist",
+      "water-bottle-supplier-change-notice-repeat-order-approval",
+      "what-material-documents-should-buyers-request-for-plastic-water-bottles",
+      "what-should-a-multi-destination-wholesale-water-bottle-allocation-sheet-include",
+      "what-should-a-wholesale-plastic-water-bottle-quality-agreement-include-before-sampling",
+      "what-should-a-wholesale-water-bottle-commercial-invoice-packing-list-include-before-export",
+      "what-should-a-wholesale-water-bottle-supplier-handover-pack-include-before-shipment",
+      "what-should-buyers-ask-about-custom-water-bottle-sample-fees-before-an-oem-project",
+      "what-should-buyers-check-before-approving-custom-water-bottle-color-and-logo-samples",
+      "what-should-buyers-check-before-ordering-measurement-marked-water-bottles-in-bulk",
+      "what-should-buyers-check-on-a-curved-plastic-water-bottle-before-approving-a-printed-logo",
+      "what-should-buyers-check-on-a-custom-water-bottle-care-label-before-retail-launch",
+      "what-should-buyers-compare-before-ordering-custom-plastic-water-bottles-in-bulk",
+      "what-should-buyers-confirm-about-retail-water-bottle-packaging-inserts-before-a-wholesale-order",
+      "what-should-buyers-confirm-about-water-bottle-neck-finish-and-cap-thread-before-a-bulk-order",
+      "what-should-buyers-include-in-wholesale-water-bottle-carton-drop-test-plan-before-shipment",
+      "what-should-buyers-put-in-a-wholesale-water-bottle-technical-specification-sheet-before-requesting-quotes",
+      "what-should-buyers-request-in-a-plastic-water-bottle-coa-and-test-report-before-shipment",
+      "what-should-buyers-test-before-ordering-two-way-drinking-cups-in-bulk",
+      "what-should-buyers-verify-before-approving-a-wholesale-water-bottle-packing-change",
+      "what-should-buyers-verify-before-using-dishwasher-safe-plastic-water-bottle-claims",
+      "what-should-conference-organizers-confirm-before-ordering-custom-water-bottles-for-delegate-kits",
+      "what-should-distributors-confirm-before-using-multilingual-water-bottle-packaging-labels",
+      "what-should-ecommerce-brands-confirm-before-choosing-wholesale-water-bottle-packaging",
+      "what-should-importers-confirm-about-mixed-sku-water-bottle-case-packing-before-shipment",
+      "what-should-importers-confirm-when-water-bottle-artwork-changes-between-markets",
+      "what-should-importers-define-for-water-bottle-surface-finish-and-scratch-acceptance-before-production",
+      "what-should-importers-prepare-before-listing-custom-water-bottles-on-an-online-marketplace",
+      "what-should-importers-record-for-wholesale-water-bottle-batch-traceability",
+      "what-should-importers-record-when-wholesale-water-bottle-cartons-contain-mixed-skus",
+      "what-should-race-organizers-check-before-ordering-custom-5k-water-bottles",
+      "what-should-restaurant-buyers-check-before-ordering-reusable-water-bottles-for-catering-teams",
+      "what-should-retailers-check-before-ordering-reusable-water-bottles-for-farmers-market-merchandise",
+      "what-should-universities-check-before-ordering-custom-water-bottles-for-orientation",
+      "what-should-wholesale-water-bottle-buyers-check-in-a-pre-shipment-inspection-report",
+      "what-should-wholesale-water-bottle-buyers-prepare-for-gtin-and-case-labels-before-retail-delivery",
+      "which-water-bottle-closure-type-best-wholesale-order",
+      "wholesale-500ml-750ml-water-bottle-order-planning-guide",
+      "wholesale-ecommerce-water-bottle-packaging-fulfillment-guide",
+      "wholesale-plastic-water-bottle-buying-guide",
+      "wholesale-reusable-bottle-retail-assortment-checklist",
+      "wholesale-shaker-kit-missing-component-packout-check",
+      "wholesale-water-bottle-artwork-proof-approval-checklist",
+      "wholesale-water-bottle-cap-opening-force-checklist",
+      "wholesale-water-bottle-carton-label-3pl-retail-checklist",
+      "wholesale-water-bottle-distributor-assortment-planning",
+      "wholesale-water-bottle-handle-strap-test",
+      "wholesale-water-bottle-leak-test-sample-approval-guide",
+      "wholesale-water-bottle-peg-hook-display-strip-store-trial",
+      "wholesale-water-bottle-purchase-order-approved-sample-substitution",
+      "wholesale-water-bottle-quality-control-checklist",
+      "wholesale-water-bottle-receiving-inspection",
+      "wholesale-water-bottle-refill-station-fit-checklist",
+      "wholesale-water-bottle-rfq-oem-pricing-checklist",
+      "why-does-reusable-water-bottle-smell-bad",
+      "workplace-refill-station-reusable-bottle-bulk-sourcing"
+    ]
+  },
+  "media": [
+    {
+      "path": "/media/blog/water-bottle-cleaning-brush-bundle-wholesale-20261227.webp",
+      "sourcePath": "../assets/blog/water-bottle-cleaning-brush-bundle-wholesale-20261227.webp",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "/media/blog/reusable-water-bottle-multi-lid-set-retail-20261227.webp",
+      "sourcePath": "../assets/blog/reusable-water-bottle-multi-lid-set-retail-20261227.webp",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "/media/blog/water-bottle-accessory-carton-dimensions-importer-20261227.webp",
+      "sourcePath": "../assets/blog/water-bottle-accessory-carton-dimensions-importer-20261227.webp",
+      "contentType": "image/webp"
+    }
+  ],
+  "posts": [
+    {
+      "slug": "what-should-buyers-confirm-before-ordering-water-bottle-and-cleaning-brush-bundles",
+      "title": "What Should Buyers Confirm Before Ordering Water Bottle and Cleaning Brush Bundles?",
+      "description": "A practical wholesale buyer checklist for defining bottle-and-cleaning-brush bundles, component fit, protective packing, barcode units and reorder records.",
+      "intro": "Before ordering a water bottle and cleaning brush bundle, define the sellable unit rather than treating the brush as a free extra. Confirm the bottle model, closure, capacity, brush type, fit, separate bagging, retail pack, barcode and case quantity. A bundle should be checked as one commercial configuration: the brush must arrive protected, the contents must be counted, and the supplier's packing record must match the item that a retailer or customer will receive. Public packaging guidance supports checking the bottle, accessories and carton together; the exact brush material, dimensions, bundle quantity and packing method still need confirmation in the current project quote.",
+      "category": "WHOLESALE BOTTLE AND CLEANING BRUSH BUNDLE PLANNING",
+      "cover": "/media/blog/water-bottle-cleaning-brush-bundle-wholesale-20261227.webp",
+      "coverAlt": "Wholesale buyer inspecting a reusable water bottle and cleaning brush bundle beside protective packaging",
+      "sections": [
+        {
+          "heading": "1. Define the bundle as a sellable unit",
+          "paragraph": "The first question is not whether a brush can fit inside a bottle; it is what the buyer intends to sell, pick, scan and replenish. Write one bundle definition with the bottle SKU, closure, capacity in ml and approximate oz class, brush type, quantity, protective bag, retail box or polybag, insert, barcode and master-carton count. If the brush is an optional add-on, give it a separate SKU and a separate price line. If it is included, the bundle needs one clear unit of measure and one pack-out record. This prevents a supplier from quoting a bottle plus a loose accessory while the buyer's warehouse expects a complete retail set. A bundle is commercially ready only when the physical contents, label and replenishment rule describe the same item."
+        },
+        {
+          "heading": "2. Match the brush to the bottle and the cleaning task",
+          "paragraph": "A long brush, a narrow straw brush and a small cap-detail brush do not answer the same use case. Ask which opening, neck, straw or lid channel each brush is intended to reach, then verify the fit on the exact bottle and closure sample. The buyer should record brush length, head shape, handle material, bristle or sponge construction if specified, and whether the accessory is meant for a particular component or only for general care. Do not convert a visible brush into a performance claim about hygiene or cleaning effectiveness. The useful evidence is a physical fit check, an approved component description and a packing count. If the bottle family has multiple capacities or closures, test the brush against every sellable configuration instead of assuming that one long handle works across the family."
+        },
+        {
+          "heading": "3. Keep bristles and bottle surfaces protected in the pack",
+          "paragraph": "Brushes can create a packing problem even when they are useful accessories. Loose bristles can shed into a bottle, a metal stem can scratch a finished surface, and a wet or unventilated accessory can create a care issue before the product reaches a shelf. Ask the supplier to show the proposed bundle pack-out: whether the brush is separately bagged, sleeved, held in a tray or placed outside the bottle; how the bottle opening is protected; and how the accessory is counted during inspection. Use an open-box photo or packing layout that identifies each component. The buyer does not need to prescribe one universal packaging method, but does need a reproducible method that protects the product and lets the receiving team verify contents without dismantling every case."
+        },
+        {
+          "heading": "4. Decide whether the brush is inside, beside or separately sold",
+          "paragraph": "The same bottle and brush can become three different commercial offers: a single retail set, a bottle with an accessory packed beside it, or a bottle SKU plus a separately sold replacement brush. Each choice affects the barcode, shelf label, product description, carton count, returns handling and reorder quantity. Write the decision into the RFQ and sample approval rather than leaving it to the packer. If the brush is outside the retail box, state whether it belongs to the same sellable unit. If it is a replacement item, make the replacement SKU and bag label traceable. If the marketplace listing includes the brush in its title, the shipped unit must contain it. This simple unit-of-measure decision prevents missing-component complaints that are actually caused by an unclear offer."
+        },
+        {
+          "heading": "5. Check bundle quantity and colour logic before quoting",
+          "paragraph": "A bundle quote needs more than the number of bottles. Record the number of brushes per retail unit, the number of retail units per master carton and whether each bottle colour receives the same brush and pack. If a colour assortment uses different bottle capacities or closures, list each configuration separately. Ask how the supplier applies the production or packing minimum: to the bottle body, to the brush, to the bundle, to each colour or to the complete carton. Never infer a bundle MOQ from a generic bottle MOQ. The purpose of the comparison is to make like-for-like offers visible. A lower bottle unit price can be misleading if the brush, bag, insert or carton is added later as an unpriced component."
+        },
+        {
+          "heading": "6. Inspect the complete set, not just the bottle",
+          "paragraph": "At sample approval, inspect the bottle, closure, brush, bag, insert and outer pack as one unit. Count the components; try the brush on the intended opening or channel; check that the bag or sleeve prevents movement; compare the colour and decoration with the approved bottle; and photograph the open pack and closed retail unit. Record the model, variant, capacity, component list, revision and reviewer. If a brush is only shown in a supplier photo, mark its material, size or fit as pending rather than approving it by image. If the retail box changes after the sample, open a new pack-out review. The approval should answer what is inside the bundle and what the buyer will inspect at receiving."
+        },
+        {
+          "heading": "7. Build the reorder record around components",
+          "paragraph": "A good bundle can fail on its second order when the buyer remembers the bottle but not the accessory rule. Keep a component bill of materials with the bottle SKU, lid or closure, brush SKU or description, quantity, bagging, insert, barcode and case pack. Link the record to the approved sample photos and the supplier's packing instruction. When a reorder changes a lid, capacity, colour, brush or package, identify the changed line and repeat the relevant fit and pack-out checks. Do not let a generic phrase such as cleaning set or bottle kit stand in for the actual components. The reorder record should allow purchasing, quality, warehouse and customer service to describe the same bundle without relying on memory or a product image alone."
+        }
+      ],
+      "checklist": [
+        "Sellable bundle unit and unit of measure written",
+        "Bottle model, closure, capacity and colour identified",
+        "Brush type, quantity and intended fit recorded",
+        "Brush protection or separate bagging shown",
+        "Retail pack and master-carton pack-out defined",
+        "Bundle barcode and replacement-SKU decision made",
+        "Colour and capacity combinations separated",
+        "Bundle quantity and MOQ basis asked in the RFQ",
+        "Complete set inspected and photographed",
+        "Component bill of materials retained for reorder"
+      ],
+      "faqs": [
+        {
+          "question": "Should a cleaning brush be packed inside a reusable water bottle?",
+          "answer": "Not by default. Ask the supplier to show the approved pack-out and confirm that the brush is protected, counted and appropriate for the bottle opening or channel. A separate bag, sleeve or tray may be more suitable than loose placement."
+        },
+        {
+          "question": "Does a bottle-and-brush bundle use the same MOQ as the bottle?",
+          "answer": "Do not assume so. Ask whether the minimum applies to the bottle, brush, complete bundle, colour, packaging or master carton, and have the quote identify the basis."
+        },
+        {
+          "question": "How can buyers prevent missing brush complaints?",
+          "answer": "Define the bundle as a sellable unit with a component list, barcode, pack-out photo and receiving count. If the brush is optional or separately sold, give it a separate SKU and description."
+        },
+        {
+          "question": "Can one brush fit every bottle capacity?",
+          "answer": "Only after a physical fit check. Verify the brush against each relevant opening, closure or straw channel; do not infer fit from a shared bottle family name."
+        }
+      ],
+      "matrix": {
+        "title": "Bottle-and-brush bundle decision matrix",
+        "intro": "Compare the commercial unit and the evidence needed before a wholesale order.",
+        "head": [
+          "Decision",
+          "Buyer question",
+          "Evidence to retain"
+        ],
+        "rows": [
+          [
+            "Sellable unit",
+            "Is the brush included or separate?",
+            "SKU and unit definition"
+          ],
+          [
+            "Fit",
+            "Which opening or channel does it reach?",
+            "Physical fit check"
+          ],
+          [
+            "Pack-out",
+            "How are bottle and brush protected?",
+            "Open-box photo or layout"
+          ],
+          [
+            "Reorder",
+            "How is the bundle replenished?",
+            "Component bill of materials"
+          ]
+        ]
+      },
+      "evidence": {
+        "insight": "Public packaging and private-label bundle guidance commonly treats the bottle, accessories, retail unit and carton as connected decisions. It supports a verification method, not a universal brush material, MOQ, price or cleaning-performance claim.",
+        "next_step": "Send the exact bottle model, closure, capacity, brush type, quantity, retail unit and destination to the supplier and request a component-level quote plus an open-pack sample photo.",
+        "sources": [
+          {
+            "label": "XUYI reusable plastic water bottle catalogue",
+            "url": "https://xuyibottles.com/products/"
+          },
+          {
+            "label": "Custom water bottle packaging guide",
+            "url": "https://waterbottleworks.com/guide/customization/water-bottle-packaging/"
+          },
+          {
+            "label": "Bottle and tumbler brush bundles: sizing and packing",
+            "url": "https://puyunsm.com/insights/bottle-and-tumbler-brush-bundles-sizing-packing-private-label.html"
+          },
+          {
+            "label": "Custom drinkware packaging guide",
+            "url": "https://funzlife.com/custom-drinkware-packaging-guide/"
+          }
+        ]
+      },
+      "related": [
+        "wholesale-shaker-kit-missing-component-packout-check",
+        "what-should-buyers-confirm-about-retail-water-bottle-packaging-inserts-before-a-wholesale-order",
+        "what-should-ecommerce-brands-confirm-before-choosing-wholesale-water-bottle-packaging"
+      ],
+      "product_notes": [
+        {
+          "sku": "2030",
+          "section": 1,
+          "label": {
+            "en": "Model 2030",
+            "es": "Modelo 2030",
+            "pt": "Modelo 2030",
+            "ru": "Модель 2030",
+            "tr": "Model 2030"
+          },
+          "text": {
+            "en": "Use {product} as a bundle candidate only after the bottle, brush, closure and retail unit are confirmed as one sellable configuration.",
+            "es": "Use {product} como candidato de kit solo después de confirmar botella, cepillo, cierre y unidad minorista como una configuración vendible.",
+            "pt": "Use {product} como candidato de kit só depois de confirmar garrafa, escova, fecho e unidade de venda como uma configuração.",
+            "ru": "Рассматривайте {product} как вариант набора только после подтверждения бутылки, щётки, крышки и продаваемой единицы.",
+            "tr": "{product} modelini set adayı olarak ancak şişe, fırça, kapak ve satılabilir birim birlikte teyit edildikten sonra kullanın."
+          }
+        },
+        {
+          "sku": "2059",
+          "section": 2,
+          "label": {
+            "en": "Model 2059",
+            "es": "Modelo 2059",
+            "pt": "Modelo 2059",
+            "ru": "Модель 2059",
+            "tr": "Model 2059"
+          },
+          "text": {
+            "en": "Use {product} to compare a physical bottle-and-brush sample, not to assume a standard accessory pack or cleaning claim.",
+            "es": "Use {product} para comparar una muestra física de botella y cepillo, no para asumir un pack o una afirmación de limpieza estándar.",
+            "pt": "Use {product} para comparar uma amostra física de garrafa e escova, não para assumir um pack ou alegação padrão de limpeza.",
+            "ru": "Используйте {product} для сравнения физического образца бутылки и щётки, а не для предположения о стандартной комплектации.",
+            "tr": "{product} modelini şişe ve fırçanın fiziksel numunesini karşılaştırmak için kullanın; standart aksesuar paketi varsaymayın."
+          }
+        },
+        {
+          "sku": "2095",
+          "section": 3,
+          "label": {
+            "en": "Model 2095",
+            "es": "Modelo 2095",
+            "pt": "Modelo 2095",
+            "ru": "Модель 2095",
+            "tr": "Model 2095"
+          },
+          "text": {
+            "en": "List {product} in the RFQ only after the supplier separates the bottle SKU, accessory quantity, bagging, barcode and case-pack records.",
+            "es": "Incluya {product} en el RFQ solo después de separar SKU de botella, cantidad de accesorios, bolsa, código de barras y caja.",
+            "pt": "Inclua {product} no RFQ só depois de separar SKU da garrafa, quantidade de acessórios, embalagem, código de barras e caixa.",
+            "ru": "Включайте {product} в RFQ после раздельной фиксации SKU бутылки, количества аксессуаров, пакета, штрихкода и короба.",
+            "tr": "{product} modelini RFQ'ya ancak şişe SKU'su, aksesuar adedi, poşet, barkod ve koli bilgisi ayrıldıktan sonra ekleyin."
+          }
+        }
+      ],
+      "buyerDecisionTable": {
+        "title": "Bottle-and-brush bundle decision matrix",
+        "intro": "Compare the commercial unit and the evidence needed before a wholesale order.",
+        "head": [
+          "Decision",
+          "Buyer question",
+          "Evidence to retain"
+        ],
+        "rows": [
+          [
+            "Sellable unit",
+            "Is the brush included or separate?",
+            "SKU and unit definition"
+          ],
+          [
+            "Fit",
+            "Which opening or channel does it reach?",
+            "Physical fit check"
+          ],
+          [
+            "Pack-out",
+            "How are bottle and brush protected?",
+            "Open-box photo or layout"
+          ],
+          [
+            "Reorder",
+            "How is the bundle replenished?",
+            "Component bill of materials"
+          ]
+        ]
+      },
+      "updated": "2026-12-27",
+      "publishedAt": "2026-12-27",
+      "locales": {
+        "es": {
+          "title": "¿Qué deben confirmar los compradores antes de pedir kits de botella y cepillo de limpieza?",
+          "description": "Practical B2B procurement checklist for components, compatibility, packaging and reorder control.",
+          "intro": "Defina la unidad vendible completa: botella, cierre, capacidad, cepillo, proteccion, envase, codigo y caja. El kit debe aprobarse con una muestra abierta y una lista de materiales que pueda usarse para la reposicion.",
+          "category": "PLANIFICACION DE KITS MAYORISTAS",
+          "coverAlt": "Wholesale buyer inspecting a reusable water bottle and cleaning brush bundle beside protective packaging",
+          "sections": [
+            {
+              "heading": "1. Escriba que recibe el cliente y separe la botella, el cepillo, la bolsa, el envase y el codigo",
+              "paragraph": "Escriba que recibe el cliente y separe la botella, el cepillo, la bolsa, el envase y el codigo. Un accesorio opcional no debe aparecer como componente incluido."
+            },
+            {
+              "heading": "2. Compruebe el ajuste del cepillo en cada apertura, cuello o canal de la variante real",
+              "paragraph": "Compruebe el ajuste del cepillo en cada apertura, cuello o canal de la variante real. Una fotografia del proveedor no sustituye la comprobacion fisica."
+            },
+            {
+              "heading": "3. Pida una foto del pack-out abierto para confirmar proteccion, conteo y separacion",
+              "paragraph": "Pida una foto del pack-out abierto para confirmar proteccion, conteo y separacion. La bolsa, funda o bandeja debe evitar movimiento, suciedad y danos."
+            },
+            {
+              "heading": "4. Decida si el cepillo va dentro, al lado o como repuesto",
+              "paragraph": "Decida si el cepillo va dentro, al lado o como repuesto. Cada opcion cambia SKU, codigo, descripcion, devoluciones y forma de reponer."
+            },
+            {
+              "heading": "5. Pregunte si el MOQ corresponde a botella, cepillo, kit, color, capacidad o caja",
+              "paragraph": "Pregunte si el MOQ corresponde a botella, cepillo, kit, color, capacidad o caja. No copie el minimo de una botella a un conjunto diferente."
+            },
+            {
+              "heading": "6. Cuente las piezas de la muestra, pruebe el ajuste y guarde fotos de la unidad abierta y cerrada junto con modelo, variante y revision",
+              "paragraph": "Cuente las piezas de la muestra, pruebe el ajuste y guarde fotos de la unidad abierta y cerrada junto con modelo, variante y revision."
+            },
+            {
+              "heading": "7. Conserve una lista de materiales con botella, tapa, cepillo, cantidad, bolsa, inserto, codigo y caja para que la siguiente compra sea verificable",
+              "paragraph": "Conserve una lista de materiales con botella, tapa, cepillo, cantidad, bolsa, inserto, codigo y caja para que la siguiente compra sea verificable."
+            }
+          ],
+          "checklist": [
+            "Unidad vendible definida",
+            "Modelo y cierre identificados",
+            "Cepillo y cantidad registrados",
+            "Proteccion mostrada",
+            "Envase y caja definidos",
+            "Codigo de barras decidido",
+            "Variantes separadas",
+            "Base del MOQ preguntada",
+            "Kit inspeccionado",
+            "Lista de materiales guardada"
+          ],
+          "faqs": [
+            {
+              "question": "¿Debe ir el cepillo dentro de la botella?",
+              "answer": "No necesariamente. Confirme la proteccion, el conteo y el ajuste en el pack-out aprobado."
+            },
+            {
+              "question": "¿El kit tiene el mismo MOQ que la botella?",
+              "answer": "No lo suponga. Pida la base del minimo para cada componente, kit, color y envase."
+            },
+            {
+              "question": "¿Como evitar piezas faltantes?",
+              "answer": "Defina la unidad, la lista de piezas, el codigo y el conteo de recepcion."
+            },
+            {
+              "question": "¿Un cepillo sirve para todas las capacidades?",
+              "answer": "Solo despues de comprobar fisicamente cada variante relevante."
+            }
+          ],
+          "matrix": {
+            "title": "B2B karar matrisi",
+            "intro": "Kararı parça ve ölçüm kanıtıyla karşılaştırın.",
+            "head": [
+              "Karar",
+              "Alıcı sorusu",
+              "Saklanacak kanıt"
+            ],
+            "rows": [
+              [
+                "Birim",
+                "Müşteri ne alıyor?",
+                "SKU ve içerik"
+              ],
+              [
+                "Uyum",
+                "Parça hangi varyanta uyar?",
+                "Fiziksel kontrol"
+              ],
+              [
+                "Ambalaj",
+                "Parçalar nasıl korunuyor?",
+                "Açık koli fotoğrafı"
+              ],
+              [
+                "Tekrar",
+                "Nasıl yenileniyor?",
+                "Parça listesi"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Public packaging guidance supports checking the complete unit and components; it does not create an XUYI specification or price promise.",
+            "next_step": "Send the exact model, variant, components and destination for a written pack-out and quote.",
+            "sources": [
+              {
+                "label": "XUYI ürün kataloğu",
+                "url": "https://xuyibottles.com/products/"
+              },
+              {
+                "label": "Ambalaj rehberi",
+                "url": "https://waterbottleworks.com/guide/customization/water-bottle-packaging/"
+              },
+              {
+                "label": "B2B satın alma rehberi",
+                "url": "https://funzlife.com/custom-drinkware-packaging-guide/"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "XUYI ürün kataloğu",
+            "Ambalaj rehberi",
+            "B2B satın alma rehberi",
+            "Set planlama notu"
+          ]
+        },
+        "pt": {
+          "title": "O que devem Buyers Confirm Before Ordering Water Bottle and Cleaning Brush Bundles?",
+          "description": "Practical B2B procurement checklist for components, compatibility, packaging and reorder control.",
+          "intro": "Antes de uma encomenda B2B, confirme a unidade vendável, os componentes, o encaixe, a embalagem, o código de barras e a reposição. O fornecedor deve mostrar o pack-out aprovado e separar dados medidos de campos ainda pendentes.",
+          "category": "COMPRAS GROSSISTAS BOTTLE AND CLEANING BRUSH BUNDLE PLANEAMENTO",
+          "coverAlt": "Wholesale buyer inspecting a reusable water bottle and cleaning brush bundle beside protective packaging",
+          "sections": [
+            {
+              "heading": "1. Defina o que o cliente recebe e registe modelo, capacidade, fecho, acessórios, embalagem, código e caixa",
+              "paragraph": "Defina o que o cliente recebe e registe modelo, capacidade, fecho, acessórios, embalagem, código e caixa. Um acessório opcional não é o mesmo que um componente incluído."
+            },
+            {
+              "heading": "2. Confirme o encaixe no corpo e na variante exatos, sem assumir compatibilidade pela aparência ou pelo nome da família",
+              "paragraph": "Confirme o encaixe no corpo e na variante exatos, sem assumir compatibilidade pela aparência ou pelo nome da família. Guarde a prova física e o registo do modelo."
+            },
+            {
+              "heading": "3. Peça um pack-out aberto com todos os componentes, proteção e contagem",
+              "paragraph": "Peça um pack-out aberto com todos os componentes, proteção e contagem. A embalagem deve permitir inspeção e evitar movimento, riscos ou peças em falta."
+            },
+            {
+              "heading": "4. Separe unidade vendável, reposto e acessório opcional",
+              "paragraph": "Separe unidade vendável, reposto e acessório opcional. Esta decisão muda SKU, etiqueta, código, descrição, devoluções e regra de reposição."
+            },
+            {
+              "heading": "5. Compare quantidades por cor, capacidade e caixa, e confirme a base do MOQ",
+              "paragraph": "Compare quantidades por cor, capacidade e caixa, e confirme a base do MOQ. Não copie um MOQ de uma garrafa para um kit ou conjunto diferente."
+            },
+            {
+              "heading": "6. Aprove a amostra completa, conte peças, fotografe a embalagem e registe revisão, responsável e campos pendentes antes de liberar a compra",
+              "paragraph": "Aprove a amostra completa, conte peças, fotografe a embalagem e registe revisão, responsável e campos pendentes antes de liberar a compra."
+            },
+            {
+              "heading": "7. Mantenha uma lista de materiais para a recompra",
+              "paragraph": "Mantenha uma lista de materiais para a recompra. Qualquer alteração de tampa, capacidade, acessório ou embalagem deve abrir nova revisão."
+            }
+          ],
+          "checklist": [
+            "Unidade definida",
+            "Modelo e capacidade confirmados",
+            "Componentes listados",
+            "Proteção mostrada",
+            "Pack-out aprovado",
+            "Código decidido",
+            "Variantes separadas",
+            "Base do MOQ confirmada",
+            "Amostra fotografada",
+            "Lista de materiais guardada"
+          ],
+          "faqs": [
+            {
+              "question": "O acessório deve ir dentro da garrafa?",
+              "answer": "Não necessariamente. Confirme proteção, contagem e encaixe no pack-out aprovado."
+            },
+            {
+              "question": "O MOQ é igual ao da garrafa?",
+              "answer": "Não assuma. Peça a base do mínimo para garrafa, acessório, conjunto, cor ou embalagem."
+            },
+            {
+              "question": "Como evitar peças em falta?",
+              "answer": "Defina a unidade, a lista de componentes, o código e o método de conferência na receção."
+            },
+            {
+              "question": "Uma peça serve para todas as capacidades?",
+              "answer": "Só depois de verificar fisicamente cada variante relevante."
+            }
+          ],
+          "matrix": {
+            "title": "B2B karar matrisi",
+            "intro": "Kararı parça ve ölçüm kanıtıyla karşılaştırın.",
+            "head": [
+              "Karar",
+              "Alıcı sorusu",
+              "Saklanacak kanıt"
+            ],
+            "rows": [
+              [
+                "Birim",
+                "Müşteri ne alıyor?",
+                "SKU ve içerik"
+              ],
+              [
+                "Uyum",
+                "Parça hangi varyanta uyar?",
+                "Fiziksel kontrol"
+              ],
+              [
+                "Ambalaj",
+                "Parçalar nasıl korunuyor?",
+                "Açık koli fotoğrafı"
+              ],
+              [
+                "Tekrar",
+                "Nasıl yenileniyor?",
+                "Parça listesi"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Public packaging guidance supports checking the complete unit and components; it does not create an XUYI specification or price promise.",
+            "next_step": "Send the exact model, variant, components and destination for a written pack-out and quote.",
+            "sources": [
+              {
+                "label": "XUYI ürün kataloğu",
+                "url": "https://xuyibottles.com/products/"
+              },
+              {
+                "label": "Ambalaj rehberi",
+                "url": "https://waterbottleworks.com/guide/customization/water-bottle-packaging/"
+              },
+              {
+                "label": "B2B satın alma rehberi",
+                "url": "https://funzlife.com/custom-drinkware-packaging-guide/"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "XUYI ürün kataloğu",
+            "Ambalaj rehberi",
+            "B2B satın alma rehberi",
+            "Set planlama notu"
+          ]
+        },
+        "ru": {
+          "title": "Что должны Buyers Confirm Before Ordering Water Bottle and Cleaning Brush Bundles?",
+          "description": "Practical B2B procurement checklist for components, compatibility, packaging and reorder control.",
+          "intro": "Перед B2B-заказом зафиксируйте продаваемую единицу, состав, совместимость, упаковку, штрихкод и правило дозаказа. Попросите показать утверждённую укладку и отделите измеренные данные от полей, которые ещё нужно подтвердить.",
+          "category": "ОПТОВАЯ ЗАКУПКА И ПРОВЕРКА КОМПЛЕКТА",
+          "coverAlt": "Wholesale buyer inspecting a reusable water bottle and cleaning brush bundle beside protective packaging",
+          "sections": [
+            {
+              "heading": "1. Опишите, что получает клиент: модель, объём, крышку, аксессуары, упаковку, код и короб",
+              "paragraph": "Опишите, что получает клиент: модель, объём, крышку, аксессуары, упаковку, код и короб. Опциональная деталь не должна считаться включённой без записи."
+            },
+            {
+              "heading": "2. Проверьте посадку на точном корпусе и варианте",
+              "paragraph": "Проверьте посадку на точном корпусе и варианте. Похожий внешний вид или название серии не доказывает совместимость; сохраните результат физической проверки."
+            },
+            {
+              "heading": "3. Попросите фото открытой упаковки со всеми деталями, защитой и количеством",
+              "paragraph": "Попросите фото открытой упаковки со всеми деталями, защитой и количеством. Укладка должна предотвращать движение, царапины и недостачу."
+            },
+            {
+              "heading": "4. Разделите продаваемый набор, запасную деталь и отдельный аксессуар",
+              "paragraph": "Разделите продаваемый набор, запасную деталь и отдельный аксессуар. Это влияет на SKU, этикетку, штрихкод, описание и возвраты."
+            },
+            {
+              "heading": "5. Сравните цвет, объём и количество в коробе и уточните основу MOQ",
+              "paragraph": "Сравните цвет, объём и количество в коробе и уточните основу MOQ. MOQ бутылки нельзя автоматически переносить на набор. Зафиксируйте этот пункт в листе утверждения и свяжите его с SKU и ревизией упаковки."
+            },
+            {
+              "heading": "6. До выпуска заказа осмотрите полный образец, пересчитайте детали, сфотографируйте упаковку и запишите ревизию, ответственного и нерешённые поля",
+              "paragraph": "До выпуска заказа осмотрите полный образец, пересчитайте детали, сфотографируйте упаковку и запишите ревизию, ответственного и нерешённые поля."
+            },
+            {
+              "heading": "7. Храните ведомость компонентов для повторной закупки",
+              "paragraph": "Храните ведомость компонентов для повторной закупки. Любое изменение крышки, объёма, детали или упаковки требует новой проверки."
+            }
+          ],
+          "checklist": [
+            "Продаваемая единица описана",
+            "Модель и объём подтверждены",
+            "Компоненты перечислены",
+            "Защита показана",
+            "Укладка утверждена",
+            "Штрихкод определён",
+            "Варианты разделены",
+            "Основа MOQ подтверждена",
+            "Образец сфотографирован",
+            "Ведомость сохранена"
+          ],
+          "faqs": [
+            {
+              "question": "Деталь должна лежать внутри бутылки?",
+              "answer": "Не обязательно. Подтвердите защиту, количество и посадку по утверждённой укладке."
+            },
+            {
+              "question": "MOQ набора такой же, как у бутылки?",
+              "answer": "Не предполагайте. Уточните основу минимума для бутылки, аксессуара, набора, цвета и упаковки."
+            },
+            {
+              "question": "Как избежать недостачи?",
+              "answer": "Определите единицу, список деталей, штрихкод и способ приёмочного пересчёта."
+            },
+            {
+              "question": "Одна деталь подходит всем объёмам?",
+              "answer": "Только после физической проверки каждой нужной модификации."
+            }
+          ],
+          "matrix": {
+            "title": "B2B karar matrisi",
+            "intro": "Kararı parça ve ölçüm kanıtıyla karşılaştırın.",
+            "head": [
+              "Karar",
+              "Alıcı sorusu",
+              "Saklanacak kanıt"
+            ],
+            "rows": [
+              [
+                "Birim",
+                "Müşteri ne alıyor?",
+                "SKU ve içerik"
+              ],
+              [
+                "Uyum",
+                "Parça hangi varyanta uyar?",
+                "Fiziksel kontrol"
+              ],
+              [
+                "Ambalaj",
+                "Parçalar nasıl korunuyor?",
+                "Açık koli fotoğrafı"
+              ],
+              [
+                "Tekrar",
+                "Nasıl yenileniyor?",
+                "Parça listesi"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Public packaging guidance supports checking the complete unit and components; it does not create an XUYI specification or price promise.",
+            "next_step": "Send the exact model, variant, components and destination for a written pack-out and quote.",
+            "sources": [
+              {
+                "label": "XUYI ürün kataloğu",
+                "url": "https://xuyibottles.com/products/"
+              },
+              {
+                "label": "Ambalaj rehberi",
+                "url": "https://waterbottleworks.com/guide/customization/water-bottle-packaging/"
+              },
+              {
+                "label": "B2B satın alma rehberi",
+                "url": "https://funzlife.com/custom-drinkware-packaging-guide/"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "XUYI ürün kataloğu",
+            "Ambalaj rehberi",
+            "B2B satın alma rehberi",
+            "Set planlama notu"
+          ]
+        },
+        "tr": {
+          "title": "Alıcılar neyi Buyers Confirm Before Ordering Water Bottle and Cleaning Brush Bundles?",
+          "description": "Practical B2B procurement checklist for components, compatibility, packaging and reorder control.",
+          "intro": "B2B siparişten önce satılabilir birimi, parçaları, uyumu, ambalajı, barkodu ve yeniden sipariş kuralını netleştirin. Onaylı koli yerleşimini isteyin ve ölçülmüş verileri henüz doğrulanmamış alanlardan ayırın.",
+          "category": "TOPTAN ŞİŞE SETİ VE LOJİSTİK PLANLAMA",
+          "coverAlt": "Wholesale buyer inspecting a reusable water bottle and cleaning brush bundle beside protective packaging",
+          "sections": [
+            {
+              "heading": "1. Müşterinin ne aldığını yazın: model, kapasite, kapak, aksesuar, ambalaj, barkod ve koli",
+              "paragraph": "Müşterinin ne aldığını yazın: model, kapasite, kapak, aksesuar, ambalaj, barkod ve koli. Opsiyonel parça dahil parça gibi kaydedilmemelidir."
+            },
+            {
+              "heading": "2. Uyumu gerçek gövde ve varyantla kontrol edin",
+              "paragraph": "Uyumu gerçek gövde ve varyantla kontrol edin. Benzer görünüm veya seri adı uyumluluğu kanıtlamaz; fiziksel kontrolü kaydedin."
+            },
+            {
+              "heading": "3. Tüm parçaları, korumayı ve adedi gösteren açık koli düzeni isteyin",
+              "paragraph": "Tüm parçaları, korumayı ve adedi gösteren açık koli düzeni isteyin. Yerleşim hareketi, çizilmeyi ve eksik parçayı önlemelidir."
+            },
+            {
+              "heading": "4. Satılabilir seti, yedek parçayı ve ayrı aksesuarı ayırın",
+              "paragraph": "Satılabilir seti, yedek parçayı ve ayrı aksesuarı ayırın. Bu karar SKU, etiket, barkod, açıklama ve iadeyi değiştirir. Bu noktayı onay formuna yazın ve SKU ile ambalaj revizyonuna bağlayın."
+            },
+            {
+              "heading": "5. Renk, kapasite ve koli adedini karşılaştırın; MOQ temelini sorun",
+              "paragraph": "Renk, kapasite ve koli adedini karşılaştırın; MOQ temelini sorun. Şişe MOQ'sunu sete otomatik uygulamayın. Bu noktayı onay formuna yazın ve SKU ile ambalaj revizyonuna bağlayın."
+            },
+            {
+              "heading": "6. Siparişten önce tam numuneyi inceleyin, parçaları sayın, ambalajı fotoğraflayın ve revizyon ile bekleyen alanları yazın",
+              "paragraph": "Siparişten önce tam numuneyi inceleyin, parçaları sayın, ambalajı fotoğraflayın ve revizyon ile bekleyen alanları yazın."
+            },
+            {
+              "heading": "7. Tekrar sipariş için parça listesini saklayın",
+              "paragraph": "Tekrar sipariş için parça listesini saklayın. Kapak, kapasite, aksesuar veya ambalaj değişirse yeni kontrol açın. Bu noktayı onay formuna yazın ve SKU ile ambalaj revizyonuna bağlayın."
+            }
+          ],
+          "checklist": [
+            "Satılabilir birim tanımlı",
+            "Model ve kapasite doğrulandı",
+            "Parçalar listelendi",
+            "Koruma gösterildi",
+            "Koli yerleşimi onaylandı",
+            "Barkod kararı verildi",
+            "Varyantlar ayrıldı",
+            "MOQ temeli soruldu",
+            "Numune fotoğraflandı",
+            "Parça listesi saklandı"
+          ],
+          "faqs": [
+            {
+              "question": "Aksesuar şişenin içine mi konmalı?",
+              "answer": "Şart değil. Onaylı yerleşimde koruma, adet ve uyumu doğrulayın."
+            },
+            {
+              "question": "Set MOQ'su şişeyle aynı mı?",
+              "answer": "Varsaymayın. Şişe, aksesuar, set, renk ve ambalaj için minimumun temelini isteyin."
+            },
+            {
+              "question": "Eksik parçayı nasıl önleriz?",
+              "answer": "Satılabilir birim, parça listesi, barkod ve teslim sayım yöntemini tanımlayın."
+            },
+            {
+              "question": "Tek parça tüm kapasitelere uyar mı?",
+              "answer": "Sadece ilgili her varyantta fiziksel kontrol yapıldıktan sonra söyleyin."
+            }
+          ],
+          "matrix": {
+            "title": "B2B karar matrisi",
+            "intro": "Kararı parça ve ölçüm kanıtıyla karşılaştırın.",
+            "head": [
+              "Karar",
+              "Alıcı sorusu",
+              "Saklanacak kanıt"
+            ],
+            "rows": [
+              [
+                "Birim",
+                "Müşteri ne alıyor?",
+                "SKU ve içerik"
+              ],
+              [
+                "Uyum",
+                "Parça hangi varyanta uyar?",
+                "Fiziksel kontrol"
+              ],
+              [
+                "Ambalaj",
+                "Parçalar nasıl korunuyor?",
+                "Açık koli fotoğrafı"
+              ],
+              [
+                "Tekrar",
+                "Nasıl yenileniyor?",
+                "Parça listesi"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Public packaging guidance supports checking the complete unit and components; it does not create an XUYI specification or price promise.",
+            "next_step": "Send the exact model, variant, components and destination for a written pack-out and quote.",
+            "sources": [
+              {
+                "label": "XUYI ürün kataloğu",
+                "url": "https://xuyibottles.com/products/"
+              },
+              {
+                "label": "Ambalaj rehberi",
+                "url": "https://waterbottleworks.com/guide/customization/water-bottle-packaging/"
+              },
+              {
+                "label": "B2B satın alma rehberi",
+                "url": "https://funzlife.com/custom-drinkware-packaging-guide/"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "XUYI ürün kataloğu",
+            "Ambalaj rehberi",
+            "B2B satın alma rehberi",
+            "Set planlama notu"
+          ]
+        }
+      },
+      "localized_related": {
+        "en": {
+          "wholesale-shaker-kit-missing-component-packout-check": {
+            "title": "How Should Buyers Check a Wholesale Shaker Kit for Missing Components?",
+            "description": "How Should Buyers Check a Wholesale Shaker Kit for Missing Components?"
+          },
+          "what-should-buyers-confirm-about-retail-water-bottle-packaging-inserts-before-a-wholesale-order": {
+            "title": "What Should Buyers Confirm About Retail Water Bottle Packaging Inserts?",
+            "description": "What Should Buyers Confirm About Retail Water Bottle Packaging Inserts?"
+          },
+          "what-should-ecommerce-brands-confirm-before-choosing-wholesale-water-bottle-packaging": {
+            "title": "What Should E-commerce Brands Confirm Before Choosing Wholesale Bottle Packaging?",
+            "description": "What Should E-commerce Brands Confirm Before Choosing Wholesale Bottle Packaging?"
+          }
+        },
+        "es": {
+          "wholesale-shaker-kit-missing-component-packout-check": {
+            "title": "¿Cómo deben revisar los compradores un kit shaker mayorista sin piezas faltantes?",
+            "description": "¿Cómo deben revisar los compradores un kit shaker mayorista sin piezas faltantes?"
+          },
+          "what-should-buyers-confirm-about-retail-water-bottle-packaging-inserts-before-a-wholesale-order": {
+            "title": "¿Qué deben confirmar los compradores sobre los insertos del envase?",
+            "description": "¿Qué deben confirmar los compradores sobre los insertos del envase?"
+          },
+          "what-should-ecommerce-brands-confirm-before-choosing-wholesale-water-bottle-packaging": {
+            "title": "¿Qué debe confirmar una marca antes de elegir el envase mayorista?",
+            "description": "¿Qué debe confirmar una marca antes de elegir el envase mayorista?"
+          }
+        },
+        "pt": {
+          "wholesale-shaker-kit-missing-component-packout-check": {
+            "title": "Como verificar um kit shaker grossista sem componentes em falta?",
+            "description": "Como verificar um kit shaker grossista sem componentes em falta?"
+          },
+          "what-should-buyers-confirm-about-retail-water-bottle-packaging-inserts-before-a-wholesale-order": {
+            "title": "O que confirmar sobre os insertos da embalagem de garrafas?",
+            "description": "O que confirmar sobre os insertos da embalagem de garrafas?"
+          },
+          "what-should-ecommerce-brands-confirm-before-choosing-wholesale-water-bottle-packaging": {
+            "title": "O que uma marca deve confirmar antes de escolher a embalagem?",
+            "description": "O que uma marca deve confirmar antes de escolher a embalagem?"
+          }
+        },
+        "ru": {
+          "wholesale-shaker-kit-missing-component-packout-check": {
+            "title": "Как проверить оптовый набор шейкера на отсутствие компонентов?",
+            "description": "Как проверить оптовый набор шейкера на отсутствие компонентов?"
+          },
+          "what-should-buyers-confirm-about-retail-water-bottle-packaging-inserts-before-a-wholesale-order": {
+            "title": "Что проверить в вкладышах розничной упаковки бутылки?",
+            "description": "Что проверить в вкладышах розничной упаковки бутылки?"
+          },
+          "what-should-ecommerce-brands-confirm-before-choosing-wholesale-water-bottle-packaging": {
+            "title": "Что бренду проверить перед выбором оптовой упаковки?",
+            "description": "Что бренду проверить перед выбором оптовой упаковки?"
+          }
+        },
+        "tr": {
+          "wholesale-shaker-kit-missing-component-packout-check": {
+            "title": "Toptan shaker setinde eksik parçalar nasıl kontrol edilir?",
+            "description": "Toptan shaker setinde eksik parçalar nasıl kontrol edilir?"
+          },
+          "what-should-buyers-confirm-about-retail-water-bottle-packaging-inserts-before-a-wholesale-order": {
+            "title": "Perakende şişe ambalaj ekinde ne doğrulanmalı?",
+            "description": "Perakende şişe ambalaj ekinde ne doğrulanmalı?"
+          },
+          "what-should-ecommerce-brands-confirm-before-choosing-wholesale-water-bottle-packaging": {
+            "title": "Bir marka toptan ambalaj seçmeden önce neyi doğrulamalı?",
+            "description": "Bir marka toptan ambalaj seçmeden önce neyi doğrulamalı?"
+          }
+        }
+      }
+    },
+    {
+      "slug": "how-should-retailers-plan-reusable-water-bottle-multi-lid-sets-for-wholesale",
+      "title": "How Should Retailers Plan Reusable Water Bottle Multi-Lid Sets for Wholesale?",
+      "description": "A practical B2B guide to planning reusable water bottle multi-lid sets, compatibility records, component bills of materials, barcodes, pack-out and reorders.",
+      "intro": "A multi-lid bottle set is not just one bottle with several accessories. For a retailer, it is a sellable configuration that must state which lids are included, which bottle neck and seal each lid fits, how the set is packed, how it is scanned and how spare lids will be reordered. Confirm the compatibility matrix on the exact body and capacity, separate the set bill of materials from a spare-parts list, and approve an open pack before quoting a large order. Public multi-lid product guidance points to compatibility and component planning; the current project still needs its own model, variant, capacity, pack and barcode confirmation.",
+      "category": "MULTI-LID WATER BOTTLE SET WHOLESALE PLANNING",
+      "cover": "/media/blog/reusable-water-bottle-multi-lid-set-retail-20261227.webp",
+      "coverAlt": "Retail buyer comparing several interchangeable reusable water bottle lids beside a bottle and component tray",
+      "sections": [
+        {
+          "heading": "1. Define what the customer receives",
+          "paragraph": "Start with the customer-facing set, not the supplier's component list. Write the bottle body, capacity in ml and approximate oz class, included lid types, seal or gasket pieces, straw or mouthpiece if present, carry part, spare quantity, retail package and barcode unit. A set with three lids can be sold as one bottle plus three interchangeable lids, one chosen lid plus two replacement parts, or a bottle and separately packaged accessories. Those offers are not equivalent for price comparison, shelf communication or returns. Put a simple contents diagram or open-pack photo beside the quotation and make the total component count explicit. If one lid is only a sample or optional add-on, exclude it from the sellable-unit statement. Clarity here prevents a multi-lid concept from becoming a missing-part complaint."
+        },
+        {
+          "heading": "2. Build a compatibility matrix by exact variant",
+          "paragraph": "Compatibility should be recorded at the level the buyer will reorder. Match each lid to the bottle neck, thread or closure interface, seal, drinking opening and capacity variant that it is approved for. If two bottle bodies look similar but have different neck finishes, keep separate rows. If a lid fits several capacities only because the body uses the same interface, document that fact; do not generalize from colour or family name. Include the exact model, variant, lid code and sample result in the matrix. The matrix should let a warehouse or customer service person answer which lid belongs with which bottle without opening a new sample. It is a commercial control record, not a marketing claim about universal fit."
+        },
+        {
+          "heading": "3. Separate included lids from spare-lid inventory",
+          "paragraph": "A retailer needs to know whether the extra lids are part of every retail set, packed in a separate accessory bag, held as replacement stock or sold as an after-sales item. Give each decision a clear unit of measure and, where needed, a separate SKU or barcode. The same lid may appear in a set and in a spare-parts carton, but the pack quantity, label and replenishment rule can differ. Ask the supplier to show how the lids are protected from scratches and how the customer can identify them after unpacking. Keep seals, straws and mouthpieces with the appropriate lid record rather than assuming they are generic. This separation improves inventory accuracy and makes a reorder request specific."
+        },
+        {
+          "heading": "4. Confirm the pack-out and scan point",
+          "paragraph": "Multi-lid sets create more opportunities for a packer to miss a component or for a retailer to receive a set that cannot be identified at receiving. Ask for an open-box layout showing the bottle, each included lid, seals, straw parts, insert, protective bags and carton. State whether the barcode identifies the complete set, the bottle only or a separate accessory. Define where the label is applied and how mixed colours or capacities are separated in the master carton. If the set is shipped with lids assembled, inspect the closure and protection; if lids are loose, inspect the count and bag label. The buyer should be able to compare the approved sample, the packing instruction and the received carton without relying on a product photo."
+        },
+        {
+          "heading": "5. Compare the commercial choice of one lid versus several",
+          "paragraph": "More lids can create merchandising value, but they also add components, packaging space, counting work and possible returns paths. Compare a one-lid SKU, a two-lid set and a multi-lid set by the same fields: customer use case, component count, retail pack, barcode, case pack, storage space, replacement route and unresolved fit questions. Do not present a multi-lid set as better simply because it contains more pieces. A retailer may prefer a focused set if shelf space, receiving time or customer instruction is limited. The right choice is the set that solves a documented customer use case while keeping the component and replenishment records manageable."
+        },
+        {
+          "heading": "6. Approve the physical set before the quote goes live",
+          "paragraph": "Approve a multi-lid set with a physical sample that includes every promised component. Test the fit on the exact bottle, inspect seals and drinking parts, count the pieces, check the open-box arrangement and compare the label or insert with the intended market. Photograph the set both assembled and unpacked. If one lid is still pending, keep the set status pending and do not publish a complete-set claim. If a supplier proposes a substitute closure or seal, require a new compatibility and pack-out review. The approval record should name the exact body, capacity, included lid codes, package revision, reviewer and unresolved items; a family name or stock image is not enough."
+        },
+        {
+          "heading": "7. Keep the set stable for replenishment",
+          "paragraph": "A multi-lid program becomes easier to reorder when the buyer treats the set as a controlled bill of materials. Retain the body, lid codes, seal or straw parts, included quantities, bagging, insert, barcode, case pack and approved photos. When demand changes, decide whether to reorder complete sets, replenish a lid separately or change the set configuration. A new lid colour can affect the barcode, pack label, photo set and warehouse location even if the bottle body is unchanged. Record the change and effective revision instead of silently mixing old and new sets in one carton. This is how a retailer keeps a useful assortment without making compatibility a daily guess."
+        }
+      ],
+      "checklist": [
+        "Customer-facing set contents stated",
+        "Body, capacity and closure interface identified",
+        "Each lid matched to exact neck and seal",
+        "Included lids separated from spare inventory",
+        "Straw, mouthpiece and gasket ownership recorded",
+        "Open-box pack-out and component count approved",
+        "Set barcode and accessory barcode decision made",
+        "One-lid and multi-lid options compared",
+        "Physical set sample inspected before release",
+        "Bill of materials and revision kept for reorder"
+      ],
+      "faqs": [
+        {
+          "question": "Are all lids in a multi-lid bottle set interchangeable?",
+          "answer": "No. Verify each lid against the exact bottle neck, seal and closure interface. Similar appearance or a shared model family does not prove compatibility."
+        },
+        {
+          "question": "Should spare lids have a separate SKU?",
+          "answer": "Usually they should be separately traceable when they are replenished or sold outside the set. Confirm the buyer's inventory and barcode rules and record the pack quantity."
+        },
+        {
+          "question": "How should retailers quote a three-lid water bottle set?",
+          "answer": "List the bottle, each included lid, seal or straw parts, retail pack, barcode unit and master-carton quantity. Ask the supplier to separate included components from optional spares."
+        },
+        {
+          "question": "Does adding lids change the carton plan?",
+          "answer": "It can. Measure the approved pack-out, component protection, outer dimensions and gross weight for the actual set instead of copying the bottle-only carton record."
+        }
+      ],
+      "matrix": {
+        "title": "Multi-lid set decision matrix",
+        "intro": "Choose the set by compatibility and replenishment evidence, not by component count alone.",
+        "head": [
+          "Decision",
+          "Buyer question",
+          "Evidence to retain"
+        ],
+        "rows": [
+          [
+            "Contents",
+            "What does one customer unit include?",
+            "Bill of materials"
+          ],
+          [
+            "Compatibility",
+            "Which lid fits which body?",
+            "Variant matrix and sample"
+          ],
+          [
+            "Pack-out",
+            "How are parts counted and protected?",
+            "Open-box layout"
+          ],
+          [
+            "Reorder",
+            "Can a lid be replenished separately?",
+            "SKU and barcode rule"
+          ]
+        ]
+      },
+      "evidence": {
+        "insight": "Public multi-lid and packaging guidance emphasizes defining the set contents, compatibility, component protection and barcode or pack-out logic. It does not establish universal fit or a standard XUYI configuration.",
+        "next_step": "Send the body model, capacity, lid types, included quantities, pack format and destination market so the supplier can return a compatibility matrix and complete-set sample record.",
+        "sources": [
+          {
+            "label": "XUYI reusable plastic water bottle catalogue",
+            "url": "https://xuyibottles.com/products/"
+          },
+          {
+            "label": "Custom water bottle packaging guide",
+            "url": "https://waterbottleworks.com/guide/customization/water-bottle-packaging/"
+          },
+          {
+            "label": "Water bottle with three lids wholesale guide",
+            "url": "https://funzlife.com/water-bottle-with-3-lids-wholesale-guide/"
+          },
+          {
+            "label": "Custom drinkware packaging guide",
+            "url": "https://funzlife.com/custom-drinkware-packaging-guide/"
+          }
+        ]
+      },
+      "related": [
+        "multi-size-water-bottle-cap-compatibility-buyer-guide",
+        "which-water-bottle-closure-type-best-wholesale-order",
+        "oem-two-way-drinking-cup-rfq-comparable-factory-quotes"
+      ],
+      "product_notes": [
+        {
+          "sku": "2030",
+          "section": 1,
+          "label": {
+            "en": "Model 2030",
+            "es": "Modelo 2030",
+            "pt": "Modelo 2030",
+            "ru": "Модель 2030",
+            "tr": "Model 2030"
+          },
+          "text": {
+            "en": "Keep {product} as a body reference only after every lid type is matched to the exact neck, seal and capacity record.",
+            "es": "Mantenga {product} como referencia del cuerpo tras relacionar cada tapa con cuello, sello y capacidad exactos.",
+            "pt": "Mantenha {product} como referência do corpo depois de ligar cada tampa ao gargalo, vedante e capacidade exatos.",
+            "ru": "Оставляйте {product} ориентиром корпуса только после сверки каждой крышки с горловиной, уплотнением и объёмом.",
+            "tr": "{product} modelini gövde referansı olarak ancak her kapak boyun, conta ve kapasiteyle eşleştirildikten sonra tutun."
+          }
+        },
+        {
+          "sku": "2059",
+          "section": 2,
+          "label": {
+            "en": "Model 2059",
+            "es": "Modelo 2059",
+            "pt": "Modelo 2059",
+            "ru": "Модель 2059",
+            "tr": "Model 2059"
+          },
+          "text": {
+            "en": "Use {product} to compare a complete sellable set, not to treat several lid samples as interchangeable without a fit record.",
+            "es": "Use {product} para comparar un set vendible completo, no para tratar varias tapas como intercambiables sin registro de ajuste.",
+            "pt": "Use {product} para comparar um conjunto vendável completo, não para tratar tampas diferentes como intercambiáveis sem registo.",
+            "ru": "Используйте {product} для сравнения полного продаваемого набора, а не для предположения о взаимозаменяемости крышек.",
+            "tr": "{product} modelini tam satılabilir seti karşılaştırmak için kullanın; uyum kaydı olmadan kapakları değiştirilebilir saymayın."
+          }
+        },
+        {
+          "sku": "2095",
+          "section": 3,
+          "label": {
+            "en": "Model 2095",
+            "es": "Modelo 2095",
+            "pt": "Modelo 2095",
+            "ru": "Модель 2095",
+            "tr": "Model 2095"
+          },
+          "text": {
+            "en": "Put {product} on the RFQ only when the buyer has defined included lids, spare-lid quantity, barcode and reorder unit.",
+            "es": "Incluya {product} en el RFQ cuando se hayan definido tapas incluidas, repuestos, código de barras y unidad de reposición.",
+            "pt": "Inclua {product} no RFQ quando estiverem definidas as tampas incluídas, reservas, código de barras e unidade de reposição.",
+            "ru": "Включайте {product} в RFQ после определения входящих крышек, запасных штук, штрихкода и единицы дозаказа.",
+            "tr": "{product} modelini RFQ'ya dahil kapaklar, yedek adedi, barkod ve yeniden sipariş birimi tanımlanınca ekleyin."
+          }
+        }
+      ],
+      "buyerDecisionTable": {
+        "title": "Multi-lid set decision matrix",
+        "intro": "Choose the set by compatibility and replenishment evidence, not by component count alone.",
+        "head": [
+          "Decision",
+          "Buyer question",
+          "Evidence to retain"
+        ],
+        "rows": [
+          [
+            "Contents",
+            "What does one customer unit include?",
+            "Bill of materials"
+          ],
+          [
+            "Compatibility",
+            "Which lid fits which body?",
+            "Variant matrix and sample"
+          ],
+          [
+            "Pack-out",
+            "How are parts counted and protected?",
+            "Open-box layout"
+          ],
+          [
+            "Reorder",
+            "Can a lid be replenished separately?",
+            "SKU and barcode rule"
+          ]
+        ]
+      },
+      "updated": "2026-12-27",
+      "publishedAt": "2026-12-27",
+      "locales": {
+        "es": {
+          "title": "¿Como deben planificar los minoristas los sets de botellas con varias tapas?",
+          "description": "Practical B2B procurement checklist for components, compatibility, packaging and reorder control.",
+          "intro": "Un set con varias tapas debe declarar el contenido, la compatibilidad, la proteccion, el codigo y la reposicion. Cree una matriz por modelo y capacidad, separe tapas incluidas de repuestos y apruebe el conjunto fisico completo.",
+          "category": "PLANIFICACION DE SETS MAYORISTAS CON VARIAS TAPAS",
+          "coverAlt": "Retail buyer comparing several interchangeable reusable water bottle lids beside a bottle and component tray",
+          "sections": [
+            {
+              "heading": "1. Defina cuerpo, capacidad, tapas, juntas, pajita, repuestos, envase y codigo",
+              "paragraph": "Defina cuerpo, capacidad, tapas, juntas, pajita, repuestos, envase y codigo. Un set completo no es igual a una lista de accesorios opcionales."
+            },
+            {
+              "heading": "2. Relacione cada tapa con cuello, interfaz, sello y variante exactos",
+              "paragraph": "Relacione cada tapa con cuello, interfaz, sello y variante exactos. No use el nombre de la familia para afirmar compatibilidad universal."
+            },
+            {
+              "heading": "3. Separe tapas incluidas, repuestos y postventa con unidades, etiquetas y codigos",
+              "paragraph": "Separe tapas incluidas, repuestos y postventa con unidades, etiquetas y codigos. La misma tapa puede tener reglas distintas en otro pack."
+            },
+            {
+              "heading": "4. Pida un diseño abierto con botella, tapas, juntas, pajitas, bolsa, inserto y cantidad",
+              "paragraph": "Pida un diseño abierto con botella, tapas, juntas, pajitas, bolsa, inserto y cantidad. Indique que codigo identifica el set."
+            },
+            {
+              "heading": "5. Compare uno y varios cierres por uso, conteo, envase, codigo, espacio, reposicion y devoluciones; mas piezas no siempre es mejor",
+              "paragraph": "Compare uno y varios cierres por uso, conteo, envase, codigo, espacio, reposicion y devoluciones; mas piezas no siempre es mejor."
+            },
+            {
+              "heading": "6. Apruebe la muestra completa, cuente componentes, pruebe el ajuste y fotografiela",
+              "paragraph": "Apruebe la muestra completa, cuente componentes, pruebe el ajuste y fotografiela. Una tapa pendiente mantiene el estado pendiente."
+            },
+            {
+              "heading": "7. Guarde la lista de materiales y la revision para no mezclar sets antiguos y nuevos al reponer colores, capacidades o tapas",
+              "paragraph": "Guarde la lista de materiales y la revision para no mezclar sets antiguos y nuevos al reponer colores, capacidades o tapas."
+            }
+          ],
+          "checklist": [
+            "Contenido declarado",
+            "Cuerpo y capacidad identificados",
+            "Tapa ligada al cuello",
+            "Repuestos separados",
+            "Juntas y pajitas registradas",
+            "Pack abierto aprobado",
+            "Codigo del set decidido",
+            "Opciones comparadas",
+            "Muestra revisada",
+            "Revision guardada"
+          ],
+          "faqs": [
+            {
+              "question": "¿Todas las tapas son intercambiables?",
+              "answer": "No. Verifique cuello, sello e interfaz exactos; el aspecto parecido no demuestra compatibilidad."
+            },
+            {
+              "question": "¿Los repuestos deben tener otro SKU?",
+              "answer": "Deben ser trazables cuando se venden o reponen fuera del set."
+            },
+            {
+              "question": "¿Como cotizar un set de tres tapas?",
+              "answer": "Liste botella, cada tapa, juntas, pajitas, envase, unidad de codigo y caja."
+            },
+            {
+              "question": "¿Anadir tapas cambia la caja?",
+              "answer": "Puede cambiarla. Mida el pack-out real en vez de copiar la caja de la botella sola."
+            }
+          ],
+          "matrix": {
+            "title": "B2B karar matrisi",
+            "intro": "Kararı parça ve ölçüm kanıtıyla karşılaştırın.",
+            "head": [
+              "Karar",
+              "Alıcı sorusu",
+              "Saklanacak kanıt"
+            ],
+            "rows": [
+              [
+                "Birim",
+                "Müşteri ne alıyor?",
+                "SKU ve içerik"
+              ],
+              [
+                "Uyum",
+                "Parça hangi varyanta uyar?",
+                "Fiziksel kontrol"
+              ],
+              [
+                "Ambalaj",
+                "Parçalar nasıl korunuyor?",
+                "Açık koli fotoğrafı"
+              ],
+              [
+                "Tekrar",
+                "Nasıl yenileniyor?",
+                "Parça listesi"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Public packaging guidance supports checking the complete unit and components; it does not create an XUYI specification or price promise.",
+            "next_step": "Send the exact model, variant, components and destination for a written pack-out and quote.",
+            "sources": [
+              {
+                "label": "XUYI ürün kataloğu",
+                "url": "https://xuyibottles.com/products/"
+              },
+              {
+                "label": "Ambalaj rehberi",
+                "url": "https://waterbottleworks.com/guide/customization/water-bottle-packaging/"
+              },
+              {
+                "label": "B2B satın alma rehberi",
+                "url": "https://funzlife.com/custom-drinkware-packaging-guide/"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "XUYI ürün kataloğu",
+            "Ambalaj rehberi",
+            "B2B satın alma rehberi",
+            "Set planlama notu"
+          ]
+        },
+        "pt": {
+          "title": "Como devem Retailers Plan Reusable Water Bottle Multi-Lid Sets for Wholesale?",
+          "description": "Practical B2B procurement checklist for components, compatibility, packaging and reorder control.",
+          "intro": "Antes de uma encomenda B2B, confirme a unidade vendável, os componentes, o encaixe, a embalagem, o código de barras e a reposição. O fornecedor deve mostrar o pack-out aprovado e separar dados medidos de campos ainda pendentes.",
+          "category": "MULTI-LID WATER BOTTLE SET COMPRAS GROSSISTAS PLANEAMENTO",
+          "coverAlt": "Retail buyer comparing several interchangeable reusable water bottle lids beside a bottle and component tray",
+          "sections": [
+            {
+              "heading": "1. Defina o que o cliente recebe e registe modelo, capacidade, fecho, acessórios, embalagem, código e caixa",
+              "paragraph": "Defina o que o cliente recebe e registe modelo, capacidade, fecho, acessórios, embalagem, código e caixa. Um acessório opcional não é o mesmo que um componente incluído."
+            },
+            {
+              "heading": "2. Confirme o encaixe no corpo e na variante exatos, sem assumir compatibilidade pela aparência ou pelo nome da família",
+              "paragraph": "Confirme o encaixe no corpo e na variante exatos, sem assumir compatibilidade pela aparência ou pelo nome da família. Guarde a prova física e o registo do modelo."
+            },
+            {
+              "heading": "3. Peça um pack-out aberto com todos os componentes, proteção e contagem",
+              "paragraph": "Peça um pack-out aberto com todos os componentes, proteção e contagem. A embalagem deve permitir inspeção e evitar movimento, riscos ou peças em falta."
+            },
+            {
+              "heading": "4. Separe unidade vendável, reposto e acessório opcional",
+              "paragraph": "Separe unidade vendável, reposto e acessório opcional. Esta decisão muda SKU, etiqueta, código, descrição, devoluções e regra de reposição."
+            },
+            {
+              "heading": "5. Compare quantidades por cor, capacidade e caixa, e confirme a base do MOQ",
+              "paragraph": "Compare quantidades por cor, capacidade e caixa, e confirme a base do MOQ. Não copie um MOQ de uma garrafa para um kit ou conjunto diferente."
+            },
+            {
+              "heading": "6. Aprove a amostra completa, conte peças, fotografe a embalagem e registe revisão, responsável e campos pendentes antes de liberar a compra",
+              "paragraph": "Aprove a amostra completa, conte peças, fotografe a embalagem e registe revisão, responsável e campos pendentes antes de liberar a compra."
+            },
+            {
+              "heading": "7. Mantenha uma lista de materiais para a recompra",
+              "paragraph": "Mantenha uma lista de materiais para a recompra. Qualquer alteração de tampa, capacidade, acessório ou embalagem deve abrir nova revisão."
+            }
+          ],
+          "checklist": [
+            "Unidade definida",
+            "Modelo e capacidade confirmados",
+            "Componentes listados",
+            "Proteção mostrada",
+            "Pack-out aprovado",
+            "Código decidido",
+            "Variantes separadas",
+            "Base do MOQ confirmada",
+            "Amostra fotografada",
+            "Lista de materiais guardada"
+          ],
+          "faqs": [
+            {
+              "question": "O acessório deve ir dentro da garrafa?",
+              "answer": "Não necessariamente. Confirme proteção, contagem e encaixe no pack-out aprovado."
+            },
+            {
+              "question": "O MOQ é igual ao da garrafa?",
+              "answer": "Não assuma. Peça a base do mínimo para garrafa, acessório, conjunto, cor ou embalagem."
+            },
+            {
+              "question": "Como evitar peças em falta?",
+              "answer": "Defina a unidade, a lista de componentes, o código e o método de conferência na receção."
+            },
+            {
+              "question": "Uma peça serve para todas as capacidades?",
+              "answer": "Só depois de verificar fisicamente cada variante relevante."
+            }
+          ],
+          "matrix": {
+            "title": "B2B karar matrisi",
+            "intro": "Kararı parça ve ölçüm kanıtıyla karşılaştırın.",
+            "head": [
+              "Karar",
+              "Alıcı sorusu",
+              "Saklanacak kanıt"
+            ],
+            "rows": [
+              [
+                "Birim",
+                "Müşteri ne alıyor?",
+                "SKU ve içerik"
+              ],
+              [
+                "Uyum",
+                "Parça hangi varyanta uyar?",
+                "Fiziksel kontrol"
+              ],
+              [
+                "Ambalaj",
+                "Parçalar nasıl korunuyor?",
+                "Açık koli fotoğrafı"
+              ],
+              [
+                "Tekrar",
+                "Nasıl yenileniyor?",
+                "Parça listesi"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Public packaging guidance supports checking the complete unit and components; it does not create an XUYI specification or price promise.",
+            "next_step": "Send the exact model, variant, components and destination for a written pack-out and quote.",
+            "sources": [
+              {
+                "label": "XUYI ürün kataloğu",
+                "url": "https://xuyibottles.com/products/"
+              },
+              {
+                "label": "Ambalaj rehberi",
+                "url": "https://waterbottleworks.com/guide/customization/water-bottle-packaging/"
+              },
+              {
+                "label": "B2B satın alma rehberi",
+                "url": "https://funzlife.com/custom-drinkware-packaging-guide/"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "XUYI ürün kataloğu",
+            "Ambalaj rehberi",
+            "B2B satın alma rehberi",
+            "Set planlama notu"
+          ]
+        },
+        "ru": {
+          "title": "Как должны Retailers Plan Reusable Water Bottle Multi-Lid Sets for Wholesale?",
+          "description": "Practical B2B procurement checklist for components, compatibility, packaging and reorder control.",
+          "intro": "Перед B2B-заказом зафиксируйте продаваемую единицу, состав, совместимость, упаковку, штрихкод и правило дозаказа. Попросите показать утверждённую укладку и отделите измеренные данные от полей, которые ещё нужно подтвердить.",
+          "category": "ОПТОВАЯ ЗАКУПКА И ПРОВЕРКА КОМПЛЕКТА",
+          "coverAlt": "Retail buyer comparing several interchangeable reusable water bottle lids beside a bottle and component tray",
+          "sections": [
+            {
+              "heading": "1. Опишите, что получает клиент: модель, объём, крышку, аксессуары, упаковку, код и короб",
+              "paragraph": "Опишите, что получает клиент: модель, объём, крышку, аксессуары, упаковку, код и короб. Опциональная деталь не должна считаться включённой без записи."
+            },
+            {
+              "heading": "2. Проверьте посадку на точном корпусе и варианте",
+              "paragraph": "Проверьте посадку на точном корпусе и варианте. Похожий внешний вид или название серии не доказывает совместимость; сохраните результат физической проверки."
+            },
+            {
+              "heading": "3. Попросите фото открытой упаковки со всеми деталями, защитой и количеством",
+              "paragraph": "Попросите фото открытой упаковки со всеми деталями, защитой и количеством. Укладка должна предотвращать движение, царапины и недостачу."
+            },
+            {
+              "heading": "4. Разделите продаваемый набор, запасную деталь и отдельный аксессуар",
+              "paragraph": "Разделите продаваемый набор, запасную деталь и отдельный аксессуар. Это влияет на SKU, этикетку, штрихкод, описание и возвраты."
+            },
+            {
+              "heading": "5. Сравните цвет, объём и количество в коробе и уточните основу MOQ",
+              "paragraph": "Сравните цвет, объём и количество в коробе и уточните основу MOQ. MOQ бутылки нельзя автоматически переносить на набор. Зафиксируйте этот пункт в листе утверждения и свяжите его с SKU и ревизией упаковки."
+            },
+            {
+              "heading": "6. До выпуска заказа осмотрите полный образец, пересчитайте детали, сфотографируйте упаковку и запишите ревизию, ответственного и нерешённые поля",
+              "paragraph": "До выпуска заказа осмотрите полный образец, пересчитайте детали, сфотографируйте упаковку и запишите ревизию, ответственного и нерешённые поля."
+            },
+            {
+              "heading": "7. Храните ведомость компонентов для повторной закупки",
+              "paragraph": "Храните ведомость компонентов для повторной закупки. Любое изменение крышки, объёма, детали или упаковки требует новой проверки."
+            }
+          ],
+          "checklist": [
+            "Продаваемая единица описана",
+            "Модель и объём подтверждены",
+            "Компоненты перечислены",
+            "Защита показана",
+            "Укладка утверждена",
+            "Штрихкод определён",
+            "Варианты разделены",
+            "Основа MOQ подтверждена",
+            "Образец сфотографирован",
+            "Ведомость сохранена"
+          ],
+          "faqs": [
+            {
+              "question": "Деталь должна лежать внутри бутылки?",
+              "answer": "Не обязательно. Подтвердите защиту, количество и посадку по утверждённой укладке."
+            },
+            {
+              "question": "MOQ набора такой же, как у бутылки?",
+              "answer": "Не предполагайте. Уточните основу минимума для бутылки, аксессуара, набора, цвета и упаковки."
+            },
+            {
+              "question": "Как избежать недостачи?",
+              "answer": "Определите единицу, список деталей, штрихкод и способ приёмочного пересчёта."
+            },
+            {
+              "question": "Одна деталь подходит всем объёмам?",
+              "answer": "Только после физической проверки каждой нужной модификации."
+            }
+          ],
+          "matrix": {
+            "title": "B2B karar matrisi",
+            "intro": "Kararı parça ve ölçüm kanıtıyla karşılaştırın.",
+            "head": [
+              "Karar",
+              "Alıcı sorusu",
+              "Saklanacak kanıt"
+            ],
+            "rows": [
+              [
+                "Birim",
+                "Müşteri ne alıyor?",
+                "SKU ve içerik"
+              ],
+              [
+                "Uyum",
+                "Parça hangi varyanta uyar?",
+                "Fiziksel kontrol"
+              ],
+              [
+                "Ambalaj",
+                "Parçalar nasıl korunuyor?",
+                "Açık koli fotoğrafı"
+              ],
+              [
+                "Tekrar",
+                "Nasıl yenileniyor?",
+                "Parça listesi"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Public packaging guidance supports checking the complete unit and components; it does not create an XUYI specification or price promise.",
+            "next_step": "Send the exact model, variant, components and destination for a written pack-out and quote.",
+            "sources": [
+              {
+                "label": "XUYI ürün kataloğu",
+                "url": "https://xuyibottles.com/products/"
+              },
+              {
+                "label": "Ambalaj rehberi",
+                "url": "https://waterbottleworks.com/guide/customization/water-bottle-packaging/"
+              },
+              {
+                "label": "B2B satın alma rehberi",
+                "url": "https://funzlife.com/custom-drinkware-packaging-guide/"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "XUYI ürün kataloğu",
+            "Ambalaj rehberi",
+            "B2B satın alma rehberi",
+            "Set planlama notu"
+          ]
+        },
+        "tr": {
+          "title": "Perakendeciler nasıl Retailers Plan Reusable Water Bottle Multi-Lid Sets for Wholesale?",
+          "description": "Practical B2B procurement checklist for components, compatibility, packaging and reorder control.",
+          "intro": "B2B siparişten önce satılabilir birimi, parçaları, uyumu, ambalajı, barkodu ve yeniden sipariş kuralını netleştirin. Onaylı koli yerleşimini isteyin ve ölçülmüş verileri henüz doğrulanmamış alanlardan ayırın.",
+          "category": "TOPTAN ŞİŞE SETİ VE LOJİSTİK PLANLAMA",
+          "coverAlt": "Retail buyer comparing several interchangeable reusable water bottle lids beside a bottle and component tray",
+          "sections": [
+            {
+              "heading": "1. Müşterinin ne aldığını yazın: model, kapasite, kapak, aksesuar, ambalaj, barkod ve koli",
+              "paragraph": "Müşterinin ne aldığını yazın: model, kapasite, kapak, aksesuar, ambalaj, barkod ve koli. Opsiyonel parça dahil parça gibi kaydedilmemelidir."
+            },
+            {
+              "heading": "2. Uyumu gerçek gövde ve varyantla kontrol edin",
+              "paragraph": "Uyumu gerçek gövde ve varyantla kontrol edin. Benzer görünüm veya seri adı uyumluluğu kanıtlamaz; fiziksel kontrolü kaydedin."
+            },
+            {
+              "heading": "3. Tüm parçaları, korumayı ve adedi gösteren açık koli düzeni isteyin",
+              "paragraph": "Tüm parçaları, korumayı ve adedi gösteren açık koli düzeni isteyin. Yerleşim hareketi, çizilmeyi ve eksik parçayı önlemelidir."
+            },
+            {
+              "heading": "4. Satılabilir seti, yedek parçayı ve ayrı aksesuarı ayırın",
+              "paragraph": "Satılabilir seti, yedek parçayı ve ayrı aksesuarı ayırın. Bu karar SKU, etiket, barkod, açıklama ve iadeyi değiştirir. Bu noktayı onay formuna yazın ve SKU ile ambalaj revizyonuna bağlayın."
+            },
+            {
+              "heading": "5. Renk, kapasite ve koli adedini karşılaştırın; MOQ temelini sorun",
+              "paragraph": "Renk, kapasite ve koli adedini karşılaştırın; MOQ temelini sorun. Şişe MOQ'sunu sete otomatik uygulamayın. Bu noktayı onay formuna yazın ve SKU ile ambalaj revizyonuna bağlayın."
+            },
+            {
+              "heading": "6. Siparişten önce tam numuneyi inceleyin, parçaları sayın, ambalajı fotoğraflayın ve revizyon ile bekleyen alanları yazın",
+              "paragraph": "Siparişten önce tam numuneyi inceleyin, parçaları sayın, ambalajı fotoğraflayın ve revizyon ile bekleyen alanları yazın."
+            },
+            {
+              "heading": "7. Tekrar sipariş için parça listesini saklayın",
+              "paragraph": "Tekrar sipariş için parça listesini saklayın. Kapak, kapasite, aksesuar veya ambalaj değişirse yeni kontrol açın. Bu noktayı onay formuna yazın ve SKU ile ambalaj revizyonuna bağlayın."
+            }
+          ],
+          "checklist": [
+            "Satılabilir birim tanımlı",
+            "Model ve kapasite doğrulandı",
+            "Parçalar listelendi",
+            "Koruma gösterildi",
+            "Koli yerleşimi onaylandı",
+            "Barkod kararı verildi",
+            "Varyantlar ayrıldı",
+            "MOQ temeli soruldu",
+            "Numune fotoğraflandı",
+            "Parça listesi saklandı"
+          ],
+          "faqs": [
+            {
+              "question": "Aksesuar şişenin içine mi konmalı?",
+              "answer": "Şart değil. Onaylı yerleşimde koruma, adet ve uyumu doğrulayın."
+            },
+            {
+              "question": "Set MOQ'su şişeyle aynı mı?",
+              "answer": "Varsaymayın. Şişe, aksesuar, set, renk ve ambalaj için minimumun temelini isteyin."
+            },
+            {
+              "question": "Eksik parçayı nasıl önleriz?",
+              "answer": "Satılabilir birim, parça listesi, barkod ve teslim sayım yöntemini tanımlayın."
+            },
+            {
+              "question": "Tek parça tüm kapasitelere uyar mı?",
+              "answer": "Sadece ilgili her varyantta fiziksel kontrol yapıldıktan sonra söyleyin."
+            }
+          ],
+          "matrix": {
+            "title": "B2B karar matrisi",
+            "intro": "Kararı parça ve ölçüm kanıtıyla karşılaştırın.",
+            "head": [
+              "Karar",
+              "Alıcı sorusu",
+              "Saklanacak kanıt"
+            ],
+            "rows": [
+              [
+                "Birim",
+                "Müşteri ne alıyor?",
+                "SKU ve içerik"
+              ],
+              [
+                "Uyum",
+                "Parça hangi varyanta uyar?",
+                "Fiziksel kontrol"
+              ],
+              [
+                "Ambalaj",
+                "Parçalar nasıl korunuyor?",
+                "Açık koli fotoğrafı"
+              ],
+              [
+                "Tekrar",
+                "Nasıl yenileniyor?",
+                "Parça listesi"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Public packaging guidance supports checking the complete unit and components; it does not create an XUYI specification or price promise.",
+            "next_step": "Send the exact model, variant, components and destination for a written pack-out and quote.",
+            "sources": [
+              {
+                "label": "XUYI ürün kataloğu",
+                "url": "https://xuyibottles.com/products/"
+              },
+              {
+                "label": "Ambalaj rehberi",
+                "url": "https://waterbottleworks.com/guide/customization/water-bottle-packaging/"
+              },
+              {
+                "label": "B2B satın alma rehberi",
+                "url": "https://funzlife.com/custom-drinkware-packaging-guide/"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "XUYI ürün kataloğu",
+            "Ambalaj rehberi",
+            "B2B satın alma rehberi",
+            "Set planlama notu"
+          ]
+        }
+      },
+      "localized_related": {
+        "en": {
+          "multi-size-water-bottle-cap-compatibility-buyer-guide": {
+            "title": "How Can Buyers Check Multi-Size Water Bottle Cap Compatibility?",
+            "description": "How Can Buyers Check Multi-Size Water Bottle Cap Compatibility?"
+          },
+          "which-water-bottle-closure-type-best-wholesale-order": {
+            "title": "Which Water Bottle Closure Type Is Best for a Wholesale Order?",
+            "description": "Which Water Bottle Closure Type Is Best for a Wholesale Order?"
+          },
+          "oem-two-way-drinking-cup-rfq-comparable-factory-quotes": {
+            "title": "How Can Buyers Compare Two-Way Drinking Cup RFQ Quotes?",
+            "description": "How Can Buyers Compare Two-Way Drinking Cup RFQ Quotes?"
+          }
+        },
+        "es": {
+          "multi-size-water-bottle-cap-compatibility-buyer-guide": {
+            "title": "¿Cómo comprobar la compatibilidad de tapas para varias capacidades?",
+            "description": "¿Cómo comprobar la compatibilidad de tapas para varias capacidades?"
+          },
+          "which-water-bottle-closure-type-best-wholesale-order": {
+            "title": "¿Qué tipo de cierre conviene para un pedido mayorista?",
+            "description": "¿Qué tipo de cierre conviene para un pedido mayorista?"
+          },
+          "oem-two-way-drinking-cup-rfq-comparable-factory-quotes": {
+            "title": "¿Cómo comparar cotizaciones de vasos de doble uso?",
+            "description": "¿Cómo comparar cotizaciones de vasos de doble uso?"
+          }
+        },
+        "pt": {
+          "multi-size-water-bottle-cap-compatibility-buyer-guide": {
+            "title": "Como verificar a compatibilidade de tampas para várias capacidades?",
+            "description": "Como verificar a compatibilidade de tampas para várias capacidades?"
+          },
+          "which-water-bottle-closure-type-best-wholesale-order": {
+            "title": "Que fecho de garrafa é melhor para uma encomenda grossista?",
+            "description": "Que fecho de garrafa é melhor para uma encomenda grossista?"
+          },
+          "oem-two-way-drinking-cup-rfq-comparable-factory-quotes": {
+            "title": "Como comparar propostas para copos de dupla utilização?",
+            "description": "Como comparar propostas para copos de dupla utilização?"
+          }
+        },
+        "ru": {
+          "multi-size-water-bottle-cap-compatibility-buyer-guide": {
+            "title": "Как проверить совместимость крышек для разных объёмов?",
+            "description": "Как проверить совместимость крышек для разных объёмов?"
+          },
+          "which-water-bottle-closure-type-best-wholesale-order": {
+            "title": "Какой тип крышки выбрать для оптового заказа?",
+            "description": "Какой тип крышки выбрать для оптового заказа?"
+          },
+          "oem-two-way-drinking-cup-rfq-comparable-factory-quotes": {
+            "title": "Как сравнить предложения на чашки с двойным способом питья?",
+            "description": "Как сравнить предложения на чашки с двойным способом питья?"
+          }
+        },
+        "tr": {
+          "multi-size-water-bottle-cap-compatibility-buyer-guide": {
+            "title": "Farklı kapasiteler için kapak uyumluluğu nasıl kontrol edilir?",
+            "description": "Farklı kapasiteler için kapak uyumluluğu nasıl kontrol edilir?"
+          },
+          "which-water-bottle-closure-type-best-wholesale-order": {
+            "title": "Toptan siparişte hangi şişe kapak tipi seçilmeli?",
+            "description": "Toptan siparişte hangi şişe kapak tipi seçilmeli?"
+          },
+          "oem-two-way-drinking-cup-rfq-comparable-factory-quotes": {
+            "title": "Çift içimli bardak RFQ teklifleri nasıl karşılaştırılır?",
+            "description": "Çift içimli bardak RFQ teklifleri nasıl karşılaştırılır?"
+          }
+        }
+      }
+    },
+    {
+      "slug": "what-should-importers-check-when-accessories-change-water-bottle-carton-dimensions",
+      "title": "What Should Importers Check When Accessories Change Water Bottle Carton Dimensions?",
+      "description": "A practical importer checklist for measuring carton changes caused by extra lids, brushes, straws or inserts before freight booking and warehouse receiving.",
+      "intro": "When a water bottle order adds a brush, spare lid, straw, insert or gift pack, the logistics record can change even if the bottle body stays the same. Before booking freight, measure the approved packed unit and master carton, record the component arrangement, gross weight, case count and carton labels, then compare the result with the previous bottle-only configuration. Do not estimate the new carton from a product photo or a similar SKU. The correct decision is based on the actual approved pack-out and the destination carrier or warehouse rules; public packaging guidance supports measuring packed dimensions and contents together, not inventing a universal shipping number.",
+      "category": "WATER BOTTLE ACCESSORY CARTON AND IMPORT LOGISTICS",
+      "cover": "/media/blog/water-bottle-accessory-carton-dimensions-importer-20261227.webp",
+      "coverAlt": "Importer measuring a water bottle accessory carton with bottles, an extra lid and cleaning brush at a warehouse receiving table",
+      "sections": [
+        {
+          "heading": "1. Treat the accessory change as a new pack-out",
+          "paragraph": "An extra lid or cleaning brush may occupy little product volume but still change the way the bottle is protected, counted or arranged. Start a new pack-out record whenever the sellable unit, inner pack or master carton changes. List the bottle body, closure, straw or mouthpiece, brush, insert, protective bag, retail box, divider and carton count. State which components are inside the retail unit and which are packed separately. A bottle-only carton record should remain historical; it should not be overwritten with an accessory bundle that has not been measured. This distinction helps the importer compare the old and new configuration and gives the warehouse a concrete receiving reference rather than a generic claim that the carton is similar."
+        },
+        {
+          "heading": "2. Measure the packed unit in its final orientation",
+          "paragraph": "Measure the unit after the bottle and accessories are packed exactly as approved, including the lid position, protective material, insert and closure of the retail box or bag. Record length, width and height in a consistent unit and identify whether the measurement is for one retail unit, an inner carton or the master carton. If the pack can rotate into another orientation, still use the orientation required by the carton layout and handling instruction. Do not measure an empty box and add a guessed accessory allowance. Take an open-pack and closed-pack photo with the record, and link the measurement to the exact model, capacity, variant and packaging revision. The goal is a repeatable number that a supplier, forwarder and warehouse can discuss."
+        },
+        {
+          "heading": "3. Recheck gross weight and component count",
+          "paragraph": "Accessories change more than dimensions. A spare lid, brush, straw or insert can change the gross weight, inner protection and count per case. Weigh the complete approved packed unit and the closed master carton using the same stated basis, then record net or gross terminology clearly. Count the retail units and all loose or separately bagged components in the carton. If different colours or capacities are mixed, record the mix and the label rule rather than using one average. Never copy a weight from the bottle-only SKU. The importer needs a traceable measurement date, product revision, pack configuration and scale method so a later quote can be compared without confusing an old component set with the new one."
+        },
+        {
+          "heading": "4. Compare the carton delta before freight booking",
+          "paragraph": "Put the previous and current configurations in a small comparison table: unit contents, inner count, master-carton count, outer dimensions, gross weight, protective material, carton label and pallet arrangement if confirmed. Mark each field as measured, supplier-confirmed or pending. If the accessory causes a larger carton, a different case count or a different pallet pattern, ask for a revised packing list and destination-specific freight review before booking. Do not convert a dimensional difference into a freight cost promise without the carrier's current rule and route. The value of the table is to show what changed and which team must approve it: sourcing, quality, logistics, warehouse or finance."
+        },
+        {
+          "heading": "5. Align carton labels with the commercial unit",
+          "paragraph": "A carton can be physically correct and still create receiving errors if its label describes the wrong unit. Align the carton and inner labels with the exact SKU, variant, capacity, colour, accessory bundle, units per carton and barcode or reference used by the buyer. If the brush is a separate replacement item, do not label a mixed bundle as bottle only. If a carton contains several colours or capacities, show the mix in a controlled packing list. Ask for a carton mark or label proof before production and compare it with the approved item master. The label is part of the logistics control: it lets receiving identify the contents without opening every carton and gives customer service a traceable route when a component is missing."
+        },
+        {
+          "heading": "6. Check pallet and warehouse handling implications",
+          "paragraph": "A changed carton can affect more than the freight quote. Ask whether the new dimensions or weight alter the pallet layer, maximum stack, warehouse location, receiving equipment or carton handling rule. These are operational decisions and should be confirmed by the buyer's warehouse or logistics partner rather than inferred from a supplier's general statement. Keep pallet data separate from carton data and mark it pending until the actual pallet pattern is approved. If the carton contains a fragile finish, loose lid or brush that can move, inspect the internal protection after a transport-oriented sample or agreed packing review. The objective is to prevent a seemingly small accessory change from creating a receiving, storage or damage problem."
+        },
+        {
+          "heading": "7. Freeze the shipping record only after approval",
+          "paragraph": "Before freight booking, freeze the pack-out revision that the quote and packing list will use. The record should contain the exact product and accessory configuration, measured unit and carton dimensions, gross weight, case count, labels, photos, measurement date, responsible reviewer and any carrier or warehouse confirmation. If the supplier changes the brush bag, lid arrangement, carton material or insert after approval, reopen the record and remeasure the affected fields. Do not let a booking use a preliminary drawing while production uses a different pack. A stable shipping record protects the importer from avoidable surprises and gives the next reorder a clear starting point without pretending that every bottle family has the same carton data."
+        }
+      ],
+      "checklist": [
+        "Accessory change treated as a new pack-out revision",
+        "Retail unit and master-carton contents listed",
+        "Final packed unit measured in approved orientation",
+        "Unit and carton gross weight rechecked",
+        "Inner and master carton counts confirmed",
+        "Previous and current carton delta compared",
+        "Carton label matches SKU and bundle unit",
+        "Mixed colour or capacity rule documented",
+        "Pallet and warehouse impact reviewed",
+        "Shipping record frozen with photos and approver"
+      ],
+      "faqs": [
+        {
+          "question": "Do extra lids always require a new carton?",
+          "answer": "Not always, but they require a new pack-out check. Measure the approved configuration and confirm whether the existing carton, divider, count and label still match."
+        },
+        {
+          "question": "Can importers estimate the new carton size from the old bottle carton?",
+          "answer": "Use the old record only as a comparison point. The new dimensions and weight should come from the actual packed unit and master carton after accessories are included."
+        },
+        {
+          "question": "What should be on a water bottle accessory carton label?",
+          "answer": "At minimum, align the label with the buyer's item master: model or SKU, variant, capacity, colour or mix, bundle contents, units per carton and the applicable barcode or reference."
+        },
+        {
+          "question": "Who should approve the revised carton data?",
+          "answer": "The buyer should involve sourcing, quality, logistics and the receiving or warehouse team as needed. A supplier's preliminary figure should remain pending until the responsible owner accepts it."
+        }
+      ],
+      "matrix": {
+        "title": "Accessory carton change decision matrix",
+        "intro": "Separate measured facts from estimates before freight booking.",
+        "head": [
+          "Field",
+          "Buyer question",
+          "Evidence to retain"
+        ],
+        "rows": [
+          [
+            "Contents",
+            "What changed inside the unit?",
+            "Component list and photos"
+          ],
+          [
+            "Dimensions",
+            "What is the final packed size?",
+            "Measured unit and carton record"
+          ],
+          [
+            "Weight",
+            "What is the complete gross basis?",
+            "Scale record and date"
+          ],
+          [
+            "Release",
+            "Which revision may ship?",
+            "Approved packing list"
+          ]
+        ]
+      },
+      "evidence": {
+        "insight": "Packaging guidance consistently recommends identifying components, measuring packed dimensions and recording carton contents before logistics decisions. It does not provide a universal carton size, freight cost or pallet result for an unconfirmed XUYI configuration.",
+        "next_step": "Send the old pack record and the proposed accessory list to the supplier, request a measured open-pack sample and revised packing list, then have the receiving team approve the final record.",
+        "sources": [
+          {
+            "label": "XUYI reusable plastic water bottle catalogue",
+            "url": "https://xuyibottles.com/products/"
+          },
+          {
+            "label": "Custom water bottle packaging guide",
+            "url": "https://waterbottleworks.com/guide/customization/water-bottle-packaging/"
+          },
+          {
+            "label": "Custom water bottle packaging guide",
+            "url": "https://waterbottleworks.com/guide/customization/water-bottle-packaging/"
+          },
+          {
+            "label": "Custom drinkware packaging guide",
+            "url": "https://funzlife.com/custom-drinkware-packaging-guide/"
+          },
+          {
+            "label": "Wholesale custom water bottle buyer guide",
+            "url": "https://www.jhsonin.com/blog/custom-water-bottles-wholesale-buyer-guide/"
+          }
+        ]
+      },
+      "related": [
+        "custom-water-bottle-export-carton-packing-planning",
+        "importer-carton-pallet-planning-wholesale-water-bottles",
+        "wholesale-ecommerce-water-bottle-packaging-fulfillment-guide"
+      ],
+      "product_notes": [
+        {
+          "sku": "2030",
+          "section": 1,
+          "label": {
+            "en": "Model 2030",
+            "es": "Modelo 2030",
+            "pt": "Modelo 2030",
+            "ru": "Модель 2030",
+            "tr": "Model 2030"
+          },
+          "text": {
+            "en": "Use {product} as a carton-planning reference only after the packed bottle, accessory count and case configuration are measured.",
+            "es": "Use {product} como referencia de caja solo después de medir botella embalada, accesorios y configuración por caja.",
+            "pt": "Use {product} como referência de caixa só depois de medir a garrafa embalada, acessórios e configuração da caixa.",
+            "ru": "Рассматривайте {product} как ориентир короба только после измерения упаковки, аксессуаров и комплектации.",
+            "tr": "{product} modelini koli planlama referansı olarak ancak ambalajlı şişe, aksesuar ve koli düzeni ölçülünce kullanın."
+          }
+        },
+        {
+          "sku": "2059",
+          "section": 2,
+          "label": {
+            "en": "Model 2059",
+            "es": "Modelo 2059",
+            "pt": "Modelo 2059",
+            "ru": "Модель 2059",
+            "tr": "Model 2059"
+          },
+          "text": {
+            "en": "Use {product} to check a physical pack-out sample, not to copy carton dimensions from another bottle variant.",
+            "es": "Use {product} para comprobar un pack-out físico, no para copiar dimensiones de otra variante de botella.",
+            "pt": "Use {product} para verificar o pack-out físico, não para copiar dimensões de outra variante de garrafa.",
+            "ru": "Используйте {product} для проверки физической укладки, а не для копирования размеров другого варианта бутылки.",
+            "tr": "{product} modelini fiziksel koli yerleşimini kontrol etmek için kullanın; başka varyantın ölçüsünü kopyalamayın."
+          }
+        },
+        {
+          "sku": "2095",
+          "section": 3,
+          "label": {
+            "en": "Model 2095",
+            "es": "Modelo 2095",
+            "pt": "Modelo 2095",
+            "ru": "Модель 2095",
+            "tr": "Model 2095"
+          },
+          "text": {
+            "en": "List {product} in the logistics brief only after the supplier records unit pack, case pack, gross weight and measured outer dimensions.",
+            "es": "Incluya {product} en el briefing logístico tras registrar pack unitario, caja, peso bruto y dimensiones exteriores medidas.",
+            "pt": "Inclua {product} no briefing logístico depois de registar pack unitário, caixa, peso bruto e dimensões exteriores medidas.",
+            "ru": "Включайте {product} в логистический бриф после записи единичной упаковки, короба, брутто и внешних размеров.",
+            "tr": "{product} modelini lojistik brife birim paket, koli, brüt ağırlık ve ölçülen dış boyutlar kaydedilince ekleyin."
+          }
+        }
+      ],
+      "buyerDecisionTable": {
+        "title": "Accessory carton change decision matrix",
+        "intro": "Separate measured facts from estimates before freight booking.",
+        "head": [
+          "Field",
+          "Buyer question",
+          "Evidence to retain"
+        ],
+        "rows": [
+          [
+            "Contents",
+            "What changed inside the unit?",
+            "Component list and photos"
+          ],
+          [
+            "Dimensions",
+            "What is the final packed size?",
+            "Measured unit and carton record"
+          ],
+          [
+            "Weight",
+            "What is the complete gross basis?",
+            "Scale record and date"
+          ],
+          [
+            "Release",
+            "Which revision may ship?",
+            "Approved packing list"
+          ]
+        ]
+      },
+      "updated": "2026-12-27",
+      "publishedAt": "2026-12-27",
+      "locales": {
+        "es": {
+          "title": "¿Que deben revisar los importadores cuando los accesorios cambian las cajas de botellas?",
+          "description": "Practical B2B procurement checklist for components, compatibility, packaging and reorder control.",
+          "intro": "Una tapa, cepillo, pajita o inserto puede cambiar la ficha logistica aunque el cuerpo sea igual. Mida la unidad y caja aprobadas, registre peso, contenido, cantidad y etiqueta, y compare la nueva configuracion con la anterior.",
+          "category": "CAJAS Y LOGISTICA DE IMPORTACION",
+          "coverAlt": "Importer measuring a water bottle accessory carton with bottles, an extra lid and cleaning brush at a warehouse receiving table",
+          "sections": [
+            {
+              "heading": "1. Trate el cambio de accesorio como una nueva revision de pack-out",
+              "paragraph": "Trate el cambio de accesorio como una nueva revision de pack-out. Liste cuerpo, cierre, cepillo, inserto, bolsa, caja, divisor y cantidad."
+            },
+            {
+              "heading": "2. Mida la unidad en orientacion final con proteccion e inserto reales",
+              "paragraph": "Mida la unidad en orientacion final con proteccion e inserto reales. Identifique si la medida es de unidad, caja interior o caja maestra y guarde fotos."
+            },
+            {
+              "heading": "3. Pese la configuracion completa y cuente unidades y piezas separadas",
+              "paragraph": "Pese la configuracion completa y cuente unidades y piezas separadas. No copie el peso de la botella sola ni promedie colores sin anotarlo."
+            },
+            {
+              "heading": "4. Compare antes y despues: contenido, unidades, dimensiones, peso, proteccion, etiqueta y palet si esta confirmado",
+              "paragraph": "Compare antes y despues: contenido, unidades, dimensiones, peso, proteccion, etiqueta y palet si esta confirmado. Marque medido o pendiente."
+            },
+            {
+              "heading": "5. Alinee la etiqueta con SKU, variante, capacidad, color o mezcla, contenido, unidades y codigo",
+              "paragraph": "Alinee la etiqueta con SKU, variante, capacidad, color o mezcla, contenido, unidades y codigo. Una etiqueta incorrecta causa errores de recepcion."
+            },
+            {
+              "heading": "6. Revise impacto en palet, almacen, recepcion y manipulacion con los responsables",
+              "paragraph": "Revise impacto en palet, almacen, recepcion y manipulacion con los responsables. Mantenga separados los datos de caja y palet hasta aprobarlos."
+            },
+            {
+              "heading": "7. Congele el registro de envio con medidas, peso, fotos, fecha, responsable y packing list",
+              "paragraph": "Congele el registro de envio con medidas, peso, fotos, fecha, responsable y packing list. Todo cambio posterior exige volver a medir."
+            }
+          ],
+          "checklist": [
+            "Cambio tratado como revision",
+            "Contenido listado",
+            "Unidad final medida",
+            "Peso bruto revisado",
+            "Conteo confirmado",
+            "Diferencia comparada",
+            "Etiqueta coincide",
+            "Mezclas documentadas",
+            "Almacen revisado",
+            "Registro fechado"
+          ],
+          "faqs": [
+            {
+              "question": "¿Una tapa extra siempre exige otra caja?",
+              "answer": "No siempre, pero exige comprobar pack-out, divisor, cantidad y etiqueta."
+            },
+            {
+              "question": "¿Se puede estimar la caja nueva desde la antigua?",
+              "answer": "La antigua sirve para comparar; la nueva debe medirse con accesorios reales."
+            },
+            {
+              "question": "¿Que debe decir la etiqueta?",
+              "answer": "Debe coincidir con SKU, variante, capacidad, mezcla, contenido, unidades y codigo."
+            },
+            {
+              "question": "¿Quien aprueba los datos?",
+              "answer": "Compras, calidad, logistica y recepcion participan segun el proceso del importador."
+            }
+          ],
+          "matrix": {
+            "title": "B2B karar matrisi",
+            "intro": "Kararı parça ve ölçüm kanıtıyla karşılaştırın.",
+            "head": [
+              "Karar",
+              "Alıcı sorusu",
+              "Saklanacak kanıt"
+            ],
+            "rows": [
+              [
+                "Birim",
+                "Müşteri ne alıyor?",
+                "SKU ve içerik"
+              ],
+              [
+                "Uyum",
+                "Parça hangi varyanta uyar?",
+                "Fiziksel kontrol"
+              ],
+              [
+                "Ambalaj",
+                "Parçalar nasıl korunuyor?",
+                "Açık koli fotoğrafı"
+              ],
+              [
+                "Tekrar",
+                "Nasıl yenileniyor?",
+                "Parça listesi"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Public packaging guidance supports checking the complete unit and components; it does not create an XUYI specification or price promise.",
+            "next_step": "Send the exact model, variant, components and destination for a written pack-out and quote.",
+            "sources": [
+              {
+                "label": "XUYI ürün kataloğu",
+                "url": "https://xuyibottles.com/products/"
+              },
+              {
+                "label": "Ambalaj rehberi",
+                "url": "https://waterbottleworks.com/guide/customization/water-bottle-packaging/"
+              },
+              {
+                "label": "B2B satın alma rehberi",
+                "url": "https://funzlife.com/custom-drinkware-packaging-guide/"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "XUYI ürün kataloğu",
+            "Ambalaj rehberi",
+            "B2B satın alma rehberi",
+            "Set planlama notu"
+          ]
+        },
+        "pt": {
+          "title": "O que devem Importers Check When Accessories Change Water Bottle Carton Dimensions?",
+          "description": "Practical B2B procurement checklist for components, compatibility, packaging and reorder control.",
+          "intro": "Antes de uma encomenda B2B, confirme a unidade vendável, os componentes, o encaixe, a embalagem, o código de barras e a reposição. O fornecedor deve mostrar o pack-out aprovado e separar dados medidos de campos ainda pendentes.",
+          "category": "WATER BOTTLE ACCESSORY CARTON AND IMPORT LOGISTICS",
+          "coverAlt": "Importer measuring a water bottle accessory carton with bottles, an extra lid and cleaning brush at a warehouse receiving table",
+          "sections": [
+            {
+              "heading": "1. Defina o que o cliente recebe e registe modelo, capacidade, fecho, acessórios, embalagem, código e caixa",
+              "paragraph": "Defina o que o cliente recebe e registe modelo, capacidade, fecho, acessórios, embalagem, código e caixa. Um acessório opcional não é o mesmo que um componente incluído."
+            },
+            {
+              "heading": "2. Confirme o encaixe no corpo e na variante exatos, sem assumir compatibilidade pela aparência ou pelo nome da família",
+              "paragraph": "Confirme o encaixe no corpo e na variante exatos, sem assumir compatibilidade pela aparência ou pelo nome da família. Guarde a prova física e o registo do modelo."
+            },
+            {
+              "heading": "3. Peça um pack-out aberto com todos os componentes, proteção e contagem",
+              "paragraph": "Peça um pack-out aberto com todos os componentes, proteção e contagem. A embalagem deve permitir inspeção e evitar movimento, riscos ou peças em falta."
+            },
+            {
+              "heading": "4. Separe unidade vendável, reposto e acessório opcional",
+              "paragraph": "Separe unidade vendável, reposto e acessório opcional. Esta decisão muda SKU, etiqueta, código, descrição, devoluções e regra de reposição."
+            },
+            {
+              "heading": "5. Compare quantidades por cor, capacidade e caixa, e confirme a base do MOQ",
+              "paragraph": "Compare quantidades por cor, capacidade e caixa, e confirme a base do MOQ. Não copie um MOQ de uma garrafa para um kit ou conjunto diferente."
+            },
+            {
+              "heading": "6. Aprove a amostra completa, conte peças, fotografe a embalagem e registe revisão, responsável e campos pendentes antes de liberar a compra",
+              "paragraph": "Aprove a amostra completa, conte peças, fotografe a embalagem e registe revisão, responsável e campos pendentes antes de liberar a compra."
+            },
+            {
+              "heading": "7. Mantenha uma lista de materiais para a recompra",
+              "paragraph": "Mantenha uma lista de materiais para a recompra. Qualquer alteração de tampa, capacidade, acessório ou embalagem deve abrir nova revisão."
+            }
+          ],
+          "checklist": [
+            "Unidade definida",
+            "Modelo e capacidade confirmados",
+            "Componentes listados",
+            "Proteção mostrada",
+            "Pack-out aprovado",
+            "Código decidido",
+            "Variantes separadas",
+            "Base do MOQ confirmada",
+            "Amostra fotografada",
+            "Lista de materiais guardada"
+          ],
+          "faqs": [
+            {
+              "question": "O acessório deve ir dentro da garrafa?",
+              "answer": "Não necessariamente. Confirme proteção, contagem e encaixe no pack-out aprovado."
+            },
+            {
+              "question": "O MOQ é igual ao da garrafa?",
+              "answer": "Não assuma. Peça a base do mínimo para garrafa, acessório, conjunto, cor ou embalagem."
+            },
+            {
+              "question": "Como evitar peças em falta?",
+              "answer": "Defina a unidade, a lista de componentes, o código e o método de conferência na receção."
+            },
+            {
+              "question": "Uma peça serve para todas as capacidades?",
+              "answer": "Só depois de verificar fisicamente cada variante relevante."
+            }
+          ],
+          "matrix": {
+            "title": "B2B karar matrisi",
+            "intro": "Kararı parça ve ölçüm kanıtıyla karşılaştırın.",
+            "head": [
+              "Karar",
+              "Alıcı sorusu",
+              "Saklanacak kanıt"
+            ],
+            "rows": [
+              [
+                "Birim",
+                "Müşteri ne alıyor?",
+                "SKU ve içerik"
+              ],
+              [
+                "Uyum",
+                "Parça hangi varyanta uyar?",
+                "Fiziksel kontrol"
+              ],
+              [
+                "Ambalaj",
+                "Parçalar nasıl korunuyor?",
+                "Açık koli fotoğrafı"
+              ],
+              [
+                "Tekrar",
+                "Nasıl yenileniyor?",
+                "Parça listesi"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Public packaging guidance supports checking the complete unit and components; it does not create an XUYI specification or price promise.",
+            "next_step": "Send the exact model, variant, components and destination for a written pack-out and quote.",
+            "sources": [
+              {
+                "label": "XUYI ürün kataloğu",
+                "url": "https://xuyibottles.com/products/"
+              },
+              {
+                "label": "Ambalaj rehberi",
+                "url": "https://waterbottleworks.com/guide/customization/water-bottle-packaging/"
+              },
+              {
+                "label": "B2B satın alma rehberi",
+                "url": "https://funzlife.com/custom-drinkware-packaging-guide/"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "XUYI ürün kataloğu",
+            "Ambalaj rehberi",
+            "B2B satın alma rehberi",
+            "Set planlama notu"
+          ]
+        },
+        "ru": {
+          "title": "Что должны Importers Check When Accessories Change Water Bottle Carton Dimensions?",
+          "description": "Practical B2B procurement checklist for components, compatibility, packaging and reorder control.",
+          "intro": "Перед B2B-заказом зафиксируйте продаваемую единицу, состав, совместимость, упаковку, штрихкод и правило дозаказа. Попросите показать утверждённую укладку и отделите измеренные данные от полей, которые ещё нужно подтвердить.",
+          "category": "ОПТОВАЯ ЗАКУПКА И ПРОВЕРКА КОМПЛЕКТА",
+          "coverAlt": "Importer measuring a water bottle accessory carton with bottles, an extra lid and cleaning brush at a warehouse receiving table",
+          "sections": [
+            {
+              "heading": "1. Опишите, что получает клиент: модель, объём, крышку, аксессуары, упаковку, код и короб",
+              "paragraph": "Опишите, что получает клиент: модель, объём, крышку, аксессуары, упаковку, код и короб. Опциональная деталь не должна считаться включённой без записи."
+            },
+            {
+              "heading": "2. Проверьте посадку на точном корпусе и варианте",
+              "paragraph": "Проверьте посадку на точном корпусе и варианте. Похожий внешний вид или название серии не доказывает совместимость; сохраните результат физической проверки."
+            },
+            {
+              "heading": "3. Попросите фото открытой упаковки со всеми деталями, защитой и количеством",
+              "paragraph": "Попросите фото открытой упаковки со всеми деталями, защитой и количеством. Укладка должна предотвращать движение, царапины и недостачу."
+            },
+            {
+              "heading": "4. Разделите продаваемый набор, запасную деталь и отдельный аксессуар",
+              "paragraph": "Разделите продаваемый набор, запасную деталь и отдельный аксессуар. Это влияет на SKU, этикетку, штрихкод, описание и возвраты."
+            },
+            {
+              "heading": "5. Сравните цвет, объём и количество в коробе и уточните основу MOQ",
+              "paragraph": "Сравните цвет, объём и количество в коробе и уточните основу MOQ. MOQ бутылки нельзя автоматически переносить на набор. Зафиксируйте этот пункт в листе утверждения и свяжите его с SKU и ревизией упаковки."
+            },
+            {
+              "heading": "6. До выпуска заказа осмотрите полный образец, пересчитайте детали, сфотографируйте упаковку и запишите ревизию, ответственного и нерешённые поля",
+              "paragraph": "До выпуска заказа осмотрите полный образец, пересчитайте детали, сфотографируйте упаковку и запишите ревизию, ответственного и нерешённые поля."
+            },
+            {
+              "heading": "7. Храните ведомость компонентов для повторной закупки",
+              "paragraph": "Храните ведомость компонентов для повторной закупки. Любое изменение крышки, объёма, детали или упаковки требует новой проверки."
+            }
+          ],
+          "checklist": [
+            "Продаваемая единица описана",
+            "Модель и объём подтверждены",
+            "Компоненты перечислены",
+            "Защита показана",
+            "Укладка утверждена",
+            "Штрихкод определён",
+            "Варианты разделены",
+            "Основа MOQ подтверждена",
+            "Образец сфотографирован",
+            "Ведомость сохранена"
+          ],
+          "faqs": [
+            {
+              "question": "Деталь должна лежать внутри бутылки?",
+              "answer": "Не обязательно. Подтвердите защиту, количество и посадку по утверждённой укладке."
+            },
+            {
+              "question": "MOQ набора такой же, как у бутылки?",
+              "answer": "Не предполагайте. Уточните основу минимума для бутылки, аксессуара, набора, цвета и упаковки."
+            },
+            {
+              "question": "Как избежать недостачи?",
+              "answer": "Определите единицу, список деталей, штрихкод и способ приёмочного пересчёта."
+            },
+            {
+              "question": "Одна деталь подходит всем объёмам?",
+              "answer": "Только после физической проверки каждой нужной модификации."
+            }
+          ],
+          "matrix": {
+            "title": "B2B karar matrisi",
+            "intro": "Kararı parça ve ölçüm kanıtıyla karşılaştırın.",
+            "head": [
+              "Karar",
+              "Alıcı sorusu",
+              "Saklanacak kanıt"
+            ],
+            "rows": [
+              [
+                "Birim",
+                "Müşteri ne alıyor?",
+                "SKU ve içerik"
+              ],
+              [
+                "Uyum",
+                "Parça hangi varyanta uyar?",
+                "Fiziksel kontrol"
+              ],
+              [
+                "Ambalaj",
+                "Parçalar nasıl korunuyor?",
+                "Açık koli fotoğrafı"
+              ],
+              [
+                "Tekrar",
+                "Nasıl yenileniyor?",
+                "Parça listesi"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Public packaging guidance supports checking the complete unit and components; it does not create an XUYI specification or price promise.",
+            "next_step": "Send the exact model, variant, components and destination for a written pack-out and quote.",
+            "sources": [
+              {
+                "label": "XUYI ürün kataloğu",
+                "url": "https://xuyibottles.com/products/"
+              },
+              {
+                "label": "Ambalaj rehberi",
+                "url": "https://waterbottleworks.com/guide/customization/water-bottle-packaging/"
+              },
+              {
+                "label": "B2B satın alma rehberi",
+                "url": "https://funzlife.com/custom-drinkware-packaging-guide/"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "XUYI ürün kataloğu",
+            "Ambalaj rehberi",
+            "B2B satın alma rehberi",
+            "Set planlama notu"
+          ]
+        },
+        "tr": {
+          "title": "Alıcılar neyi Importers Check When Accessories Change Water Bottle Carton Dimensions?",
+          "description": "Practical B2B procurement checklist for components, compatibility, packaging and reorder control.",
+          "intro": "B2B siparişten önce satılabilir birimi, parçaları, uyumu, ambalajı, barkodu ve yeniden sipariş kuralını netleştirin. Onaylı koli yerleşimini isteyin ve ölçülmüş verileri henüz doğrulanmamış alanlardan ayırın.",
+          "category": "TOPTAN ŞİŞE SETİ VE LOJİSTİK PLANLAMA",
+          "coverAlt": "Importer measuring a water bottle accessory carton with bottles, an extra lid and cleaning brush at a warehouse receiving table",
+          "sections": [
+            {
+              "heading": "1. Müşterinin ne aldığını yazın: model, kapasite, kapak, aksesuar, ambalaj, barkod ve koli",
+              "paragraph": "Müşterinin ne aldığını yazın: model, kapasite, kapak, aksesuar, ambalaj, barkod ve koli. Opsiyonel parça dahil parça gibi kaydedilmemelidir."
+            },
+            {
+              "heading": "2. Uyumu gerçek gövde ve varyantla kontrol edin",
+              "paragraph": "Uyumu gerçek gövde ve varyantla kontrol edin. Benzer görünüm veya seri adı uyumluluğu kanıtlamaz; fiziksel kontrolü kaydedin."
+            },
+            {
+              "heading": "3. Tüm parçaları, korumayı ve adedi gösteren açık koli düzeni isteyin",
+              "paragraph": "Tüm parçaları, korumayı ve adedi gösteren açık koli düzeni isteyin. Yerleşim hareketi, çizilmeyi ve eksik parçayı önlemelidir."
+            },
+            {
+              "heading": "4. Satılabilir seti, yedek parçayı ve ayrı aksesuarı ayırın",
+              "paragraph": "Satılabilir seti, yedek parçayı ve ayrı aksesuarı ayırın. Bu karar SKU, etiket, barkod, açıklama ve iadeyi değiştirir. Bu noktayı onay formuna yazın ve SKU ile ambalaj revizyonuna bağlayın."
+            },
+            {
+              "heading": "5. Renk, kapasite ve koli adedini karşılaştırın; MOQ temelini sorun",
+              "paragraph": "Renk, kapasite ve koli adedini karşılaştırın; MOQ temelini sorun. Şişe MOQ'sunu sete otomatik uygulamayın. Bu noktayı onay formuna yazın ve SKU ile ambalaj revizyonuna bağlayın."
+            },
+            {
+              "heading": "6. Siparişten önce tam numuneyi inceleyin, parçaları sayın, ambalajı fotoğraflayın ve revizyon ile bekleyen alanları yazın",
+              "paragraph": "Siparişten önce tam numuneyi inceleyin, parçaları sayın, ambalajı fotoğraflayın ve revizyon ile bekleyen alanları yazın."
+            },
+            {
+              "heading": "7. Tekrar sipariş için parça listesini saklayın",
+              "paragraph": "Tekrar sipariş için parça listesini saklayın. Kapak, kapasite, aksesuar veya ambalaj değişirse yeni kontrol açın. Bu noktayı onay formuna yazın ve SKU ile ambalaj revizyonuna bağlayın."
+            }
+          ],
+          "checklist": [
+            "Satılabilir birim tanımlı",
+            "Model ve kapasite doğrulandı",
+            "Parçalar listelendi",
+            "Koruma gösterildi",
+            "Koli yerleşimi onaylandı",
+            "Barkod kararı verildi",
+            "Varyantlar ayrıldı",
+            "MOQ temeli soruldu",
+            "Numune fotoğraflandı",
+            "Parça listesi saklandı"
+          ],
+          "faqs": [
+            {
+              "question": "Aksesuar şişenin içine mi konmalı?",
+              "answer": "Şart değil. Onaylı yerleşimde koruma, adet ve uyumu doğrulayın."
+            },
+            {
+              "question": "Set MOQ'su şişeyle aynı mı?",
+              "answer": "Varsaymayın. Şişe, aksesuar, set, renk ve ambalaj için minimumun temelini isteyin."
+            },
+            {
+              "question": "Eksik parçayı nasıl önleriz?",
+              "answer": "Satılabilir birim, parça listesi, barkod ve teslim sayım yöntemini tanımlayın."
+            },
+            {
+              "question": "Tek parça tüm kapasitelere uyar mı?",
+              "answer": "Sadece ilgili her varyantta fiziksel kontrol yapıldıktan sonra söyleyin."
+            }
+          ],
+          "matrix": {
+            "title": "B2B karar matrisi",
+            "intro": "Kararı parça ve ölçüm kanıtıyla karşılaştırın.",
+            "head": [
+              "Karar",
+              "Alıcı sorusu",
+              "Saklanacak kanıt"
+            ],
+            "rows": [
+              [
+                "Birim",
+                "Müşteri ne alıyor?",
+                "SKU ve içerik"
+              ],
+              [
+                "Uyum",
+                "Parça hangi varyanta uyar?",
+                "Fiziksel kontrol"
+              ],
+              [
+                "Ambalaj",
+                "Parçalar nasıl korunuyor?",
+                "Açık koli fotoğrafı"
+              ],
+              [
+                "Tekrar",
+                "Nasıl yenileniyor?",
+                "Parça listesi"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Public packaging guidance supports checking the complete unit and components; it does not create an XUYI specification or price promise.",
+            "next_step": "Send the exact model, variant, components and destination for a written pack-out and quote.",
+            "sources": [
+              {
+                "label": "XUYI ürün kataloğu",
+                "url": "https://xuyibottles.com/products/"
+              },
+              {
+                "label": "Ambalaj rehberi",
+                "url": "https://waterbottleworks.com/guide/customization/water-bottle-packaging/"
+              },
+              {
+                "label": "B2B satın alma rehberi",
+                "url": "https://funzlife.com/custom-drinkware-packaging-guide/"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "XUYI ürün kataloğu",
+            "Ambalaj rehberi",
+            "B2B satın alma rehberi",
+            "Set planlama notu"
+          ]
+        }
+      },
+      "localized_related": {
+        "en": {
+          "custom-water-bottle-export-carton-packing-planning": {
+            "title": "How Should Buyers Plan Export Cartons for Custom Water Bottles?",
+            "description": "How Should Buyers Plan Export Cartons for Custom Water Bottles?"
+          },
+          "importer-carton-pallet-planning-wholesale-water-bottles": {
+            "title": "How Should Importers Plan Cartons and Pallets for Wholesale Water Bottles?",
+            "description": "How Should Importers Plan Cartons and Pallets for Wholesale Water Bottles?"
+          },
+          "wholesale-ecommerce-water-bottle-packaging-fulfillment-guide": {
+            "title": "How Should E-commerce Brands Plan Wholesale Water Bottle Fulfillment?",
+            "description": "How Should E-commerce Brands Plan Wholesale Water Bottle Fulfillment?"
+          }
+        },
+        "es": {
+          "custom-water-bottle-export-carton-packing-planning": {
+            "title": "¿Cómo planificar cajas de exportación para botellas personalizadas?",
+            "description": "¿Cómo planificar cajas de exportación para botellas personalizadas?"
+          },
+          "importer-carton-pallet-planning-wholesale-water-bottles": {
+            "title": "¿Cómo planificar cajas y palés para botellas al por mayor?",
+            "description": "¿Cómo planificar cajas y palés para botellas al por mayor?"
+          },
+          "wholesale-ecommerce-water-bottle-packaging-fulfillment-guide": {
+            "title": "¿Cómo planificar el cumplimiento de pedidos de botellas online?",
+            "description": "¿Cómo planificar el cumplimiento de pedidos de botellas online?"
+          }
+        },
+        "pt": {
+          "custom-water-bottle-export-carton-packing-planning": {
+            "title": "Como planear caixas de exportação para garrafas personalizadas?",
+            "description": "Como planear caixas de exportação para garrafas personalizadas?"
+          },
+          "importer-carton-pallet-planning-wholesale-water-bottles": {
+            "title": "Como planear caixas e paletes para garrafas por grosso?",
+            "description": "Como planear caixas e paletes para garrafas por grosso?"
+          },
+          "wholesale-ecommerce-water-bottle-packaging-fulfillment-guide": {
+            "title": "Como planear o cumprimento de encomendas de garrafas online?",
+            "description": "Como planear o cumprimento de encomendas de garrafas online?"
+          }
+        },
+        "ru": {
+          "custom-water-bottle-export-carton-packing-planning": {
+            "title": "Как спланировать экспортные короба для бутылок под брендом?",
+            "description": "Как спланировать экспортные короба для бутылок под брендом?"
+          },
+          "importer-carton-pallet-planning-wholesale-water-bottles": {
+            "title": "Как импортёру спланировать короба и палеты для оптовых бутылок?",
+            "description": "Как импортёру спланировать короба и палеты для оптовых бутылок?"
+          },
+          "wholesale-ecommerce-water-bottle-packaging-fulfillment-guide": {
+            "title": "Как спланировать комплектацию онлайн-заказов бутылок?",
+            "description": "Как спланировать комплектацию онлайн-заказов бутылок?"
+          }
+        },
+        "tr": {
+          "custom-water-bottle-export-carton-packing-planning": {
+            "title": "Özel üretim şişeler için ihracat kolisi nasıl planlanır?",
+            "description": "Özel üretim şişeler için ihracat kolisi nasıl planlanır?"
+          },
+          "importer-carton-pallet-planning-wholesale-water-bottles": {
+            "title": "İthalatçı toptan şişeler için koli ve paleti nasıl planlar?",
+            "description": "İthalatçı toptan şişeler için koli ve paleti nasıl planlar?"
+          },
+          "wholesale-ecommerce-water-bottle-packaging-fulfillment-guide": {
+            "title": "Online şişe siparişlerinin hazırlığı nasıl planlanır?",
+            "description": "Online şişe siparişlerinin hazırlığı nasıl planlanır?"
+          }
+        }
+      }
+    }
+  ]
+}
+

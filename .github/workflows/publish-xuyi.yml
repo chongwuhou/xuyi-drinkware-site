@@ -141,6 +141,13 @@ jobs:
           batch_path="${{ inputs.blog_batch_path }}"
           if [ -z "$batch_path" ]; then echo "A reviewed batch path is required for manual Blog publishing" >&2; exit 2; fi
           python scripts/publish_blog_batch.py "$batch_path"
+      # XUYI_ONE_SHOT_BLOG_BRIDGE_20261227_START
+      - name: Source / Publish reviewed Blog batch (one-shot bridge 2026-12-27)
+        if: steps.credential.outputs.ready == 'true' && github.event_name == 'push' && github.event.before == '4988bad5725b4a466cee0b7de9a52701ac03e139' && hashFiles('_local_ops/publish-20261227/batch.json') != ''
+        run: |
+          set -euo pipefail
+          python scripts/publish_blog_batch.py _local_ops/publish-20261227/batch.json
+      # XUYI_ONE_SHOT_BLOG_BRIDGE_20261227_END
       - name: Source / Prepare stable IndexNow ownership key
         if: steps.credential.outputs.ready == 'true'
         shell: bash

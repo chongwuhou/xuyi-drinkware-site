@@ -1401,6 +1401,90 @@
       "visualReview": "actual-image-and-article-compared",
       "provenance": "AI-generated natural editorial illustration reviewed for this article; no logos or readable overlay text; not an exact SKU, customer or factory-line claim.",
       "usageDisclosure": "Contextual editorial illustration, not a verified XUYI product, customer, factory, order or performance test."
+    },
+    {
+      "slug": "what-should-buyers-confirm-before-ordering-water-bottle-and-cleaning-brush-bundles",
+      "visualScene": "Wholesale buyer inspecting a reusable water bottle bundle with a long cleaning brush and a narrow straw brush, separated in protective packaging beside a plain retail carton.",
+      "buyerContext": "Wholesale buyers, private-label brands and warehouse teams defining a bottle-and-cleaning-brush bundle as one sellable unit.",
+      "articleUse": "Bundle contents, brush fit, protective packing, barcode unit, receiving count and reorder controls.",
+      "sceneMatch": "The visible bottle, long brush, narrow brush, protective bag, carton and procurement table directly match the article's bundle-definition and pack-out workflow without claiming a pictured XUYI product, customer or shipment.",
+      "topicAnchors": [
+        "bundle",
+        "cleaning",
+        "brushes"
+      ],
+      "productVisibility": "clearly-visible",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "articleTitle": "What Should Buyers Confirm Before Ordering Water Bottle and Cleaning Brush Bundles?",
+      "cover": "/media/blog/water-bottle-cleaning-brush-bundle-wholesale-20261227.webp",
+      "source": "assets/blog/water-bottle-cleaning-brush-bundle-wholesale-20261227.webp",
+      "sha256": "dceb0667cc0465e9125fa04a90ba05b1104fac4aa072c0e42227489e7070f4da",
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "actual-image-and-article-compared",
+      "provenance": "AI-generated natural editorial illustration reviewed for this article; no logos or readable overlay text; not an exact SKU, customer or factory-line claim.",
+      "usageDisclosure": "Contextual editorial illustration, not a verified XUYI product, customer, factory, order or performance test."
+    },
+    {
+      "slug": "how-should-retailers-plan-reusable-water-bottle-multi-lid-sets-for-wholesale",
+      "visualScene": "Retail buyer comparing one reusable bottle body with three interchangeable lid types, separate spare lids, a plain component tray and a packing notebook in a real store backroom.",
+      "buyerContext": "Retail buyers and private-label teams planning a multi-lid bottle set with clear compatibility, pack-out and replenishment rules.",
+      "articleUse": "Customer-facing set contents, exact lid compatibility, included versus spare components, barcode and reorder control.",
+      "sceneMatch": "The visible bottle, three lid types, spare-lid bags, open tray and buyer review table directly match the article's multi-lid set planning workflow without claiming a pictured XUYI configuration or retail program.",
+      "topicAnchors": [
+        "retailers",
+        "multi",
+        "lids"
+      ],
+      "productVisibility": "clearly-visible",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "articleTitle": "How Should Retailers Plan Reusable Water Bottle Multi-Lid Sets for Wholesale?",
+      "cover": "/media/blog/reusable-water-bottle-multi-lid-set-retail-20261227.webp",
+      "source": "assets/blog/reusable-water-bottle-multi-lid-set-retail-20261227.webp",
+      "sha256": "491b4550821fe05c095f79a2476d2010843370c37278fec1a76b0f3cd6a92892",
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "actual-image-and-article-compared",
+      "provenance": "AI-generated natural editorial illustration reviewed for this article; no logos or readable overlay text; not an exact SKU, customer or factory-line claim.",
+      "usageDisclosure": "Contextual editorial illustration, not a verified XUYI product, customer, factory, order or performance test."
+    },
+    {
+      "slug": "what-should-importers-check-when-accessories-change-water-bottle-carton-dimensions",
+      "visualScene": "Importer and warehouse coordinator measuring a closed water bottle accessory carton with a tape measure while bottles, an extra lid, cleaning brush and receiving paperwork sit on the table.",
+      "buyerContext": "Importers, logistics coordinators and warehouse receiving teams checking carton changes after adding bottle accessories.",
+      "articleUse": "Measured pack-out, carton dimensions, gross weight, case count, carton labels, pallet review and shipping release.",
+      "sceneMatch": "The tape measure, closed carton, bottles, extra lid, cleaning brush and receiving paperwork directly match the article's accessory-induced carton measurement workflow without claiming a pictured XUYI shipment or freight result.",
+      "topicAnchors": [
+        "importers",
+        "accessories",
+        "carton"
+      ],
+      "productVisibility": "clearly-visible",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "articleTitle": "What Should Importers Check When Accessories Change Water Bottle Carton Dimensions?",
+      "cover": "/media/blog/water-bottle-accessory-carton-dimensions-importer-20261227.webp",
+      "source": "assets/blog/water-bottle-accessory-carton-dimensions-importer-20261227.webp",
+      "sha256": "690bb31d1b11a61ae19eb342e3775c20fab862730e0ee74c489f6c531b5e6b5d",
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "actual-image-and-article-compared",
+      "provenance": "AI-generated natural editorial illustration reviewed for this article; no logos or readable overlay text; not an exact SKU, customer or factory-line claim.",
+      "usageDisclosure": "Contextual editorial illustration, not a verified XUYI product, customer, factory, order or performance test."
     }
   ]
 }
