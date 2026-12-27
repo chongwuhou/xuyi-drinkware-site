@@ -88,7 +88,10 @@ for lang,prefix in LANGS.items():
         assert canonical_sku==str(model),(lang,route,"Product SKU must equal canonical model",product.get("sku"),model)
         approved=published_reviews(STATE,model)
         owner_body=OWNER_BODIES.get(("/products/"+route.parent.name+"/",lang),"")
-        owner_review=re.search(r'<section\b[^>]*\bid="xuyi-customer-reviews"[^>]*>.*?</section>',owner_body,re.S)
+        source_owner_review=re.search(r'<section\b[^>]*\bid="xuyi-customer-reviews"[^>]*>.*?</section>',owner_body,re.S)
+        rendered_owner_review=re.search(r'<section\b[^>]*\bid="xuyi-customer-reviews"[^>]*>.*?</section>',markup,re.S)
+        # The final rendered CMS body is the visible owner record. Prefer it when a localized source row is an older representation; a source-only review still fails if it is not rendered.
+        owner_review=rendered_owner_review or source_owner_review
         # The Product JSON-LD may itself be an owner-controlled CMS field.
         # The renderer preserves it and mirrors those same reviews visibly.
         owner_schema=owner_schema_reviews(markup,model)
@@ -98,7 +101,7 @@ for lang,prefix in LANGS.items():
         elif owner_review or owner_schema is not None:
             section_match=owner_review or re.search(r'<section\b[^>]*\bid="xuyi-customer-reviews"[^>]*>.*?</section>',markup,re.S)
             if owner_review:
-                assert owner_body.count('id="xuyi-customer-reviews"')==1
+                assert markup.count('id="xuyi-customer-reviews"')==1
             if owner_schema:
                 assert section_match,(lang,route,"owner Product review schema needs a visible review module")
             owner_section=section_match.group(0) if section_match else ""
