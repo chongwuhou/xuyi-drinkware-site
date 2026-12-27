@@ -363,7 +363,7 @@ export async function repairReviewedBlogLocalizedContent(db){
    if(!row) throw Error("Missing localized Blog content: "+resource+" "+locale);
    let content; try{content=JSON.parse(row.translated_json||"");}catch{throw Error("Invalid localized Blog content: "+resource+" "+locale);}
    const expected=byLocale[locale];
-   if(!expected||content.title!==expected.title||content.description!==("A practical B2B procurement checklist for components, compatibility, packaging and reorder control.")){
+   if(!expected||content.title!==expected.title||content.description!==expected.description){
     throw Error("Localized content guard mismatch: "+resource+" "+locale);
    }
    const next={title:expected.title,description:expected.description,mainHtml:blogRepairBuildHtml20261227(content.mainHtml,expected,locale,slug)};
