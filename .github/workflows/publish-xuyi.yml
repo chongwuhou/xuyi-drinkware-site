@@ -144,7 +144,7 @@ jobs:
           python scripts/publish_blog_batch.py "$batch_path"
       # XUYI_ONE_SHOT_BLOG_META_REPAIR_20261227_START
       - name: Source / Repair exact localized Blog metadata (one-shot)
-        if: steps.credential.outputs.ready == 'true' && github.event_name == 'push' && github.event.before == 'c9c0ccd7caf5c0b7dc0ef0ae215c1a9c326c92ab'
+        if: steps.credential.outputs.ready == 'true' && github.event_name == 'push' && github.event.before == 'e08c51506d202f3082eaaea795a0f2fad063e03f'
         shell: bash
         run: |
           set -euo pipefail
