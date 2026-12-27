@@ -47,3 +47,13 @@
 
 新文章发布前至少记录 slug、intent、audience、funnelStage、primaryKeyword、coveredQuestions、evidenceSources、supportingLinks、canonicalRole 和 lastReviewed。已有文章只做审核，不自动删除、合并、改 URL、canonical 或发布日期；需要整合必须另行取得明确授权并准备可回滚方案。
 
+## 多语 Blog 真实 HTML 契约（固定门禁）
+
+每批新文和受保护多语修复都必须在 D1/R2 写入前、上线后执行同一组断言：
+
+- 每篇详情必须有 7 个非空 H2 和 7 段非空主说明；产品推荐 note、链接文字和占位文案不能代替正文。
+- 相关阅读必须从审核源的 `related` / `localized_related` 读取。真实 HTML 必须有 3 个唯一 href，逐项匹配审核源、属于当前语种，不能只有标题、空数组、错语种或重复链接。
+- 固定提示、CTA、锚文本必须是当前语种；禁止残留英文 `Practical next step:` 或其他语种 UI 文案。
+- 断言失败即拒绝写入或发布；HTTP 200、标签计数和 CI 绿色不能代替这些真实 HTML 断言。
+- 迁移必须使用当前 rawJson 的 `expectedRaw` + `next` CAS。409 后必须重新 GET 并重建 payload，禁止重放旧请求。不得直接改 dist、线上 HTML、缓存，也不得从历史修复文件作为第二事实源回填。
+
