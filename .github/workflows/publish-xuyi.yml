@@ -10,6 +10,7 @@ on:
       - "site_renderer.py"
       - "seo_structured_components.py"
       - "product_share_source.py"
+      - "product_reviews_source.py"
       - "product_locale_seo.py"
       - "product_material_performance.py"
       - "media_quality_guard.py"
