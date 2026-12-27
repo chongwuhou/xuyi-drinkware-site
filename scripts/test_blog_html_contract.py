@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Regression tests for the shared rendered Blog HTML contract."""
+# This file is intentionally under scripts/ so the standard release gate runs it.
 from __future__ import annotations
 
 from scripts.blog_html_contract import validate_blog_html_contract
