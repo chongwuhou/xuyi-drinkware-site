@@ -230,6 +230,11 @@ def build_batch_payload(document, source_locale, prefixes, targets, batch_path, 
                 locale_prefix=prefixes.get(locale, "/" + locale),
                 expected_related_slugs=[item["slug"] for item in data["related"]],
                 expected_primary_source_urls=expected_primary_sources,
+                expected_faq_pairs=[
+                    (str(item["question"]).strip(), str(item["answer"]).strip())
+                    for item in data.get("faqs", [])
+                ],
+                require_faq_schema=False,
             )
             expected_faqs = len(data.get("faqs", []))
             expected_byline = '<p class="blog-author-byline"><a rel="author" href="' + prefixes.get(locale, "/" + locale) + '/about/">'

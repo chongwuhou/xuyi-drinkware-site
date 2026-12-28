@@ -141,6 +141,8 @@ def validate_blog_html_contract(
     locale_prefix: str,
     expected_related_slugs: Iterable[str],
     expected_primary_source_urls: Iterable[str] | None = None,
+    expected_faq_pairs: Iterable[tuple[str, str]] | None = None,
+    require_faq_schema: bool = True,
 ) -> dict[str, int]:
     """Reject empty sections, link/UI leakage, and reviewed source drift.
 
@@ -206,9 +208,19 @@ def validate_blog_html_contract(
                 f"{slug} {locale} primary source is outside the canonical allowlist"
             )
         visible_faq = extract_faq_pairs(html)
-        schema_faq = extract_schema_faq_pairs(html)
-        if len(visible_faq) != 4 or len(schema_faq) != 4 or visible_faq != schema_faq:
-            raise ValueError(f"{slug} {locale} visible FAQ and FAQPage JSON-LD differ")
+        if len(visible_faq) != 4:
+            raise ValueError(f"{slug} {locale} visible FAQ contract failed")
+        if expected_faq_pairs is not None:
+            expected_faq = [
+                (str(question).strip(), str(answer).strip())
+                for question, answer in expected_faq_pairs
+            ]
+            if visible_faq != expected_faq:
+                raise ValueError(f"{slug} {locale} visible FAQ differs from reviewed D1 FAQ")
+        if require_faq_schema:
+            schema_faq = extract_schema_faq_pairs(html)
+            if len(schema_faq) != 4 or visible_faq != schema_faq:
+                raise ValueError(f"{slug} {locale} visible FAQ and FAQPage JSON-LD differ")
         faq_match = re.search(
             r'<section\b[^>]*class=["\'][^"\']*\bblog-faq\b[^"\']*["\'][^>]*>.*?</section>',
             html or "",
@@ -216,7 +228,7 @@ def validate_blog_html_contract(
         )
         faq_details = len(re.findall(r'<details\b', faq_match.group(0), re.IGNORECASE)) if faq_match else 0
         schema_questions = len(re.findall(r'["\']@type["\']\s*:\s*["\']Question["\']', html or "", re.IGNORECASE))
-        if faq_details != 4 or schema_questions != 4:
+        if faq_details != 4 or (require_faq_schema and schema_questions != 4):
             raise ValueError(f"{slug} {locale} FAQ visible/schema contract failed")
         checklist_match = re.search(
             r'<section\b[^>]*class=["\'][^"\']*\bblog-checklist\b[^"\']*["\'][^>]*>.*?</section>',
