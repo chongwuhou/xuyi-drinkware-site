@@ -71,6 +71,7 @@ jobs:
       credential_ready: ${{ steps.credential.outputs.ready }}
       build_needed: ${{ steps.plan.outputs.needed }}
       publish_revision: ${{ steps.release-meta.outputs.revision }}
+      blog_batch_path: ${{ steps.blog-batch.outputs.path }}
       migration_pending: ${{ steps.source-migration-before.outputs.pending }}
       localized_migration_pending: ${{ steps.localized-source-migration-before.outputs.pending }}
       product_editorial_migration_pending: ${{ steps.product-editorial-source-migration-before.outputs.pending }}
@@ -136,10 +137,30 @@ jobs:
             echo "ready=false" >> "$GITHUB_OUTPUT"
             echo "::warning::XUYI Pages publication requires its independent Cloudflare GitHub Actions secrets."
           fi
-      - name: Source / Publish reviewed Blog batch to D1 and R2
-        if: steps.credential.outputs.ready == 'true' && github.event_name == 'workflow_dispatch' && inputs.blog_batch_path != ''
+      - name: Source / Resolve reviewed Blog batch path
+        id: blog-batch
+        shell: bash
         run: |
+          set -euo pipefail
           batch_path="${{ inputs.blog_batch_path }}"
+          if [ -z "$batch_path" ] && [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            batch_path="$(git show -s --format=%B "$GITHUB_SHA" | sed -n 's/^XUYI_BLOG_BATCH: //p' | head -n 1)"
+          fi
+          if [ -n "$batch_path" ]; then
+            case "$batch_path" in
+              /*|../*|*/../*) echo "Invalid Blog batch path" >&2; exit 2 ;;
+            esac
+            test -f "$batch_path"
+            echo "path=$batch_path" >> "$GITHUB_OUTPUT"
+            echo "Reviewed Blog batch selected: $batch_path"
+          else
+            echo "path=" >> "$GITHUB_OUTPUT"
+            echo "No reviewed Blog batch selected"
+          fi
+      - name: Source / Publish reviewed Blog batch to D1 and R2
+        if: steps.credential.outputs.ready == 'true' && steps.blog-batch.outputs.path != ''
+        run: |
+          batch_path="${{ steps.blog-batch.outputs.path }}"
           if [ -z "$batch_path" ]; then echo "A reviewed batch path is required for manual Blog publishing" >&2; exit 2; fi
           python scripts/publish_blog_batch.py "$batch_path"
 
@@ -413,9 +434,9 @@ jobs:
           echo "::error::XUYI production build-meta did not update"
           exit 1
       - name: Online / Verify reviewed Blog batch through live locale and media routes
-        if: github.event_name == 'workflow_dispatch' && inputs.blog_batch_path != ''
+        if: needs.build-and-validate.outputs.blog_batch_path != ''
         env:
-          XUYI_BATCH_PATH: ${{ inputs.blog_batch_path }}
+          XUYI_BATCH_PATH: ${{ needs.build-and-validate.outputs.blog_batch_path }}
         shell: bash
         run: |
           set -euo pipefail
@@ -492,6 +513,7 @@ jobs:
             exit 0
           fi
           python scripts/search_submission.py --submit
+
 
 
 
