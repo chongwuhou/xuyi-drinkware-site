@@ -112,3 +112,7 @@ D1/CMS snapshot → 读取当前值和字段所有者 → 条件写入正式数�
 产品目录必须最终由 D1 控制：`xuyi_product_catalog` 保存型号、slug、分类、变体、已审核图片和来源事实，`xuyi_product_content` 保存后台可编辑覆盖，`xuyi_catalog_categories` 保存分类目录。`catalog_view_model.py` 的旧 JSON/LO/G fallback 只允许在迁移完成前存在；不得把它当作新业务入口，也不得为了删除文件而手改 snapshot、dist 或线上页面。全目录迁移只能通过 `/api/admin/catalog-migration`，只新增、冲突即停、成功读回；新产品由统一产品 API 同步建立 D1 catalog projection。迁移后必须重新取鉴权 snapshot、两次干净构建、回读产品顺序/图片/分类/hreflang 和后台编辑优先，再归档旧源。
 
 
+
+## 2026-12-28 日常 Blog 发布补充门禁
+
+三篇 B2B 文章写入 D1 后，必须逐语言检查真实 DOM，而不是只检查 HTTP 200 或英文源：每个语种的正文 7 节、采购清单、4 条 FAQ、FAQPage、证据区、3 个产品内链、3 个相关文章链接和封面都要与本语种 D1 内容一致。发现源语言字段漏到非英语页时，使用现有条件迁移入口并保留人工值；发现封面与主题/真实产品不匹配时，只能替换为已核验的 R2/D1 媒体，不得直接改静态产物。修复后必须按 D1 新版本重建两次并逐语种线上回读，未完成回读不得报告发布成功。
