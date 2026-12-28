@@ -35,6 +35,7 @@
 4. 使用 /api/admin/blog-batch 写入 D1；人工走正式后台，AI/脚本走 HTTPS API。AI 不操作浏览器、不使用日期专用脚本、不重复 POST。
 5. 读取 D1 回执，确认文章数、翻译数、列表卡片数、发布状态和 revision。
 6. 通过标准构建与 CI，至少两次干净构建；部署后核验所有配置语种详情页、列表分页、图片、内链、相关阅读、canonical/hreflang、sitemap 和 build-meta.json/D1 revision 一致。
+   - 已发布文章的受控修复也必须先读 D1 当前 rawJson，再用精确 CAS 条件迁移；迁移写入后必须重新构建静态产物并回读新的 D1 revision。不得以旧快照、历史修复文件或只改运行时模板代替 D1 更新。
 
 ## 失败处理
 
