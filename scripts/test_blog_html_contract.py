@@ -30,7 +30,7 @@ def page(*, empty_index: int | None = None, related=None, english_step=False, en
     return "".join(parts) + step + defaults + f'<section class="section blog-related">{links}</section>'
 
 
-def reviewed_page(*, temporary=False, missing_faq=False) -> str:
+def reviewed_page(*, temporary=False, arbitrary=False, missing_faq=False) -> str:
     urls = [
         "https://asq.org/quality-resources/check-sheet",
         "https://www.fefco.org/technical-information/fefco-code",
@@ -38,6 +38,8 @@ def reviewed_page(*, temporary=False, missing_faq=False) -> str:
     ]
     if temporary:
         urls[0] = "https://www.astm.org/d4169-23.html"
+    if arbitrary:
+        urls[0] = "https://example.org/reviewed-source"
     sources = '<section id="primary-sources">' + "".join(
         f'<a href="{url}">Source</a>' for url in urls
     ) + "</section>"
@@ -48,10 +50,14 @@ def reviewed_page(*, temporary=False, missing_faq=False) -> str:
         ) + "</section>"
     )
     schema = "" if missing_faq else (
-        '<script type="application/ld+json">' + "".join(
-            '{"@type":"Question","name":"Q","acceptedAnswer":{"@type":"Answer","text":"A"}}'
-            for _ in range(4)
-        ) + "</script>"
+        '<script type="application/ld+json">'
+        + '{"@graph":[{"@type":"FAQPage","mainEntity":['
+        + ",".join(
+            f'{{"@type":"Question","name":"Q{index}","acceptedAnswer":{{"@type":"Answer","text":"A{index}"}}}}'
+            for index in range(4)
+        )
+        + ']}]}'
+        + "</script>"
     )
     checklist = '<section class="blog-checklist"><ul>' + "".join(
         f"<li>Check {index}</li>" for index in range(10)
@@ -146,6 +152,50 @@ def test_reviewed_contract_requires_faq_and_checklist() -> None:
 
 
 
+
+
+def test_reviewed_sources_reject_noncanonical_origin() -> None:
+    try:
+        validate_blog_html_contract(
+            reviewed_page(arbitrary=True),
+            slug="fixture",
+            locale="es",
+            locale_prefix="/es",
+            expected_related_slugs=["one", "two", "three"],
+            expected_primary_source_urls=[
+                "https://example.org/reviewed-source",
+                "https://www.fefco.org/technical-information/fefco-code",
+                "https://www.fda.gov/food/packaging-food-contact-substances-fcs/determining-regulatory-status-components-food-contact-material",
+            ],
+        )
+    except ValueError:
+        return
+    raise AssertionError("arbitrary primary source origin was accepted")
+
+
+def test_visible_and_schema_faq_must_match() -> None:
+    html = reviewed_page().replace(
+        "<summary>Q0</summary><p>A0</p>",
+        "<summary>Q0</summary><p>Different answer</p>",
+    )
+    try:
+        validate_blog_html_contract(
+            html,
+            slug="fixture",
+            locale="es",
+            locale_prefix="/es",
+            expected_related_slugs=["one", "two", "three"],
+            expected_primary_source_urls=[
+                "https://asq.org/quality-resources/check-sheet",
+                "https://www.fefco.org/technical-information/fefco-code",
+                "https://www.fda.gov/food/packaging-food-contact-substances-fcs/determining-regulatory-status-components-food-contact-material",
+            ],
+        )
+    except ValueError:
+        return
+    raise AssertionError("visible FAQ/schema mismatch was accepted")
+
+
 def test_english_default_ui_rejected_for_non_english() -> None:
     try:
         validate_blog_html_contract(
@@ -166,6 +216,8 @@ if __name__ == "__main__":
     test_related_and_ui_rejected()
     test_english_default_ui_rejected_for_non_english()
     test_reviewed_sources_reject_temporary_origin()
+    test_reviewed_sources_reject_noncanonical_origin()
+    test_visible_and_schema_faq_must_match()
     test_reviewed_contract_requires_faq_and_checklist()
     print("XUYI_BLOG_HTML_CONTRACT_PASSED")
 
