@@ -251,10 +251,10 @@ function dailyOemRequoteTranslation(content,locale,resource){
  let next={...content,title:plan.newTitle,description:plan.newDesc,mainHtml:html.split(plan.oldTitle).join(plan.newTitle).split(plan.oldDesc).join(plan.newDesc).split(plan.oldIntro).join(plan.newIntro)};
  for(let i=0;i<plan.oldHeads.length;i++)next.mainHtml=next.mainHtml.split(plan.oldHeads[i]).join(plan.newHeads[i]);
  for(const index of [0,2,5,6]){
-  const re=new RegExp('(<section\\b[^>]*id=["\\']article-section-'+index+'["\\'][\\s\\S]*?<p\\b[^>]*>)([\\s\\S]*?)(</p>)','i');
+  const re=new RegExp('(<section\\b[^>]*id=["\']article-section-'+index+'["\'][\\s\\S]*?<p\\b[^>]*>)([\\s\\S]*?)(</p>)','i');
   const match=next.mainHtml.match(re);
   if(!match)throw Error("Reviewed OEM re-quote section missing: "+locale+" "+index);
-  const note=(match[2].match(/<span\\b[^>]*class=["\\'][^"\\']*blog-editorial__product-note[^"\\']*["\\'][\\s\\S]*?<\\/span>/i)||[])[0]||"";
+  const note=(match[2].match(/<span\\b[^>]*class=["\'][^"\']*blog-editorial__product-note[^"\']*["\'][\\s\\S]*?<\/span>/i)||[])[0]||"";
   next.mainHtml=next.mainHtml.replace(re,(_,open,_body,close)=>open+plan.paras[index]+(note?" "+note:"")+close);
  }
  if(locale==="es")next.mainHtml=next.mainHtml.split("Solicite unidad, inner, caja, cantidad por caja, peso, marcas y etiquetas.").join("Solicite unidad, embalaje interior, caja, cantidad por caja, peso, marcas y etiquetas.");
