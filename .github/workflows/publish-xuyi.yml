@@ -141,6 +141,7 @@ jobs:
         id: blog-batch
         shell: bash
         run: |
+          # API-only batch runs are explicitly selected by the commit marker; an existing file alone never republishes.
           set -euo pipefail
           batch_path="${{ inputs.blog_batch_path }}"
           if [ -z "$batch_path" ] && [ "$GITHUB_EVENT_NAME" = "push" ]; then
