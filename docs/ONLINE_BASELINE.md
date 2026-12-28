@@ -18,6 +18,12 @@
 | build-meta 文件数量 | 全站 2856；产品 254；Blog 文件数以同一 build-meta / D1 快照实时回读为准 |
 | 线上产品目录与内容来源 | cloudflare-d1:xuyi_product_catalog+xuyi_product_content |
 
+## 2026-12-28 | D1 source repair before static rebuild
+
+- The guarded source-repair route was deployed in [GitHub Actions #1457](https://github.com/chongwuhou/xuyi-drinkware-site/actions/runs/52220662062) from code commit `eb27ed059aad208f521735a1a41b77fd715475d8`.
+- The existing admin CAS repair returned `success: true`, changed the three 2026-12-28 reviewed posts, and advanced D1 `publishRevision` to **1169**. The spray article now points to the verified CP03001 catalog image; no new R2 object was uploaded.
+- The same guarded route reported 48 pre-existing `editorial_source_version` metadata migrations; it did not rewrite translation rows, product data, URLs or dates. The next standard static rebuild must be the source of the current online baseline.
+
 ## 2026-12-16 | Three B2B procurement guides published to D1/R2
 
 - **Production workflow:** [run #1333](https://github.com/chongwuhou/xuyi-drinkware-site/actions/runs/49693175258) passed both `build-and-validate` and `deploy-and-verify`, including the second clean source rebuild, Pages deployment and online revision fence.
