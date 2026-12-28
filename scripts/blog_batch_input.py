@@ -149,8 +149,9 @@ def validate_source_post(post, targets):
         raise ValueError(slug + " source content exceeds the D1 batch limit")
 
 
-def validate_translation(data, slug, locale):
+def validate_translation(data, slug, locale, source_post=None):
     required = ("title", "description", "intro", "category", "coverAlt", "sections", "checklist", "faqs", "matrix", "evidence", "sourceLabels")
+
     missing = [key for key in required if key not in data]
     if missing:
         raise ValueError(slug + " " + locale + " missing " + ", ".join(missing))
@@ -163,6 +164,14 @@ def validate_translation(data, slug, locale):
     ):
         raise ValueError(slug + " " + locale + " sections must be 7 translated objects")
     checklist, faqs = data.get("checklist"), data.get("faqs")
+    if locale != "en" and isinstance(source_post, dict):
+        source_faqs = source_post.get("faqs") or []
+        source_checklist = source_post.get("checklist") or []
+        if faqs == source_faqs:
+            raise ValueError(slug + " " + locale + " FAQ block is an untranslated English copy")
+        if checklist == source_checklist:
+            raise ValueError(slug + " " + locale + " checklist is an untranslated English copy")
+
     if not isinstance(checklist, list) or len(checklist) != 10 or not all(_nonempty(item) for item in checklist):
         raise ValueError(slug + " " + locale + " must have exactly 10 checklist items")
     if not isinstance(faqs, list) or len(faqs) != 4 or any(
@@ -198,7 +207,7 @@ def build_batch_payload(document, source_locale, prefixes, targets, batch_path, 
         related_map = source.get("localized_related") or {}
         for locale in targets:
             data = dict(locales[locale])
-            validate_translation(data, source["slug"], locale)
+            validate_translation(data, source["slug"], locale, source)
             data["related"] = []
             for related_slug in source["related"]:
                 item = (related_map.get(locale) or {}).get(related_slug)
