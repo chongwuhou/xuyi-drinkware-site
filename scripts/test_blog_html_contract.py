@@ -15,7 +15,10 @@ def page(*, empty_index: int | None = None, related=None, english_step=False, en
             f'<section class="blog-section" id="article-section-{index}">'
             f"<h2>{heading}</h2><p>{paragraph}</p></section>"
         )
-    links = "".join(f'<article><a href="/es/blog/{slug}/">Guide</a></article>' for slug in (related or []))
+    links = "".join(
+        f'<article class="blog-related__item"><a href="/es/blog/{slug}/">Guide</a></article>'
+        for slug in (related or [])
+    ) + '<p class="blog-related__all"><a href="/es/blog/">View all</a></p>'
     step = "<p>Practical next step:</p>" if english_step else ""
     defaults = "".join(
         f"<p>{text}</p>"
