@@ -65,7 +65,7 @@ def _visible_text(value: str) -> str:
 def extract_faq_pairs(html: str) -> list[tuple[str, str]]:
     """Return visible Blog FAQ pairs in DOM order."""
     match = re.search(
-        r'<section\b[^>]*class=["'][^"']*\bblog-faq\b[^"']*["'][^>]*>(.*?)</section>',
+        r'''<section\b[^>]*class=["'][^"']*\bblog-faq\b[^"']*["'][^>]*>(.*?)</section>''',
         html or "",
         re.IGNORECASE | re.DOTALL,
     )
@@ -83,7 +83,7 @@ def extract_faq_pairs(html: str) -> list[tuple[str, str]]:
 def extract_checklist_items(html: str) -> list[str]:
     """Return visible buyer checklist items in DOM order."""
     match = re.search(
-        r'<section\b[^>]*class=["'][^"']*\bblog-checklist\b[^"']*["'][^>]*>(.*?)</section>',
+        r'''<section\b[^>]*class=["'][^"']*\bblog-checklist\b[^"']*["'][^>]*>(.*?)</section>''',
         html or "",
         re.IGNORECASE | re.DOTALL,
     )
