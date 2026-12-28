@@ -23,6 +23,7 @@
 - The guarded source-repair route was deployed in [GitHub Actions #1457](https://github.com/chongwuhou/xuyi-drinkware-site/actions/runs/52220662062) from code commit `eb27ed059aad208f521735a1a41b77fd715475d8`.
 - The existing admin CAS repair returned `success: true`, changed the three 2026-12-28 reviewed posts, and advanced D1 `publishRevision` to **1169**. The spray article now points to the verified CP03001 catalog image; no new R2 object was uploaded.
 - The same guarded route reported 48 pre-existing `editorial_source_version` metadata migrations; it did not rewrite translation rows, product data, URLs or dates. The next standard static rebuild must be the source of the current online baseline.
+- Static rebuild trigger: this PR merge; final `sourceRevision` and generated timestamp will be read back from production before the baseline is finalized.
 
 ## 2026-12-16 | Three B2B procurement guides published to D1/R2
 
