@@ -119,4 +119,4 @@ D1/CMS snapshot → 读取当前值和字段所有者 → 条件写入正式数�
 
 ## 2026-12-28 临时来源迁移桥（完成后必须移除）
 
-本分支为一次性 D1 修复桥：仅在旧三篇文章的 canonical 证据完成迁移前暂时接受旧来源；迁移完成后必须从 `contracts/blog-primary-reference-origins.json` 移除桥接来源，并以最终白名单重新构建。
+本分支为一次性 D1 修复桥：仅在旧三篇文章的 canonical 证据完成迁移前暂时接受这三篇原有来源；迁移完成后必须从 `contracts/blog-primary-reference-origins.json` 移除桥接来源，并以最终白名单重新构建。
