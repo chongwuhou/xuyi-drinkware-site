@@ -152,14 +152,6 @@ def validate_source_post(post, targets):
 def validate_translation(data, slug, locale, source_post=None):
     required = ("title", "description", "intro", "category", "coverAlt", "sections", "checklist", "faqs", "matrix", "evidence", "sourceLabels")
 
-    if locale != "en" and isinstance(source_post, dict):
-        source_faqs = source_post.get("faqs") or []
-        source_checklist = source_post.get("checklist") or []
-        if faqs_equal := (data.get("faqs") == source_faqs):
-            raise ValueError(slug + " " + locale + " FAQ block is an untranslated English copy")
-        if data.get("checklist") == source_checklist:
-            raise ValueError(slug + " " + locale + " checklist is an untranslated English copy")
-
     missing = [key for key in required if key not in data]
     if missing:
         raise ValueError(slug + " " + locale + " missing " + ", ".join(missing))
@@ -172,6 +164,14 @@ def validate_translation(data, slug, locale, source_post=None):
     ):
         raise ValueError(slug + " " + locale + " sections must be 7 translated objects")
     checklist, faqs = data.get("checklist"), data.get("faqs")
+    if locale != "en" and isinstance(source_post, dict):
+        source_faqs = source_post.get("faqs") or []
+        source_checklist = source_post.get("checklist") or []
+        if faqs == source_faqs:
+            raise ValueError(slug + " " + locale + " FAQ block is an untranslated English copy")
+        if checklist == source_checklist:
+            raise ValueError(slug + " " + locale + " checklist is an untranslated English copy")
+
     if not isinstance(checklist, list) or len(checklist) != 10 or not all(_nonempty(item) for item in checklist):
         raise ValueError(slug + " " + locale + " must have exactly 10 checklist items")
     if not isinstance(faqs, list) or len(faqs) != 4 or any(
