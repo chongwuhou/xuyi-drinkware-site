@@ -206,12 +206,21 @@ def build_batch_payload(document, source_locale, prefixes, targets, batch_path, 
                     raise ValueError(source["slug"] + " missing related translation " + locale + " " + related_slug)
                 data["related"].append({"slug": related_slug, "title": item["title"], "description": item["description"]})
             main, card = render_post(source, locale, data, prefixes, source_locale)
+            reviewed_evidence = source.get("editorialEvidence") or source.get("evidence") or {}
+            expected_primary_sources = [
+                str(item.get("url") or "").strip()
+                for item in (reviewed_evidence.get("sources") or [])
+                if isinstance(item, dict) and str(item.get("url") or "").strip()
+            ]
+            if len(expected_primary_sources) != 3:
+                raise ValueError(source["slug"] + " must provide exactly 3 reviewed primary source URLs")
             validate_blog_html_contract(
                 main,
                 slug=source["slug"],
                 locale=locale,
                 locale_prefix=prefixes.get(locale, "/" + locale),
                 expected_related_slugs=[item["slug"] for item in data["related"]],
+                expected_primary_source_urls=expected_primary_sources,
             )
             expected_faqs = len(data.get("faqs", []))
             expected_byline = '<p class="blog-author-byline"><a rel="author" href="' + prefixes.get(locale, "/" + locale) + '/about/">'

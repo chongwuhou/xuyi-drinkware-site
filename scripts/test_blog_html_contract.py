@@ -30,13 +30,47 @@ def page(*, empty_index: int | None = None, related=None, english_step=False, en
     return "".join(parts) + step + defaults + f'<section class="section blog-related">{links}</section>'
 
 
+def reviewed_page(*, temporary=False, missing_faq=False) -> str:
+    urls = [
+        "https://asq.org/quality-resources/check-sheet",
+        "https://www.fefco.org/technical-information/fefco-code",
+        "https://www.fda.gov/food/packaging-food-contact-substances-fcs/determining-regulatory-status-components-food-contact-material",
+    ]
+    if temporary:
+        urls[0] = "https://www.astm.org/d4169-23.html"
+    sources = '<section id="primary-sources">' + "".join(
+        f'<a href="{url}">Source</a>' for url in urls
+    ) + "</section>"
+    faq = "" if missing_faq else (
+        '<section class="blog-faq">' + "".join(
+            f"<details><summary>Q{index}</summary><p>A{index}</p></details>"
+            for index in range(4)
+        ) + "</section>"
+    )
+    schema = "" if missing_faq else (
+        '<script type="application/ld+json">' + "".join(
+            '{"@type":"Question","name":"Q","acceptedAnswer":{"@type":"Answer","text":"A"}}'
+            for _ in range(4)
+        ) + "</script>"
+    )
+    checklist = '<section class="blog-checklist"><ul>' + "".join(
+        f"<li>Check {index}</li>" for index in range(10)
+    ) + "</ul></section>"
+    return page(related=["one", "two", "three"]) + sources + faq + schema + checklist
+
+
 def test_valid_contract() -> None:
     validate_blog_html_contract(
-        page(related=["one", "two", "three"]),
+        reviewed_page(),
         slug="fixture",
         locale="es",
         locale_prefix="/es",
         expected_related_slugs=["one", "two", "three"],
+        expected_primary_source_urls=[
+            "https://asq.org/quality-resources/check-sheet",
+            "https://www.fefco.org/technical-information/fefco-code",
+            "https://www.fda.gov/food/packaging-food-contact-substances-fcs/determining-regulatory-status-components-food-contact-material",
+        ],
     )
 
 
@@ -73,6 +107,45 @@ def test_related_and_ui_rejected() -> None:
         raise AssertionError(f"invalid rendered contract was accepted: {kwargs}")
 
 
+def test_reviewed_sources_reject_temporary_origin() -> None:
+    try:
+        validate_blog_html_contract(
+            reviewed_page(temporary=True),
+            slug="fixture",
+            locale="es",
+            locale_prefix="/es",
+            expected_related_slugs=["one", "two", "three"],
+            expected_primary_source_urls=[
+                "https://asq.org/quality-resources/check-sheet",
+                "https://www.fefco.org/technical-information/fefco-code",
+                "https://www.fda.gov/food/packaging-food-contact-substances-fcs/determining-regulatory-status-components-food-contact-material",
+            ],
+        )
+    except ValueError:
+        return
+    raise AssertionError("temporary primary source was accepted")
+
+
+def test_reviewed_contract_requires_faq_and_checklist() -> None:
+    try:
+        validate_blog_html_contract(
+            reviewed_page(missing_faq=True),
+            slug="fixture",
+            locale="pt",
+            locale_prefix="/pt",
+            expected_related_slugs=["one", "two", "three"],
+            expected_primary_source_urls=[
+                "https://asq.org/quality-resources/check-sheet",
+                "https://www.fefco.org/technical-information/fefco-code",
+                "https://www.fda.gov/food/packaging-food-contact-substances-fcs/determining-regulatory-status-components-food-contact-material",
+            ],
+        )
+    except ValueError:
+        return
+    raise AssertionError("missing FAQ contract was accepted")
+
+
+
 def test_english_default_ui_rejected_for_non_english() -> None:
     try:
         validate_blog_html_contract(
@@ -92,5 +165,7 @@ if __name__ == "__main__":
     test_empty_section_rejected()
     test_related_and_ui_rejected()
     test_english_default_ui_rejected_for_non_english()
+    test_reviewed_sources_reject_temporary_origin()
+    test_reviewed_contract_requires_faq_and_checklist()
     print("XUYI_BLOG_HTML_CONTRACT_PASSED")
 

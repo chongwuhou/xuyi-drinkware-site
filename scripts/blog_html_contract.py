@@ -45,8 +45,14 @@ def validate_blog_html_contract(
     locale: str,
     locale_prefix: str,
     expected_related_slugs: Iterable[str],
+    expected_primary_source_urls: Iterable[str] | None = None,
 ) -> dict[str, int]:
-    """Reject empty visible sections, wrong related hrefs, and English UI leakage."""
+    """Reject empty sections, link/UI leakage, and reviewed source drift.
+
+    New reviewed batches must pass the D1-reviewed primary-source URL set.
+    Keeping this argument optional lets older unit fixtures migrate without
+    weakening the publishing and live-verification call sites.
+    """
     sections = _SECTION_RE.findall(html or "")
     if len(sections) != 7:
         raise ValueError(f"{slug} {locale} must render exactly 7 blog sections")
@@ -80,5 +86,54 @@ def validate_blog_html_contract(
             )
         if "Practical next step:" in (html or ""):
             raise ValueError(f"{slug} {locale} contains English practical-step UI text")
+    if expected_primary_source_urls is not None:
+        expected_sources = [str(url).strip() for url in expected_primary_source_urls if str(url).strip()]
+        if len(expected_sources) != 3 or len(set(expected_sources)) != 3:
+            raise ValueError(f"{slug} {locale} must provide exactly 3 unique reviewed source URLs")
+        source_match = re.search(
+            r'<section\b[^>]*id=["\']primary-sources["\'][^>]*>.*?</section>',
+            html or "",
+            re.IGNORECASE | re.DOTALL,
+        )
+        if not source_match:
+            raise ValueError(f"{slug} {locale} primary-sources section is missing")
+        source_urls = [
+            href for href in _HREF_RE.findall(source_match.group(0))
+            if href.startswith(("http://", "https://"))
+        ]
+        if source_urls != expected_sources:
+            raise ValueError(
+                f"{slug} {locale} primary source URLs differ from reviewed D1 evidence: "
+                f"expected {expected_sources}, got {source_urls}"
+            )
+        temporary_markers = (
+            "xuyibottles.com/collections/",
+            "xuyibottles.com/features/",
+            "xuyibottles.com/manufacturing/",
+            "xuyibottles.com/capabilities/",
+            "www.astm.org/d4169-23.html",
+            "www.bluegreendrinkware.com/",
+            "www.everichhydro.com/",
+        )
+        if any(marker in url for url in source_urls for marker in temporary_markers):
+            raise ValueError(f"{slug} {locale} contains a retired temporary primary source")
+        faq_match = re.search(
+            r'<section\b[^>]*class=["\'][^"\']*\bblog-faq\b[^"\']*["\'][^>]*>.*?</section>',
+            html or "",
+            re.IGNORECASE | re.DOTALL,
+        )
+        faq_details = len(re.findall(r'<details\b', faq_match.group(0), re.IGNORECASE)) if faq_match else 0
+        schema_questions = len(re.findall(r'["\']@type["\']\s*:\s*["\']Question["\']', html or "", re.IGNORECASE))
+        if faq_details != 4 or schema_questions != 4:
+            raise ValueError(f"{slug} {locale} FAQ visible/schema contract failed")
+        checklist_match = re.search(
+            r'<section\b[^>]*class=["\'][^"\']*\bblog-checklist\b[^"\']*["\'][^>]*>.*?</section>',
+            html or "",
+            re.IGNORECASE | re.DOTALL,
+        )
+        checklist_items = len(re.findall(r'<li\b', checklist_match.group(0), re.IGNORECASE)) if checklist_match else 0
+        if checklist_items != 10:
+            raise ValueError(f"{slug} {locale} checklist contract failed")
+
     return {"sections": len(sections), "related": len(hrefs)}
 

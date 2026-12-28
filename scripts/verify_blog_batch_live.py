@@ -53,7 +53,10 @@ def main():
    checked["lists"]+=1; status,ctype,raw=get(link); html=raw.decode("utf-8","replace")
    if status!=200 or "text/html" not in ctype.lower():raise RuntimeError(f"Blog detail HTTP contract failed: {link} HTTP {status}")
    if html.count('class="blog-section"')!=7 or faq_details(html)!=4:raise RuntimeError(f"Blog detail content contract failed: {link}")
-   validate_blog_html_contract(html,slug=str(post.get("slug","")).strip(),locale=locale,locale_prefix=prefix,expected_related_slugs=post.get("related") or [])
+   reviewed_evidence=post.get("editorialEvidence") or post.get("evidence") or {}
+   expected_primary_sources=[str(item.get("url") or "").strip() for item in (reviewed_evidence.get("sources") or []) if isinstance(item,dict) and str(item.get("url") or "").strip()]
+   if len(expected_primary_sources)!=3: raise RuntimeError(f"Blog post has no 3 reviewed primary sources: {slug}")
+   validate_blog_html_contract(html,slug=str(post.get("slug","")).strip(),locale=locale,locale_prefix=prefix,expected_related_slugs=post.get("related") or [],expected_primary_source_urls=expected_primary_sources)
    if "BreadcrumbList" not in html or 'rel="canonical"' not in html:raise RuntimeError(f"Blog detail SEO contract failed: {link}")
    if cover and cover not in html:raise RuntimeError(f"Blog detail cover mismatch: {link} -> {cover}")
    checked["details"]+=1
