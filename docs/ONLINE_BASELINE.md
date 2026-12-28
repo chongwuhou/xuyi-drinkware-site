@@ -1,6 +1,6 @@
 # XUYI 线上基线记录
 
-更新时间：2026-12-16（当次验收记录；当前值始终以线上 `build-meta.json` 实时回读为准）。
+更新时间：2026-12-28（最终线上验收记录；当前值始终以线上 `build-meta.json` 实时回读为准）。
 
 这份文件只记录线上实际版本。任何本地构建、旧 snapshot 或未部署提交都不能替代线上证据。
 
@@ -9,16 +9,25 @@
 | 项目 | 实际值 |
 | --- | --- |
 | Pages 项目 | xuyi-drinkware-site |
-| sourceRevision | `1838373af620c07d0dbdf8ad51c98503cf724cba` |
-| publishRevision | 1127 |
-| generatedAt | 2026-12-16T01:32:35.088912+00:00（北京时间 09:32:35） |
+| sourceRevision | `6a9739ff2ae7c0c1723b4be3e249fb7f18427e7a` |
+| publishRevision | 1170 |
+| generatedAt | 2026-12-28T04:27:43.590160+00:00（北京时间 12:27:43） |
 | 发布语言 | en, es, pt, ru, tr |
 | 产品页存储 | static |
 | 线上静态型号 | 254；溢出 0 |
-| build-meta 文件数量 | 全站 2856；产品 254；Blog 文件数以同一 build-meta / D1 快照实时回读为准 |
+| build-meta 文件数量 | 全站 3009；产品 254；Blog 203；以同一 build-meta / D1 快照实时回读为准 |
 | 线上产品目录与内容来源 | cloudflare-d1:xuyi_product_catalog+xuyi_product_content |
 
-## 2026-12-28 | D1 source repair before static rebuild
+## 2026-12-28 | 三篇 B2B 采购文章最终线上验收
+
+- **正式发布：** [GitHub Actions #1462](https://github.com/chongwuhou/xuyi-drinkware-site/actions/runs/52223995444) 的 `build-and-validate` 与 `deploy-and-verify` 均成功，包含第二次干净构建、Pages 部署和线上版本校验。
+- **线上版本：** `sourceRevision=6a9739ff2ae7c0c1723b4be3e249fb7f18427e7a`，D1 `publishRevision=1170`，五语，254 个静态型号，溢出 0，3,009 个构建文件。
+- **D1 修复：** 既有受控后台 CAS 来源迁移对本批三篇各返回 `changed`；仅更新审核来源证据和喷雾篇封面字段，未改变 URL、发布日期、正文产品事实或无关人工字段。临时来源桥在最终构建前已从白名单和 AGENTS.md 移除。
+- **线上回读：** 三篇 × 五语共 15 个详情页全部 HTTP 200、唯一 H1、7 个正文分节、4 个 FAQ 问答与 FAQPage JSON-LD、3 个同语产品内链、自指 canonical、6 个 hreflang；非英语 FAQ 与采购清单未复用英文原句。
+- **列表与 sitemap：** en/es/pt/ru/tr 五个 Blog 列表各包含三篇；三篇每篇均在 sitemap 中有 5 个语种 URL，并有 lastmod。喷雾篇五语首图使用 CP03001 官方产品图 `/media/product/9a64b9e78c65e3812b310b259a3dc638.webp`，线上返回 200。
+- **发布边界：** 未使用浏览器发布、Google 翻译/API、直接静态 HTML 或直接 D1 SQL；后续重建仍从 D1/R2 真源读取。
+
+## 2026-12-28 | D1 source repair before final static rebuild（历史中间步骤）
 
 - The guarded source-repair route was deployed in [GitHub Actions #1457](https://github.com/chongwuhou/xuyi-drinkware-site/actions/runs/52220662062) from code commit `eb27ed059aad208f521735a1a41b77fd715475d8`.
 - The existing admin CAS repair returned `success: true`, changed the three 2026-12-28 reviewed posts, and advanced D1 `publishRevision` to **1169**. The spray article now points to the verified CP03001 catalog image; no new R2 object was uploaded.
