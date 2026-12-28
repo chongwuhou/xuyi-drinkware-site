@@ -17,6 +17,10 @@ _RELATED_RE = re.compile(
     r'<section\b[^>]*class=["\'][^"\']*\bblog-related\b[^"\']*["\'][^>]*>.*?</section>',
     re.IGNORECASE | re.DOTALL,
 )
+_RELATED_ITEM_RE = re.compile(
+    r'<article\b[^>]*class=["\'][^"\']*\bblog-related__item\b[^"\']*["\'][^>]*>.*?</article>',
+    re.IGNORECASE | re.DOTALL,
+)
 _H2_RE = re.compile(r"<h2\b[^>]*>(.*?)</h2>", re.IGNORECASE | re.DOTALL)
 _P_RE = re.compile(r"<p\b[^>]*>(.*?)</p>", re.IGNORECASE | re.DOTALL)
 _HREF_RE = re.compile(r"<a\b[^>]*\bhref=[\"']([^\"']+)[\"']", re.IGNORECASE)
@@ -162,10 +166,21 @@ def validate_blog_html_contract(
             raise ValueError(f"{slug} {locale} section {index} has an empty main paragraph")
 
     related = _RELATED_RE.search(html or "")
-    hrefs = [
-        href for href in (_HREF_RE.findall(related.group(0)) if related else [])
-        if "/blog/" in href
-    ]
+    hrefs = []
+    if related:
+        related_items = _RELATED_ITEM_RE.findall(related.group(0))
+        if related_items:
+            # The full page also contains a "view all" /blog/ link.  Only
+            # card links are reviewed related guides; do not count navigation.
+            for item in related_items:
+                item_hrefs = [href for href in _HREF_RE.findall(item) if "/blog/" in href]
+                if len(item_hrefs) != 1:
+                    raise ValueError(f"{slug} {locale} related card must contain exactly one Blog href")
+                hrefs.append(item_hrefs[0])
+        else:
+            # Keep compatibility with the small legacy fixtures that model
+            # related links as bare articles without the production class.
+            hrefs = [href for href in _HREF_RE.findall(related.group(0)) if "/blog/" in href]
     expected_prefix = (locale_prefix or "").rstrip("/")
     expected = [
         expected_prefix + "/blog/" + str(related_slug).strip("/") + "/"
