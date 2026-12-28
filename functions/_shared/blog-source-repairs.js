@@ -4,6 +4,98 @@
 import { reviewedEditorialPatch, reviewedLocalizedMedia, reviewedLocalizedTranslation } from "./blog-migration-data.js";
 import { publishableLanguageCodes } from "./site-settings.js";
 
+// One bounded source migration for the 2026-12-28 reviewed batch.  The
+// published rows were written by the reviewed batch contract with `evidence`,
+// but the canonical runtime field is `editorialEvidence`.  Keep the exact
+// reviewed baseline here only long enough to move those three rows through the
+// existing guarded migration; owner-edited evidence never gets overwritten.
+const DAILY_20261228_SOURCE_REPAIRS = {
+  "how-should-buyers-compare-large-capacity-water-bottle-sizes-for-wholesale-orders": {
+    evidence: {
+      insight: "Published capacity becomes useful only when it is tied to the use case, exact model and packing record; these references do not certify a specific XUYI bottle.",
+      next_step: "Send the supplier the model ladder, ml values, configuration and carton fields that still need confirmation.",
+      sources: [
+        {label: "XUYI large-capacity water jug collection", url: "https://xuyibottles.com/collections/large-capacity-water-jugs/"},
+        {label: "XUYI large-capacity product capability page", url: "https://xuyibottles.com/features/large-capacity/"},
+        {label: "ASTM D4169 distribution package performance framework", url: "https://www.astm.org/d4169-23.html"}
+      ]
+    },
+    editorialEvidence: {
+      title: "Capacity becomes useful when the model and packing record match",
+      insight: "Published capacity becomes useful only when it is tied to the use case, exact model and packing record; these references do not certify a specific XUYI bottle.",
+      next_step: "Send the supplier the model ladder, ml values, configuration and carton fields that still need confirmation.",
+      sources: [
+        {label: "XUYI large-capacity water jug collection", url: "https://xuyibottles.com/collections/large-capacity-water-jugs/"},
+        {label: "XUYI large-capacity product capability page", url: "https://xuyibottles.com/features/large-capacity/"},
+        {label: "ASTM D4169 distribution package performance framework", url: "https://www.astm.org/d4169-23.html"}
+      ]
+    }
+  },
+  "what-should-buyers-check-before-ordering-wholesale-plastic-spray-water-bottles": {
+    evidence: {
+      insight: "A useful spray-bottle inspection connects the bottle, sprayer, instructions and packaging; these references do not certify a specific XUYI configuration.",
+      next_step: "Send the supplier the SKU, sample revision, test conditions and document questions before the bulk release.",
+      sources: [
+        {label: "XUYI spray water bottle collection", url: "https://xuyibottles.com/collections/spray-water-bottles/"},
+        {label: "XUYI manufacturing and customisation capabilities", url: "https://xuyibottles.com/manufacturing/"},
+        {label: "ASTM D4169 distribution package performance framework", url: "https://www.astm.org/d4169-23.html"}
+      ]
+    },
+    editorialEvidence: {
+      title: "A spray-bottle inspection must cover the complete assembly",
+      insight: "A useful spray-bottle inspection connects the bottle, sprayer, instructions and packaging; these references do not certify a specific XUYI configuration.",
+      next_step: "Send the supplier the SKU, sample revision, test conditions and document questions before the bulk release.",
+      sources: [
+        {label: "XUYI spray water bottle collection", url: "https://xuyibottles.com/collections/spray-water-bottles/"},
+        {label: "XUYI manufacturing and customisation capabilities", url: "https://xuyibottles.com/manufacturing/"},
+        {label: "ASTM D4169 distribution package performance framework", url: "https://www.astm.org/d4169-23.html"}
+      ]
+    },
+    cover: {old: "/media/blog/wholesale-plastic-spray-water-bottle-inspection-20261228.webp", next: "/media/product/9a64b9e78c65e3812b310b259a3dc638.webp"},
+    coverAlt: "Official XUYI CP03001 catalog image of a 750ml spray water bottle; confirm the exact variant and sample"
+  },
+  "how-should-buyers-compare-custom-plastic-water-bottle-quotes-before-an-oem-order": {
+    evidence: {
+      insight: "A fair quote comparison needs physical scope, decoration, packing and commercial assumptions; these references do not certify a supplier or bottle.",
+      next_step: "Send a matrix with model, quantity, destination, artwork, packing and open fields before requesting final prices.",
+      sources: [
+        {label: "XUYI plastic drinkware and OEM capabilities", url: "https://xuyibottles.com/capabilities/"},
+        {label: "Bluegreen B2B custom drinkware manufacturing checklist", url: "https://www.bluegreendrinkware.com/www-bluegreendrinkware-com-blog-oem-odm-custom-drinkware-manufacturing-checklist"},
+        {label: "Everich water bottle sample approval checklist", url: "https://www.everichhydro.com/water-bottle-sample-approval-checklist/"}
+      ]
+    },
+    editorialEvidence: {
+      title: "A fair OEM comparison starts with a frozen physical scope",
+      insight: "A fair quote comparison needs physical scope, decoration, packing and commercial assumptions; these references do not certify a supplier or bottle.",
+      next_step: "Send a matrix with model, quantity, destination, artwork, packing and open fields before requesting final prices.",
+      sources: [
+        {label: "XUYI plastic drinkware and OEM capabilities", url: "https://xuyibottles.com/capabilities/"},
+        {label: "Bluegreen B2B custom drinkware manufacturing checklist", url: "https://www.bluegreendrinkware.com/www-bluegreendrinkware-com-blog-oem-odm-custom-drinkware-manufacturing-checklist"},
+        {label: "Everich water bottle sample approval checklist", url: "https://www.everichhydro.com/water-bottle-sample-approval-checklist/"}
+      ]
+    }
+  }
+};
+
+function daily20261228Patch(post) {
+  const plan = DAILY_20261228_SOURCE_REPAIRS[post?.slug];
+  if (!plan) return {state: "not-targeted", changed: false};
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const evidenceMatches = same(post?.evidence, plan.evidence);
+  const editorialMatches = same(post?.editorialEvidence, plan.editorialEvidence);
+  if (!evidenceMatches && !editorialMatches) {
+    throw Error("Daily reviewed Blog source changed by owner; migration refused: " + post.slug);
+  }
+  const next = {...post};
+  let changed = false;
+  if (!editorialMatches) { next.editorialEvidence = JSON.parse(JSON.stringify(plan.editorialEvidence)); changed = true; }
+  if (plan.cover && post.cover === plan.cover.old) {
+    next.cover = plan.cover.next;
+    next.coverAlt = plan.coverAlt;
+    changed = true;
+  }
+  return {state: changed ? "changed" : "already-correct", changed, next};
+}
 const SLUG = "bicycle-shop-water-bottle-cage-fit-wholesale-buying";
 // Exact, reviewed translation repairs for one legacy article. These are
 // source migrations, not render-time substitutions: after the guarded D1
@@ -195,7 +287,7 @@ export async function repairReviewedBlogSource(db){
  const publishedRows=(await db.prepare("SELECT slug,status,content_json FROM xuyi_blog_posts WHERE status='published'").all()).results||[];
  const publishedBySlug=new Map(publishedRows.map(row=>[String(row.slug),row]));
  const postSlugs=[...new Set([...publishedBySlug.keys(),SLUG,...Object.keys(FAQ_REPAIRS),...Object.keys(BUYER_TABLE_REPAIRS),...BOILERPLATE_SLUGS,...FAQ_PAIR_FORMAT_SLUGS])];
- const postPatches=new Map(),states={editorial:{},tables:{},buyerTables:{},faqs:{},boilerplate:{}};
+ const postPatches=new Map(),states={editorial:{},tables:{},buyerTables:{},faqs:{},boilerplate:{},daily20261228:{}};
  for(const slug of postSlugs){
   const source=publishedBySlug.get(slug)||await db.prepare("SELECT status,content_json FROM xuyi_blog_posts WHERE slug=?").bind(slug).first();
   if(!source||source.status!=="published")throw Error("Reviewed Blog source is not published: "+slug);
@@ -247,6 +339,11 @@ export async function repairReviewedBlogSource(db){
     states.boilerplate[slug]="changed";changed=true;
    }
   }
+  const dailyPatch=daily20261228Patch(post);
+  if(dailyPatch.state!=="not-targeted"){
+   states.daily20261228[slug]=dailyPatch.state;
+   if(dailyPatch.changed){post=dailyPatch.next;changed=true;}
+  }
   if(changed)postPatches.set(slug,{kind:"post",slug,old:source.content_json,new:JSON.stringify(post)});
  }
  const changes=[...postPatches.values()];
@@ -295,3 +392,4 @@ export async function repairReviewedBlogSource(db){
  await applyGuardedChanges(db,changes);
  return {success:true,sourceRepair:true,changed:changes.length,states};
 }
+
