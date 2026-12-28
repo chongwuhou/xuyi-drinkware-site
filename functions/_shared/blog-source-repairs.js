@@ -25,9 +25,9 @@ const DAILY_20261228_SOURCE_REPAIRS = {
       insight: "Published capacity becomes useful only when it is tied to the use case, exact model and packing record; these references do not certify a specific XUYI bottle.",
       next_step: "Send the supplier the model ladder, ml values, configuration and carton fields that still need confirmation.",
       sources: [
-        {label: "XUYI large-capacity water jug collection", url: "https://xuyibottles.com/collections/large-capacity-water-jugs/"},
-        {label: "XUYI large-capacity product capability page", url: "https://xuyibottles.com/features/large-capacity/"},
-        {label: "ASTM D4169 distribution package performance framework", url: "https://www.astm.org/d4169-23.html"}
+        {label: "ASQ check sheet for structured inspection", url: "https://asq.org/quality-resources/check-sheet"},
+        {label: "FEFCO code for corrugated packaging specifications", url: "https://www.fefco.org/technical-information/fefco-code"},
+        {label: "US FDA: Regulatory status of food-contact material components", url: "https://www.fda.gov/food/packaging-food-contact-substances-fcs/determining-regulatory-status-components-food-contact-material"}
       ]
     }
   },
@@ -46,9 +46,9 @@ const DAILY_20261228_SOURCE_REPAIRS = {
       insight: "A useful spray-bottle inspection connects the bottle, sprayer, instructions and packaging; these references do not certify a specific XUYI configuration.",
       next_step: "Send the supplier the SKU, sample revision, test conditions and document questions before the bulk release.",
       sources: [
-        {label: "XUYI spray water bottle collection", url: "https://xuyibottles.com/collections/spray-water-bottles/"},
-        {label: "XUYI manufacturing and customisation capabilities", url: "https://xuyibottles.com/manufacturing/"},
-        {label: "ASTM D4169 distribution package performance framework", url: "https://www.astm.org/d4169-23.html"}
+        {label: "FDA food-contact conditions of use", url: "https://www.fda.gov/food/packaging-food-contact-substances-fcs/food-types-conditions-use-food-contact-substances"},
+        {label: "ASQ mistake-proofing for inspection controls", url: "https://asq.org/quality-resources/mistake-proofing"},
+        {label: "FEFCO code for corrugated packaging specifications", url: "https://www.fefco.org/technical-information/fefco-code"}
       ]
     },
     cover: {old: "/media/blog/wholesale-plastic-spray-water-bottle-inspection-20261228.webp", next: "/media/product/9a64b9e78c65e3812b310b259a3dc638.webp"},
@@ -69,9 +69,9 @@ const DAILY_20261228_SOURCE_REPAIRS = {
       insight: "A fair quote comparison needs physical scope, decoration, packing and commercial assumptions; these references do not certify a supplier or bottle.",
       next_step: "Send a matrix with model, quantity, destination, artwork, packing and open fields before requesting final prices.",
       sources: [
-        {label: "XUYI plastic drinkware and OEM capabilities", url: "https://xuyibottles.com/capabilities/"},
-        {label: "Bluegreen B2B custom drinkware manufacturing checklist", url: "https://www.bluegreendrinkware.com/www-bluegreendrinkware-com-blog-oem-odm-custom-drinkware-manufacturing-checklist"},
-        {label: "Everich water bottle sample approval checklist", url: "https://www.everichhydro.com/water-bottle-sample-approval-checklist/"}
+        {label: "ISO 2859-1:2026 sampling schemes indexed by acceptance quality limit", url: "https://www.iso.org/cms/live/live/en/sites/isoorg/contents/data/standard/08/54/85464.html"},
+        {label: "ASQ check sheet for structured inspection", url: "https://asq.org/quality-resources/check-sheet"},
+        {label: "GS1 guidance for product data and identification", url: "https://support.gs1.org/support/solutions/articles/43000734414"}
       ]
     }
   }
