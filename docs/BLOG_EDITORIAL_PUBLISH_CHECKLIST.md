@@ -55,6 +55,9 @@
 - 每篇详情必须有 7 个非空 H2 和 7 段非空主说明；产品推荐 note、链接文字和占位文案不能代替正文。
 - 相关阅读必须从审核源的 `related` / `localized_related` 读取。真实 HTML 必须有 3 个唯一 href，逐项匹配审核源、属于当前语种，不能只有标题、空数组、错语种或重复链接。
 - 固定提示、CTA、锚文本必须是当前语种；禁止残留英文 `Practical next step:` 或其他语种 UI 文案。
+- 每页必须有 4 个可见 FAQ，FAQPage JSON-LD 必须有同样 4 个 Question/Answer，规范化后的问题和答案逐对一致；不得只检查数量。
+- 每页必须有 10 条采购检查项，并有 3 个唯一、同语种、逐项匹配审核源的相关阅读链接；`primary-sources` 必须有 3 个唯一 HTTPS 来源，且每个来源域名在 `contracts/blog-primary-reference-origins.json` 白名单内。
+- 上述同一套 HTML 契约必须在写入前和上线后执行；门禁解析器的正例、英文复制/空段/错链/FAQ 与 Schema 不一致/非白名单来源负例都必须保留回归测试。解析规则改动若只通过静态语法检查而未通过契约测试，不得进入发布。
 - 断言失败即拒绝写入或发布；HTTP 200、标签计数和 CI 绿色不能代替这些真实 HTML 断言。
 - 迁移必须使用当前 rawJson 的 `expectedRaw` + `next` CAS。409 后必须重新 GET 并重建 payload，禁止重放旧请求。不得直接改 dist、线上 HTML、缓存，也不得从历史修复文件作为第二事实源回填。
 
