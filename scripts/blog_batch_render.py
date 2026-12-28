@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+
 from blog_content_normalization import dedupe_section_paragraphs
 from blog_batch_input import BLOG_BYLINES, esc, ui
 
@@ -94,7 +96,21 @@ def main_html(post, locale, data, prefixes, source_locale):
     body += '<section class="section section--soft blog-related"><div class="shell"><div class="section__head"><div><span class="eyebrow">' + esc(ui(data, "continueReading", "CONTINUE READING")) + '</span><h2 class="section__title">' + esc(ui(data, "relatedGuides", "Related Buying Guides")) + '</h2></div></div><div class="blog-related__grid">'
     for item in data["related"]:
         body += '<article class="blog-related__item"><a href="' + prefix + '/blog/' + item["slug"] + '/"><strong>' + esc(item["title"]) + '</strong></a><p>' + esc(item["description"]) + '</p></article>'
-    return body + '</div></div></section></article></div></div></section>'
+    faq_schema = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "inLanguage": locale,
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": question,
+                "acceptedAnswer": {"@type": "Answer", "text": answer},
+            }
+            for question, answer in faqs
+        ],
+    }
+    faq_json = json.dumps(faq_schema, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    return body + '</div></div></section></article></div></div></section><script type="application/ld+json">' + faq_json + '</script>'
 
 
 def card_html(post, data, prefix):
@@ -108,3 +124,4 @@ def render_post(post, locale, data, prefixes, source_locale):
         main_html(post, locale, data, prefixes, source_locale),
         card_html(post, data, prefixes.get(locale, "/" + locale)),
     )
+
