@@ -2,8 +2,12 @@
 from __future__ import annotations
 
 import html as html_lib
+import json
 import re
+from pathlib import Path
 from typing import Iterable
+
+from urllib.parse import urlparse
 
 _SECTION_RE = re.compile(
     r'<section\b[^>]*class=["\'][^"\']*\bblog-section\b[^"\']*["\'][^>]*>.*?</section>',
@@ -16,6 +20,26 @@ _RELATED_RE = re.compile(
 _H2_RE = re.compile(r"<h2\b[^>]*>(.*?)</h2>", re.IGNORECASE | re.DOTALL)
 _P_RE = re.compile(r"<p\b[^>]*>(.*?)</p>", re.IGNORECASE | re.DOTALL)
 _HREF_RE = re.compile(r"<a\b[^>]*\bhref=[\"']([^\"']+)[\"']", re.IGNORECASE)
+_SCRIPT_JSON_RE = re.compile(
+    r"<script\b[^>]*type=[\"']application/ld\\+json[\"'][^>]*>(.*?)</script>",
+    re.IGNORECASE | re.DOTALL,
+)
+_DETAILS_RE = re.compile(r"<details\b[^>]*>(.*?)</details>", re.IGNORECASE | re.DOTALL)
+_SUMMARY_RE = re.compile(r"<summary\b[^>]*>(.*?)</summary>", re.IGNORECASE | re.DOTALL)
+
+_CANONICAL_SOURCE_CONTRACT = (
+    Path(__file__).resolve().parents[1] / "contracts" / "blog-primary-reference-origins.json"
+)
+try:
+    _CANONICAL_SOURCE_ORIGINS = tuple(
+        str(item).rstrip("/") + "/"
+        for item in json.loads(_CANONICAL_SOURCE_CONTRACT.read_text(encoding="utf-8")).get(
+            "httpsOrigins", []
+        )
+        if str(item).startswith("https://")
+    )
+except (OSError, json.JSONDecodeError, TypeError):
+    _CANONICAL_SOURCE_ORIGINS = ()
 
 # These are source-locale fallbacks.  A reviewed non-English batch must supply
 # its own UI copy instead of letting a missing locale value leak into HTML.
@@ -36,6 +60,77 @@ def _visible_text(value: str) -> str:
     )
     value = re.sub(r"<[^>]+>", " ", value)
     return re.sub(r"\s+", " ", html_lib.unescape(value)).strip()
+
+
+def extract_faq_pairs(html: str) -> list[tuple[str, str]]:
+    """Return visible Blog FAQ pairs in DOM order."""
+    match = re.search(
+        r'<section\b[^>]*class=["'][^"']*\bblog-faq\b[^"']*["'][^>]*>(.*?)</section>',
+        html or "",
+        re.IGNORECASE | re.DOTALL,
+    )
+    if not match:
+        return []
+    pairs = []
+    for detail in _DETAILS_RE.findall(match.group(1)):
+        question = _SUMMARY_RE.search(detail)
+        answers = _P_RE.findall(detail)
+        if question and answers:
+            pairs.append((_visible_text(question.group(1)), _visible_text(" ".join(answers))))
+    return pairs
+
+
+def extract_checklist_items(html: str) -> list[str]:
+    """Return visible buyer checklist items in DOM order."""
+    match = re.search(
+        r'<section\b[^>]*class=["'][^"']*\bblog-checklist\b[^"']*["'][^>]*>(.*?)</section>',
+        html or "",
+        re.IGNORECASE | re.DOTALL,
+    )
+    if not match:
+        return []
+    return [
+        _visible_text(item)
+        for item in re.findall(r"<li\b[^>]*>(.*?)</li>", match.group(1), re.IGNORECASE | re.DOTALL)
+        if _visible_text(item)
+    ]
+
+
+def extract_schema_faq_pairs(html: str) -> list[tuple[str, str]]:
+    """Return FAQPage Question/Answer pairs from JSON-LD."""
+    for raw in _SCRIPT_JSON_RE.findall(html or ""):
+        try:
+            payload = json.loads(html_lib.unescape(raw))
+        except json.JSONDecodeError:
+            continue
+        nodes = payload.get("@graph", []) if isinstance(payload, dict) else []
+        if not nodes and isinstance(payload, dict):
+            nodes = [payload]
+        for node in nodes:
+            if not isinstance(node, dict) or node.get("@type") != "FAQPage":
+                continue
+            entities = node.get("mainEntity") or []
+            pairs = []
+            for entity in entities:
+                if not isinstance(entity, dict):
+                    continue
+                answer = entity.get("acceptedAnswer") or {}
+                pairs.append(
+                    (
+                        _visible_text(str(entity.get("name") or "")),
+                        _visible_text(str(answer.get("text") or "")),
+                    )
+                )
+            return [pair for pair in pairs if pair[0] and pair[1]]
+    return []
+
+
+def _source_url_is_allowed(url: str) -> bool:
+    parsed = urlparse(url)
+    if parsed.scheme != "https" or not parsed.netloc or parsed.query or parsed.fragment:
+        return False
+    normalized = url.rstrip("/") + "/"
+    return any(normalized.startswith(origin) for origin in _CANONICAL_SOURCE_ORIGINS)
 
 
 def validate_blog_html_contract(
@@ -106,17 +201,14 @@ def validate_blog_html_contract(
                 f"{slug} {locale} primary source URLs differ from reviewed D1 evidence: "
                 f"expected {expected_sources}, got {source_urls}"
             )
-        temporary_markers = (
-            "xuyibottles.com/collections/",
-            "xuyibottles.com/features/",
-            "xuyibottles.com/manufacturing/",
-            "xuyibottles.com/capabilities/",
-            "www.astm.org/d4169-23.html",
-            "www.bluegreendrinkware.com/",
-            "www.everichhydro.com/",
-        )
-        if any(marker in url for url in source_urls for marker in temporary_markers):
-            raise ValueError(f"{slug} {locale} contains a retired temporary primary source")
+        if any(not _source_url_is_allowed(url) for url in source_urls):
+            raise ValueError(
+                f"{slug} {locale} primary source is outside the canonical allowlist"
+            )
+        visible_faq = extract_faq_pairs(html)
+        schema_faq = extract_schema_faq_pairs(html)
+        if len(visible_faq) != 4 or len(schema_faq) != 4 or visible_faq != schema_faq:
+            raise ValueError(f"{slug} {locale} visible FAQ and FAQPage JSON-LD differ")
         faq_match = re.search(
             r'<section\b[^>]*class=["\'][^"\']*\bblog-faq\b[^"\']*["\'][^>]*>.*?</section>',
             html or "",
