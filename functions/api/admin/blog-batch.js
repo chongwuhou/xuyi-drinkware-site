@@ -7,6 +7,7 @@ import { sortLocalizedBlogIndexByD1Order } from "../../_shared/blog-cms-index.js
 import { ensureTranslationSchema } from "../../_shared/translation-schema.js";
 import { bumpPublishRevision, loadLanguageConfig, publicLanguages } from "../../_shared/site-settings.js";
 import { repairReviewedBlogSource } from "../../_shared/blog-source-repairs.js";
+import { validateReviewedTranslationContent } from "../../_shared/blog-batch-content-contract.js";
 
 const reply = (body, status = 200) => Response.json(body, {
   status,
@@ -65,6 +66,7 @@ function validatePayload(payload, locales, localePaths) {
     const locale = String(item?.locale || "");
     const key = route + "|" + locale;
     const html = String(item?.mainHtml || "");
+    const reviewedPost = payload.posts.find(postItem => postItem.slug === match?.[1])?.post;
     const requiredPageMarkers = [
       '<section class="page-intro">',
       '<h1>',
@@ -87,6 +89,12 @@ function validatePayload(payload, locales, localePaths) {
         /href="[^"]*\/products\/[A-Z][A-Z0-9_-]*\//.test(html)) {
       throw Error("Reviewed translation failed validation: " + key);
     }
+    validateReviewedTranslationContent({
+      post: reviewedPost,
+      html,
+      locale,
+      localePath: localePaths[locale] || locale,
+    });
     seenTranslations.add(key);
   }
   for (const slug of expected) for (const locale of locales) {
@@ -207,4 +215,5 @@ export async function onRequestPost(context) {
     return reply({ error: "D1 batch operation failed: " + String(error?.message || "unknown error").slice(0, 240) }, 500);
   }
 }
+
 
