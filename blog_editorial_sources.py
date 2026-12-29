@@ -34,11 +34,16 @@ def render_primary_evidence(slug):
     evidence = GUIDES.get(slug, {}).get("editorialEvidence")
     if not evidence:
         return ""
+    heading = _evidence_heading(evidence)
+    normalize = lambda value: re.sub(r"[\s.!?。！？:：]+", " ", str(value or "")).strip().casefold()
+    label = "SOURCE-CHECKED BUYER NOTES"
+    eyebrow = "" if normalize(label) == normalize(heading) else '<span class="eyebrow">' + e(label) + "</span>"
     html = (
         '<section class="blog-evidence" id="primary-sources" '
-        'aria-labelledby="primary-sources-heading"><span class="eyebrow">'
-        'SOURCE-CHECKED BUYER NOTES</span><h2 id="primary-sources-heading">'
-        + e(_evidence_heading(evidence))
+        'aria-labelledby="primary-sources-heading">'
+        + eyebrow
+        + '<h2 id="primary-sources-heading">'
+        + e(heading)
         + '</h2><p>'
         + e(evidence["insight"])
         + '</p><p><strong>Practical next step:</strong> '
@@ -194,4 +199,5 @@ def render_reviewed_note(post, section_index):
 def article_modified_date(slug, post):
     reviewed = str(post.get("editorial_reviewed_at") or "")[:10]
     return max(str(post.get("updated") or ""), reviewed or str(post.get("updated") or ""))
+
 

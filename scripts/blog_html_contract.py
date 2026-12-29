@@ -175,14 +175,24 @@ def validate_blog_html_contract(
         re.IGNORECASE | re.DOTALL,
     )
     if evidence_match:
-        heading = _H2_RE.search(evidence_match.group(0))
-        paragraphs = _P_RE.findall(evidence_match.group(0))
+        evidence_html = evidence_match.group(0)
+        heading = _H2_RE.search(evidence_html)
+        paragraphs = _P_RE.findall(evidence_html)
         if heading and paragraphs:
             heading_text = _normalized_visible_text(heading.group(1))
             insight_text = _normalized_visible_text(paragraphs[0])
             if heading_text and heading_text == insight_text:
                 raise ValueError(
                     f"{slug} {locale} source heading repeats the first evidence conclusion"
+                )
+            eyebrow = re.search(
+                r'<span\b[^>]*class=["\'][^"\']*\beyebrow\b[^"\']*["\'][^>]*>(.*?)</span>',
+                evidence_html,
+                re.IGNORECASE | re.DOTALL,
+            )
+            if eyebrow and heading_text == _normalized_visible_text(eyebrow.group(1)):
+                raise ValueError(
+                    f"{slug} {locale} source eyebrow repeats the H2"
                 )
 
     related = _RELATED_RE.search(html or "")
@@ -275,4 +285,5 @@ def validate_blog_html_contract(
             raise ValueError(f"{slug} {locale} checklist contract failed")
 
     return {"sections": len(sections), "related": len(hrefs)}
+
 

@@ -165,10 +165,10 @@ function dailyOemRequoteSourcePatch(post){
  const paragraphs=sections.map(x=>String(x?.paragraph||""));
  const ready=post?.title===plan.newTitle&&post?.description===plan.newDesc&&post?.intro===plan.newIntro&&heads.length===7&&heads.every((x,i)=>x===plan.newHeads[i])&&paragraphs.every((x,i)=>x===plan.paras[i]);
  if(ready)return {state:"already-correct",changed:false,next:post};
- const oldReady=post?.title===plan.oldTitle&&post?.description===plan.oldDesc&&post?.intro===plan.oldIntro&&heads.length===7&&heads.every((x,i)=>x===plan.oldHeads[i]);
- const mixedReady=post?.title===plan.newTitle&&post?.description===plan.newDesc&&post?.intro===plan.newIntro&&heads.length===7&&heads.every((x,i)=>x===plan.newHeads[i]);
- if(!oldReady&&!mixedReady)throw Error("Reviewed OEM re-quote source guard mismatch: "+plan.slug);
- return {state:"changed",changed:true,next:{...post,title:plan.newTitle,description:plan.newDesc,intro:plan.newIntro,sections:sections.map((s,i)=>({...s,heading:plan.newHeads[i],paragraph:plan.paras[i]}))}};
+ // This historical source migration is complete in production. A title/head
+ // match is not permission to replace a buyer's edited paragraph: CAS protects
+ // concurrency, not editorial ownership. Leave every non-exact row untouched.
+ return {state:"skipped-owner-edited",changed:false,next:post};
 }
 const SLUG = "bicycle-shop-water-bottle-cage-fit-wholesale-buying";
 // Exact, reviewed translation repairs for one legacy article. These are
@@ -312,6 +312,9 @@ function dailyOemRequoteTranslation(content,locale,resource){
  const productReady=locale==="en"||sectionFive.includes('href="/'+locale+'/products/cp03001/"')||sectionFive.includes("href='/"+locale+"/products/cp03001/'");
  const ready=content?.title===plan.newTitle&&content?.description===plan.newDesc&&plan.newHeads.every(x=>html.includes(x))&&paragraphsReady&&productReady;
  if(ready)return {content,state:"already-correct"};
+ // The localized historical migration is complete in production. Do not let a
+ // title/head match authorize a full-body overwrite after a CMS edit.
+ return {content,changed:false,state:"skipped-owner-edited"};
  const oldShape=content?.title===plan.oldTitle&&content?.description===plan.oldDesc&&oldMarkers.every(x=>html.includes(x));
  const mixedShape=content?.title===plan.newTitle&&content?.description===plan.newDesc&&plan.newHeads.every(x=>html.includes(x));
  if(!oldShape&&!mixedShape)throw Error("Reviewed OEM re-quote translation guard mismatch: "+locale);
@@ -543,5 +546,13 @@ export async function repairReviewedBlogSource(db){
  await applyGuardedChanges(db,changes);
  return {success:true,sourceRepair:true,changed:changes.length,states};
 }
+
+export {
+ DAILY_OEM_REQUOTE_SOURCE,
+ DAILY_OEM_REQUOTE_LOCALIZED,
+ dailyOemRequoteSourcePatch,
+ dailyOemRequoteTranslation
+};
+
 
 

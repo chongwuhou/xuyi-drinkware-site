@@ -99,8 +99,11 @@ def main_html(post, locale, data, prefixes, source_locale):
         heading, paragraph = section_parts(section)
         body += '<section class="blog-section" id="article-section-' + str(i) + '"><h2>' + esc(heading) + '</h2><p>' + esc(paragraph) + localized_product_note(post, locale, prefixes, i) + '</p></section>'
     ev = data.get("evidence") or post["evidence"]
-    body += ('<section class="blog-evidence" id="primary-sources" aria-labelledby="primary-sources-heading"><span class="eyebrow">' + esc(ui(data, "sourceCheckedNotes", "SOURCE-CHECKED BUYER NOTES"))
-             + '</span><h2 id="primary-sources-heading">' + esc(evidence_heading(data, ev)) + '</h2><p>' + esc(ev["insight"]) + '</p><p><strong>' + esc(ui(data, "practicalNextStep", "Practical next step:")) + '</strong> ' + esc(ev["next_step"]) + '</p><h3>' + esc(ui(data, "primaryReferences", "Primary references")) + '</h3><ul>')
+    evidence_heading_text = evidence_heading(data, ev)
+    evidence_label = str(ui(data, "sourceCheckedNotes", "SOURCE-CHECKED BUYER NOTES"))
+    eyebrow = "" if _normalized_evidence_text(evidence_label) == _normalized_evidence_text(evidence_heading_text) else '<span class="eyebrow">' + esc(evidence_label) + '</span>'
+    body += ('<section class="blog-evidence" id="primary-sources" aria-labelledby="primary-sources-heading">' + eyebrow
+             + '<h2 id="primary-sources-heading">' + esc(evidence_heading_text) + '</h2><p>' + esc(ev["insight"]) + '</p><p><strong>' + esc(ui(data, "practicalNextStep", "Practical next step:")) + '</strong> ' + esc(ev["next_step"]) + '</p><h3>' + esc(ui(data, "primaryReferences", "Primary references")) + '</h3><ul>')
     for i, ref in enumerate(ev["sources"]):
         label = data["sourceLabels"][i] if i < len(data["sourceLabels"]) else ref["label"]
         body += '<li><a href="' + esc(ref["url"]) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + ' ↗</a></li>'
@@ -136,3 +139,4 @@ def render_post(post, locale, data, prefixes, source_locale):
         main_html(post, locale, data, prefixes, source_locale),
         card_html(post, data, prefixes.get(locale, "/" + locale)),
     )
+

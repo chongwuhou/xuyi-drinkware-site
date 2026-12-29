@@ -238,6 +238,25 @@ def test_duplicate_evidence_heading_is_rejected() -> None:
     raise AssertionError("duplicate evidence heading was accepted")
 
 
+def test_duplicate_evidence_eyebrow_is_rejected() -> None:
+    html = page(related=["one", "two", "three"]) + (
+        '<section class="blog-evidence" id="primary-sources">'
+        '<span class="eyebrow">SOURCE-CHECKED BUYER NOTES</span>'
+        '<h2>SOURCE-CHECKED BUYER NOTES</h2><p>Independent evidence.</p></section>'
+    )
+    try:
+        validate_blog_html_contract(
+            html,
+            slug="fixture",
+            locale="en",
+            locale_prefix="",
+            expected_related_slugs=["one", "two", "three"],
+        )
+    except ValueError:
+        return
+    raise AssertionError("duplicate evidence eyebrow was accepted")
+
+
 def test_renderer_uses_localized_source_label_for_duplicate_conclusion() -> None:
     data = {
         "title": "A reorder sheet is a control document",
@@ -262,4 +281,5 @@ if __name__ == "__main__":
     test_duplicate_evidence_heading_is_rejected()
     test_renderer_uses_localized_source_label_for_duplicate_conclusion()
     print("XUYI_BLOG_HTML_CONTRACT_PASSED")
+
 
