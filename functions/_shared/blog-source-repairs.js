@@ -117,17 +117,17 @@ function repairDuplicateEvidenceHeading(content,resource){
  const slug=(resourcePath.match(/^(?:\/(?:es|pt|ru|tr))?\/blog\/([^/]+)\/?$/)||[])[1]||"";
  if(!DAILY_20261229_EVIDENCE_SLUGS.has(slug))return {content,state:"not-targeted"};
  const html=String(content?.mainHtml||"");
- const sectionMatch=html.match(/<section\\b[^>]*class=["'][^"']*\\bblog-evidence\\b[^"']*["'][\\s\\S]*?<\\/section>/i);
+ const sectionMatch=html.match(/<section\b[^>]*class=["'][^"']*\bblog-evidence\b[^"']*["'][\s\S]*?<\/section>/i);
  if(!sectionMatch)throw Error("Reviewed evidence section missing: "+slug);
  const evidenceSection=sectionMatch[0];
- const eyebrowMatch=evidenceSection.match(/<span\\b[^>]*class=["'][^"']*\\beyebrow\\b[^"']*["'][\\s\\S]*?>([\\s\\S]*?)<\\/span>/i);
- const h2Match=evidenceSection.match(/<h2\\b[^>]*>([\\s\\S]*?)<\\/h2>/i);
+ const eyebrowMatch=evidenceSection.match(/<span\b[^>]*class=["'][^"']*\beyebrow\b[^"']*["'][\s\S]*?>([\s\S]*?)<\/span>/i);
+ const h2Match=evidenceSection.match(/<h2\b[^>]*>([\s\S]*?)<\/h2>/i);
  if(eyebrowMatch&&h2Match&&normalizedVisible(eyebrowMatch[1])===normalizedVisible(h2Match[1])){
   const start=html.indexOf(evidenceSection);
   const nextSection=evidenceSection.replace(eyebrowMatch[0],"");
   return {content:{...content,mainHtml:html.slice(0,start)+nextSection+html.slice(start+evidenceSection.length)},state:"changed"};
  }
- const re=/(<section\\b[^>]*class=["'][^"']*\\bblog-evidence\\b[^"']*["'][\\s\\S]*?<h2\\b[^>]*>)([\\s\\S]*?)(<\\/h2>[\\s\\S]*?<p\\b[^>]*>)([\\s\\S]*?)(<\\/p>)/i;
+ const re=/(<section\b[^>]*class=["'][^"']*\bblog-evidence\b[^"']*["'][\s\S]*?<h2\b[^>]*>)([\s\S]*?)(<\/h2>[\s\S]*?<p\b[^>]*>)([\s\S]*?)(<\/p>)/i;
  const match=html.match(re);
  if(!match)throw Error("Reviewed evidence heading missing: "+slug);
  const heading=normalizedVisible(match[2]);
