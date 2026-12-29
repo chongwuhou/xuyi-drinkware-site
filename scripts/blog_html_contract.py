@@ -54,6 +54,100 @@ _ENGLISH_DEFAULT_UI_TEXT = (
     "Request a Plastic Bottle Quote →",
 )
 
+# All buyer-facing labels used by the reviewed Blog renderer.  The input and
+# live contracts share this list so a missing translation cannot silently fall
+# back to English in only one stage.
+BLOG_UI_KEYS = (
+    "home", "blog", "buyingGuide", "inThisGuide", "articleSections",
+    "discussProject", "authorByline", "beforeOrder", "sourceCheckedNotes",
+    "practicalNextStep", "primaryReferences", "evidenceCaveat", "matrixNote",
+    "buyerChecklist", "faqHeading", "quoteHeading", "quoteBody", "quoteButton",
+    "continueReading", "relatedGuides", "readArticle",
+)
+
+
+def _normal_text(value: object) -> str:
+    """Normalize a complete buyer-facing value for exact-copy checks."""
+
+    return re.sub(r"\s+", " ", html_lib.unescape(str(value or ""))).strip().casefold()
+
+
+def validate_localized_blocks(
+    source_faqs: object,
+    target_faqs: object,
+    source_checklist: object,
+    target_checklist: object,
+    *,
+    slug: str,
+    locale: str,
+) -> None:
+    """Reject item-level English fallback in a reviewed non-source locale.
+
+    Whole-list equality misses partial fallback: one copied FAQ answer or one
+    copied checklist item can survive while the rest is translated.  Exact
+    complete-item equality is intentional; shared SKUs, standards and units
+    inside an otherwise translated sentence remain valid.
+    """
+
+    if locale == "en":
+        return
+
+    def faq_pairs(value: object) -> list[tuple[str, str]]:
+        if not isinstance(value, list):
+            return []
+        result = []
+        for item in value:
+            if isinstance(item, dict):
+                result.append((_normal_text(item.get("question")), _normal_text(item.get("answer"))))
+        return result
+
+    source_pairs = faq_pairs(source_faqs)
+    target_pairs = faq_pairs(target_faqs)
+    if len(source_pairs) == len(target_pairs):
+        for index, (source_pair, target_pair) in enumerate(zip(source_pairs, target_pairs), 1):
+            if source_pair[0] and source_pair[0] == target_pair[0]:
+                raise ValueError(f"{slug} {locale} FAQ question {index} is an English copy")
+            if source_pair[1] and source_pair[1] == target_pair[1]:
+                raise ValueError(f"{slug} {locale} FAQ answer {index} is an English copy")
+
+    if isinstance(source_checklist, list) and isinstance(target_checklist, list) and len(source_checklist) == len(target_checklist):
+        for index, (source_item, target_item) in enumerate(zip(source_checklist, target_checklist), 1):
+            if _normal_text(source_item) and _normal_text(source_item) == _normal_text(target_item):
+                raise ValueError(f"{slug} {locale} checklist item {index} is an English copy")
+
+
+def validate_product_links(
+    html: str,
+    *,
+    slug: str,
+    locale: str,
+    locale_prefix: str,
+    expected_product_skus: Iterable[str] | None,
+) -> None:
+    """Require all reviewed product notes to survive into visible HTML."""
+
+    if expected_product_skus is None:
+        return
+    skus = [str(sku).strip() for sku in expected_product_skus if str(sku).strip()]
+    if len(skus) != 3 or len(set(skus)) != 3:
+        raise ValueError(f"{slug} {locale} must provide three unique product note SKUs")
+    prefix = (locale_prefix or "").rstrip("/")
+    expected = [prefix + "/products/" + sku.lower() + "/" for sku in skus]
+    product_hrefs = []
+    for tag in re.findall(r"<a\b[^>]*>", html or "", re.IGNORECASE):
+        class_match = re.search(
+            r'class=["\'][^"\']*\bblog-editorial__product-link\b[^"\']*["\']',
+            tag,
+            re.IGNORECASE,
+        )
+        href_match = re.search(r'\bhref=["\']([^"\']+)["\']', tag, re.IGNORECASE)
+        if class_match and href_match:
+            product_hrefs.append(href_match.group(1))
+    if len(product_hrefs) != 3 or len(set(product_hrefs)) != 3 or set(product_hrefs) != set(expected):
+        raise ValueError(
+            f"{slug} {locale} product href contract failed: expected {expected}, got {product_hrefs}"
+        )
+
 
 def _visible_text(value: str) -> str:
     value = re.sub(
@@ -150,6 +244,7 @@ def validate_blog_html_contract(
     expected_related_slugs: Iterable[str],
     expected_primary_source_urls: Iterable[str] | None = None,
     expected_faq_pairs: Iterable[tuple[str, str]] | None = None,
+    expected_product_skus: Iterable[str] | None = None,
     require_faq_schema: bool = True,
 ) -> dict[str, int]:
     """Reject empty sections, link/UI leakage, and reviewed source drift.
@@ -220,6 +315,13 @@ def validate_blog_html_contract(
         raise ValueError(
             f"{slug} {locale} related href contract failed: expected {expected}, got {hrefs}"
         )
+    validate_product_links(
+        html,
+        slug=slug,
+        locale=locale,
+        locale_prefix=locale_prefix,
+        expected_product_skus=expected_product_skus,
+    )
     if locale != "en":
         leaked = [text for text in _ENGLISH_DEFAULT_UI_TEXT if text in (html or "")]
         if leaked:
@@ -285,5 +387,6 @@ def validate_blog_html_contract(
             raise ValueError(f"{slug} {locale} checklist contract failed")
 
     return {"sections": len(sections), "related": len(hrefs)}
+
 
 
