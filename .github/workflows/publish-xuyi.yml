@@ -32,6 +32,7 @@ on:
       - "home_enhancements.py"
       - "resource_pages.py"
       - "why_us_*.py"
+      - "_local_ops/**"
       - "data/**"
       - "site_*.py"
       - "blog_view_model.py"
