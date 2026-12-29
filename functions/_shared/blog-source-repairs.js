@@ -1,6 +1,7 @@
 // Reviewed Blog source repairs.  This module accepts no arbitrary copy: it
 // The explicit review marker is carried by the release commit so the normal
 // workflow can run this guarded D1 repair without a manual production write.
+// XUYI_BLOG_REPAIR_TRIGGER: reviewed-cas-20261229
 // only repairs the exact bicycle decision-table defect after a full old-value
 // match.  It is called by the existing generic D1/CMS Blog batch entrypoint.
 import { reviewedEditorialPatch, reviewedLocalizedMedia, reviewedLocalizedTranslation } from "./blog-migration-data.js";
@@ -542,4 +543,5 @@ export async function repairReviewedBlogSource(db){
  await applyGuardedChanges(db,changes);
  return {success:true,sourceRepair:true,changed:changes.length,states};
 }
+
 
