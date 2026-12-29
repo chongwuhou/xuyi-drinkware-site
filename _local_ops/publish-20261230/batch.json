@@ -504,7 +504,7 @@
         },
         "ru": {
           "title": "Что покупателю нужно подтвердить по праву собственности на пресс-форму для бутылки до оплаты оснастки?",
-          "description": "Практическое B2B-руководство для проверки поставщика, образца и доказательств до оптового заказа.",
+          "description": "Практический B2B-чек-лист: что проверить в объёме работ, праве собственности, хранении, образцах и переносе формы до оплаты оснастки.",
           "intro": "Краткий ответ: до оплаты за разработку подтвердите полный состав оснастки и права на каждую деталь. Раздельно зафиксируйте корпус, крышку, вставки, приспособления, образец, чертёж, хранение, обслуживание и передачу.",
           "category": "РЕСУРСЫ ДЛЯ ПОКУПАТЕЛЕЙ",
           "coverAlt": "Покупатели B2B и инженер проверяют вставку формы, образец бутылки и чертёж перед решением по оснастке.",
@@ -653,7 +653,7 @@
         },
         "tr": {
           "title": "Alıcılar özel su şişesi kalıbının mülkiyeti için takım ücretini ödemeden önce neyi doğrulamalı?",
-          "description": "OEM ve toptan siparişlerde tedarikçi, numune ve kanıtları kontrol etmek için pratik B2B rehberi.",
+          "description": "Özel su şişesi kalıbı için ödeme yapmadan önce kapsamı, mülkiyeti, saklamayı, numuneyi ve devir şartlarını kontrol eden B2B liste.",
           "intro": "Kısa cevap: geliştirme ücretini ödemeden önce tüm kalıp paketini ve her parçaya bağlı hakları doğrulayın. Gövde, kapak, insert, fikstür ve ölçüm aparatı ayrı olabilir; kapsam, numune, çizim revizyonu, depolama, bakım, erişim ve devir kaydı tutun.",
           "category": "ALICI KAYNAKLARI",
           "coverAlt": "Покупатели B2B и инженер проверяют вставку формы, образец бутылки и чертёж перед решением по оснастке.",
@@ -1364,7 +1364,7 @@
         },
         "ru": {
           "title": "Как покупателю проверить поставщика бутылок перед OEM-заказом?",
-          "description": "Практическое B2B-руководство для проверки поставщика, образца и доказательств до оптового заказа.",
+          "description": "Практическое B2B-руководство: как проверить SKU, процесс, образцы, записи инспекции, упаковку и изменения до OEM-заказа.",
           "intro": "Полезный аудит связывает конкретный SKU, компоненты, наблюдаемый процесс, утверждённый образец, записи контроля и упаковку. Отделяйте увиденное, документированное и пока не подтверждённое.",
           "category": "РЕСУРСЫ ДЛЯ ПОКУПАТЕЛЕЙ",
           "coverAlt": "Покупатели B2B и инженер по качеству проверяют бутылку, крышки, уплотнения и запись инспекции перед OEM-заказом.",
@@ -1513,7 +1513,7 @@
         },
         "tr": {
           "title": "Alıcılar OEM siparişinden önce bir su şişesi tedarikçisini nasıl denetlemeli?",
-          "description": "OEM ve toptan siparişlerde tedarikçi, numune ve kanıtları kontrol etmek için pratik B2B rehberi.",
+          "description": "OEM siparişinden önce SKU, üretim kanıtı, numune, denetim kaydı, paketleme ve değişiklik kontrolünü eşleştiren B2B yöntem.",
           "intro": "İyi bir denetim yalnızca fabrika gezisi değildir. Teklifteki SKU'yu, parçaları, gözlenen süreci, onaylı numuneyi, kontrol kayıtlarını ve ambalaj planını aynı siparişe bağlayın; görülen, belgelenen ve bekleyen noktaları ayırın.",
           "category": "ALICI KAYNAKLARI",
           "coverAlt": "Покупатели B2B и инженер по качеству проверяют бутылку, крышки, уплотнения и запись инспекции перед OEM-заказом.",
@@ -2224,7 +2224,7 @@
         },
         "ru": {
           "title": "Что проверить в образце упаковки индивидуальной бутылки до массовой печати?",
-          "description": "Практическое B2B-руководство для проверки поставщика, образца и доказательств до оптового заказа.",
+          "description": "Практический B2B-чек-лист для проверки бутылки, аксессуаров, макета, кода, комплектации и короба до массовой печати.",
           "intro": "До печати утвердите физический образец, а не только макет. Проверьте состав продаваемой единицы, посадку бутылки и аксессуаров, версии данных и кода, комплект короба и границы утверждения.",
           "category": "РЕСУРСЫ ДЛЯ ПОКУПАТЕЛЕЙ",
           "coverAlt": "Покупатели и инженер по упаковке проверяют бутылку, короб, цветовую пробу и упакованный образец перед массовой печатью.",
@@ -2373,7 +2373,7 @@
         },
         "tr": {
           "title": "Alıcılar seri baskıdan önce özel su şişesi ambalaj numunesinde neyi kontrol etmeli?",
-          "description": "OEM ve toptan siparişlerde tedarikçi, numune ve kanıtları kontrol etmek için pratik B2B rehberi.",
+          "description": "Seri baskıdan önce şişe, aksesuar, artwork, kod alanı, koli içeriği ve master koliyi kontrol eden B2B ambalaj listesi.",
           "intro": "Seri baskıdan önce yalnızca tasarım dosyasını değil, tam fiziksel numuneyi onaylayın. Satılabilir birimin içeriğini, şişe-kapak-aksesuar uyumunu, veri ve kod sürümünü, koli düzenini ve onayın sınırlarını kaydedin.",
           "category": "ALICI KAYNAKLARI",
           "coverAlt": "Покупатели и инженер по упаковке проверяют бутылку, короб, цветовую пробу и упакованный образец перед массовой печатью.",
