@@ -26,6 +26,11 @@ function evidenceHeading(evidence){
  if(normalize(title)===normalize(insight)||normalize(title)===normalize(firstSentence))return "SOURCE-CHECKED BUYER NOTES";
  return title||"SOURCE-CHECKED BUYER NOTES";
 }
+function evidenceEyebrow(heading){
+ const label="SOURCE-CHECKED BUYER NOTES";
+ const normalize=value=>String(value||"").replace(/[\s.!?。！？:：]+/g," ").trim().toLocaleLowerCase();
+ return normalize(label)===normalize(heading)?"":'<span class="eyebrow">'+label+'</span>';
+}
 function verifiedEvidence(post){
   const evidence=post?.editorialEvidence&&typeof post.editorialEvidence==="object"?post.editorialEvidence:null;
  if(!evidence)return "";
@@ -33,7 +38,8 @@ function verifiedEvidence(post){
   isReviewedPrimaryReference(s.url))
   .map(s=>'<li><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.label)+' ↗</a></li>').join("");
  if(sourceLinks.length===0)return "";
- return '<section class="blog-evidence" id="primary-sources" aria-labelledby="primary-sources-heading"><span class="eyebrow">SOURCE-CHECKED BUYER NOTES</span><h2 id="primary-sources-heading">'+esc(evidenceHeading(evidence))+'</h2><p>'+esc(evidence.insight)+'</p><p><strong>Practical next step:</strong> '+esc(evidence.next_step)+'</p><h3>Primary references</h3><ul>'+sourceLinks+'</ul><p class="blog-evidence__caveat">External regulations and standards are independent references, not product certification or proof of testing by XUYI. Confirm applicability and the latest rules for the exact product, destination and transaction date.</p></section>';
+ const heading=evidenceHeading(evidence);
+ return '<section class="blog-evidence" id="primary-sources" aria-labelledby="primary-sources-heading">'+evidenceEyebrow(heading)+'<h2 id="primary-sources-heading">'+esc(heading)+'</h2><p>'+esc(evidence.insight)+'</p><p><strong>Practical next step:</strong> '+esc(evidence.next_step)+'</p><h3>Primary references</h3><ul>'+sourceLinks+'</ul><p class="blog-evidence__caveat">External regulations and standards are independent references, not product certification or proof of testing by XUYI. Confirm applicability and the latest rules for the exact product, destination and transaction date.</p></section>';
 }
 function reviewedProductNotes(post,sectionIndex){
  if(post?.product_notes===false||!Array.isArray(post?.product_notes))return "";
@@ -91,3 +97,4 @@ export function blogHtml(post){
  }
  return body;
 }
+

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import {blogHtml} from "../functions/_shared/blog-cms-render.js";
 import {composePage} from "../functions/_shared/blog-cms-page.js";
+import {DAILY_OEM_REQUOTE_SOURCE, DAILY_OEM_REQUOTE_LOCALIZED, dailyOemRequoteSourcePatch, dailyOemRequoteTranslation} from "../functions/_shared/blog-source-repairs.js";
 import EVIDENCE from "../data/editorial-evidence.json" with {type:"json"};
 
 const template='<html lang="en"><head><title>Blog</title><meta name="description" content="Old"><link rel="canonical" href="https://xuyibottles.com/blog/"><meta property="og:url" content="https://xuyibottles.com/blog/"></head><body><main id="main-content">old static content</main></body></html>';
@@ -44,8 +45,36 @@ const duplicateEvidencePost={
 };
 const duplicateBody=blogHtml(duplicateEvidencePost);
 assert(duplicateBody.includes('<h2 id="primary-sources-heading">SOURCE-CHECKED BUYER NOTES</h2>'));
+assert.equal((duplicateBody.match(/SOURCE-CHECKED BUYER NOTES/g)||[]).length,1,
+ "identical source eyebrow and H2 must render only once");
 const duplicateEvidenceSection=duplicateBody.match(/<section class="blog-evidence"[\s\S]*?<\/section>/)?.[0]||"";
 assert.equal((duplicateEvidenceSection.match(/A reorder sheet is a control document, not a copied old quote\./g)||[]).length,1);
+
+const sourcePlan=DAILY_OEM_REQUOTE_SOURCE;
+const exactSource={
+ slug:sourcePlan.slug,title:sourcePlan.newTitle,description:sourcePlan.newDesc,intro:sourcePlan.newIntro,
+ sections:sourcePlan.newHeads.map((heading,index)=>({heading,paragraph:sourcePlan.paras[index]}))
+};
+assert.equal(dailyOemRequoteSourcePatch(exactSource).state,"already-correct");
+const editedSource=structuredClone(exactSource);
+editedSource.sections[2].paragraph += " Owner-approved wording.";
+assert.equal(dailyOemRequoteSourcePatch(editedSource).changed,false,
+ "an edited English paragraph must not be overwritten by a title/head match");
+assert.equal(dailyOemRequoteSourcePatch(editedSource).state,"skipped-owner-edited");
+
+const localizedPlan=DAILY_OEM_REQUOTE_LOCALIZED.es;
+const localizedHtml=localizedPlan.newHeads.map((heading,index)=>
+ `<section id="article-section-${index}"><h2>${heading}</h2><p>${localizedPlan.paras[index]}${index===5?' <span class="blog-editorial__product-note"><a href="/es/products/cp03001/">Modelo cp03001</a></span>':''}</p></section>`
+).join("");
+const exactTranslation={title:localizedPlan.newTitle,description:localizedPlan.newDesc,mainHtml:localizedHtml};
+assert.equal(dailyOemRequoteTranslation(exactTranslation,"es","page:/blog/how-should-buyers-compare-custom-plastic-water-bottle-quotes-before-an-oem-order/").state,"already-correct");
+const editedTranslation=structuredClone(exactTranslation);
+editedTranslation.mainHtml=editedTranslation.mainHtml.replace(localizedPlan.paras[1],localizedPlan.paras[1]+" Owner-approved wording.");
+const translationGuard=dailyOemRequoteTranslation(editedTranslation,"es","page:/blog/how-should-buyers-compare-custom-plastic-water-bottle-quotes-before-an-oem-order/");
+assert.equal(translationGuard.changed,false,
+ "an edited localized paragraph must not be overwritten by a title/head match");
+assert.equal(translationGuard.state,"skipped-owner-edited");
+assert.equal(translationGuard.content.mainHtml,editedTranslation.mainHtml);
 
 const ownerChangedPost={
  slug:"owner-changed-cover",title:"Independent factory buying guide",description:"Buyer references",
@@ -58,4 +87,5 @@ assert(!switched.includes('property="og:image:width"')&&!switched.includes('prop
  "D1-edited cover must not retain misleading dimensions from the old static shell");
 assert(switched.includes('property="og:image" content="https://xuyibottles.com/media/ppt/slide-030.webp"'));
 console.log("XUYI_DYNAMIC_BLOG_EVIDENCE_PASSED",Object.keys(EVIDENCE).length,"D1 articles; originals preserved; schema citations consistent");
+
 
