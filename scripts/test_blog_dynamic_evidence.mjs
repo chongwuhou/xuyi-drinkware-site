@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {blogHtml} from "../functions/_shared/blog-cms-render.js";
 import {composePage} from "../functions/_shared/blog-cms-page.js";
-import {DAILY_OEM_REQUOTE_SOURCE, DAILY_OEM_REQUOTE_LOCALIZED, dailyOemRequoteSourcePatch, dailyOemRequoteTranslation} from "../functions/_shared/blog-source-repairs.js";
+import {DAILY_OEM_REQUOTE_SOURCE, DAILY_OEM_REQUOTE_LOCALIZED, dailyOemRequoteSourcePatch, dailyOemRequoteTranslation, repairDuplicateEvidenceHeading} from "../functions/_shared/blog-source-repairs.js";
 import EVIDENCE from "../data/editorial-evidence.json" with {type:"json"};
 
 const template='<html lang="en"><head><title>Blog</title><meta name="description" content="Old"><link rel="canonical" href="https://xuyibottles.com/blog/"><meta property="og:url" content="https://xuyibottles.com/blog/"></head><body><main id="main-content">old static content</main></body></html>';
@@ -49,6 +49,36 @@ assert.equal((duplicateBody.match(/SOURCE-CHECKED BUYER NOTES/g)||[]).length,1,
  "identical source eyebrow and H2 must render only once");
 const duplicateEvidenceSection=duplicateBody.match(/<section class="blog-evidence"[\s\S]*?<\/section>/)?.[0]||"";
 assert.equal((duplicateEvidenceSection.match(/A reorder sheet is a control document, not a copied old quote\./g)||[]).length,1);
+
+const materializedPt = '<main><section class="blog-evidence" id="primary-sources"><span class="eyebrow">NOTAS DE COMPRA COM FONTES VERIFICADAS</span><h2 id="primary-sources-heading">NOTAS DE COMPRA COM FONTES VERIFICADAS</h2><p>Texto existente aprobado.</p><ul><li><a href="https://asq.org/quality-resources/check-sheet">Referencia</a></li></ul></section><p id="after">No tocar</p></main>';
+const materializedPtResult = repairDuplicateEvidenceHeading(
+ {slug:"how-should-buyers-build-a-custom-water-bottle-production-timeline-before-a-bulk-order",title:"Página PT",mainHtml:materializedPt},
+ "page:/pt/blog/how-should-buyers-build-a-custom-water-bottle-production-timeline-before-a-bulk-order/"
+);
+assert.equal(materializedPtResult.state,"changed");
+assert.equal(materializedPtResult.content.mainHtml,materializedPt.replace('<span class="eyebrow">NOTAS DE COMPRA COM FONTES VERIFICADAS</span>',""));
+assert(materializedPtResult.content.mainHtml.includes('<h2 id="primary-sources-heading">NOTAS DE COMPRA COM FONTES VERIFICADAS</h2>'));
+assert(materializedPtResult.content.mainHtml.includes('<p id="after">No tocar</p>'));
+
+const materializedTr = '<main><section class="blog-evidence" id="primary-sources"><span class="eyebrow">KAYNAKLARI KONTROL EDİLMİŞ ALICI NOTLARI</span><h2 id="primary-sources-heading">KAYNAKLARI KONTROL EDİLMİŞ ALICI NOTLARI</h2><p>Mevcut onaylı metin.</p></section></main>';
+const materializedTrResult = repairDuplicateEvidenceHeading(
+ {slug:"what-should-importers-reconcile-when-a-wholesale-water-bottle-packing-list-is-ready",title:"TR sayfası",mainHtml:materializedTr},
+ "page:/tr/blog/what-should-importers-reconcile-when-a-wholesale-water-bottle-packing-list-is-ready/"
+);
+assert.equal(materializedTrResult.state,"changed");
+assert.equal((materializedTrResult.content.mainHtml.match(/class="eyebrow"/g)||[]).length,0);
+assert(materializedTrResult.content.mainHtml.includes("KAYNAKLARI KONTROL EDİLMİŞ ALICI NOTLARI"));
+
+const distinctMaterialized = materializedPt.replace(
+ '<h2 id="primary-sources-heading">NOTAS DE COMPRA COM FONTES VERIFICADAS</h2>',
+ '<h2 id="primary-sources-heading">La capacidad conecta uso, modelo y embalaje</h2>'
+);
+const distinctResult = repairDuplicateEvidenceHeading(
+ {slug:"how-should-buyers-build-a-custom-water-bottle-production-timeline-before-a-bulk-order",title:"Página PT",mainHtml:distinctMaterialized},
+ "page:/pt/blog/how-should-buyers-build-a-custom-water-bottle-production-timeline-before-a-bulk-order/"
+);
+assert.equal(distinctResult.state,"already-correct");
+assert.equal(distinctResult.content.mainHtml,distinctMaterialized);
 
 const sourcePlan=DAILY_OEM_REQUOTE_SOURCE;
 const exactSource={
