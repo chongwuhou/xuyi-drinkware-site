@@ -1,6 +1,6 @@
 # XUYI 线上基线记录
 
-更新时间：2026-12-28（最终线上验收记录；当前值始终以线上 `build-meta.json` 实时回读为准）。
+更新时间：2026-12-30（本轮架构门禁修复已上线；当前值始终以线上 `build-meta.json` 实时回读为准）。
 
 这份文件只记录线上实际版本。任何本地构建、旧 snapshot 或未部署提交都不能替代线上证据。
 
@@ -9,14 +9,23 @@
 | 项目 | 实际值 |
 | --- | --- |
 | Pages 项目 | xuyi-drinkware-site |
-| sourceRevision | `6a9739ff2ae7c0c1723b4be3e249fb7f18427e7a` |
-| publishRevision | 1170 |
-| generatedAt | 2026-12-28T04:27:43.590160+00:00（北京时间 12:27:43） |
+| sourceRevision | `b00b7c0e1ebffb6ec3bcdba6f62d5089d6c57939` |
+| publishRevision | 1175 |
+| generatedAt | 2026-12-29T06:50:53.846540+00:00（北京时间 14:50:53） |
 | 发布语言 | en, es, pt, ru, tr |
 | 产品页存储 | static |
 | 线上静态型号 | 254；溢出 0 |
-| build-meta 文件数量 | 全站 3009；产品 254；Blog 203；以同一 build-meta / D1 快照实时回读为准 |
+| build-meta 文件数量 | 全站 3024；产品 254；Blog 206；以同一 build-meta / D1 快照实时回读为准 |
 | 线上产品目录与内容来源 | cloudflare-d1:xuyi_product_catalog+xuyi_product_content |
+
+## 2026-12-29 | 高频 Blog 发布错误根治与架构审计收口
+
+- **正式变更：** [PR #223](https://github.com/chongwuhou/xuyi-drinkware-site/pull/223) 将 Blog 批次的语义合同接入 D1 写入前、CI 输入预检和 Pages 部署后线上回读；同时新增 [架构演变与历史包袱审计](ARCHITECTURE_EVOLUTION.md)，明确当前设计、迁移兼容边界和可安全清理条件。
+- **生产流程：** [GitHub Actions #1489](https://github.com/chongwuhou/xuyi-drinkware-site/actions/runs/52467258655) 的 `build-and-validate` 与 `deploy-and-verify` 均成功；主门禁 62 项、第二次干净构建 18 项通过。
+- **线上版本：** `sourceRevision=b00b7c0e1ebffb6ec3bcdba6f62d5089d6c57939`，D1 `publishRevision=1175`，五语、254 个静态型号、0 溢出、3,024 个构建文件。此次没有写入 D1/R2 业务内容，D1 revision 保持不变。
+- **高频错误防线：** 新合同逐项拒绝小语种 FAQ 问答/采购清单英文复制、缺失或错误的 3 个同语产品内链、重复长段落和缺失 UI 字段；同一合同同时用于批次写入前和上线后验证。正反例测试已进入正式 release gate。
+- **独立线上回读：** 本批既有三篇的 EN/ES/PT/RU/TR 共 15 个详情页全部 HTTP 200；每页唯一 H1、6 个 hreflang、FAQPage、3 个产品链接和自指 canonical 均通过；五个 Blog 列表均包含三篇，15 个语种 URL 均在 sitemap 中。线上内容、URL、发布日期、媒体和人工字段未被改写。
+- **历史清理边界：** 旧目录适配器、兼容门面、历史批次和受控 CAS 修复桥已分类并隔离；在没有“无正式调用者、D1 行已线上回读、可恢复备份、普通构建回归”四项证据前，不删除它们，避免把迁移兼容误删成线上事故。
 
 ## 2026-12-28 | 三篇 B2B 采购文章最终线上验收
 
