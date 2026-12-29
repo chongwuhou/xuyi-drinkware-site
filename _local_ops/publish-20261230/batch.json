@@ -1,0 +1,2605 @@
+{
+  "posts": [
+    {
+      "slug": "what-should-buyers-confirm-about-custom-water-bottle-mold-ownership-before-tooling-costs",
+      "title": "What Should Buyers Confirm About Custom Water Bottle Mold Ownership Before Paying Tooling Costs?",
+      "description": "A B2B OEM checklist for separating mold scope, ownership, storage, approval samples, transfer rights and change control before paying tooling costs.",
+      "intro": "Short answer: confirm the complete tooling package and the rights attached to each tool before paying a development charge. A custom bottle may involve separate body, lid, insert, fixture or gauge work; paying one line on a quotation does not automatically explain who owns the physical tool, who may use it, or what happens when the supplier changes. Record the tool scope, approved sample, drawing revision, storage, maintenance, access and transfer rules in the project file. If an existing catalog model can meet the brief with color, logo or packaging changes, compare that route before opening new tooling.",
+      "cover": "/media/blog/custom-water-bottle-mold-ownership-20261230.webp",
+      "coverAlt": "B2B buyers and a manufacturing engineer reviewing a metal water bottle mold insert, sample bottle and drawing before an OEM tooling decision",
+      "updated": "2026-12-30",
+      "publishedAt": "2026-12-30",
+      "sections": [
+        {
+          "heading": "Start by separating the bottle from the tooling package",
+          "paragraph": "Do not ask only for the price of a water bottle mold. First list the physical parts and production aids that the project may require: a bottle-body tool, lid or spout molds, inserts, trimming tools, printing fixtures, gauges, jigs and any dedicated inspection fixture. The exact list depends on the product route and the changes requested. A buyer who treats all of these as one unnamed tool cannot later tell whether a quoted revision covers the body, the closure or only a small insert. Put every component in a numbered scope list, link it to a drawing or sample, and ask the supplier to mark each item as existing, modified, shared or new. This makes the later ownership discussion concrete and keeps a low-cost decoration change from being confused with a structural mold project."
+        },
+        {
+          "heading": "Ask whether the route is stock, modified or dedicated tooling",
+          "paragraph": "The commercial decision is often made before a new mold is necessary. An existing bottle platform may support a new color, logo, label or secondary package without changing the bottle geometry. A modified route may change one insert, neck detail or closure component. A dedicated route may create a new body shape or a private component set. Ask the supplier to quote these routes separately and explain what each route can and cannot prove at sample stage. Do not assume that a custom color or printed logo creates ownership of a structural tool, and do not assume that a paid modification makes every part of the product exclusive. The quotation should identify the model, component, drawing revision and expected output for each route so the buyer can compare development risk rather than only a headline tooling amount."
+        },
+        {
+          "heading": "Put ownership, storage and access in writing",
+          "paragraph": "Tool ownership is more than the sentence “mold fee paid.” The record should state who owns each physical tool, which drawings and design files belong to the buyer, where the tool is stored, who may authorize its use, and who carries storage, maintenance or loss responsibilities. Separate the physical asset from supplier know-how, pre-existing mechanisms and any third-party rights. Ask what identification is attached to the tool and whether the buyer can inspect the record or request a transfer if production moves. If the supplier stores the tool, define the notice and handover process before production begins. These points are commercial controls, not a claim that every project needs a complex legal agreement; the right level is the level needed to make the paid scope and future access unambiguous for this exact bottle program."
+        },
+        {
+          "heading": "Connect the mold to the approved sample and revision",
+          "paragraph": "A tool record is useful only when it connects to the product that the buyer actually approved. Give the tool package a project identifier and link it to the drawing, component list, trial sample, artwork version and approval date. Record whether the trial sample used production-intent material, the final closure and the intended decoration or only a temporary substitute. A prototype can show proportion or fit without proving that a production tool will hold the same result. Before mass production, request the agreed trial and approval evidence for the exact component that changed. If a supplier proposes a new insert, cap or surface detail, open a new revision rather than silently replacing the old reference. This prevents a “same mold” statement from hiding a meaningful component change."
+        },
+        {
+          "heading": "Compare new tooling with an existing catalog model",
+          "paragraph": "A buyer does not have to choose between a fully custom bottle and an unchanged stock item. Compare an existing model, a controlled modification and a dedicated design against the same brief: target use, closure, capacity, decoration, packing, destination market and forecast. Existing catalog models can reduce tooling scope, but the buyer still needs to confirm that the model, components and market documentation fit the project. A new tool can create a distinct shape, yet it also creates more approval, maintenance and transfer decisions. Keep the comparison factual and avoid inventing a universal saving, MOQ or lead time. The practical output is a route decision with reasons: use the existing model, modify a defined component, or open a new tool with a written ownership package."
+        },
+        {
+          "heading": "Define change and transfer rules before production",
+          "paragraph": "Tooling problems usually appear when a project changes after the first approval. Decide which changes require a new quotation, a new trial, a drawing update or a fresh market review. Examples include a new neck finish, a different lid mechanism, a changed handle, an altered surface geometry or a new accessory that affects fit. Also record what happens if the buyer changes factories: which physical tools move, which files travel with them, who checks compatibility and what validation the receiving factory must complete. Do not treat the transfer of a mold as proof that the new factory can produce the same bottle without a trial. A short change-and-transfer section in the purchase file keeps the commercial promise aligned with the engineering work."
+        },
+        {
+          "heading": "Build the RFQ and release record as one control file",
+          "paragraph": "Before paying tooling costs, assemble one control file rather than scattered messages. Include the bottle concept or reference model, component-level tool list, drawing and revision, expected first order and future use, sample stages, ownership and storage terms, maintenance responsibility, permitted use, transfer conditions, change triggers and the person who approves each stage. Add the exact product pages used for comparison, but do not copy unverified specifications from another model. The release decision should say whether the buyer is proceeding with an existing platform, a modification or dedicated tooling, what remains pending, and what evidence is required before mass production. This file turns a vague mold discussion into a traceable B2B sourcing decision without promising a cost or schedule that the project has not actually quoted."
+        }
+      ],
+      "checklist": [
+        "List each body, lid, insert, fixture, gauge and packaging die in the tooling scope.",
+        "Mark every item as existing, modified, shared or newly made.",
+        "Separate physical-tool ownership from drawings, know-how and permitted use.",
+        "Record storage, maintenance, identification, access and transfer responsibilities.",
+        "Link each tool to a drawing revision, component and approved sample.",
+        "State whether the trial sample uses production-intent components and material.",
+        "Compare an existing model, a modification and a dedicated route before approval.",
+        "Write which product or design changes trigger a new quote or trial.",
+        "Define the receiving-factory validation steps if a tool is moved.",
+        "Name the approval owner and pending evidence before paying or releasing production."
+      ],
+      "faqs": [
+        {
+          "question": "Does paying a mold fee automatically prove that the buyer owns the mold?",
+          "answer": "No. The quotation and written project record should state the physical tool owner, the covered components, the storage and maintenance duties, and any transfer or permitted-use terms. A payment line by itself is not a complete ownership record."
+        },
+        {
+          "question": "Can a private-label water bottle use an existing mold?",
+          "answer": "Often the buyer can start from an existing model and change color, decoration, accessories or packaging, but the exact model and component scope must be confirmed. Those changes do not automatically create ownership of a new structural mold."
+        },
+        {
+          "question": "What should the buyer approve before mass production?",
+          "answer": "Approve the exact production-intent component or sample linked to the drawing revision, closure, decoration and packing configuration. A prototype or a different component can answer one question without proving the complete production configuration."
+        },
+        {
+          "question": "What happens if the project moves to another factory?",
+          "answer": "The buyer should know which tools and files can transfer, who checks compatibility and what trial or validation the receiving factory must complete. Moving a tool is not, by itself, evidence that the new production result will match the approved sample."
+        }
+      ],
+      "related": [
+        "how-should-importers-use-a-water-bottle-supplier-capability-questionnaire-before-an-oem-order",
+        "what-should-buyers-ask-about-custom-water-bottle-sample-fees-before-an-oem-project",
+        "how-should-buyers-compare-custom-plastic-water-bottle-quotes-before-an-oem-order"
+      ],
+      "product_notes": [
+        {
+          "sku": "cp01001",
+          "section": 2,
+          "label": {
+            "en": "Model cp01001",
+            "es": "Modelo cp01001",
+            "pt": "Modelo cp01001",
+            "ru": "Модель cp01001",
+            "tr": "Model cp01001"
+          },
+          "text": {
+            "en": "Use {product} as an existing catalog reference before deciding whether the requested change needs new tooling.",
+            "es": "Use {product} como referencia de catálogo antes de decidir si el cambio solicitado necesita un molde nuevo.",
+            "pt": "Use {product} como referência de catálogo antes de decidir se a alteração pedida precisa de uma ferramenta nova.",
+            "ru": "Используйте {product} как каталоговый ориентир, прежде чем решать, нужен ли для изменения новый инструмент.",
+            "tr": "İstenen değişiklik için yeni kalıp gerekip gerekmediğine karar vermeden önce {product} modelini katalog referansı olarak kullanın."
+          }
+        },
+        {
+          "sku": "cp03001",
+          "section": 4,
+          "label": {
+            "en": "Model cp03001",
+            "es": "Modelo cp03001",
+            "pt": "Modelo cp03001",
+            "ru": "Модель cp03001",
+            "tr": "Model cp03001"
+          },
+          "text": {
+            "en": "Link {product} to the component list and approved sample; do not infer tool ownership from the model name alone.",
+            "es": "Relacione {product} con la lista de componentes y la muestra aprobada; no deduzca la propiedad del molde solo por el nombre.",
+            "pt": "Relacione {product} com a lista de componentes e a amostra aprovada; não deduza a propriedade da ferramenta apenas pelo nome.",
+            "ru": "Свяжите {product} со списком компонентов и утверждённым образцом; не определяйте право на инструмент только по названию модели.",
+            "tr": "{product} modelini parça listesi ve onaylı numuneyle ilişkilendirin; kalıp sahipliğini yalnızca model adından çıkarmayın."
+          }
+        },
+        {
+          "sku": "2302",
+          "section": 5,
+          "label": {
+            "en": "Model 2302",
+            "es": "Modelo 2302",
+            "pt": "Modelo 2302",
+            "ru": "Модель 2302",
+            "tr": "Model 2302"
+          },
+          "text": {
+            "en": "Use {product} to compare a catalog route with a new-tool route; confirm the live product record before quoting.",
+            "es": "Use {product} para comparar una ruta de catálogo con una ruta de molde nuevo; confirme el registro vigente antes de cotizar.",
+            "pt": "Use {product} para comparar uma rota de catálogo com uma rota de ferramenta nova; confirme o registo atual antes de cotar.",
+            "ru": "Используйте {product} для сравнения каталогового пути с новым инструментом; перед расчётом проверьте текущую запись товара.",
+            "tr": "{product} modelini katalog yolu ile yeni kalıp yolunu karşılaştırmak için kullanın; tekliften önce güncel ürün kaydını doğrulayın."
+          }
+        }
+      ],
+      "buyerDecisionTable": {
+        "title": "Tooling route decision table",
+        "intro": "Use the table to decide what must be documented before a tooling payment or production release.",
+        "head": [
+          "Decision point",
+          "Evidence to attach",
+          "Release result"
+        ],
+        "rows": [
+          [
+            "Existing catalog model",
+            "Current model record and requested change list",
+            "Compare the route before opening new tooling"
+          ],
+          [
+            "Modified component",
+            "Component drawing, trial sample and revision",
+            "Approve the changed component only"
+          ],
+          [
+            "Dedicated body or lid tool",
+            "Itemized tool scope and ownership terms",
+            "Release payment only after scope is written"
+          ],
+          [
+            "Supplier stores the tool",
+            "Storage, maintenance and access record",
+            "Keep transfer and loss duties visible"
+          ],
+          [
+            "Factory transfer requested",
+            "Tool list, files and receiving validation plan",
+            "Do not release production before the new trial"
+          ]
+        ]
+      },
+      "evidence": {
+        "insight": "Tooling payment is not the same as a complete ownership and production-control record.",
+        "next_step": "Ask for an itemized tool scope and connect every paid item to a drawing, sample, owner and transfer rule before approving the development charge.",
+        "sources": [
+          {
+            "label": "Custom bottle mold questions: ownership and storage",
+            "url": "https://santaclaracontainers.com/insights/creating-custom-bottle-mold/"
+          },
+          {
+            "label": "OEM water bottle tooling ownership framework",
+            "url": "https://www.dillerbottle.com/info/water-bottle-tooling-ownership.html"
+          },
+          {
+            "label": "Custom bottle molding and tooling scope guide",
+            "url": "https://www.jarsking.com/custom-bottle-molding-tooling-guide/"
+          }
+        ]
+      },
+      "editorialEvidence": {
+        "title": "Three evidence checks before a private-label tooling decision",
+        "insight": "Tooling payment is not the same as a complete ownership and production-control record.",
+        "next_step": "Ask for an itemized tool scope and connect every paid item to a drawing, sample, owner and transfer rule before approving the development charge.",
+        "sources": [
+          {
+            "label": "Custom bottle mold questions: ownership and storage",
+            "url": "https://santaclaracontainers.com/insights/creating-custom-bottle-mold/"
+          },
+          {
+            "label": "OEM water bottle tooling ownership framework",
+            "url": "https://www.dillerbottle.com/info/water-bottle-tooling-ownership.html"
+          },
+          {
+            "label": "Custom bottle molding and tooling scope guide",
+            "url": "https://www.jarsking.com/custom-bottle-molding-tooling-guide/"
+          }
+        ]
+      },
+      "locales": {
+        "es": {
+          "title": "¿Qué deben confirmar los compradores sobre la propiedad del molde de una botella personalizada antes de pagar el utillaje?",
+          "description": "Lista B2B para separar alcance, propiedad, almacenamiento, muestras aprobadas, transferencia y cambios antes de pagar el utillaje.",
+          "intro": "Respuesta breve: confirme el paquete completo de herramientas y los derechos de cada pieza antes de pagar el desarrollo. Una botella puede necesitar moldes separados para cuerpo, tapa, insertos, útiles o calibres. Un cargo único no explica quién posee el molde, quién puede usarlo ni qué ocurre si cambia el proveedor. Registre el alcance, la muestra, la revisión del dibujo, el almacenamiento, el mantenimiento, el acceso y la transferencia.",
+          "category": "RECURSOS PARA COMPRADORES",
+          "coverAlt": "Compradores B2B y un ingeniero revisan un inserto de molde metálico, una botella de muestra y un plano antes de decidir el utillaje.",
+          "sections": [
+            {
+              "heading": "Separe la botella del paquete de utillaje",
+              "paragraph": "No pida solo el precio de un molde. Enumere cuerpo, tapa, insertos, útiles de recorte, fijaciones de impresión, calibres y accesorios de inspección. Pida que cada pieza se marque como existente, modificada, compartida o nueva y relaciónela con un dibujo o muestra. Así evita confundir un cambio de decoración con un proyecto estructural."
+            },
+            {
+              "heading": "Pregunte si la ruta es de catálogo, modificada o dedicada",
+              "paragraph": "Compare por separado un modelo existente, una modificación de componente y un diseño dedicado. Un color, logotipo o caja puede no cambiar la geometría de la botella. La cotización debe indicar qué componente cambia, qué muestra se entregará y qué queda fuera del alcance; no compare solo el importe principal."
+            },
+            {
+              "heading": "Ponga por escrito propiedad, almacenamiento y acceso",
+              "paragraph": "La frase “molde pagado” no basta. El expediente debe indicar quién posee cada herramienta, qué dibujos y archivos se entregan, dónde se guarda, quién autoriza su uso y quién responde por mantenimiento o pérdida. Separe el activo físico del conocimiento previo del proveedor y de los derechos de terceros."
+            },
+            {
+              "heading": "Conecte el molde con la muestra y la revisión aprobadas",
+              "paragraph": "Asigne un identificador al proyecto y relaciónelo con el dibujo, la lista de componentes, la muestra de prueba, el diseño y la fecha de aprobación. Indique si la muestra usa componentes de producción o sustitutos. Un prototipo puede validar proporción sin demostrar el resultado de producción; una pieza nueva exige una revisión nueva."
+            },
+            {
+              "heading": "Compare el utillaje nuevo con un modelo de catálogo",
+              "paragraph": "Compare un modelo existente, una modificación y un diseño dedicado con el mismo informe: uso, cierre, capacidad, decoración, embalaje, mercado y previsión. No invente ahorro, MOQ o plazo. La salida debe ser una decisión clara con lo que se mantiene confirmado y lo que sigue pendiente."
+            },
+            {
+              "heading": "Defina cambios y transferencia antes de producir",
+              "paragraph": "Escriba qué cambio abre una nueva cotización, prueba o revisión: cuello, cierre, asa, geometría, accesorio o superficie. Si la producción cambia de fábrica, indique qué moldes y archivos se transfieren, quién comprueba la compatibilidad y qué validación debe hacer la nueva fábrica. Mover el molde no prueba el resultado."
+            },
+            {
+              "heading": "Convierta la solicitud de precio en un expediente de liberación",
+              "paragraph": "Reúna concepto, lista de moldes, revisión, muestras, propiedad, almacenamiento, mantenimiento, uso permitido, transferencia y responsables. La decisión debe indicar si se usa un modelo existente, una modificación o un molde dedicado y qué evidencia falta antes de pagar o liberar producción."
+            }
+          ],
+          "checklist": [
+            "Enumere cuerpo, tapa, inserto, útil, calibre y troquel de embalaje.",
+            "Marque cada pieza como existente, modificada, compartida o nueva.",
+            "Separe propiedad física, dibujos, conocimiento previo y uso permitido.",
+            "Registre almacenamiento, mantenimiento, identificación, acceso y transferencia.",
+            "Relacione cada herramienta con un dibujo, componente y muestra.",
+            "Indique si la prueba usa componentes de producción.",
+            "Compare modelo existente, modificación y ruta dedicada.",
+            "Escriba qué cambios reabren precio o aprobación.",
+            "Defina la validación si el molde se traslada.",
+            "Nombre responsable y evidencia pendiente antes del pago."
+          ],
+          "faqs": [
+            {
+              "question": "¿Pagar el molde demuestra automáticamente que es del comprador?",
+              "answer": "No. La cotización y el expediente deben indicar propietario, componentes, almacenamiento, mantenimiento, transferencia y uso permitido. Una línea de pago no es un registro completo de propiedad."
+            },
+            {
+              "question": "¿Una botella de marca propia puede usar un molde existente?",
+              "answer": "En muchos casos puede partir de un modelo existente y cambiar color, decoración, accesorios o embalaje. Confirme el modelo y el alcance; esos cambios no crean automáticamente un molde estructural nuevo."
+            },
+            {
+              "question": "¿Qué se debe aprobar antes de producir?",
+              "answer": "La muestra vinculada al dibujo, cierre, decoración y embalaje de producción. Un prototipo o una pieza diferente puede responder una pregunta sin demostrar toda la configuración final."
+            },
+            {
+              "question": "¿Qué pasa si se cambia de fábrica?",
+              "answer": "Defina qué moldes y archivos se transfieren, quién comprueba compatibilidad y qué prueba debe hacer la nueva fábrica. Trasladar una herramienta no demuestra por sí solo que el resultado será igual."
+            }
+          ],
+          "matrix": {
+            "title": "Tabla para decidir la ruta de utillaje",
+            "intro": "Use la tabla para decidir qué debe quedar documentado antes del pago o la liberación.",
+            "head": [
+              "Punto de decisión",
+              "Evidencia",
+              "Resultado"
+            ],
+            "rows": [
+              [
+                "Modelo de catálogo",
+                "Registro vigente y cambios solicitados",
+                "Comparar antes de abrir un molde"
+              ],
+              [
+                "Componente modificado",
+                "Dibujo, muestra y revisión",
+                "Aprobar solo el componente cambiado"
+              ],
+              [
+                "Molde dedicado",
+                "Alcance por pieza y propiedad",
+                "Pagar solo con alcance escrito"
+              ],
+              [
+                "Proveedor almacena",
+                "Registro de custodia y acceso",
+                "Mantener visible la transferencia"
+              ],
+              [
+                "Cambio de fábrica",
+                "Lista de herramientas y validación",
+                "No producir antes de la nueva prueba"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Pagar el utillaje no equivale a tener un registro completo de propiedad y control de producción.",
+            "next_step": "Pida un alcance por pieza y relacione cada pago con un dibujo, una muestra, un propietario y una regla de transferencia.",
+            "sources": [
+              {
+                "label": "Preguntas sobre moldes de botellas",
+                "url": "https://santaclaracontainers.com/insights/creating-custom-bottle-mold/"
+              },
+              {
+                "label": "Propiedad del utillaje para botellas OEM",
+                "url": "https://www.dillerbottle.com/info/water-bottle-tooling-ownership.html"
+              },
+              {
+                "label": "Alcance de moldes para botellas personalizadas",
+                "url": "https://www.jarsking.com/custom-bottle-molding-tooling-guide/"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Moldes de botellas: propiedad y almacenamiento",
+            "Propiedad del utillaje OEM",
+            "Alcance del molde de botella personalizada"
+          ],
+          "ui": {
+            "home": "Inicio",
+            "blog": "Blog",
+            "buyingGuide": "Guía de compra",
+            "inThisGuide": "EN ESTA GUÍA",
+            "articleSections": "Secciones del artículo",
+            "discussProject": "Hablar sobre su proyecto →",
+            "authorByline": "Por XUYI Bottles · Equipo editorial de abastecimiento de productos",
+            "beforeOrder": "Antes de liberar un pedido al por mayor",
+            "sourceCheckedNotes": "NOTAS DE COMPRA CON FUENTES COMPROBADAS",
+            "practicalNextStep": "Siguiente paso práctico:",
+            "primaryReferences": "Referencias principales",
+            "evidenceCaveat": "Estas referencias independientes no certifican una botella, fábrica, material ni ensayo de XUYI. Verifique el modelo exacto, el mercado de destino y los requisitos vigentes.",
+            "matrixNote": "Criterios de decisión del comprador, no certificación de XUYI, MOQ publicado ni plazo garantizado. Verifique el modelo y los requisitos del mercado.",
+            "buyerChecklist": "Lista de comprobación del comprador",
+            "faqHeading": "Preguntas frecuentes",
+            "quoteHeading": "¿Necesita una cotización para un modelo concreto?",
+            "quoteBody": "Envíe el modelo, la cantidad prevista, la personalización y el mercado de destino para revisar el alcance confirmado.",
+            "quoteButton": "Solicitar cotización de botellas de plástico →",
+            "continueReading": "SEGUIR LEYENDO",
+            "relatedGuides": "Guías de compra relacionadas",
+            "readArticle": "Leer el artículo →"
+          }
+        },
+        "pt": {
+          "title": "O que os compradores devem confirmar sobre a propriedade do molde de uma garrafa personalizada antes de pagar o ferramental?",
+          "description": "Checklist B2B OEM para separar escopo do molde, propriedade, armazenamento, amostras, transferência e mudanças antes do pagamento do ferramental.",
+          "intro": "Resposta curta: confirme o pacote completo de ferramentas e os direitos ligados a cada peça antes de pagar o desenvolvimento. Uma garrafa personalizada pode exigir moldes separados para corpo, tampa, insertos, dispositivos ou calibres. Uma única linha na cotação não explica quem possui o molde, quem pode usá-lo ou o que ocorre se o fornecedor mudar. Registre escopo, amostra aprovada, revisão do desenho, armazenamento, manutenção, acesso e transferência.",
+          "category": "RECURSOS PARA COMPRADORES",
+          "coverAlt": "Compradores B2B e um engenheiro de produção analisam um inserto metálico de molde, uma garrafa de amostra e um desenho antes da decisão de ferramental.",
+          "sections": [
+            {
+              "heading": "Separe a garrafa do pacote de ferramental",
+              "paragraph": "Não peça apenas o preço de um molde. Liste corpo, tampa, bico, insertos, dispositivos de corte, gabaritos e instrumentos de inspeção que o projeto pode exigir. Cada item deve ser numerado e ligado a um desenho ou amostra, com a marcação existente, modificado, compartilhado ou novo. Isso evita que uma alteração de decoração seja tratada como um projeto estrutural."
+            },
+            {
+              "heading": "Pergunte se a rota é de catálogo, modificada ou dedicada",
+              "paragraph": "Compare separadamente uma plataforma existente, uma modificação de componente e um desenho dedicado. Uma cor, logo ou embalagem pode não alterar a geometria. A cotação deve dizer qual componente muda, qual amostra será entregue e o que fica fora do escopo. Não transforme uma modificação paga em exclusividade automática."
+            },
+            {
+              "heading": "Registre propriedade, armazenamento e acesso",
+              "paragraph": "A frase molde pago não é um registro de propriedade. Especifique quem possui cada ferramenta, quais desenhos e arquivos são entregues, onde ela fica, quem autoriza o uso e quem responde por manutenção ou perda. Separe o ativo físico do conhecimento anterior do fornecedor e dos direitos de terceiros."
+            },
+            {
+              "heading": "Ligue o molde à amostra e à revisão aprovadas",
+              "paragraph": "Dê ao pacote um identificador e relacione-o ao desenho, à lista de componentes, à amostra, ao arquivo de arte e à data de aprovação. Registre se a amostra usou material e componentes de produção ou substitutos. Um protótipo pode provar proporção sem provar o resultado da ferramenta de produção."
+            },
+            {
+              "heading": "Compare ferramental novo com um modelo de catálogo",
+              "paragraph": "Compare modelo existente, modificação controlada e desenho dedicado com o mesmo briefing: uso, fechamento, capacidade, decoração, embalagem, mercado e previsão. Modelos de catálogo podem reduzir o escopo, mas ainda exigem confirmação do registro e dos componentes. Não invente economia, MOQ ou prazo."
+            },
+            {
+              "heading": "Defina regras de mudança e transferência antes da produção",
+              "paragraph": "Defina quais mudanças exigem nova cotação, novo teste, revisão de desenho ou análise de mercado: gargalo, tampa, alça, geometria ou acessório. Se a fábrica mudar, registre quais ferramentas e arquivos serão transferidos, quem verifica a compatibilidade e qual validação a nova fábrica deve concluir."
+            },
+            {
+              "heading": "Monte RFQ e liberação em um único arquivo de controle",
+              "paragraph": "Reúna conceito, lista de ferramentas por componente, desenho e revisão, etapas de amostra, propriedade, armazenamento, manutenção, uso permitido, transferência, gatilhos de mudança e responsáveis. A decisão deve dizer se seguirá com catálogo, modificação ou molde dedicado e qual evidência ainda falta."
+            }
+          ],
+          "checklist": [
+            "Liste corpo, tampa, inserto, dispositivo, calibre e matriz de embalagem.",
+            "Marque cada item como existente, modificado, compartilhado ou novo.",
+            "Separe propriedade física, desenhos, know-how e uso permitido.",
+            "Registre armazenamento, manutenção, identificação, acesso e transferência.",
+            "Ligue cada ferramenta à revisão do desenho, componente e amostra.",
+            "Indique se a amostra usou componentes e material de produção.",
+            "Compare catálogo, modificação e rota dedicada antes de aprovar.",
+            "Escreva quais mudanças abrem nova cotação ou teste.",
+            "Defina a validação da fábrica receptora se a ferramenta for movida.",
+            "Nomeie aprovador e evidência pendente antes do pagamento."
+          ],
+          "faqs": [
+            {
+              "question": "Pagar o molde prova automaticamente que ele pertence ao comprador?",
+              "answer": "Não. A cotação e o arquivo do projeto devem indicar proprietário, componentes cobertos, armazenamento, manutenção, transferência e uso permitido. Uma linha de pagamento sozinha não é um registro completo."
+            },
+            {
+              "question": "Uma garrafa de marca própria pode usar um molde existente?",
+              "answer": "Pode partir de um modelo existente e mudar cor, decoração, acessório ou embalagem, mas o modelo e o escopo precisam ser confirmados. Essas mudanças não criam automaticamente a propriedade de um novo molde estrutural."
+            },
+            {
+              "question": "O que deve ser aprovado antes da produção em massa?",
+              "answer": "A amostra ligada ao desenho, fechamento, decoração e configuração de embalagem de produção. Um protótipo ou componente diferente responde a uma pergunta, mas não prova toda a configuração final."
+            },
+            {
+              "question": "O que acontece se a produção mudar de fábrica?",
+              "answer": "Defina quais ferramentas e arquivos podem ser transferidos, quem verifica a compatibilidade e qual teste a fábrica receptora deve concluir. Mover o molde não prova sozinho que o resultado será igual."
+            }
+          ],
+          "matrix": {
+            "title": "Tabela para decidir a rota de ferramental",
+            "intro": "Use a tabela para decidir o que precisa ser documentado antes do pagamento ou da liberação.",
+            "head": [
+              "Ponto de decisão",
+              "Evidência",
+              "Resultado"
+            ],
+            "rows": [
+              [
+                "Modelo de catálogo",
+                "Registro atual e lista de mudanças",
+                "Comparar antes de abrir molde"
+              ],
+              [
+                "Componente modificado",
+                "Desenho, amostra e revisão",
+                "Aprovar somente o componente alterado"
+              ],
+              [
+                "Molde dedicado",
+                "Escopo por peça e termos de propriedade",
+                "Pagar somente com escopo escrito"
+              ],
+              [
+                "Fornecedor armazena",
+                "Registro de custódia e acesso",
+                "Manter transferência visível"
+              ],
+              [
+                "Mudança de fábrica",
+                "Lista de ferramentas e plano de validação",
+                "Não liberar antes do novo teste"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Pagar ferramental não equivale a ter um registro completo de propriedade e controle de produção.",
+            "next_step": "Peça o escopo por peça e ligue cada pagamento a desenho, amostra, proprietário e regra de transferência antes de aprovar o desenvolvimento.",
+            "sources": [
+              {
+                "label": "Perguntas sobre molde de garrafa: propriedade e armazenamento",
+                "url": "https://santaclaracontainers.com/insights/creating-custom-bottle-mold/"
+              },
+              {
+                "label": "Estrutura de propriedade de ferramental OEM",
+                "url": "https://www.dillerbottle.com/info/water-bottle-tooling-ownership.html"
+              },
+              {
+                "label": "Escopo de moldagem de garrafa personalizada",
+                "url": "https://www.jarsking.com/custom-bottle-molding-tooling-guide/"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Perguntas sobre molde de garrafa: propriedade e armazenamento",
+            "Estrutura de propriedade de ferramental OEM",
+            "Escopo de moldagem de garrafa personalizada"
+          ],
+          "ui": {
+            "home": "Início",
+            "blog": "Blog",
+            "buyingGuide": "Guia de compra",
+            "inThisGuide": "NESTE GUIA",
+            "articleSections": "Secções do artigo",
+            "discussProject": "Fale sobre o seu projeto →",
+            "authorByline": "Por XUYI Bottles · Equipa editorial de aprovisionamento de produtos",
+            "beforeOrder": "Antes de libertar um pedido por grosso",
+            "sourceCheckedNotes": "NOTAS DE COMPRA COM FONTES VERIFICADAS",
+            "practicalNextStep": "Próximo passo prático:",
+            "primaryReferences": "Referências principais",
+            "evidenceCaveat": "Estas referências independentes não certificam uma garrafa, fábrica, material ou ensaio da XUYI. Confirme o modelo, o mercado de destino e os requisitos atuais.",
+            "matrixNote": "Critérios de decisão do comprador, não certificação XUYI, MOQ publicado ou prazo garantido. Confirme o modelo e os requisitos do mercado.",
+            "buyerChecklist": "Lista de verificação do comprador",
+            "faqHeading": "Perguntas frequentes",
+            "quoteHeading": "Precisa de uma cotação para um modelo específico?",
+            "quoteBody": "Envie o modelo, a quantidade prevista, a personalização e o mercado de destino para revermos o âmbito confirmado.",
+            "quoteButton": "Pedir cotação de garrafas de plástico →",
+            "continueReading": "CONTINUAR A LER",
+            "relatedGuides": "Guias de compra relacionados",
+            "readArticle": "Ler o artigo →"
+          }
+        },
+        "ru": {
+          "title": "Что покупателю нужно подтвердить по праву собственности на пресс-форму для бутылки до оплаты оснастки?",
+          "description": "Практическое B2B-руководство для проверки поставщика, образца и доказательств до оптового заказа.",
+          "intro": "Краткий ответ: до оплаты за разработку подтвердите полный состав оснастки и права на каждую деталь. Раздельно зафиксируйте корпус, крышку, вставки, приспособления, образец, чертёж, хранение, обслуживание и передачу.",
+          "category": "РЕСУРСЫ ДЛЯ ПОКУПАТЕЛЕЙ",
+          "coverAlt": "Покупатели B2B и инженер проверяют вставку формы, образец бутылки и чертёж перед решением по оснастке.",
+          "sections": [
+            {
+              "heading": "Разделите бутылку и комплект оснастки",
+              "paragraph": "Не запрашивайте только цену формы. Перечислите корпус, крышку, носик, вставки, приспособления, шаблоны и измерительные средства. Для каждого пункта укажите номер, чертёж или образец и статус: существующий, изменённый, общий или новый. Так изменение декора не потеряется среди конструктивных работ."
+            },
+            {
+              "heading": "Уточните: каталоговая, изменённая или отдельная оснастка",
+              "paragraph": "Сравните существующую платформу, изменение компонента и отдельный дизайн. Цвет, логотип или коробка могут не менять геометрию. В котировке должны быть модель, изменяемая деталь, ревизия чертежа и результат образца. Оплата изменения сама по себе не означает эксклюзивность всей бутылки."
+            },
+            {
+              "heading": "Зафиксируйте собственность, хранение и доступ",
+              "paragraph": "Запись «форма оплачена» не заменяет условия. Укажите владельца каждой детали, передаваемые файлы, место хранения, разрешение на использование и ответственность за обслуживание или утрату. Отделите физический актив от ноу-хау поставщика и прав третьих лиц."
+            },
+            {
+              "heading": "Свяжите пресс-форму с образцом и ревизией",
+              "paragraph": "Присвойте комплекту идентификатор и свяжите его с чертежом, перечнем деталей, пробным образцом, макетом и датой утверждения. Отметьте, были ли материал и компоненты производственными или временными. Прототип может показать посадку, но не доказывает результат серии."
+            },
+            {
+              "heading": "Сравните новую оснастку с каталоговой моделью",
+              "paragraph": "Сопоставьте каталоговую модель, контролируемое изменение и новый дизайн по одному заданию: назначение, крышка, объём, декор, упаковка, рынок и прогноз. Не придумывайте экономию, MOQ или срок. Выходом должна быть зафиксированная выбранная траектория и список открытых доказательств."
+            },
+            {
+              "heading": "Определите правила изменений и передачи",
+              "paragraph": "Заранее укажите, какие изменения запускают новую цену, испытание, ревизию чертежа или проверку рынка: горловина, механизм крышки, ручка, поверхность или аксессуар. При смене фабрики определите список форм, файлов, проверку совместимости и испытание на новой площадке."
+            },
+            {
+              "heading": "Соберите RFQ и выпускной файл",
+              "paragraph": "Соберите в одном файле концепцию, перечень оснастки, чертёж и ревизию, этапы образцов, собственность, хранение, обслуживание, разрешённое использование, передачу, триггеры изменений и ответственных. Решение должно показывать, что подтверждено до оплаты и запуска."
+            }
+          ],
+          "checklist": [
+            "Перечислите корпус, крышку, вставку, приспособление, калибр и упаковочную матрицу.",
+            "Пометьте каждый пункт как существующий, изменённый, общий или новый.",
+            "Отделите физическую собственность, чертежи, ноу-хау и разрешённое использование.",
+            "Запишите хранение, обслуживание, идентификацию, доступ и передачу.",
+            "Свяжите каждую деталь с ревизией чертежа, компонентом и образцом.",
+            "Укажите, использованы ли производственные детали и материал.",
+            "Сравните каталог, изменение и отдельную оснастку до утверждения.",
+            "Укажите изменения, запускающие новую цену или испытание.",
+            "Определите проверку принимающей фабрики при переносе.",
+            "Назначьте согласующего и недостающие доказательства до оплаты."
+          ],
+          "faqs": [
+            {
+              "question": "Оплата формы автоматически доказывает собственность покупателя?",
+              "answer": "Нет. В котировке и проектном файле должны быть владелец, детали, хранение, обслуживание, передача и разрешённое использование."
+            },
+            {
+              "question": "Можно ли сделать private-label бутылку на существующей форме?",
+              "answer": "Можно начать с существующей модели и изменить цвет, декор, аксессуар или упаковку, но модель и состав деталей нужно подтвердить. Это не означает автоматическую собственность на новую форму."
+            },
+            {
+              "question": "Что утверждать до массового производства?",
+              "answer": "Образец, связанный с ревизией чертежа, крышкой, декором и упаковкой производственной конфигурации. Прототип отвечает только на отдельный вопрос."
+            },
+            {
+              "question": "Что делать при смене фабрики?",
+              "answer": "Определите переносимые формы и файлы, проверку совместимости и испытание на новой площадке. Перенос формы сам по себе не доказывает равенство результата."
+            }
+          ],
+          "matrix": {
+            "title": "Таблица выбора маршрута оснастки",
+            "intro": "Отделите доказательства оплаты оснастки от решения о выпуске.",
+            "head": [
+              "Решение",
+              "Доказательство",
+              "Результат"
+            ],
+            "rows": [
+              [
+                "Каталоговая модель",
+                "Текущая запись и список изменений",
+                "Сравнить до открытия новой формы"
+              ],
+              [
+                "Изменённый компонент",
+                "Чертёж, образец и ревизия",
+                "Утвердить только изменённую деталь"
+              ],
+              [
+                "Отдельная форма",
+                "Состав по деталям и условия собственности",
+                "Платить после письменного scope"
+              ],
+              [
+                "Хранение у поставщика",
+                "Запись хранения и доступа",
+                "Сохранить видимую передачу"
+              ],
+              [
+                "Смена фабрики",
+                "Список форм и план проверки",
+                "Не выпускать до новой пробы"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Оплата оснастки не равна полной записи собственности и контроля производства.",
+            "next_step": "Попросите состав по деталям и свяжите оплату с чертежом, образцом, владельцем и правилом передачи.",
+            "sources": [
+              {
+                "label": "Вопросы о форме бутылки: собственность и хранение",
+                "url": "https://santaclaracontainers.com/insights/creating-custom-bottle-mold/"
+              },
+              {
+                "label": "Система собственности OEM-оснастки",
+                "url": "https://www.dillerbottle.com/info/water-bottle-tooling-ownership.html"
+              },
+              {
+                "label": "Руководство по составу формы",
+                "url": "https://www.jarsking.com/custom-bottle-molding-tooling-guide/"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Вопросы о форме бутылки: собственность и хранение",
+            "Система собственности OEM-оснастки",
+            "Руководство по составу формы"
+          ],
+          "ui": {
+            "home": "Главная",
+            "blog": "Блог",
+            "buyingGuide": "Руководство для покупателя",
+            "inThisGuide": "В ЭТОМ РУКОВОДСТВЕ",
+            "articleSections": "Разделы статьи",
+            "discussProject": "Обсудить ваш проект →",
+            "authorByline": "XUYI Bottles · Редакционная команда по подбору продукции",
+            "beforeOrder": "Перед выпуском оптового заказа",
+            "sourceCheckedNotes": "ЗАМЕТКИ ПОКУПАТЕЛЯ С ПРОВЕРЕННЫМИ ИСТОЧНИКАМИ",
+            "practicalNextStep": "Практический следующий шаг:",
+            "primaryReferences": "Основные источники",
+            "evidenceCaveat": "Эти независимые источники не сертифицируют бутылку, завод, материал или испытание XUYI. Проверьте точную модель, рынок назначения и действующие требования.",
+            "matrixNote": "Критерии решения покупателя, а не сертификат XUYI, опубликованный MOQ или гарантированный срок. Проверьте модель и требования рынка.",
+            "buyerChecklist": "Контрольный список покупателя",
+            "faqHeading": "Частые вопросы",
+            "quoteHeading": "Нужен расчёт для конкретной модели?",
+            "quoteBody": "Отправьте модель, планируемое количество, параметры кастомизации и рынок назначения для проверки подтверждённого объёма.",
+            "quoteButton": "Запросить цену на пластиковые бутылки →",
+            "continueReading": "ПРОДОЛЖИТЬ ЧТЕНИЕ",
+            "relatedGuides": "Связанные руководства для покупателей",
+            "readArticle": "Читать статью →"
+          }
+        },
+        "tr": {
+          "title": "Alıcılar özel su şişesi kalıbının mülkiyeti için takım ücretini ödemeden önce neyi doğrulamalı?",
+          "description": "OEM ve toptan siparişlerde tedarikçi, numune ve kanıtları kontrol etmek için pratik B2B rehberi.",
+          "intro": "Kısa cevap: geliştirme ücretini ödemeden önce tüm kalıp paketini ve her parçaya bağlı hakları doğrulayın. Gövde, kapak, insert, fikstür ve ölçüm aparatı ayrı olabilir; kapsam, numune, çizim revizyonu, depolama, bakım, erişim ve devir kaydı tutun.",
+          "category": "ALICI KAYNAKLARI",
+          "coverAlt": "Покупатели B2B и инженер проверяют вставку формы, образец бутылки и чертёж перед решением по оснастке.",
+          "sections": [
+            {
+              "heading": "Şişeyi kalıp paketinden ayırın",
+              "paragraph": "Sadece su şişesi kalıbı fiyatını istemeyin. Gövde, kapak, ağızlık, insert, kesim aparatı, baskı fikstürü, mastar ve özel kontrol aparatını listeleyin. Her öğeyi numaralı bir kapsama, çizime veya numuneye bağlayıp mevcut, değiştirilmiş, ortak ya da yeni olarak işaretleyin."
+            },
+            {
+              "heading": "Yolun stok, değişiklik veya özel kalıp olduğunu sorun",
+              "paragraph": "Mevcut platformu, tek parça değişikliğini ve tamamen özel tasarımı ayrı fiyatlandırın. Renk, logo veya kutu geometriyi değiştirmeyebilir. Teklif hangi parçanın değiştiğini, hangi numunenin verileceğini ve kapsam dışını açıkça göstermeli; ücretli değişiklik tüm ürünü otomatik olarak özel yapmaz."
+            },
+            {
+              "heading": "Mülkiyet, depolama ve erişimi yazılı hale getirin",
+              "paragraph": "Kalıp ücretinin ödenmiş olması tek başına mülkiyet kaydı değildir. Her kalıbın sahibi, teslim edilen çizim ve dosyalar, depolama yeri, kullanım yetkisi, bakım ve kayıp sorumluluğu yazılmalıdır. Fiziksel varlığı tedarikçi bilgisi ve üçüncü taraf haklarından ayırın."
+            },
+            {
+              "heading": "Kalıbı onaylı numune ve revizyona bağlayın",
+              "paragraph": "Kalıp paketine proje kimliği verin ve çizim, parça listesi, deneme numunesi, artwork sürümü ve onay tarihiyle ilişkilendirin. Numunede üretim amaçlı malzeme ve parça mı yoksa geçici ikame mi kullanıldığını yazın. Prototip, seri üretim sonucunu tek başına kanıtlamaz."
+            },
+            {
+              "heading": "Yeni kalıbı katalog modeliyle karşılaştırın",
+              "paragraph": "Katalog modeli, kontrollü değişiklik ve özel tasarımı aynı brief ile kıyaslayın: kullanım, kapak, kapasite, dekorasyon, ambalaj, pazar ve tahmin. Katalog yolu kapsamı azaltabilir ama canlı ürün kaydı ve parçalar yine doğrulanmalıdır. Kanıtlanmamış tasarruf, MOQ veya süre yazmayın."
+            },
+            {
+              "heading": "Üretimden önce değişiklik ve devir kurallarını belirleyin",
+              "paragraph": "Yeni teklif, deneme, çizim revizyonu veya pazar incelemesi açacak değişiklikleri önceden yazın: boyun, kapak mekanizması, sap, yüzey veya aksesuar. Fabrika değişirse taşınacak kalıp ve dosyaları, uyumluluk kontrolünü ve yeni fabrikanın yapacağı doğrulamayı belirleyin."
+            },
+            {
+              "heading": "RFQ ve serbest bırakma kaydını tek dosyada toplayın",
+              "paragraph": "Konsepti, parça bazlı kalıp listesini, çizim ve revizyonu, numune aşamalarını, mülkiyet ve depolama koşullarını, bakım, kullanım, devir, değişiklik tetikleyicileri ve sorumluları tek dosyada toplayın. Karar, hangi yolun seçildiğini ve ödeme öncesi hangi kanıtın eksik olduğunu göstermeli."
+            }
+          ],
+          "checklist": [
+            "Gövde, kapak, insert, fikstür, mastar ve ambalaj kalıbını listeleyin.",
+            "Her parçayı mevcut, değiştirilmiş, ortak veya yeni işaretleyin.",
+            "Fiziksel mülkiyeti çizim, know-how ve izinli kullanımdan ayırın.",
+            "Depolama, bakım, kimlik, erişim ve devir sorumluluğunu yazın.",
+            "Her kalıbı çizim revizyonu, parça ve onaylı numuneye bağlayın.",
+            "Numunenin üretim amaçlı parça ve malzeme kullanıp kullanmadığını belirtin.",
+            "Onaydan önce katalog, değişiklik ve özel yolu karşılaştırın.",
+            "Yeni teklif veya test başlatan değişiklikleri yazın.",
+            "Kalıp taşınırsa alıcı fabrikanın doğrulama adımlarını tanımlayın.",
+            "Ödeme öncesi onaylayan kişiyi ve eksik kanıtı adlandırın"
+          ],
+          "faqs": [
+            {
+              "question": "Kalıp ücretini ödemek mülkiyeti otomatik kanıtlar mı?",
+              "answer": "Hayır. Teklif ve proje kaydı sahibi, parçaları, depolamayı, bakımı, devri ve izinli kullanımı belirtmelidir."
+            },
+            {
+              "question": "Private-label şişe mevcut kalıbı kullanabilir mi?",
+              "answer": "Mevcut modelden başlanabilir; ancak model ve parça kapsamı doğrulanmalıdır. Bu değişiklikler yeni yapısal kalıbın mülkiyetini otomatik oluşturmaz."
+            },
+            {
+              "question": "Seri üretimden önce ne onaylanmalı?",
+              "answer": "Çizim revizyonuna, kapağa, dekorasyona ve üretim ambalajına bağlı numune onaylanmalıdır. Prototip tüm konfigürasyonu kanıtlamaz."
+            },
+            {
+              "question": "Fabrika değişirse ne olur?",
+              "answer": "Taşınacak kalıp ve dosyaları, uyumluluk kontrolünü ve yeni fabrikanın denemesini tanımlayın. Kalıbı taşımak tek başına aynı sonucu kanıtlamaz."
+            }
+          ],
+          "matrix": {
+            "title": "Kalıp yolu karar tablosu",
+            "intro": "Ödeme veya üretim serbest bırakmasından önce gerekli belgeleri ayırın.",
+            "head": [
+              "Karar noktası",
+              "Kanıt",
+              "Sonuç"
+            ],
+            "rows": [
+              [
+                "Katalog modeli",
+                "Güncel kayıt ve değişiklik listesi",
+                "Yeni kalıptan önce karşılaştır"
+              ],
+              [
+                "Değişen parça",
+                "Çizim, numune ve revizyon",
+                "Yalnız değişen parçayı onayla"
+              ],
+              [
+                "Özel gövde veya kapak kalıbı",
+                "Parça bazlı kapsam ve mülkiyet",
+                "Kapsam yazılmadan ödeme yapma"
+              ],
+              [
+                "Tedarikçi depoluyor",
+                "Depolama ve erişim kaydı",
+                "Devir sorumluluğunu görünür tut"
+              ],
+              [
+                "Fabrika transferi",
+                "Kalıp listesi ve doğrulama planı",
+                "Yeni denemeden önce üretimi açma"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Kalıp ödemesi, eksiksiz mülkiyet ve üretim kontrol kaydıyla aynı değildir.",
+            "next_step": "Parça bazlı kapsam isteyin ve her ödemeyi çizim, numune, sahip ve devir kuralına bağlayın.",
+            "sources": [
+              {
+                "label": "Perguntas sobre molde de garrafa",
+                "url": "https://santaclaracontainers.com/insights/creating-custom-bottle-mold/"
+              },
+              {
+                "label": "Propriedade de ferramental OEM",
+                "url": "https://www.dillerbottle.com/info/water-bottle-tooling-ownership.html"
+              },
+              {
+                "label": "Escopo de molde personalizado",
+                "url": "https://www.jarsking.com/custom-bottle-molding-tooling-guide/"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Perguntas sobre molde de garrafa",
+            "Propriedade de ferramental OEM",
+            "Escopo de molde personalizado"
+          ],
+          "ui": {
+            "home": "Ana sayfa",
+            "blog": "Blog",
+            "buyingGuide": "Satın alma rehberi",
+            "inThisGuide": "BU REHBERDE",
+            "articleSections": "Makale bölümleri",
+            "discussProject": "Projenizi görüşün →",
+            "authorByline": "XUYI Bottles · Ürün tedarik editör ekibi",
+            "beforeOrder": "Toplu siparişi serbest bırakmadan önce",
+            "sourceCheckedNotes": "KAYNAKLARI KONTROL EDİLMİŞ ALICI NOTLARI",
+            "practicalNextStep": "Pratik sonraki adım:",
+            "primaryReferences": "Temel kaynaklar",
+            "evidenceCaveat": "Bu bağımsız kaynaklar bir XUYI şişesini, fabrikasını, malzemesini veya testini sertifikalandırmaz. Tam modeli, hedef pazarı ve güncel şartları doğrulayın.",
+            "matrixNote": "Alıcı karar kriterleridir; XUYI sertifikası, yayımlanmış MOQ veya garanti edilen termin değildir. Modeli ve pazar şartlarını doğrulayın.",
+            "buyerChecklist": "Alıcı kontrol listesi",
+            "faqHeading": "Sık sorulan sorular",
+            "quoteHeading": "Belirli bir model için teklif mi gerekiyor?",
+            "quoteBody": "Onaylanmış kapsamı incelememiz için model, beklenen miktar, özelleştirme ve hedef pazarı gönderin.",
+            "quoteButton": "Plastik şişe teklifi isteyin →",
+            "continueReading": "OKUMAYA DEVAM",
+            "relatedGuides": "İlgili satın alma rehberleri",
+            "readArticle": "Makaleyi okuyun →"
+          }
+        }
+      },
+      "localized_related": {
+        "es": {
+          "how-should-importers-use-a-water-bottle-supplier-capability-questionnaire-before-an-oem-order": {
+            "title": "Cuestionario de capacidad del proveedor",
+            "description": "Cómo preparar preguntas de capacidad antes de un pedido OEM"
+          },
+          "what-should-buyers-ask-about-custom-water-bottle-sample-fees-before-an-oem-project": {
+            "title": "Preguntas sobre el coste de muestras",
+            "description": "Qué confirmar antes de pagar muestras de un proyecto OEM"
+          },
+          "how-should-buyers-compare-custom-plastic-water-bottle-quotes-before-an-oem-order": {
+            "title": "Comparar presupuestos OEM",
+            "description": "Cómo comparar el mismo alcance físico y comercial"
+          }
+        },
+        "pt": {
+          "how-should-importers-use-a-water-bottle-supplier-capability-questionnaire-before-an-oem-order": {
+            "title": "Questionário de capacidade do fornecedor",
+            "description": "Como preparar perguntas de capacidade antes do pedido OEM"
+          },
+          "what-should-buyers-ask-about-custom-water-bottle-sample-fees-before-an-oem-project": {
+            "title": "Custo de amostras",
+            "description": "O que confirmar antes de pagar amostras OEM"
+          },
+          "how-should-buyers-compare-custom-plastic-water-bottle-quotes-before-an-oem-order": {
+            "title": "Comparar cotações OEM",
+            "description": "Como comparar o mesmo escopo físico e comercial"
+          }
+        },
+        "ru": {
+          "how-should-importers-use-a-water-bottle-supplier-capability-questionnaire-before-an-oem-order": {
+            "title": "Анкета возможностей поставщика",
+            "description": "Как подготовить вопросы до OEM-заказа"
+          },
+          "what-should-buyers-ask-about-custom-water-bottle-sample-fees-before-an-oem-project": {
+            "title": "Стоимость образцов",
+            "description": "Что уточнить до оплаты образцов для OEM-проекта"
+          },
+          "how-should-buyers-compare-custom-plastic-water-bottle-quotes-before-an-oem-order": {
+            "title": "Сравнение OEM-котировок",
+            "description": "Как сравнить одинаковый физический и коммерческий объём"
+          }
+        },
+        "tr": {
+          "how-should-importers-use-a-water-bottle-supplier-capability-questionnaire-before-an-oem-order": {
+            "title": "Tedarikçi kapasite soru listesi",
+            "description": "OEM siparişi öncesi kapasite soruları nasıl hazırlanır?"
+          },
+          "what-should-buyers-ask-about-custom-water-bottle-sample-fees-before-an-oem-project": {
+            "title": "Numune maliyeti",
+            "description": "OEM projesinde numune ödemesinden önce ne sorulmalı?"
+          },
+          "how-should-buyers-compare-custom-plastic-water-bottle-quotes-before-an-oem-order": {
+            "title": "OEM tekliflerini karşılaştırma",
+            "description": "Aynı fiziksel ve ticari kapsam nasıl karşılaştırılır?"
+          }
+        }
+      }
+    },
+    {
+      "slug": "how-should-buyers-audit-a-water-bottle-supplier-before-an-oem-order",
+      "title": "How Should Buyers Audit a Water Bottle Supplier Before an OEM Order?",
+      "description": "A practical B2B supplier-audit method for matching the quoted SKU, process evidence, samples, inspection records, packing and change control before an OEM order.",
+      "intro": "A useful supplier audit does not end with a factory tour or a capability questionnaire. It should connect the exact quoted bottle, its components, the observed process, the approved sample, the inspection record and the packing plan. Start with the product brief and ask the supplier to show evidence for the same model and configuration, not a different item from the showroom. Record what was observed, what was documented and what remains unverified. If the evidence cannot be tied to the OEM SKU or destination market, mark it as an open point instead of treating a general factory claim as proof for the order.",
+      "cover": "/media/blog/water-bottle-supplier-audit-oem-20261230.webp",
+      "coverAlt": "B2B buyers and a factory quality engineer checking a reusable water bottle sample, caps, seals and an inspection record before an OEM order",
+      "updated": "2026-12-30",
+      "publishedAt": "2026-12-30",
+      "sections": [
+        {
+          "heading": "Define what the audit must prove",
+          "paragraph": "Write the audit question before scheduling a visit or remote review. A buyer may need to verify that the supplier can control one existing model, develop a modified component, keep the approved sample connected to production, or prepare the order for a particular destination market. Those are different questions. List the exact SKU or project reference, body, closure, seal, accessories, decoration, packaging and intended use that the quotation covers. Then divide the evidence into observed, documented and still pending. This simple separation keeps a polished showroom, a general certificate or a broad capability statement from being mistaken for proof that the exact bottle in the purchase order is controlled in the same way."
+        },
+        {
+          "heading": "Match the factory, process and exact quoted SKU",
+          "paragraph": "During the audit, connect the people, equipment and records you see to the model under review. Ask which steps are performed at the quoted site and which are supplied or outsourced, then record the boundary without assuming that every process is in-house. Use the SKU, component list or approved sample to identify the bottle at the inspection or assembly point. A factory may make several bottle families with different closures, materials, decoration or packing routes. The audit should therefore record the evidence that belongs to this order rather than copying a generic process description. If a claimed process cannot be shown or documented for the quoted configuration, keep it as a follow-up question and do not turn it into a marketing sentence in the buyer brief."
+        },
+        {
+          "heading": "Review product definition and material evidence",
+          "paragraph": "A supplier audit should check whether product definition is stable enough for a quote and a sample. Compare the model, component drawing, capacity record, material description, color or decoration brief and market wording with the quotation. Ask which material or food-contact documents apply to which component and intended use, and whether the document identifies the exact product or only a material family. Do not treat a general material statement as a certification of the finished bottle. If the project uses a custom material, a new color or an accessory, record the evidence still needed. The audit output should distinguish a document that was shown, a document that is current and applicable, and a document that the buyer still needs to obtain or review for the destination market."
+        },
+        {
+          "heading": "Observe sample and component control",
+          "paragraph": "The approved sample is the bridge between the buyer brief and the production line. Ask how the supplier identifies the retained sample, the current drawing, the cap, seal, straw, handle or other accessory and the released artwork. Look for a practical way to prevent the wrong component or old revision from being picked. A tray of parts can demonstrate that parts exist, but it does not prove that they are assigned to the quoted SKU or that the final assembly has been approved. Record the sample reference, the component comparison and any fit or function checks that were actually performed. If the sample is only a prototype or uses a temporary part, label that limitation so the buyer does not treat it as mass-production evidence."
+        },
+        {
+          "heading": "Review inspection and release records",
+          "paragraph": "Ask to see the inspection logic for the exact product family: what is checked, when it is checked, who records the result and what happens when a result fails. Depending on the order, the record may cover appearance, dimensions, closure fit, seal condition, decoration, packed quantity, carton marks or document matching. Do not invent an AQL level, pass threshold or test result if the buyer has not agreed one. Instead, write the requested check and the evidence required for release. A useful audit note names the record reviewed, its date or revision where available, and the field that still requires confirmation. This makes the supplier conversation actionable and prevents the final inspection report from becoming a collection of untraceable checkmarks."
+        },
+        {
+          "heading": "Verify packing, changes and handover controls",
+          "paragraph": "The factory audit should follow the product beyond the production line. Review how the finished bottle, accessories, individual pack and master carton are identified, counted and handed to the warehouse or forwarder. Ask how an artwork, color, lid, material, case-pack or destination change is communicated and who can release the new revision. The buyer does not need a universal packing method; the requirement is that the agreed configuration can be identified and reconciled. If a process is outsourced, include the handover and incoming inspection point. If the supplier cannot show who owns the latest instruction, mark that gap before the OEM order. A clear handover record is often more valuable than an impressive but generic factory presentation."
+        },
+        {
+          "heading": "Turn audit notes into a go, hold or re-audit decision",
+          "paragraph": "Finish with a decision table, not a score that hides open evidence. For each audit point, record the observation, supporting file or sample, responsible person, due date and release consequence. A “go” decision means the evidence needed for this order is present and linked to the exact configuration. A “hold” decision means the order brief, sample, document or inspection requirement is incomplete. A “re-audit” decision means the changed process or new supplier site must be reviewed again. Keep general supplier strengths separate from order-specific proof, and do not publish a certification, capacity, MOQ or delivery promise that the audit did not verify. This gives purchasing, quality and the supplier one practical record to use before the OEM order is released."
+        }
+      ],
+      "checklist": [
+        "Write the audit question and exact OEM SKU before the review.",
+        "Separate observed evidence, documents received and open questions.",
+        "Map each quoted process to the actual site or declared external partner.",
+        "Match the model, components, material wording and destination market to the brief.",
+        "Check how the approved sample and current drawing are identified.",
+        "Record which cap, seal, accessory and artwork revision belongs to the SKU.",
+        "Review the applicable inspection checks without inventing a pass limit.",
+        "Trace individual packing, carton identity, counts and handover responsibilities.",
+        "Write triggers for a new sample, document review or re-audit.",
+        "Close with a go, hold or re-audit decision and named evidence owner."
+      ],
+      "faqs": [
+        {
+          "question": "Is a factory visit enough to approve an OEM water bottle supplier?",
+          "answer": "No. The visit is useful only when its observations connect to the exact quoted SKU, components, approved sample, records and order requirements. General cleanliness or a showroom display cannot replace configuration-specific evidence."
+        },
+        {
+          "question": "Should buyers audit every process in person?",
+          "answer": "Not necessarily. They should identify which steps are in-house, outsourced or still undocumented, then require appropriate records or incoming checks for each boundary. The audit method should match the risk and the exact order scope."
+        },
+        {
+          "question": "What material documents should be checked?",
+          "answer": "Check documents that identify the relevant material or component and apply to the intended use and destination market. A broad material statement or a document for another product should not be presented as proof for the finished bottle."
+        },
+        {
+          "question": "What should happen when the audit finds an open point?",
+          "answer": "Record the point, responsible person, evidence required and release consequence. Use a hold or re-audit decision when the missing evidence affects the product definition, sample approval, inspection or market documentation."
+        }
+      ],
+      "related": [
+        "how-should-importers-use-a-water-bottle-supplier-capability-questionnaire-before-an-oem-order",
+        "what-should-buyers-request-in-a-plastic-water-bottle-coa-and-test-report-before-shipment",
+        "what-should-buyers-verify-before-approving-a-wholesale-water-bottle-packing-change"
+      ],
+      "product_notes": [
+        {
+          "sku": "501",
+          "section": 2,
+          "label": {
+            "en": "Model 501",
+            "es": "Modelo 501",
+            "pt": "Modelo 501",
+            "ru": "Модель 501",
+            "tr": "Model 501"
+          },
+          "text": {
+            "en": "Use {product} to anchor the audit to a real catalog model and verify the current record before comparing supplier evidence.",
+            "es": "Use {product} para anclar la auditoría a un modelo real del catálogo y confirme el registro vigente antes de comparar evidencias.",
+            "pt": "Use {product} para ligar a auditoria a um modelo real do catálogo e confirme o registo atual antes de comparar evidências.",
+            "ru": "Используйте {product}, чтобы привязать аудит к реальной каталоговой модели, и проверьте текущую запись перед сравнением доказательств.",
+            "tr": "Denetimi gerçek bir katalog modeline bağlamak için {product} modelini kullanın ve kanıtları karşılaştırmadan önce güncel kaydı doğrulayın."
+          }
+        },
+        {
+          "sku": "2095",
+          "section": 4,
+          "label": {
+            "en": "Model 2095",
+            "es": "Modelo 2095",
+            "pt": "Modelo 2095",
+            "ru": "Модель 2095",
+            "tr": "Model 2095"
+          },
+          "text": {
+            "en": "Compare {product} with the approved sample, closure and decoration record; do not treat a model name as the full configuration.",
+            "es": "Compare {product} con la muestra aprobada, el cierre y el registro de decoración; el nombre no define toda la configuración.",
+            "pt": "Compare {product} com a amostra aprovada, o fecho e o registo de decoração; o nome não define toda a configuração.",
+            "ru": "Сравните {product} с утверждённым образцом, крышкой и записью о декоре; название модели не описывает всю конфигурацию.",
+            "tr": "{product} modelini onaylı numune, kapak ve dekorasyon kaydıyla karşılaştırın; model adı tüm konfigürasyonu tanımlamaz."
+          }
+        },
+        {
+          "sku": "lo-002",
+          "section": 6,
+          "label": {
+            "en": "Model LO-002",
+            "es": "Modelo LO-002",
+            "pt": "Modelo LO-002",
+            "ru": "Модель LO-002",
+            "tr": "Model LO-002"
+          },
+          "text": {
+            "en": "Use {product} as a receiving and packing reference only after the live product record and the quoted variant are matched.",
+            "es": "Use {product} como referencia de recepción y embalaje solo después de vincular el registro vigente con la variante cotizada.",
+            "pt": "Use {product} como referência de receção e embalagem apenas depois de relacionar o registo atual com a variante cotada.",
+            "ru": "Используйте {product} как ориентир для приёмки и упаковки только после сопоставления актуальной записи с рассчитанным вариантом.",
+            "tr": "Güncel ürün kaydı ile teklif edilen varyant eşleştirildikten sonra {product} modelini kabul ve paketleme referansı olarak kullanın."
+          }
+        }
+      ],
+      "buyerDecisionTable": {
+        "title": "Supplier audit decision table",
+        "intro": "Use the table to separate order-specific evidence from general supplier information.",
+        "head": [
+          "Audit point",
+          "Evidence to attach",
+          "Release result"
+        ],
+        "rows": [
+          [
+            "Exact SKU and site",
+            "Quoted configuration and process map",
+            "Continue only with a matched scope"
+          ],
+          [
+            "Material or market document",
+            "Applicable document and product link",
+            "Hold the claim until applicability is confirmed"
+          ],
+          [
+            "Approved sample control",
+            "Sample ID, component list and revision",
+            "Require a new approval if the reference is unclear"
+          ],
+          [
+            "Inspection record",
+            "Check plan and recorded result",
+            "Define the missing check before release"
+          ],
+          [
+            "Packing and change control",
+            "Current instruction and owner",
+            "Release only after the handover is clear"
+          ]
+        ]
+      },
+      "evidence": {
+        "insight": "A supplier audit is useful when it links a factory observation to the exact SKU, sample, record and order decision.",
+        "next_step": "Send the supplier the exact configuration and audit questions first, then record each observation as verified, documented or still open.",
+        "sources": [
+          {
+            "label": "B2B custom drinkware manufacturer audit checklist",
+            "url": "https://www.bluegreendrinkware.com/www-bluegreendrinkware-com-blog-oem-odm-custom-drinkware-manufacturing-checklist"
+          },
+          {
+            "label": "Wholesale drinkware QC and documentation framework",
+            "url": "https://frozl.com/stainless-steel-water-bottles-wholesale-aql-qc-documentation/"
+          },
+          {
+            "label": "Water bottle compliance documents by market",
+            "url": "https://www.dillerbottle.com/info/water-bottle-compliance-documents.html"
+          }
+        ]
+      },
+      "editorialEvidence": {
+        "title": "Evidence that makes a supplier audit actionable",
+        "insight": "A supplier audit is useful when it links a factory observation to the exact SKU, sample, record and order decision.",
+        "next_step": "Send the supplier the exact configuration and audit questions first, then record each observation as verified, documented or still open.",
+        "sources": [
+          {
+            "label": "B2B custom drinkware manufacturer audit checklist",
+            "url": "https://www.bluegreendrinkware.com/www-bluegreendrinkware-com-blog-oem-odm-custom-drinkware-manufacturing-checklist"
+          },
+          {
+            "label": "Wholesale drinkware QC and documentation framework",
+            "url": "https://frozl.com/stainless-steel-water-bottles-wholesale-aql-qc-documentation/"
+          },
+          {
+            "label": "Water bottle compliance documents by market",
+            "url": "https://www.dillerbottle.com/info/water-bottle-compliance-documents.html"
+          }
+        ]
+      },
+      "locales": {
+        "es": {
+          "title": "¿Cómo deben auditar los compradores a un proveedor de botellas antes de un pedido OEM?",
+          "description": "Método B2B para relacionar SKU, proceso, muestras, inspecciones, embalaje y control de cambios antes de un pedido OEM.",
+          "intro": "Una auditoría útil no termina con una visita o un cuestionario. Debe relacionar la botella exacta, sus componentes, el proceso observado, la muestra aprobada, los registros de inspección y el plan de embalaje. Empiece por el informe del producto y pida evidencia del mismo modelo y configuración. Separe lo observado, lo documentado y lo pendiente; una afirmación general de fábrica no prueba el SKU del pedido.",
+          "category": "RECURSOS PARA COMPRADORES",
+          "coverAlt": "Compradores B2B y un ingeniero de calidad comprueban una botella, tapas, juntas y un registro de inspección antes de un pedido OEM.",
+          "sections": [
+            {
+              "heading": "Defina qué debe demostrar la auditoría",
+              "paragraph": "Escriba la pregunta antes de la visita: control de un modelo, modificación de un componente, conexión de muestra y producción o documentación para un mercado. Liste SKU, cuerpo, cierre, junta, accesorios, decoración y embalaje. Separe evidencia observada, documental y pendiente para no confundir un showroom con una prueba del pedido."
+            },
+            {
+              "heading": "Relacione fábrica, proceso y SKU cotizado",
+              "paragraph": "Conecte personas, equipos y registros con el modelo revisado. Pregunte qué pasos se hacen en el sitio y cuáles se subcontratan. Use SKU, lista de componentes o muestra para identificar la botella en inspección. Si un proceso no puede demostrarse para esa configuración, déjelo como pregunta abierta."
+            },
+            {
+              "heading": "Revise definición de producto y evidencia de materiales",
+              "paragraph": "Compare modelo, dibujo, capacidad, material, color, decoración y texto de mercado con la cotización. Pregunte qué documento aplica a cada componente y uso. Un documento general de material no certifica la botella terminada; marque qué archivo sigue pendiente para el mercado de destino."
+            },
+            {
+              "heading": "Observe el control de muestras y componentes",
+              "paragraph": "Pregunte cómo se identifican la muestra retenida, el dibujo vigente, la tapa, junta, pajita, asa y diseño liberado. Una bandeja demuestra que existen piezas, no que pertenecen al SKU. Registre la comparación y las pruebas realmente realizadas; si la muestra es prototipo, anótelo."
+            },
+            {
+              "heading": "Revise registros de inspección y liberación",
+              "paragraph": "Pida la lógica de inspección del producto: qué se revisa, cuándo, quién registra y qué pasa si falla. Puede incluir apariencia, medidas, ajuste, junta, decoración, cantidad o marcas de caja. No invente un AQL ni un límite; escriba el control solicitado y la evidencia de liberación."
+            },
+            {
+              "heading": "Verifique embalaje, cambios y entrega",
+              "paragraph": "Siga la botella hasta la caja y el almacén. Revise identificación, conteo, marcas y responsabilidad de entrega. Pregunte cómo se comunica un cambio de arte, color, tapa, material, pack o destino. Si hay un tercero, incluya el punto de inspección de entrada y el dueño de la instrucción vigente."
+            },
+            {
+              "heading": "Convierta las notas en una decisión",
+              "paragraph": "Termine con una tabla de seguir, detener o volver a auditar. Cada punto debe tener observación, archivo o muestra, responsable y consecuencia. Mantenga las fortalezas generales separadas de la evidencia del pedido y no publique certificaciones, MOQ o plazos que la auditoría no comprobó."
+            }
+          ],
+          "checklist": [
+            "Escriba la pregunta de auditoría y SKU antes de revisar.",
+            "Separe evidencia observada, documentos y preguntas abiertas.",
+            "Mapee cada proceso al sitio o al socio externo declarado.",
+            "Compare modelo, componentes, material y mercado con el informe.",
+            "Compruebe cómo se identifican muestra y dibujo vigentes.",
+            "Registre tapa, junta, accesorio y arte del SKU.",
+            "Revise controles sin inventar límites de aceptación.",
+            "Trace embalaje, marcas, conteo y entrega.",
+            "Defina cuándo se necesita nueva muestra o auditoría.",
+            "Cierre con decisión seguir, detener o volver a auditar."
+          ],
+          "faqs": [
+            {
+              "question": "¿Una visita a la fábrica basta para aprobar un proveedor OEM?",
+              "answer": "No. La visita debe conectar observaciones con SKU, componentes, muestra, registros y requisitos del pedido. Limpieza o exposición de productos no sustituye la evidencia de la configuración exacta."
+            },
+            {
+              "question": "¿Hay que auditar todos los procesos en persona?",
+              "answer": "No necesariamente. Identifique procesos propios, subcontratados o sin evidencia y pida registros o controles de entrada adecuados a cada límite."
+            },
+            {
+              "question": "¿Qué documentos de material conviene revisar?",
+              "answer": "Revise documentos que identifiquen el material o componente y que sean aplicables al uso y mercado. Una declaración genérica o de otro producto no prueba la botella terminada."
+            },
+            {
+              "question": "¿Qué hacer si queda un punto abierto?",
+              "answer": "Registre responsable, evidencia necesaria y consecuencia. Use una decisión de detener o volver a auditar cuando falte definición, muestra, inspección o documentación de mercado."
+            }
+          ],
+          "matrix": {
+            "title": "Tabla de decisión de auditoría",
+            "intro": "Separe la evidencia del pedido de la información general del proveedor.",
+            "head": [
+              "Punto",
+              "Evidencia",
+              "Resultado"
+            ],
+            "rows": [
+              [
+                "SKU y sitio",
+                "Configuración y mapa de proceso",
+                "Continuar solo con alcance coincidente"
+              ],
+              [
+                "Material o mercado",
+                "Documento aplicable y enlace",
+                "Detener la afirmación hasta confirmar"
+              ],
+              [
+                "Muestra aprobada",
+                "ID, piezas y revisión",
+                "Pedir nueva aprobación si no coincide"
+              ],
+              [
+                "Registro de inspección",
+                "Plan y resultado",
+                "Definir el control que falta"
+              ],
+              [
+                "Embalaje y cambios",
+                "Instrucción vigente y responsable",
+                "Liberar cuando la entrega sea clara"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Una auditoría sirve cuando une una observación de fábrica con el SKU, la muestra, el registro y la decisión del pedido.",
+            "next_step": "Envíe primero la configuración exacta y las preguntas; después clasifique cada punto como verificado, documentado o pendiente.",
+            "sources": [
+              {
+                "label": "Lista B2B para auditar un fabricante de drinkware",
+                "url": "https://www.bluegreendrinkware.com/www-bluegreendrinkware-com-blog-oem-odm-custom-drinkware-manufacturing-checklist"
+              },
+              {
+                "label": "Marco de QC y documentos para pedidos al por mayor",
+                "url": "https://frozl.com/stainless-steel-water-bottles-wholesale-aql-qc-documentation/"
+              },
+              {
+                "label": "Documentos de cumplimiento por mercado",
+                "url": "https://www.dillerbottle.com/info/water-bottle-compliance-documents.html"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Lista de auditoría de fabricante B2B",
+            "Marco de QC y documentación",
+            "Documentos de cumplimiento por mercado"
+          ],
+          "ui": {
+            "home": "Inicio",
+            "blog": "Blog",
+            "buyingGuide": "Guía de compra",
+            "inThisGuide": "EN ESTA GUÍA",
+            "articleSections": "Secciones del artículo",
+            "discussProject": "Hablar sobre su proyecto →",
+            "authorByline": "Por XUYI Bottles · Equipo editorial de abastecimiento de productos",
+            "beforeOrder": "Antes de liberar un pedido al por mayor",
+            "sourceCheckedNotes": "NOTAS DE COMPRA CON FUENTES COMPROBADAS",
+            "practicalNextStep": "Siguiente paso práctico:",
+            "primaryReferences": "Referencias principales",
+            "evidenceCaveat": "Estas referencias independientes no certifican una botella, fábrica, material ni ensayo de XUYI. Verifique el modelo exacto, el mercado de destino y los requisitos vigentes.",
+            "matrixNote": "Criterios de decisión del comprador, no certificación de XUYI, MOQ publicado ni plazo garantizado. Verifique el modelo y los requisitos del mercado.",
+            "buyerChecklist": "Lista de comprobación del comprador",
+            "faqHeading": "Preguntas frecuentes",
+            "quoteHeading": "¿Necesita una cotización para un modelo concreto?",
+            "quoteBody": "Envíe el modelo, la cantidad prevista, la personalización y el mercado de destino para revisar el alcance confirmado.",
+            "quoteButton": "Solicitar cotización de botellas de plástico →",
+            "continueReading": "SEGUIR LEYENDO",
+            "relatedGuides": "Guías de compra relacionadas",
+            "readArticle": "Leer el artículo →"
+          }
+        },
+        "pt": {
+          "title": "Como os compradores devem auditar um fornecedor de garrafas antes de um pedido OEM?",
+          "description": "Método B2B para ligar SKU, processo, amostras, inspeções, embalagem e controle de mudanças antes de um pedido OEM.",
+          "intro": "Uma auditoria útil não termina com uma visita ou um questionário de capacidade. Ela deve ligar a garrafa cotada, seus componentes, o processo observado, a amostra aprovada, o registro de inspeção e o plano de embalagem. Comece pelo briefing e peça evidência do mesmo modelo e configuração, não de outro item do showroom. Separe o que foi observado, documentado e ainda não verificado.",
+          "category": "RECURSOS PARA COMPRADORES",
+          "coverAlt": "Compradores B2B e um engenheiro de qualidade conferem uma garrafa, tampas, vedações e um registro de inspeção antes de um pedido OEM.",
+          "sections": [
+            {
+              "heading": "Defina o que a auditoria precisa provar",
+              "paragraph": "Escreva a pergunta antes de marcar a visita: controlar um modelo, desenvolver um componente, manter a amostra ligada à produção ou preparar um mercado específico. Liste SKU, corpo, fechamento, vedação, acessórios, decoração e embalagem. Separe evidência observada, documental e pendente para não confundir showroom com prova do pedido."
+            },
+            {
+              "heading": "Relacione fábrica, processo e SKU cotado",
+              "paragraph": "Ligue pessoas, equipamentos e registros ao modelo em análise. Pergunte quais etapas são feitas no local e quais são terceirizadas. Use SKU, lista de componentes ou amostra para identificar a garrafa. Se o processo não puder ser mostrado ou documentado para essa configuração, mantenha-o como questão aberta."
+            },
+            {
+              "heading": "Revise definição do produto e evidência de material",
+              "paragraph": "Compare modelo, desenho, capacidade, material, cor, decoração e texto de mercado com a cotação. Pergunte qual documento vale para cada componente e uso. Uma declaração geral de material não certifica a garrafa terminada; registre o arquivo que ainda falta para o mercado de destino."
+            },
+            {
+              "heading": "Observe o controle de amostras e componentes",
+              "paragraph": "Verifique como são identificados a amostra retida, o desenho vigente, tampa, vedação, canudo, alça e arte liberada. Uma bandeja prova que peças existem, não que pertencem ao SKU. Registre a comparação e os testes realmente feitos; se a amostra for protótipo, escreva isso."
+            },
+            {
+              "heading": "Revise registros de inspeção e liberação",
+              "paragraph": "Peça a lógica da inspeção: o que é verificado, quando, por quem e qual é a reação à falha. Pode incluir aparência, medidas, ajuste, vedação, decoração, quantidade e marcas da caixa. Não invente AQL ou limite; registre o controle solicitado e a evidência de liberação."
+            },
+            {
+              "heading": "Verifique embalagem, mudanças e entrega",
+              "paragraph": "Siga a garrafa até a caixa e o armazém. Revise identificação, contagem, marcas e responsabilidade de entrega. Pergunte como se comunica uma mudança de arte, cor, tampa, material, pack ou destino. Inclua o ponto de inspeção de entrada quando houver terceiro."
+            },
+            {
+              "heading": "Transforme as notas em uma decisão",
+              "paragraph": "Feche com uma tabela de seguir, parar ou auditar novamente. Cada ponto precisa de observação, arquivo ou amostra, responsável e consequência. Separe capacidade geral da evidência do pedido e não publique certificação, MOQ ou prazo que a auditoria não comprovou."
+            }
+          ],
+          "checklist": [
+            "Escreva a pergunta de auditoria e o SKU antes da revisão.",
+            "Separe evidência observada, documentos e questões abertas.",
+            "Mapeie cada processo ao local ou parceiro externo declarado.",
+            "Compare modelo, componentes, material e mercado com o briefing.",
+            "Confirme como amostra e desenho vigente são identificados.",
+            "Registre tampa, vedação, acessório e arte do SKU.",
+            "Revise controles sem inventar limites de aceitação.",
+            "Rastreie embalagem, marcas, contagem e entrega.",
+            "Defina quando é preciso nova amostra ou auditoria.",
+            "Feche com decisão de seguir, parar ou auditar novamente."
+          ],
+          "faqs": [
+            {
+              "question": "Uma visita à fábrica basta para aprovar um fornecedor OEM?",
+              "answer": "Não. A visita precisa ligar observações ao SKU, componentes, amostra, registros e requisitos do pedido. Limpeza ou exposição de produtos não substitui evidência da configuração exata."
+            },
+            {
+              "question": "É preciso auditar todos os processos pessoalmente?",
+              "answer": "Não necessariamente. Identifique processos internos, terceirizados ou sem evidência e peça registros ou controles de entrada adequados a cada limite."
+            },
+            {
+              "question": "Quais documentos de material devem ser conferidos?",
+              "answer": "Confira documentos que identifiquem material ou componente e sejam aplicáveis ao uso e mercado. Uma declaração genérica ou de outro produto não prova a garrafa terminada."
+            },
+            {
+              "question": "O que fazer quando sobra um ponto aberto?",
+              "answer": "Registre responsável, evidência necessária e consequência. Use a decisão de parar ou auditar novamente quando faltar definição, amostra, inspeção ou documento de mercado."
+            }
+          ],
+          "matrix": {
+            "title": "Tabela de decisão da auditoria",
+            "intro": "Separe a evidência do pedido das informações gerais do fornecedor.",
+            "head": [
+              "Ponto de decisão",
+              "Evidência",
+              "Resultado"
+            ],
+            "rows": [
+              [
+                "SKU e local",
+                "Configuração e mapa do processo",
+                "Continuar só com escopo coincidente"
+              ],
+              [
+                "Material ou mercado",
+                "Documento aplicável e link",
+                "Parar a afirmação até confirmar"
+              ],
+              [
+                "Amostra aprovada",
+                "ID, peças e revisão",
+                "Pedir nova aprovação se divergir"
+              ],
+              [
+                "Registro de inspeção",
+                "Plano e resultado",
+                "Definir o controle faltante"
+              ],
+              [
+                "Embalagem e mudanças",
+                "Instrução vigente e responsável",
+                "Liberar quando a entrega estiver clara"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Uma auditoria é útil quando liga observação de fábrica, SKU, amostra, registro e decisão do pedido.",
+            "next_step": "Envie primeiro a configuração e as perguntas; depois classifique cada ponto como verificado, documentado ou pendente.",
+            "sources": [
+              {
+                "label": "Checklist B2B para auditar fabricante de drinkware",
+                "url": "https://www.bluegreendrinkware.com/www-bluegreendrinkware-com-blog-oem-odm-custom-drinkware-manufacturing-checklist"
+              },
+              {
+                "label": "Estrutura de QC e documentos para atacado",
+                "url": "https://frozl.com/stainless-steel-water-bottles-wholesale-aql-qc-documentation/"
+              },
+              {
+                "label": "Documentos de conformidade por mercado",
+                "url": "https://www.dillerbottle.com/info/water-bottle-compliance-documents.html"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Checklist B2B para auditar fabricante de drinkware",
+            "Estrutura de QC e documentos para atacado",
+            "Documentos de conformidade por mercado"
+          ],
+          "ui": {
+            "home": "Início",
+            "blog": "Blog",
+            "buyingGuide": "Guia de compra",
+            "inThisGuide": "NESTE GUIA",
+            "articleSections": "Secções do artigo",
+            "discussProject": "Fale sobre o seu projeto →",
+            "authorByline": "Por XUYI Bottles · Equipa editorial de aprovisionamento de produtos",
+            "beforeOrder": "Antes de libertar um pedido por grosso",
+            "sourceCheckedNotes": "NOTAS DE COMPRA COM FONTES VERIFICADAS",
+            "practicalNextStep": "Próximo passo prático:",
+            "primaryReferences": "Referências principais",
+            "evidenceCaveat": "Estas referências independentes não certificam uma garrafa, fábrica, material ou ensaio da XUYI. Confirme o modelo, o mercado de destino e os requisitos atuais.",
+            "matrixNote": "Critérios de decisão do comprador, não certificação XUYI, MOQ publicado ou prazo garantido. Confirme o modelo e os requisitos do mercado.",
+            "buyerChecklist": "Lista de verificação do comprador",
+            "faqHeading": "Perguntas frequentes",
+            "quoteHeading": "Precisa de uma cotação para um modelo específico?",
+            "quoteBody": "Envie o modelo, a quantidade prevista, a personalização e o mercado de destino para revermos o âmbito confirmado.",
+            "quoteButton": "Pedir cotação de garrafas de plástico →",
+            "continueReading": "CONTINUAR A LER",
+            "relatedGuides": "Guias de compra relacionados",
+            "readArticle": "Ler o artigo →"
+          }
+        },
+        "ru": {
+          "title": "Как покупателю проверить поставщика бутылок перед OEM-заказом?",
+          "description": "Практическое B2B-руководство для проверки поставщика, образца и доказательств до оптового заказа.",
+          "intro": "Полезный аудит связывает конкретный SKU, компоненты, наблюдаемый процесс, утверждённый образец, записи контроля и упаковку. Отделяйте увиденное, документированное и пока не подтверждённое.",
+          "category": "РЕСУРСЫ ДЛЯ ПОКУПАТЕЛЕЙ",
+          "coverAlt": "Покупатели B2B и инженер по качеству проверяют бутылку, крышки, уплотнения и запись инспекции перед OEM-заказом.",
+          "sections": [
+            {
+              "heading": "Определите, что должен доказать аудит",
+              "paragraph": "Сформулируйте вопрос до визита: контроль модели, разработка детали, связь образца с серией или документы для рынка. Перечислите SKU, корпус, крышку, уплотнение, аксессуары, декор и упаковку. Отдельно помечайте наблюдение, документ и открытый пункт."
+            },
+            {
+              "heading": "Сопоставьте фабрику, процесс и точный SKU",
+              "paragraph": "Свяжите людей, оборудование и записи с проверяемой моделью. Уточните, какие операции выполняются на площадке, а какие переданы подрядчику. Используйте SKU, перечень деталей или образец для идентификации. Если процесс для этой конфигурации не показан, оставьте его неподтверждённым."
+            },
+            {
+              "heading": "Проверьте описание продукта и материалы",
+              "paragraph": "Сопоставьте модель, чертёж, объём, материал, цвет, декор и рыночный текст с котировкой. Уточните, какой документ относится к каждой детали и назначению. Общая декларация материала не подтверждает готовую бутылку; запишите недостающий файл рынка."
+            },
+            {
+              "heading": "Посмотрите управление образцами и деталями",
+              "paragraph": "Проверьте идентификацию удержанного образца, действующего чертежа, крышки, уплотнения, трубки, ручки и утверждённого макета. Наличие деталей на столе не доказывает их принадлежность SKU. Запишите фактически проведённые сравнения и тесты."
+            },
+            {
+              "heading": "Проверьте записи инспекции и выпуска",
+              "paragraph": "Запросите логику контроля: что, когда и кем проверяется и что происходит при несоответствии. Это может быть внешний вид, размеры, посадка, уплотнение, декор, количество и маркировка короба. Не придумывайте AQL или пределы, которых нет в доказательствах."
+            },
+            {
+              "heading": "Проверьте упаковку, изменения и передачу",
+              "paragraph": "Проследите путь бутылки до короба и склада. Проверьте идентификацию, количество, маркировку и ответственность за передачу. Уточните, как сообщаются изменения макета, цвета, крышки, материала, комплектации или назначения; при третьей стороне добавьте входной контроль."
+            },
+            {
+              "heading": "Превратите заметки в решение",
+              "paragraph": "Закройте аудит таблицей «продолжить, остановить или проверить снова». Для каждого пункта нужны наблюдение, файл или образец, ответственный и последствие. Общие возможности поставщика отделяйте от доказательств именно этого заказа."
+            }
+          ],
+          "checklist": [
+            "Сформулируйте вопрос аудита и SKU до проверки.",
+            "Отделите наблюдение, документы и открытые вопросы.",
+            "Привяжите процесс к площадке или заявленному подрядчику.",
+            "Сверьте модель, детали, материал и рынок с заданием.",
+            "Проверьте идентификацию действующего образца и чертежа.",
+            "Запишите крышку, уплотнение, аксессуар и макет SKU.",
+            "Проверьте контроль без выдуманных пределов приёмки.",
+            "Проследите упаковку, маркировку, количество и передачу.",
+            "Определите необходимость нового образца или аудита.",
+            "Закройте решение «продолжить, остановить или проверить снова»."
+          ],
+          "faqs": [
+            {
+              "question": "Достаточно ли визита на фабрику для одобрения OEM-поставщика?",
+              "answer": "Нет. Нужна связь наблюдений с SKU, деталями, образцом, записями и требованиями заказа. Шоурум не заменяет доказательство конфигурации."
+            },
+            {
+              "question": "Нужно ли лично проверять каждый процесс?",
+              "answer": "Не обязательно. Отметьте внутренние, внешние и неподтверждённые операции и запросите подходящие записи или входной контроль."
+            },
+            {
+              "question": "Какие документы по материалу проверять?",
+              "answer": "Документы, идентифицирующие материал или компонент и применимые к назначению и рынку. Общая декларация не доказывает готовую бутылку."
+            },
+            {
+              "question": "Что делать с открытым пунктом?",
+              "answer": "Назначьте ответственного, требуемое доказательство и последствие. При отсутствии определения, образца или документа остановите выпуск или назначьте повторный аудит."
+            }
+          ],
+          "matrix": {
+            "title": "Таблица решения по аудиту",
+            "intro": "Отделите доказательства заказа от общей информации о поставщике.",
+            "head": [
+              "Решение",
+              "Доказательство",
+              "Результат"
+            ],
+            "rows": [
+              [
+                "SKU и площадка",
+                "Конфигурация и карта процесса",
+                "Продолжать только при совпадении"
+              ],
+              [
+                "Материал или рынок",
+                "Применимый документ и ссылка",
+                "Остановить утверждение до проверки"
+              ],
+              [
+                "Утверждённый образец",
+                "ID, детали и ревизия",
+                "Попросить новое согласование при расхождении"
+              ],
+              [
+                "Запись инспекции",
+                "План и результат",
+                "Определить недостающий контроль"
+              ],
+              [
+                "Упаковка и изменения",
+                "Действующая инструкция и владелец",
+                "Выпускать после ясной передачи"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Аудит полезен, когда связывает наблюдение фабрики с SKU, образцом, записью и решением заказа.",
+            "next_step": "Сначала отправьте конфигурацию и вопросы, затем классифицируйте пункт как подтверждённый, документированный или открытый.",
+            "sources": [
+              {
+                "label": "B2B-аудит производителя drinkware",
+                "url": "https://www.bluegreendrinkware.com/www-bluegreendrinkware-com-blog-oem-odm-custom-drinkware-manufacturing-checklist"
+              },
+              {
+                "label": "QC и документы для оптового заказа",
+                "url": "https://frozl.com/stainless-steel-water-bottles-wholesale-aql-qc-documentation/"
+              },
+              {
+                "label": "Документы соответствия по рынку",
+                "url": "https://www.dillerbottle.com/info/water-bottle-compliance-documents.html"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "B2B-аудит производителя drinkware",
+            "QC и документы для оптового заказа",
+            "Документы соответствия по рынку"
+          ],
+          "ui": {
+            "home": "Главная",
+            "blog": "Блог",
+            "buyingGuide": "Руководство для покупателя",
+            "inThisGuide": "В ЭТОМ РУКОВОДСТВЕ",
+            "articleSections": "Разделы статьи",
+            "discussProject": "Обсудить ваш проект →",
+            "authorByline": "XUYI Bottles · Редакционная команда по подбору продукции",
+            "beforeOrder": "Перед выпуском оптового заказа",
+            "sourceCheckedNotes": "ЗАМЕТКИ ПОКУПАТЕЛЯ С ПРОВЕРЕННЫМИ ИСТОЧНИКАМИ",
+            "practicalNextStep": "Практический следующий шаг:",
+            "primaryReferences": "Основные источники",
+            "evidenceCaveat": "Эти независимые источники не сертифицируют бутылку, завод, материал или испытание XUYI. Проверьте точную модель, рынок назначения и действующие требования.",
+            "matrixNote": "Критерии решения покупателя, а не сертификат XUYI, опубликованный MOQ или гарантированный срок. Проверьте модель и требования рынка.",
+            "buyerChecklist": "Контрольный список покупателя",
+            "faqHeading": "Частые вопросы",
+            "quoteHeading": "Нужен расчёт для конкретной модели?",
+            "quoteBody": "Отправьте модель, планируемое количество, параметры кастомизации и рынок назначения для проверки подтверждённого объёма.",
+            "quoteButton": "Запросить цену на пластиковые бутылки →",
+            "continueReading": "ПРОДОЛЖИТЬ ЧТЕНИЕ",
+            "relatedGuides": "Связанные руководства для покупателей",
+            "readArticle": "Читать статью →"
+          }
+        },
+        "tr": {
+          "title": "Alıcılar OEM siparişinden önce bir su şişesi tedarikçisini nasıl denetlemeli?",
+          "description": "OEM ve toptan siparişlerde tedarikçi, numune ve kanıtları kontrol etmek için pratik B2B rehberi.",
+          "intro": "İyi bir denetim yalnızca fabrika gezisi değildir. Teklifteki SKU'yu, parçaları, gözlenen süreci, onaylı numuneyi, kontrol kayıtlarını ve ambalaj planını aynı siparişe bağlayın; görülen, belgelenen ve bekleyen noktaları ayırın.",
+          "category": "ALICI KAYNAKLARI",
+          "coverAlt": "Покупатели B2B и инженер по качеству проверяют бутылку, крышки, уплотнения и запись инспекции перед OEM-заказом.",
+          "sections": [
+            {
+              "heading": "Denetimin neyi kanıtlaması gerektiğini tanımlayın",
+              "paragraph": "Ziyaretten önce denetim sorusunu yazın: mevcut model kontrolü, parça geliştirme, numunenin üretime bağlanması veya belirli pazar belgeleri. SKU, gövde, kapak, conta, aksesuar, dekorasyon ve ambalajı listeleyin. Gözlenen, belgelenen ve bekleyen kanıtı ayırın."
+            },
+            {
+              "heading": "Fabrika, proses ve teklif edilen SKU'yu eşleştirin",
+              "paragraph": "Görülen personel, ekipman ve kayıtları incelenen modele bağlayın. Hangi işlemlerin tesiste, hangilerinin dış kaynakta olduğunu sorun. SKU, parça listesi veya numune ile şişeyi tanımlayın. Proses bu konfigürasyonda gösterilemiyorsa açık soru olarak bırakın."
+            },
+            {
+              "heading": "Ürün tanımını ve malzeme kanıtını inceleyin",
+              "paragraph": "Model, çizim, kapasite, malzeme, renk, dekorasyon ve pazar ifadesini teklif ile karşılaştırın. Her parçaya ve kullanıma hangi belgenin uygulandığını sorun. Genel malzeme beyanı bitmiş şişeyi sertifikalandırmaz; hedef pazar için eksik kanıtı yazın."
+            },
+            {
+              "heading": "Numune ve parçaların kontrolünü gözlemleyin",
+              "paragraph": "Saklanan numunenin, güncel çizimin, kapağın, contanın, pipetin, sapın ve onaylı artwork'ün nasıl tanımlandığını görün. Masada parça bulunması onun SKU'ya ait olduğunu göstermez. Yapılan karşılaştırma ve testleri kaydedin; numune prototipse bunu belirtin."
+            },
+            {
+              "heading": "Muayene ve serbest bırakma kayıtlarını inceleyin",
+              "paragraph": "Muayenede neyin, ne zaman ve kim tarafından kontrol edildiğini ve uygunsuzlukta ne olduğunu isteyin. Görünüş, ölçü, uyum, sızdırmazlık, dekorasyon, adet ve koli işaretleri olabilir. Kanıtlanmamış AQL veya limit uydurmayın."
+            },
+            {
+              "heading": "Ambalaj, değişiklik ve teslimatı doğrulayın",
+              "paragraph": "Şişeyi koli ve depoya kadar izleyin. Kimlik, adet, işaretler ve teslim sorumluluğunu kontrol edin. Artwork, renk, kapak, malzeme, paket veya hedef değişikliğinin nasıl bildirildiğini sorun; üçüncü taraf varsa giriş kontrolünü ekleyin."
+            },
+            {
+              "heading": "Notları satın alma kararına dönüştürün",
+              "paragraph": "Sonucu devam et, durdur veya yeniden denetle tablosuyla kapatın. Her maddede gözlem, dosya veya numune, sorumlu ve sonuç olmalı. Genel tedarikçi kabiliyetini bu siparişin kanıtından ayırın ve denetlenmeyen MOQ, sertifika ya da süreyi yayınlamayın."
+            }
+          ],
+          "checklist": [
+            "Denetim sorusunu ve SKU'yu kontrolden önce yazın.",
+            "Gözlem, belge ve açık soruları ayırın.",
+            "Her prosesi beyan edilen tesis veya dış ortağa bağlayın.",
+            "Model, parça, malzeme ve pazarı brief ile karşılaştırın.",
+            "Güncel numune ve çizimin nasıl tanımlandığını kontrol edin.",
+            "SKU için kapak, conta, aksesuar ve artwork'ü kaydedin.",
+            "Kabul limitleri uydurmadan kontrolleri inceleyin.",
+            "Ambalaj, işaret, adet ve teslimatı izleyin.",
+            "Yeni numune veya denetim gerektiren noktayı tanımlayın.",
+            "Sonucu devam et, durdur veya yeniden denetle olarak kapatın"
+          ],
+          "faqs": [
+            {
+              "question": "Fabrika ziyareti OEM tedarikçisini onaylamak için yeterli mi?",
+              "answer": "Hayır. Gözlemler SKU, parçalar, numune, kayıtlar ve sipariş şartlarına bağlanmalıdır. Showroom kanıt yerine geçmez."
+            },
+            {
+              "question": "Her prosesi yerinde denetlemek gerekir mi?",
+              "answer": "Şart değil. İç, dış kaynaklı ve kanıtlanmamış süreçleri ayırıp uygun kayıt veya giriş kontrolü isteyin."
+            },
+            {
+              "question": "Hangi malzeme belgeleri incelenmeli?",
+              "answer": "Malzeme veya parçayı tanımlayan ve kullanım ile pazara uygulanan belgeleri inceleyin. Genel beyan bitmiş şişeyi kanıtlamaz."
+            },
+            {
+              "question": "Açık nokta kalırsa ne yapılmalı?",
+              "answer": "Sorumlu kişiyi, gereken kanıtı ve sonucu yazın. Tanım, numune, kontrol veya pazar belgesi yoksa serbest bırakmayı durdurun."
+            }
+          ],
+          "matrix": {
+            "title": "Denetim karar tablosu",
+            "intro": "Sipariş kanıtını tedarikçinin genel bilgisinden ayırın.",
+            "head": [
+              "Karar noktası",
+              "Kanıt",
+              "Sonuç"
+            ],
+            "rows": [
+              [
+                "SKU ve tesis",
+                "Konfigürasyon ve proses haritası",
+                "Yalnız eşleşen kapsamla ilerle"
+              ],
+              [
+                "Malzeme veya pazar",
+                "Uygun belge ve bağlantı",
+                "Doğrulanana kadar iddiayı durdur"
+              ],
+              [
+                "Onaylı numune",
+                "Kimlik, parça ve revizyon",
+                "Eşleşmiyorsa yeni onay iste"
+              ],
+              [
+                "Muayene kaydı",
+                "Plan ve sonuç",
+                "Eksik kontrolü tanımla"
+              ],
+              [
+                "Ambalaj ve değişiklik",
+                "Güncel talimat ve sorumlu",
+                "Teslim netleşince serbest bırak"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Denetim, fabrika gözlemini SKU, numune, kayıt ve sipariş kararıyla birleştirdiğinde işe yarar.",
+            "next_step": "Önce tam konfigürasyonu ve soruları gönderin; sonra her noktayı doğrulandı, belgelendi veya bekliyor olarak sınıflandırın.",
+            "sources": [
+              {
+                "label": "Auditoria B2B de fabricante",
+                "url": "https://www.bluegreendrinkware.com/www-bluegreendrinkware-com-blog-oem-odm-custom-drinkware-manufacturing-checklist"
+              },
+              {
+                "label": "QC e documentos de atacado",
+                "url": "https://frozl.com/stainless-steel-water-bottles-wholesale-aql-qc-documentation/"
+              },
+              {
+                "label": "Documentos de conformidade por mercado",
+                "url": "https://www.dillerbottle.com/info/water-bottle-compliance-documents.html"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Auditoria B2B de fabricante",
+            "QC e documentos de atacado",
+            "Documentos de conformidade por mercado"
+          ],
+          "ui": {
+            "home": "Ana sayfa",
+            "blog": "Blog",
+            "buyingGuide": "Satın alma rehberi",
+            "inThisGuide": "BU REHBERDE",
+            "articleSections": "Makale bölümleri",
+            "discussProject": "Projenizi görüşün →",
+            "authorByline": "XUYI Bottles · Ürün tedarik editör ekibi",
+            "beforeOrder": "Toplu siparişi serbest bırakmadan önce",
+            "sourceCheckedNotes": "KAYNAKLARI KONTROL EDİLMİŞ ALICI NOTLARI",
+            "practicalNextStep": "Pratik sonraki adım:",
+            "primaryReferences": "Temel kaynaklar",
+            "evidenceCaveat": "Bu bağımsız kaynaklar bir XUYI şişesini, fabrikasını, malzemesini veya testini sertifikalandırmaz. Tam modeli, hedef pazarı ve güncel şartları doğrulayın.",
+            "matrixNote": "Alıcı karar kriterleridir; XUYI sertifikası, yayımlanmış MOQ veya garanti edilen termin değildir. Modeli ve pazar şartlarını doğrulayın.",
+            "buyerChecklist": "Alıcı kontrol listesi",
+            "faqHeading": "Sık sorulan sorular",
+            "quoteHeading": "Belirli bir model için teklif mi gerekiyor?",
+            "quoteBody": "Onaylanmış kapsamı incelememiz için model, beklenen miktar, özelleştirme ve hedef pazarı gönderin.",
+            "quoteButton": "Plastik şişe teklifi isteyin →",
+            "continueReading": "OKUMAYA DEVAM",
+            "relatedGuides": "İlgili satın alma rehberleri",
+            "readArticle": "Makaleyi okuyun →"
+          }
+        }
+      },
+      "localized_related": {
+        "es": {
+          "how-should-importers-use-a-water-bottle-supplier-capability-questionnaire-before-an-oem-order": {
+            "title": "Cuestionario de capacidad del proveedor",
+            "description": "Cómo preparar preguntas de capacidad antes de un pedido OEM"
+          },
+          "what-should-buyers-request-in-a-plastic-water-bottle-coa-and-test-report-before-shipment": {
+            "title": "COA e informe de pruebas",
+            "description": "Documentos que revisar antes del envío"
+          },
+          "what-should-buyers-verify-before-approving-a-wholesale-water-bottle-packing-change": {
+            "title": "Cambios de embalaje",
+            "description": "Cómo aprobar un cambio de packing sin perder el control"
+          }
+        },
+        "pt": {
+          "how-should-importers-use-a-water-bottle-supplier-capability-questionnaire-before-an-oem-order": {
+            "title": "Questionário de capacidade do fornecedor",
+            "description": "Como preparar perguntas de capacidade antes do pedido OEM"
+          },
+          "what-should-buyers-request-in-a-plastic-water-bottle-coa-and-test-report-before-shipment": {
+            "title": "COA e relatório de testes",
+            "description": "Documentos para conferir antes do embarque"
+          },
+          "what-should-buyers-verify-before-approving-a-wholesale-water-bottle-packing-change": {
+            "title": "Mudança de embalagem",
+            "description": "Como aprovar uma alteração de packing com controle"
+          }
+        },
+        "ru": {
+          "how-should-importers-use-a-water-bottle-supplier-capability-questionnaire-before-an-oem-order": {
+            "title": "Анкета возможностей поставщика",
+            "description": "Как подготовить вопросы до OEM-заказа"
+          },
+          "what-should-buyers-request-in-a-plastic-water-bottle-coa-and-test-report-before-shipment": {
+            "title": "COA и отчёт об испытаниях",
+            "description": "Какие документы проверить до отгрузки"
+          },
+          "what-should-buyers-verify-before-approving-a-wholesale-water-bottle-packing-change": {
+            "title": "Изменение упаковки",
+            "description": "Как согласовать изменение упаковки с контролем"
+          }
+        },
+        "tr": {
+          "how-should-importers-use-a-water-bottle-supplier-capability-questionnaire-before-an-oem-order": {
+            "title": "Tedarikçi kapasite soru listesi",
+            "description": "OEM siparişi öncesi kapasite soruları nasıl hazırlanır?"
+          },
+          "what-should-buyers-request-in-a-plastic-water-bottle-coa-and-test-report-before-shipment": {
+            "title": "COA ve test raporu",
+            "description": "Sevkiyattan önce hangi belgeler kontrol edilmeli?"
+          },
+          "what-should-buyers-verify-before-approving-a-wholesale-water-bottle-packing-change": {
+            "title": "Ambalaj değişikliği",
+            "description": "Bir packing değişikliği nasıl kontrollü onaylanır?"
+          }
+        }
+      }
+    },
+    {
+      "slug": "what-should-buyers-verify-on-a-custom-water-bottle-packaging-sample-before-bulk-printing",
+      "title": "What Should Buyers Verify on a Custom Water Bottle Packaging Sample Before Bulk Printing?",
+      "description": "A practical B2B packaging-sample checklist for matching the bottle, accessories, artwork, barcode area, pack-out and carton before bulk printing.",
+      "intro": "Before bulk printing, approve a complete packed sample rather than an artwork file by itself. The sample should show what one saleable unit contains, how the bottle and accessories fit, which product information is attached, how the carton identifies the unit, and what remains a draft. Check the physical fit with the exact bottle configuration, compare the artwork and labels against the released version, and record the limits of the approval. A packaging sample can prove fit and presentation without proving every transport or market requirement, so keep those evidence boundaries visible in the purchase record.",
+      "cover": "/media/blog/custom-water-bottle-packaging-sample-approval-20261230.webp",
+      "coverAlt": "Retail buyer and packaging engineer checking a custom reusable water bottle, folding carton, color proof and packed sample before bulk printing",
+      "updated": "2026-12-30",
+      "publishedAt": "2026-12-30",
+      "sections": [
+        {
+          "heading": "Make the sample prove the physical pack, not just the artwork",
+          "paragraph": "A PDF proof can show layout, color intent and copy, but it cannot prove that the bottle fits the carton, that the insert clears the lid or that the finished unit can be handled as planned. Start with a complete sample containing the intended bottle, closure, accessories, individual protection, insert and outer pack where those items are part of the order. Mark anything substituted for the approval sample, such as a blank label, temporary bottle or unprinted carton. The purpose is not to make one sample answer every logistics question; it is to identify exactly what the sample proves. Once that boundary is written, the buyer can approve artwork without accidentally approving a pack-out that was never physically checked."
+        },
+        {
+          "heading": "Define what one saleable unit contains",
+          "paragraph": "Before checking the box, define the unit that the customer, warehouse or retailer will receive. It may be one assembled bottle, a bottle with a loose spare lid, a bottle-and-brush bundle or a multipack. List the body, lid, seal, straw, handle, instruction sheet and any protective material included in that unit. Then check that the carton artwork, barcode assignment, product description and internal packing match the list. A changed accessory can alter the height, weight, protective needs or number of units per case. Do not approve a display package based on an empty carton or another bottle family. The sample record should name the configuration and the revision so the printed pack cannot drift away from the product it is meant to sell."
+        },
+        {
+          "heading": "Check bottle, closure and insert fit together",
+          "paragraph": "Place the exact bottle and closure into the proposed pack and inspect the points that can create a late change: cap height, shoulder clearance, handle or loop space, insert pressure, rubbing surfaces and the way the unit is removed. If a brush, straw, spare lid or other accessory is included, check its location and whether it can move into the bottle or artwork area during handling. Record measurements only when they were actually taken, and identify the tool or method used. A sample that fits one color or one lid does not automatically prove fit for every variant. If the configuration changes, open a new sample line rather than reusing the old approval. This is a practical packaging check, not a claim that the sample has passed a transport test."
+        },
+        {
+          "heading": "Review artwork, product data and barcode version",
+          "paragraph": "Compare the physical proof with the released artwork file and the product data owned by the buyer. Check model or SKU identity, capacity wording, material wording, care instructions, language, decoration position, barcode area and any carton marks that the receiving team needs. A barcode-shaped image in a draft is not the same as a verified, assigned and scannable code. Keep the buyer's identifier-to-product mapping as the source of truth and record the artwork revision on the sample. If one package is used for several colors or capacities, show how the variant is distinguished. Do not approve a label simply because it looks correct on screen; approve the version that matches the physical product and the commercial data that will be used downstream."
+        },
+        {
+          "heading": "Test the pack-out and master-carton assumption",
+          "paragraph": "After the individual unit is checked, place the approved unit into the planned master carton or display arrangement. Confirm the number of units, orientation, dividers, protective material, carton marks and the way a warehouse can count the contents. Record packed dimensions and weight only from the complete configuration, not from a different bottle or an empty box. If the buyer needs transit or drop testing, define the method, sample condition and pass criteria separately; a visual packaging approval does not automatically equal a transport qualification. Also record how a partial case or mixed variant is identified. This lets purchasing, freight and receiving use the same pack record without turning an untested assumption into a guaranteed shipping result."
+        },
+        {
+          "heading": "Write the approval limits and change triggers",
+          "paragraph": "A good sample approval says both what is accepted and what is still open. Write the bottle model, component revision, artwork file, packaging structure, insert, label or barcode version, packing quantity and date. Then state the changes that require a new sample or written review: a different bottle, lid, accessory, material, color, decoration position, language, barcode mapping, carton size or destination instruction. If the sample uses a temporary component, keep that limitation in the approval instead of hiding it in a message thread. The approval owner should be able to tell whether a later supplier change is inside the released scope or needs a new review. This protects the buyer without pretending that one sample covers every future configuration."
+        },
+        {
+          "heading": "Release the printable pack with one version record",
+          "paragraph": "Before authorizing bulk printing, combine the physical sample result and the digital files in one release record. Attach the final artwork, product-data mapping, sample photographs or measurements, pack-out description, carton identity and open-item list. Name the person who approved the result and the person who can authorize a change. If the packaging is only a neutral box with a label, record that route rather than describing it as a fully printed retail package. If the buyer later changes the bottle, accessory or destination market, return to the change triggers instead of editing the old file silently. The result is a repeatable purchasing control: the printer, supplier and receiving team all work from the same approved version, while unsupported claims remain explicitly pending."
+        }
+      ],
+      "checklist": [
+        "Define the exact saleable unit and every included component.",
+        "Use the exact bottle and closure configuration for the physical sample.",
+        "Mark every temporary, blank or substituted component in the approval record.",
+        "Check cap, shoulder, handle, insert and accessory clearance.",
+        "Match SKU, capacity, material, care copy, language and carton marks to buyer data.",
+        "Record artwork, barcode mapping and package revision separately.",
+        "Measure the complete packed configuration before using carton data for freight.",
+        "Define transport or drop testing separately if it is required.",
+        "Write which product, component, artwork or destination changes reopen approval.",
+        "Release one final version record to the printer, supplier and receiving team."
+      ],
+      "faqs": [
+        {
+          "question": "Is an artwork PDF enough to approve custom bottle packaging?",
+          "answer": "No. The PDF can be part of the review, but the buyer should also check the physical bottle, closure, accessories, insert and pack structure that the artwork describes. Mark substitutions and open transport or market checks separately."
+        },
+        {
+          "question": "Can one packaging sample cover several bottle colors?",
+          "answer": "Only for the aspects that are genuinely common. The approval should state which colors, capacities, closures and variants were checked, and reopen the review when a change affects fit, identification, artwork or the pack-out."
+        },
+        {
+          "question": "Does a packaging sample approval prove the carton passed transport testing?",
+          "answer": "No. A visual or fit approval and a transport qualification answer different questions. If drop, vibration, stacking or other testing is required, define the packed configuration, method and pass criteria separately."
+        },
+        {
+          "question": "What should be recorded before bulk printing?",
+          "answer": "Record the exact product configuration, artwork and barcode version, packaging structure, included components, carton or pack quantity, sample limits, approval owner, date and changes that require a new review."
+        }
+      ],
+      "related": [
+        "what-should-buyers-confirm-about-retail-water-bottle-packaging-inserts-before-a-wholesale-order",
+        "what-should-buyers-verify-before-approving-a-wholesale-water-bottle-packing-change",
+        "custom-water-bottle-export-packaging"
+      ],
+      "product_notes": [
+        {
+          "sku": "2106",
+          "section": 2,
+          "label": {
+            "en": "Model 2106",
+            "es": "Modelo 2106",
+            "pt": "Modelo 2106",
+            "ru": "Модель 2106",
+            "tr": "Model 2106"
+          },
+          "text": {
+            "en": "Use {product} to anchor the package sample to one current product record before checking artwork and included parts.",
+            "es": "Use {product} para vincular la muestra de embalaje a un registro de producto vigente antes de revisar el diseño y las piezas.",
+            "pt": "Use {product} para ligar a amostra de embalagem a um registo de produto atual antes de rever o design e as peças incluídas.",
+            "ru": "Используйте {product}, чтобы привязать образец упаковки к актуальной записи товара перед проверкой макета и компонентов.",
+            "tr": "Tasarımı ve parçaları kontrol etmeden önce paket numunesini güncel bir ürün kaydına bağlamak için {product} modelini kullanın."
+          }
+        },
+        {
+          "sku": "2416",
+          "section": 3,
+          "label": {
+            "en": "Model 2416",
+            "es": "Modelo 2416",
+            "pt": "Modelo 2416",
+            "ru": "Модель 2416",
+            "tr": "Model 2416"
+          },
+          "text": {
+            "en": "Check {product} with the selected closure and insert; a package approval must name the tested configuration.",
+            "es": "Compruebe {product} con el cierre y el inserto seleccionados; la aprobación debe nombrar la configuración probada.",
+            "pt": "Verifique {product} com o fecho e o inserto escolhidos; a aprovação deve identificar a configuração testada.",
+            "ru": "Проверьте {product} с выбранной крышкой и вкладышем; в одобрении нужно назвать проверенную конфигурацию.",
+            "tr": "{product} modelini seçilen kapak ve iç parça ile kontrol edin; onay kaydı test edilen konfigürasyonu belirtmelidir."
+          }
+        },
+        {
+          "sku": "2302",
+          "section": 5,
+          "label": {
+            "en": "Model 2302",
+            "es": "Modelo 2302",
+            "pt": "Modelo 2302",
+            "ru": "Модель 2302",
+            "tr": "Model 2302"
+          },
+          "text": {
+            "en": "Use {product} to verify the packed dimensions and case assumption from the complete physical configuration, not an empty carton.",
+            "es": "Use {product} para verificar las medidas embaladas y la hipótesis de caja a partir de la configuración física completa, no de una caja vacía.",
+            "pt": "Use {product} para verificar as dimensões embaladas e a hipótese de caixa a partir da configuração física completa, não de uma caixa vazia.",
+            "ru": "Используйте {product}, чтобы проверить размеры в упаковке и расчёт короба по полной физической конфигурации, а не по пустой коробке.",
+            "tr": "{product} modelinde paketli ölçüleri ve koli varsayımını boş kutudan değil, tam fiziksel konfigürasyondan doğrulayın."
+          }
+        }
+      ],
+      "buyerDecisionTable": {
+        "title": "Packaging sample release table",
+        "intro": "Use the table to separate physical fit approval from artwork and transport evidence.",
+        "head": [
+          "Decision point",
+          "Evidence to attach",
+          "Release result"
+        ],
+        "rows": [
+          [
+            "Bottle and closure fit",
+            "Complete sample and fit notes",
+            "Approve the tested configuration only"
+          ],
+          [
+            "Artwork and product data",
+            "Released file, SKU map and revision",
+            "Release the correct print version"
+          ],
+          [
+            "Accessory or insert changed",
+            "Component comparison and new sample",
+            "Reopen the affected approval"
+          ],
+          [
+            "Master-carton arrangement",
+            "Complete packed sample and measured data",
+            "Confirm case and receiving fields"
+          ],
+          [
+            "Transport performance required",
+            "Defined method and pass criteria",
+            "Run the separate qualification before claiming it"
+          ]
+        ]
+      },
+      "evidence": {
+        "insight": "A packaging sample is a physical product decision, not only an artwork approval.",
+        "next_step": "Approve one complete configuration, record its limits and reopen the review whenever the bottle, component, artwork, pack or destination changes.",
+        "sources": [
+          {
+            "label": "Water bottle packaging and master-carton planning",
+            "url": "https://waterbottleworks.com/guide/customization/water-bottle-packaging/"
+          },
+          {
+            "label": "Custom drinkware packaging and packed-sample guidance",
+            "url": "https://bgdrinkware.com/packaging/"
+          },
+          {
+            "label": "Custom water bottle packaging sample approval guide",
+            "url": "https://insulflaskio.com/custom-water-bottle-packaging-samples/"
+          }
+        ]
+      },
+      "editorialEvidence": {
+        "title": "Evidence for a physical packaging sample approval",
+        "insight": "A packaging sample is a physical product decision, not only an artwork approval.",
+        "next_step": "Approve one complete configuration, record its limits and reopen the review whenever the bottle, component, artwork, pack or destination changes.",
+        "sources": [
+          {
+            "label": "Water bottle packaging and master-carton planning",
+            "url": "https://waterbottleworks.com/guide/customization/water-bottle-packaging/"
+          },
+          {
+            "label": "Custom drinkware packaging and packed-sample guidance",
+            "url": "https://bgdrinkware.com/packaging/"
+          },
+          {
+            "label": "Custom water bottle packaging sample approval guide",
+            "url": "https://insulflaskio.com/custom-water-bottle-packaging-samples/"
+          }
+        ]
+      },
+      "locales": {
+        "es": {
+          "title": "¿Qué deben verificar los compradores en una muestra de embalaje de una botella personalizada antes de imprimir en volumen?",
+          "description": "Lista B2B para relacionar botella, accesorios, diseño, código, pack-out y caja antes de imprimir el embalaje en volumen.",
+          "intro": "Antes de imprimir en volumen, apruebe una muestra completa, no solo un archivo de diseño. La muestra debe mostrar qué contiene una unidad vendible, cómo encajan botella y accesorios, qué versión de datos y código se usa y qué parte sigue siendo un borrador. Compruebe el ajuste físico con la configuración exacta y registre los límites de la aprobación. La aprobación de embalaje puede probar ajuste y presentación sin probar transporte o todos los requisitos del mercado.",
+          "category": "RECURSOS PARA COMPRADORES",
+          "coverAlt": "Compradores y un ingeniero de embalaje comprueban una botella reutilizable, una caja, una prueba de color y una muestra empacada antes de imprimir en volumen.",
+          "sections": [
+            {
+              "heading": "Haga que la muestra pruebe el pack físico",
+              "paragraph": "Un PDF muestra distribución y color, pero no prueba que la botella encaje, que el inserto deje espacio o que el usuario pueda extraer la unidad. Use botella, cierre, accesorios, protección, inserto y caja previstos. Marque sustituciones y escriba qué demuestra la muestra y qué queda pendiente."
+            },
+            {
+              "heading": "Defina qué contiene una unidad vendible",
+              "paragraph": "Indique si la unidad es una botella montada, una botella con tapa de repuesto, un kit o un multipack. Liste cuerpo, tapa, junta, pajita, asa, instrucciones y protección. Compruebe que diseño, código y descripción coinciden con esa lista; un accesorio nuevo puede cambiar altura, peso y caja."
+            },
+            {
+              "heading": "Compruebe ajuste de botella, cierre e inserto",
+              "paragraph": "Coloque la configuración exacta y revise altura de tapa, hombros, espacio de asa, presión del inserto, roces y extracción. Si hay cepillo, pajita o repuesto, compruebe su posición. Registre medidas solo si se tomaron y abra una nueva muestra si cambia una variante."
+            },
+            {
+              "heading": "Revise arte, datos y versión de código",
+              "paragraph": "Compare la prueba física con el archivo liberado y los datos del producto: SKU, capacidad, material, cuidados, idioma, decoración, zona de código y marcas de caja. Una imagen de barras no es un código asignado y verificado. Registre la versión y el mapa de variante."
+            },
+            {
+              "heading": "Pruebe el pack-out y la hipótesis de caja maestra",
+              "paragraph": "Coloque la unidad aprobada en la caja maestra o display. Confirme unidades, orientación, separadores, protección, marcas y conteo. Registre dimensiones y peso de la configuración completa. Si se necesita caída o vibración, defina una prueba separada; la aprobación visual no equivale a calificación de transporte."
+            },
+            {
+              "heading": "Escriba límites y cambios que reabren la aprobación",
+              "paragraph": "La aprobación debe indicar producto, componente, archivo, estructura, inserto, etiqueta, versión de código, cantidad y fecha. Defina cambios que exigen una nueva muestra: botella, tapa, accesorio, material, color, decoración, idioma, código, caja o destino."
+            },
+            {
+              "heading": "Libere la impresión con un único registro de versión",
+              "paragraph": "Una el resultado físico y los archivos digitales en un registro: diseño final, mapa de producto, fotos o medidas, pack-out, caja y pendientes. Nombre aprobador y responsable de cambios. Si es caja neutra con etiqueta, descríbala así; no la convierta en una afirmación de retail terminado."
+            }
+          ],
+          "checklist": [
+            "Defina la unidad vendible y cada componente incluido.",
+            "Use la botella y el cierre exactos para la muestra.",
+            "Marque piezas temporales, blancas o sustituidas.",
+            "Compruebe espacio de tapa, hombro, asa, inserto y accesorios.",
+            "Relacione SKU, capacidad, material, cuidados, idioma y marcas.",
+            "Registre archivo de arte, mapa de código y revisión.",
+            "Mida la configuración completa antes de usar datos de caja.",
+            "Defina por separado cualquier prueba de transporte.",
+            "Escriba cambios que reabren la aprobación.",
+            "Libere un registro único para imprenta, proveedor y recepción."
+          ],
+          "faqs": [
+            {
+              "question": "¿Basta un PDF para aprobar el embalaje?",
+              "answer": "No. El PDF forma parte de la revisión, pero hay que comprobar botella, cierre, accesorios, inserto y estructura física. Marque sustituciones y pruebas de transporte o mercado que sigan pendientes."
+            },
+            {
+              "question": "¿Una muestra cubre varios colores?",
+              "answer": "Solo para los aspectos que realmente son comunes. Indique colores, capacidades, cierres y variantes comprobados, y reabra la revisión si cambia ajuste, identificación, diseño o pack-out."
+            },
+            {
+              "question": "¿La aprobación de embalaje demuestra que la caja pasó transporte?",
+              "answer": "No. Ajuste visual y calificación de transporte responden preguntas distintas. Si se exige caída, vibración o apilado, defina configuración, método y criterio por separado."
+            },
+            {
+              "question": "¿Qué se registra antes de imprimir?",
+              "answer": "Configuración, diseño y código, estructura, componentes, cantidad, límites de muestra, aprobador, fecha y cambios que exigen una nueva revisión."
+            }
+          ],
+          "matrix": {
+            "title": "Tabla de liberación de muestra de embalaje",
+            "intro": "Separe la aprobación física del ajuste, el diseño y la evidencia de transporte.",
+            "head": [
+              "Punto",
+              "Evidencia",
+              "Resultado"
+            ],
+            "rows": [
+              [
+                "Ajuste de botella y cierre",
+                "Muestra completa y notas",
+                "Aprobar solo la configuración probada"
+              ],
+              [
+                "Arte y datos",
+                "Archivo liberado, mapa y revisión",
+                "Liberar la versión correcta"
+              ],
+              [
+                "Accesorio o inserto cambiado",
+                "Comparación y nueva muestra",
+                "Reabrir la aprobación afectada"
+              ],
+              [
+                "Caja maestra",
+                "Muestra completa y datos medidos",
+                "Confirmar caja y recepción"
+              ],
+              [
+                "Transporte requerido",
+                "Método y criterio definidos",
+                "Calificar antes de afirmarlo"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Una muestra de embalaje es una decisión física sobre el producto, no solo una aprobación de diseño.",
+            "next_step": "Apruebe una configuración completa, registre sus límites y reabra la revisión cuando cambien botella, componente, arte, pack o destino.",
+            "sources": [
+              {
+                "label": "Planificación de embalaje y cajas maestras",
+                "url": "https://waterbottleworks.com/guide/customization/water-bottle-packaging/"
+              },
+              {
+                "label": "Embalaje personalizado para drinkware",
+                "url": "https://bgdrinkware.com/packaging/"
+              },
+              {
+                "label": "Aprobación de muestras de embalaje",
+                "url": "https://insulflaskio.com/custom-water-bottle-packaging-samples/"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Plan de embalaje y caja maestra",
+            "Embalaje personalizado para drinkware",
+            "Aprobación de muestras de embalaje"
+          ],
+          "ui": {
+            "home": "Inicio",
+            "blog": "Blog",
+            "buyingGuide": "Guía de compra",
+            "inThisGuide": "EN ESTA GUÍA",
+            "articleSections": "Secciones del artículo",
+            "discussProject": "Hablar sobre su proyecto →",
+            "authorByline": "Por XUYI Bottles · Equipo editorial de abastecimiento de productos",
+            "beforeOrder": "Antes de liberar un pedido al por mayor",
+            "sourceCheckedNotes": "NOTAS DE COMPRA CON FUENTES COMPROBADAS",
+            "practicalNextStep": "Siguiente paso práctico:",
+            "primaryReferences": "Referencias principales",
+            "evidenceCaveat": "Estas referencias independientes no certifican una botella, fábrica, material ni ensayo de XUYI. Verifique el modelo exacto, el mercado de destino y los requisitos vigentes.",
+            "matrixNote": "Criterios de decisión del comprador, no certificación de XUYI, MOQ publicado ni plazo garantizado. Verifique el modelo y los requisitos del mercado.",
+            "buyerChecklist": "Lista de comprobación del comprador",
+            "faqHeading": "Preguntas frecuentes",
+            "quoteHeading": "¿Necesita una cotización para un modelo concreto?",
+            "quoteBody": "Envíe el modelo, la cantidad prevista, la personalización y el mercado de destino para revisar el alcance confirmado.",
+            "quoteButton": "Solicitar cotización de botellas de plástico →",
+            "continueReading": "SEGUIR LEYENDO",
+            "relatedGuides": "Guías de compra relacionadas",
+            "readArticle": "Leer el artículo →"
+          }
+        },
+        "pt": {
+          "title": "O que os compradores devem verificar na amostra de embalagem de uma garrafa personalizada antes da impressão em volume?",
+          "description": "Checklist B2B para relacionar garrafa, acessórios, arte, código, pack-out e caixa antes de imprimir embalagens em volume.",
+          "intro": "Antes de imprimir em volume, aprove uma amostra completa, não apenas um arquivo de arte. A amostra deve mostrar o conteúdo da unidade vendável, o encaixe entre garrafa e acessórios, a versão dos dados e do código e o que ainda é rascunho. Verifique o encaixe físico com a configuração exata e registre os limites da aprovação. A aprovação da embalagem pode provar ajuste e apresentação sem provar transporte ou todos os requisitos do mercado.",
+          "category": "RECURSOS PARA COMPRADORES",
+          "coverAlt": "Compradores e um engenheiro de embalagem conferem uma garrafa reutilizável, uma caixa, uma prova de cor e uma amostra embalada antes da impressão em volume.",
+          "sections": [
+            {
+              "heading": "Faça a amostra provar o pack físico",
+              "paragraph": "Um PDF mostra distribuição e cor, mas não prova que a garrafa encaixa, que o inserto deixa espaço ou que a unidade pode ser retirada. Use garrafa, tampa, acessórios, proteção, inserto e caixa previstos. Marque substituições e escreva o que a amostra prova e o que continua pendente."
+            },
+            {
+              "heading": "Defina o conteúdo da unidade vendável",
+              "paragraph": "Indique se a unidade é garrafa montada, garrafa com tampa reserva, kit ou multipack. Liste corpo, tampa, vedação, canudo, alça, instruções e proteção. Confira se design, código e descrição correspondem à lista; um acessório novo pode mudar altura, peso e caixa."
+            },
+            {
+              "heading": "Confira o encaixe de garrafa, fechamento e inserto",
+              "paragraph": "Coloque a configuração exata e verifique altura da tampa, ombros, espaço da alça, pressão do inserto, atrito e retirada. Se houver escova, canudo ou peça reserva, confira a posição. Registre medidas apenas se foram tomadas e abra nova amostra se uma variante mudar."
+            },
+            {
+              "heading": "Revise arte, dados e versão do código",
+              "paragraph": "Compare a prova física com o arquivo liberado e os dados: SKU, capacidade, material, cuidados, idioma, decoração, zona do código e marcações da caixa. Uma imagem de barras não é código atribuído e verificado. Registre a versão e o mapa de variantes."
+            },
+            {
+              "heading": "Teste o pack-out e a hipótese da caixa master",
+              "paragraph": "Coloque a unidade aprovada na caixa master ou display. Confirme unidades, orientação, divisórias, proteção, marcas e contagem. Registre dimensões e peso da configuração completa. Se for preciso queda ou vibração, defina teste separado; aprovação visual não é qualificação de transporte."
+            },
+            {
+              "heading": "Escreva limites e mudanças que reabrem a aprovação",
+              "paragraph": "A aprovação deve indicar produto, componente, arquivo, estrutura, inserto, etiqueta, versão de código, quantidade e data. Defina mudanças que exigem nova amostra: garrafa, tampa, acessório, material, cor, decoração, idioma, código, caixa ou destino."
+            },
+            {
+              "heading": "Libere a impressão com um único registro de versão",
+              "paragraph": "Una resultado físico e arquivos digitais em um registro: arte final, mapa do produto, fotos ou medidas, pack-out, caixa e pendências. Nomeie aprovador e responsável pelas mudanças. Se for caixa neutra com etiqueta, descreva assim; não chame isso de embalagem de varejo pronta."
+            }
+          ],
+          "checklist": [
+            "Defina a unidade vendável e cada componente incluído.",
+            "Use a garrafa e o fechamento exatos na amostra.",
+            "Marque peças temporárias, brancas ou substituídas.",
+            "Confira espaço de tampa, ombro, alça, inserto e acessórios.",
+            "Relacione SKU, capacidade, material, cuidados, idioma e marcas.",
+            "Registre arquivo de arte, mapa de código e revisão.",
+            "Meça a configuração completa antes de usar dados da caixa.",
+            "Defina separadamente qualquer teste de transporte.",
+            "Escreva mudanças que reabrem a aprovação.",
+            "Libere um registro único para gráfica, fornecedor e recebimento."
+          ],
+          "faqs": [
+            {
+              "question": "Um PDF basta para aprovar a embalagem?",
+              "answer": "Não. O PDF faz parte da revisão, mas é preciso conferir garrafa, fechamento, acessórios, inserto e estrutura física. Marque substituições e testes de transporte ou mercado que continuam pendentes."
+            },
+            {
+              "question": "Uma amostra cobre várias cores?",
+              "answer": "Somente os pontos realmente comuns. Registre cores, capacidades, fechamentos e variantes conferidos e reabra a revisão se mudar ajuste, identificação, arte ou pack-out."
+            },
+            {
+              "question": "A aprovação da embalagem prova que a caixa passou no transporte?",
+              "answer": "Não. Ajuste visual e qualificação de transporte respondem perguntas diferentes. Se houver queda, vibração ou empilhamento, defina configuração, método e critério separados."
+            },
+            {
+              "question": "O que registrar antes da impressão?",
+              "answer": "Configuração, arte e código, estrutura, componentes, quantidade, limites da amostra, aprovador, data e mudanças que exigem nova revisão."
+            }
+          ],
+          "matrix": {
+            "title": "Tabela de liberação da amostra de embalagem",
+            "intro": "Separe aprovação física de ajuste, arte e evidência de transporte.",
+            "head": [
+              "Ponto de decisão",
+              "Evidência",
+              "Resultado"
+            ],
+            "rows": [
+              [
+                "Ajuste de garrafa e fechamento",
+                "Amostra completa e notas",
+                "Aprovar somente a configuração testada"
+              ],
+              [
+                "Arte e dados",
+                "Arquivo liberado, mapa e revisão",
+                "Liberar a versão correta"
+              ],
+              [
+                "Acessório ou inserto alterado",
+                "Comparação e nova amostra",
+                "Reabrir a aprovação afetada"
+              ],
+              [
+                "Caixa master",
+                "Amostra completa e dados medidos",
+                "Confirmar caixa e recebimento"
+              ],
+              [
+                "Transporte necessário",
+                "Método e critério definidos",
+                "Qualificar antes de afirmar"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Uma amostra de embalagem é uma decisão física sobre o produto, não apenas uma aprovação de arte.",
+            "next_step": "Aprove uma configuração completa, registre seus limites e reabra a revisão quando mudar garrafa, componente, arte, pack ou destino.",
+            "sources": [
+              {
+                "label": "Planejamento de embalagem e caixa master",
+                "url": "https://waterbottleworks.com/guide/customization/water-bottle-packaging/"
+              },
+              {
+                "label": "Embalagem personalizada para drinkware",
+                "url": "https://bgdrinkware.com/packaging/"
+              },
+              {
+                "label": "Aprovação de amostras de embalagem",
+                "url": "https://insulflaskio.com/custom-water-bottle-packaging-samples/"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Planejamento de embalagem e caixa master",
+            "Embalagem personalizada para drinkware",
+            "Aprovação de amostras de embalagem"
+          ],
+          "ui": {
+            "home": "Início",
+            "blog": "Blog",
+            "buyingGuide": "Guia de compra",
+            "inThisGuide": "NESTE GUIA",
+            "articleSections": "Secções do artigo",
+            "discussProject": "Fale sobre o seu projeto →",
+            "authorByline": "Por XUYI Bottles · Equipa editorial de aprovisionamento de produtos",
+            "beforeOrder": "Antes de libertar um pedido por grosso",
+            "sourceCheckedNotes": "NOTAS DE COMPRA COM FONTES VERIFICADAS",
+            "practicalNextStep": "Próximo passo prático:",
+            "primaryReferences": "Referências principais",
+            "evidenceCaveat": "Estas referências independentes não certificam uma garrafa, fábrica, material ou ensaio da XUYI. Confirme o modelo, o mercado de destino e os requisitos atuais.",
+            "matrixNote": "Critérios de decisão do comprador, não certificação XUYI, MOQ publicado ou prazo garantido. Confirme o modelo e os requisitos do mercado.",
+            "buyerChecklist": "Lista de verificação do comprador",
+            "faqHeading": "Perguntas frequentes",
+            "quoteHeading": "Precisa de uma cotação para um modelo específico?",
+            "quoteBody": "Envie o modelo, a quantidade prevista, a personalização e o mercado de destino para revermos o âmbito confirmado.",
+            "quoteButton": "Pedir cotação de garrafas de plástico →",
+            "continueReading": "CONTINUAR A LER",
+            "relatedGuides": "Guias de compra relacionados",
+            "readArticle": "Ler o artigo →"
+          }
+        },
+        "ru": {
+          "title": "Что проверить в образце упаковки индивидуальной бутылки до массовой печати?",
+          "description": "Практическое B2B-руководство для проверки поставщика, образца и доказательств до оптового заказа.",
+          "intro": "До печати утвердите физический образец, а не только макет. Проверьте состав продаваемой единицы, посадку бутылки и аксессуаров, версии данных и кода, комплект короба и границы утверждения.",
+          "category": "РЕСУРСЫ ДЛЯ ПОКУПАТЕЛЕЙ",
+          "coverAlt": "Покупатели и инженер по упаковке проверяют бутылку, короб, цветовую пробу и упакованный образец перед массовой печатью.",
+          "sections": [
+            {
+              "heading": "Пусть образец проверяет физическую упаковку",
+              "paragraph": "PDF показывает раскладку и цвет, но не доказывает посадку бутылки, зазор вкладыша или извлечение единицы. Используйте запланированные бутылку, крышку, аксессуары, защиту, вкладыш и короб. Отметьте заменённые детали и то, что образец ещё не доказывает."
+            },
+            {
+              "heading": "Определите состав продаваемой единицы",
+              "paragraph": "Укажите, является ли единица собранной бутылкой, комплектом с запасной крышкой, набором или multipack. Перечислите корпус, крышку, уплотнение, трубку, ручку, инструкцию и защиту. Проверьте, что макет, код и описание совпадают; аксессуар может изменить высоту, вес и короб."
+            },
+            {
+              "heading": "Проверьте посадку бутылки, крышки и вкладыша",
+              "paragraph": "Поставьте точную конфигурацию и проверьте высоту крышки, плечи, место ручки, давление вкладыша, трение и извлечение. Для щётки, трубки или запасной детали проверьте положение. Размеры записывайте только по фактическому измерению; смена варианта требует нового образца."
+            },
+            {
+              "heading": "Сверьте макет, данные и версию кода",
+              "paragraph": "Сравните физическую пробу с выпущенным файлом и данными: SKU, объём, материал, уход, язык, декор, зона кода и маркировка короба. Картинка штрихкода не является проверенным присвоенным кодом. Запишите версию и карту вариантов."
+            },
+            {
+              "heading": "Проверьте pack-out и мастер-короб",
+              "paragraph": "Положите утверждённую единицу в мастер-короб или дисплей. Подтвердите количество, ориентацию, разделители, защиту, маркировку и счёт. Зафиксируйте размеры и вес полной конфигурации. Падение или вибрация требуют отдельного метода; визуальное согласование не равно транспортной квалификации."
+            },
+            {
+              "heading": "Запишите границы и изменения для повторного согласования",
+              "paragraph": "В согласовании укажите продукт, компонент, файл, конструкцию, вкладыш, этикетку, версию кода, количество и дату. Новая проба нужна при изменении бутылки, крышки, аксессуара, материала, цвета, декора, языка, кода, короба или назначения."
+            },
+            {
+              "heading": "Выпускайте печать по одной версии",
+              "paragraph": "Объедините физический результат и цифровые файлы в одну запись: финальный макет, карту продукта, фото или измерения, pack-out, короб и незакрытые пункты. Назначьте согласующего и владельца изменений. Нейтральную коробку с этикеткой так и описывайте, не называйте её готовой розничной упаковкой."
+            }
+          ],
+          "checklist": [
+            "Определите продаваемую единицу и весь комплект.",
+            "Используйте точные бутылку и крышку в образце.",
+            "Отметьте временные, белые или заменённые детали.",
+            "Проверьте место крышки, плеча, ручки, вкладыша и аксессуаров.",
+            "Свяжите SKU, объём, материал, уход, язык и маркировку.",
+            "Запишите файл макета, карту кода и ревизию.",
+            "Измерьте полную конфигурацию до использования данных короба.",
+            "Определите транспортное испытание отдельно.",
+            "Запишите изменения, требующие нового согласования.",
+            "Выпустите одну версию для типографии, поставщика и приёмки."
+          ],
+          "faqs": [
+            {
+              "question": "Достаточно ли PDF для утверждения упаковки?",
+              "answer": "Нет. Нужны бутылка, крышка, аксессуары, вкладыш и физическая конструкция. Отдельно отметьте замену и транспортные или рыночные проверки."
+            },
+            {
+              "question": "Один образец покрывает несколько цветов?",
+              "answer": "Только общие пункты. Запишите проверенные цвета, объёмы, крышки и варианты; изменение посадки, идентификации или pack-out открывает проверку заново."
+            },
+            {
+              "question": "Доказывает ли согласование упаковки прохождение транспорта?",
+              "answer": "Нет. Посадка и транспортная квалификация отвечают на разные вопросы. Для падения, вибрации или штабелирования нужен отдельный метод и критерий."
+            },
+            {
+              "question": "Что записать до печати?",
+              "answer": "Конфигурацию, макет и код, конструкцию, компоненты, количество, границы образца, согласующего, дату и изменения для новой проверки."
+            }
+          ],
+          "matrix": {
+            "title": "Таблица выпуска образца упаковки",
+            "intro": "Разделите физическую посадку, макет и транспортные доказательства.",
+            "head": [
+              "Решение",
+              "Доказательство",
+              "Результат"
+            ],
+            "rows": [
+              [
+                "Посадка бутылки и крышки",
+                "Полный образец и заметки",
+                "Утвердить только проверенную конфигурацию"
+              ],
+              [
+                "Макет и данные",
+                "Выпущенный файл, карта и ревизия",
+                "Выпустить правильную версию"
+              ],
+              [
+                "Изменённый аксессуар",
+                "Сравнение и новый образец",
+                "Открыть затронутое согласование"
+              ],
+              [
+                "Мастер-короб",
+                "Полный образец и измерения",
+                "Подтвердить короб и приёмку"
+              ],
+              [
+                "Нужна перевозка",
+                "Метод и критерий",
+                "Квалифицировать до заявления"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Образец упаковки — физическое решение по продукту, а не только согласование дизайна.",
+            "next_step": "Утвердите полную конфигурацию, запишите границы и откройте проверку при изменении бутылки, компонента, макета, pack или назначения.",
+            "sources": [
+              {
+                "label": "Планирование упаковки и мастер-короба",
+                "url": "https://waterbottleworks.com/guide/customization/water-bottle-packaging/"
+              },
+              {
+                "label": "Индивидуальная упаковка drinkware",
+                "url": "https://bgdrinkware.com/packaging/"
+              },
+              {
+                "label": "Согласование образца упаковки",
+                "url": "https://insulflaskio.com/custom-water-bottle-packaging-samples/"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Планирование упаковки и мастер-короба",
+            "Индивидуальная упаковка drinkware",
+            "Согласование образца упаковки"
+          ],
+          "ui": {
+            "home": "Главная",
+            "blog": "Блог",
+            "buyingGuide": "Руководство для покупателя",
+            "inThisGuide": "В ЭТОМ РУКОВОДСТВЕ",
+            "articleSections": "Разделы статьи",
+            "discussProject": "Обсудить ваш проект →",
+            "authorByline": "XUYI Bottles · Редакционная команда по подбору продукции",
+            "beforeOrder": "Перед выпуском оптового заказа",
+            "sourceCheckedNotes": "ЗАМЕТКИ ПОКУПАТЕЛЯ С ПРОВЕРЕННЫМИ ИСТОЧНИКАМИ",
+            "practicalNextStep": "Практический следующий шаг:",
+            "primaryReferences": "Основные источники",
+            "evidenceCaveat": "Эти независимые источники не сертифицируют бутылку, завод, материал или испытание XUYI. Проверьте точную модель, рынок назначения и действующие требования.",
+            "matrixNote": "Критерии решения покупателя, а не сертификат XUYI, опубликованный MOQ или гарантированный срок. Проверьте модель и требования рынка.",
+            "buyerChecklist": "Контрольный список покупателя",
+            "faqHeading": "Частые вопросы",
+            "quoteHeading": "Нужен расчёт для конкретной модели?",
+            "quoteBody": "Отправьте модель, планируемое количество, параметры кастомизации и рынок назначения для проверки подтверждённого объёма.",
+            "quoteButton": "Запросить цену на пластиковые бутылки →",
+            "continueReading": "ПРОДОЛЖИТЬ ЧТЕНИЕ",
+            "relatedGuides": "Связанные руководства для покупателей",
+            "readArticle": "Читать статью →"
+          }
+        },
+        "tr": {
+          "title": "Alıcılar seri baskıdan önce özel su şişesi ambalaj numunesinde neyi kontrol etmeli?",
+          "description": "OEM ve toptan siparişlerde tedarikçi, numune ve kanıtları kontrol etmek için pratik B2B rehberi.",
+          "intro": "Seri baskıdan önce yalnızca tasarım dosyasını değil, tam fiziksel numuneyi onaylayın. Satılabilir birimin içeriğini, şişe-kapak-aksesuar uyumunu, veri ve kod sürümünü, koli düzenini ve onayın sınırlarını kaydedin.",
+          "category": "ALICI KAYNAKLARI",
+          "coverAlt": "Покупатели и инженер по упаковке проверяют бутылку, короб, цветовую пробу и упакованный образец перед массовой печатью.",
+          "sections": [
+            {
+              "heading": "Numunenin fiziksel paketi kanıtlamasını sağlayın",
+              "paragraph": "PDF renk ve yerleşimi gösterir, ancak şişenin oturduğunu, insert boşluğunu veya birimin çıkarılmasını kanıtlamaz. Planlanan şişe, kapak, aksesuar, koruma, insert ve kutuyu kullanın. İkameleri ve numunenin kanıtlamadığı noktaları açıkça işaretleyin."
+            },
+            {
+              "heading": "Satılabilir birimin içeriğini tanımlayın",
+              "paragraph": "Birim monte şişe, yedek kapaklı şişe, kit veya multipack mi yazın. Gövde, kapak, conta, pipet, sap, talimat ve korumayı listeleyin. Tasarım, kod ve açıklamanın listeyle eşleştiğini kontrol edin; yeni aksesuar yükseklik, ağırlık ve koli ölçüsünü değiştirebilir."
+            },
+            {
+              "heading": "Şişe, kapak ve insert uyumunu kontrol edin",
+              "paragraph": "Tam konfigürasyonu yerleştirip kapak yüksekliği, omuz, sap alanı, insert basıncı, sürtünme ve çıkarma durumunu kontrol edin. Fırça, pipet veya yedek parça varsa yerini doğrulayın. Ölçülmemiş değer yazmayın; varyant değişirse yeni numune açın."
+            },
+            {
+              "heading": "Artwork, veri ve kod sürümünü karşılaştırın",
+              "paragraph": "Fiziksel prova ile yayınlanmış dosyayı ve SKU, kapasite, malzeme, bakım, dil, dekorasyon, kod alanı ve koli işaretlerini karşılaştırın. Barkod görseli atanmış ve doğrulanmış kod değildir. Sürümü ve varyant haritasını kaydedin."
+            },
+            {
+              "heading": "Pack-out ve master koli varsayımını test edin",
+              "paragraph": "Onaylı birimi master koli veya display içine yerleştirin. Adet, yön, ayraç, koruma, işaret ve sayımı doğrulayın. Tam konfigürasyonun ölçü ve ağırlığını kaydedin. Düşme veya titreşim gerekiyorsa ayrı yöntem tanımlayın; görsel onay taşıma yeterliliği değildir."
+            },
+            {
+              "heading": "Onayı yeniden açan sınır ve değişiklikleri yazın",
+              "paragraph": "Onay; ürün, parça, dosya, yapı, insert, etiket, kod sürümü, adet ve tarihi içermeli. Şişe, kapak, aksesuar, malzeme, renk, dekor, dil, kod, koli veya hedef değişirse yeni numune gerekeceğini yazın."
+            },
+            {
+              "heading": "Baskıyı tek sürüm kaydıyla serbest bırakın",
+              "paragraph": "Fiziksel sonucu ve dijital dosyaları tek kayıtta birleştirin: son artwork, ürün haritası, fotoğraf veya ölçüler, pack-out, koli ve açık noktalar. Onaylayan ve değişiklik sahibini adlandırın. Nötr kutu ve etiketi perakendeye hazır ambalaj gibi göstermeyin."
+            }
+          ],
+          "checklist": [
+            "Satılabilir birimi ve tüm parçaları tanımlayın.",
+            "Numunede gerçek şişe ve kapağı kullanın.",
+            "Geçici, beyaz veya ikame parçaları işaretleyin.",
+            "Kapak, omuz, sap, insert ve aksesuar boşluğunu kontrol edin.",
+            "SKU, kapasite, malzeme, bakım, dil ve işaretleri eşleştirin.",
+            "Artwork dosyası, kod haritası ve revizyonu kaydedin.",
+            "Koli verisi kullanmadan tam konfigürasyonu ölçün.",
+            "Taşıma testini ayrı olarak tanımlayın.",
+            "Onayı yeniden açan değişiklikleri yazın.",
+            "Matbaa, tedarikçi ve kabul için tek sürüm yayınlayın"
+          ],
+          "faqs": [
+            {
+              "question": "PDF ambalaj onayı için yeterli mi?",
+              "answer": "Hayır. Şişe, kapak, aksesuar, insert ve fiziksel yapı da kontrol edilmelidir. İkame ve taşıma veya pazar kontrollerini ayrıca yazın."
+            },
+            {
+              "question": "Tek numune birkaç rengi kapsar mı?",
+              "answer": "Yalnızca gerçekten ortak noktaları kapsar. Kontrol edilen renk, kapasite, kapak ve varyantları yazın; uyum veya artwork değişirse yeniden inceleyin."
+            },
+            {
+              "question": "Ambalaj onayı taşıma testini kanıtlar mı?",
+              "answer": "Hayır. Uyum ve taşıma yeterliliği farklı sorulardır. Düşme, titreşim veya istifleme için ayrı yöntem ve kriter gerekir."
+            },
+            {
+              "question": "Baskıdan önce ne kaydedilmeli?",
+              "answer": "Konfigürasyon, artwork ve kod, yapı, parçalar, adet, numune sınırları, onaylayan, tarih ve yeni inceleme gerektiren değişiklikler."
+            }
+          ],
+          "matrix": {
+            "title": "Ambalaj numunesi serbest bırakma tablosu",
+            "intro": "Fiziksel uyumu, artwork'ü ve taşıma kanıtını ayırın.",
+            "head": [
+              "Karar noktası",
+              "Kanıt",
+              "Sonuç"
+            ],
+            "rows": [
+              [
+                "Şişe ve kapak uyumu",
+                "Tam numune ve notlar",
+                "Yalnız test edilen konfigürasyonu onayla"
+              ],
+              [
+                "Artwork ve veri",
+                "Yayınlanmış dosya, harita, revizyon",
+                "Doğru sürümü yayınla"
+              ],
+              [
+                "Aksesuar veya insert değişti",
+                "Karşılaştırma ve yeni numune",
+                "Etkilenen onayı yeniden aç"
+              ],
+              [
+                "Master koli",
+                "Tam numune ve ölçümler",
+                "Koli ve kabulü doğrula"
+              ],
+              [
+                "Taşıma gerekiyor",
+                "Yöntem ve kriter",
+                "İddia etmeden önce yeterlilik yap"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Ambalaj numunesi yalnızca tasarım değil, ürünle ilgili fiziksel bir karardır.",
+            "next_step": "Tam konfigürasyonu onaylayın, sınırları kaydedin ve şişe, parça, artwork, pack veya hedef değişince incelemeyi açın.",
+            "sources": [
+              {
+                "label": "Planejamento de embalagem",
+                "url": "https://waterbottleworks.com/guide/customization/water-bottle-packaging/"
+              },
+              {
+                "label": "Embalagem personalizada de drinkware",
+                "url": "https://bgdrinkware.com/packaging/"
+              },
+              {
+                "label": "Aprovação de amostra de embalagem",
+                "url": "https://insulflaskio.com/custom-water-bottle-packaging-samples/"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Planejamento de embalagem",
+            "Embalagem personalizada de drinkware",
+            "Aprovação de amostra de embalagem"
+          ],
+          "ui": {
+            "home": "Ana sayfa",
+            "blog": "Blog",
+            "buyingGuide": "Satın alma rehberi",
+            "inThisGuide": "BU REHBERDE",
+            "articleSections": "Makale bölümleri",
+            "discussProject": "Projenizi görüşün →",
+            "authorByline": "XUYI Bottles · Ürün tedarik editör ekibi",
+            "beforeOrder": "Toplu siparişi serbest bırakmadan önce",
+            "sourceCheckedNotes": "KAYNAKLARI KONTROL EDİLMİŞ ALICI NOTLARI",
+            "practicalNextStep": "Pratik sonraki adım:",
+            "primaryReferences": "Temel kaynaklar",
+            "evidenceCaveat": "Bu bağımsız kaynaklar bir XUYI şişesini, fabrikasını, malzemesini veya testini sertifikalandırmaz. Tam modeli, hedef pazarı ve güncel şartları doğrulayın.",
+            "matrixNote": "Alıcı karar kriterleridir; XUYI sertifikası, yayımlanmış MOQ veya garanti edilen termin değildir. Modeli ve pazar şartlarını doğrulayın.",
+            "buyerChecklist": "Alıcı kontrol listesi",
+            "faqHeading": "Sık sorulan sorular",
+            "quoteHeading": "Belirli bir model için teklif mi gerekiyor?",
+            "quoteBody": "Onaylanmış kapsamı incelememiz için model, beklenen miktar, özelleştirme ve hedef pazarı gönderin.",
+            "quoteButton": "Plastik şişe teklifi isteyin →",
+            "continueReading": "OKUMAYA DEVAM",
+            "relatedGuides": "İlgili satın alma rehberleri",
+            "readArticle": "Makaleyi okuyun →"
+          }
+        }
+      },
+      "localized_related": {
+        "es": {
+          "what-should-buyers-confirm-about-retail-water-bottle-packaging-inserts-before-a-wholesale-order": {
+            "title": "Insertos de embalaje",
+            "description": "Qué confirmar antes de un pedido mayorista"
+          },
+          "what-should-buyers-verify-before-approving-a-wholesale-water-bottle-packing-change": {
+            "title": "Cambios de embalaje",
+            "description": "Cómo aprobar un cambio de packing sin perder el control"
+          },
+          "custom-water-bottle-export-packaging": {
+            "title": "Embalaje para exportación",
+            "description": "Puntos B2B para preparar botellas personalizadas"
+          }
+        },
+        "pt": {
+          "what-should-buyers-confirm-about-retail-water-bottle-packaging-inserts-before-a-wholesale-order": {
+            "title": "Insertos de embalagem",
+            "description": "O que confirmar antes do pedido por atacado"
+          },
+          "what-should-buyers-verify-before-approving-a-wholesale-water-bottle-packing-change": {
+            "title": "Mudança de embalagem",
+            "description": "Como aprovar uma alteração de packing com controle"
+          },
+          "custom-water-bottle-export-packaging": {
+            "title": "Embalagem para exportação",
+            "description": "Pontos B2B para preparar garrafas personalizadas"
+          }
+        },
+        "ru": {
+          "what-should-buyers-confirm-about-retail-water-bottle-packaging-inserts-before-a-wholesale-order": {
+            "title": "Вкладыши упаковки",
+            "description": "Что подтвердить до оптового заказа"
+          },
+          "what-should-buyers-verify-before-approving-a-wholesale-water-bottle-packing-change": {
+            "title": "Изменение упаковки",
+            "description": "Как согласовать изменение упаковки с контролем"
+          },
+          "custom-water-bottle-export-packaging": {
+            "title": "Экспортная упаковка",
+            "description": "B2B-пункты для подготовки индивидуальных бутылок"
+          }
+        },
+        "tr": {
+          "what-should-buyers-confirm-about-retail-water-bottle-packaging-inserts-before-a-wholesale-order": {
+            "title": "Ambalaj iç parçaları",
+            "description": "Toptan siparişten önce ne doğrulanmalı?"
+          },
+          "what-should-buyers-verify-before-approving-a-wholesale-water-bottle-packing-change": {
+            "title": "Ambalaj değişikliği",
+            "description": "Bir packing değişikliği nasıl kontrollü onaylanır?"
+          },
+          "custom-water-bottle-export-packaging": {
+            "title": "İhracat ambalajı",
+            "description": "Özel üretim şişeleri hazırlamak için B2B kontrol noktaları"
+          }
+        }
+      }
+    }
+  ],
+  "media": [
+    {
+      "path": "/media/blog/custom-water-bottle-mold-ownership-20261230.webp",
+      "contentType": "image/webp",
+      "sourcePath": "publish-20261230/assets/custom-water-bottle-mold-ownership-20261230.webp",
+      "sha256": "2b0a59b39fe31ee602b942d0dcfe11ea8e161814fe074fd1a2ce488aca0d5686"
+    },
+    {
+      "path": "/media/blog/water-bottle-supplier-audit-oem-20261230.webp",
+      "contentType": "image/webp",
+      "sourcePath": "publish-20261230/assets/water-bottle-supplier-audit-oem-20261230.webp",
+      "sha256": "9fa41655e01dde56313e2f9ae62046227fb605bd2305f9067cc8105a1d4d77ae"
+    },
+    {
+      "path": "/media/blog/custom-water-bottle-packaging-sample-approval-20261230.webp",
+      "contentType": "image/webp",
+      "sourcePath": "publish-20261230/assets/custom-water-bottle-packaging-sample-approval-20261230.webp",
+      "sha256": "592759000126441ba66234f8c4d78fdf331b951a2b819e864ee28c71f5a89f03"
+    }
+  ]
+}
+
