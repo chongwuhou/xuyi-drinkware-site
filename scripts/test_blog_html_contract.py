@@ -6,7 +6,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-from blog_html_contract import validate_blog_html_contract
+from blog_html_contract import validate_blog_html_contract, validate_localized_blocks
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from blog_batch_render import evidence_heading
@@ -258,6 +258,48 @@ def test_duplicate_evidence_eyebrow_is_rejected() -> None:
     raise AssertionError("duplicate evidence eyebrow was accepted")
 
 
+def test_product_note_links_match_reviewed_skus() -> None:
+    html = reviewed_page() + "".join(
+        f'<a class="blog-editorial__product-link" href="/es/products/{sku.lower()}/">{sku}</a>'
+        for sku in ("CP01001", "CP02001", "CP03001")
+    )
+    validate_blog_html_contract(
+        html,
+        slug="fixture",
+        locale="es",
+        locale_prefix="/es",
+        expected_related_slugs=["one", "two", "three"],
+        expected_product_skus=["CP01001", "CP02001", "CP03001"],
+    )
+    try:
+        validate_blog_html_contract(
+            html.replace("cp03001", "cp99999"),
+            slug="fixture",
+            locale="es",
+            locale_prefix="/es",
+            expected_related_slugs=["one", "two", "three"],
+            expected_product_skus=["CP01001", "CP02001", "CP03001"],
+        )
+    except ValueError:
+        return
+    raise AssertionError("wrong reviewed product link was accepted")
+
+
+def test_partial_localized_fallback_is_rejected() -> None:
+    try:
+        validate_localized_blocks(
+            [{"question": "What is MOQ?", "answer": "Ask the supplier."}],
+            [{"question": "¿Qué es MOQ?", "answer": "Ask the supplier."}],
+            ["Check the sample"],
+            ["Revise la muestra"],
+            slug="fixture",
+            locale="es",
+        )
+    except ValueError:
+        return
+    raise AssertionError("partial English FAQ fallback was accepted")
+
+
 def test_renderer_uses_localized_source_label_for_duplicate_conclusion() -> None:
     data = {
         "title": "A reorder sheet is a control document",
@@ -307,9 +349,12 @@ if __name__ == "__main__":
     test_visible_and_schema_faq_must_match()
     test_reviewed_contract_requires_faq_and_checklist()
     test_duplicate_evidence_heading_is_rejected()
+    test_product_note_links_match_reviewed_skus()
+    test_partial_localized_fallback_is_rejected()
     test_renderer_uses_localized_source_label_for_duplicate_conclusion()
     test_localized_materialized_evidence_eyebrow_is_removed_only_when_identical()
     test_localized_materialized_evidence_different_eyebrow_is_preserved()
     print("XUYI_BLOG_HTML_CONTRACT_PASSED")
+
 
 
