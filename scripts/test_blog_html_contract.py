@@ -10,6 +10,7 @@ from blog_html_contract import validate_blog_html_contract
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from blog_batch_render import evidence_heading
+from locale_content_stages import dedupe_blog_evidence_heading
 
 
 def page(*, empty_index: int | None = None, related=None, english_step=False, english_defaults=False) -> str:
@@ -269,6 +270,33 @@ def test_renderer_uses_localized_source_label_for_duplicate_conclusion() -> None
     assert evidence_heading(data, evidence) == "NOTAS DE COMPRA CON FUENTES"
 
 
+def test_localized_materialized_evidence_eyebrow_is_removed_only_when_identical() -> None:
+    body = (
+        '<section class="blog-evidence" id="primary-sources">'
+        '<span class="eyebrow">NOTAS DE COMPRA COM FONTES VERIFICADAS</span>\n'
+        '<h2 id="primary-sources-heading">NOTAS DE COMPRA COM FONTES VERIFICADAS</h2>'
+        '<p>Texto aprovado.</p><ul><li>Fonte aprovada</li></ul></section>'
+        '<p id="after">Não tocar</p>'
+    )
+    fixed = dedupe_blog_evidence_heading(
+        body, "/blog/how-should-buyers-build-a-custom-water-bottle-production-timeline-before-a-bulk-order/"
+    )
+    assert 'class="eyebrow"' not in fixed
+    assert '<h2 id="primary-sources-heading">NOTAS DE COMPRA COM FONTES VERIFICADAS</h2>' in fixed
+    assert '<p>Texto aprovado.</p><ul><li>Fonte aprovada</li></ul></section><p id="after">Não tocar</p>' in fixed
+    assert dedupe_blog_evidence_heading(fixed, "/blog/example/") == fixed
+
+
+def test_localized_materialized_evidence_different_eyebrow_is_preserved() -> None:
+    body = (
+        '<section class="blog-evidence" id="primary-sources">'
+        '<span class="eyebrow">FUENTES DEL COMPRADOR</span>'
+        '<h2 id="primary-sources-heading">La capacidad conecta uso, modelo y embalaje</h2>'
+        '<p>Texto aprobado.</p></section>'
+    )
+    assert dedupe_blog_evidence_heading(body, "/blog/example/") == body
+
+
 if __name__ == "__main__":
     test_valid_contract()
     test_empty_section_rejected()
@@ -280,6 +308,8 @@ if __name__ == "__main__":
     test_reviewed_contract_requires_faq_and_checklist()
     test_duplicate_evidence_heading_is_rejected()
     test_renderer_uses_localized_source_label_for_duplicate_conclusion()
+    test_localized_materialized_evidence_eyebrow_is_removed_only_when_identical()
+    test_localized_materialized_evidence_different_eyebrow_is_preserved()
     print("XUYI_BLOG_HTML_CONTRACT_PASSED")
 
 
