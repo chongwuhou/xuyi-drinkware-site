@@ -9,6 +9,7 @@ from urllib.request import Request,urlopen
 from blog_html_contract import (
     extract_checklist_items,
     extract_faq_pairs,
+    validate_localized_blocks,
     validate_blog_html_contract,
 )
 ORIGIN=os.environ.get("SITE_ORIGIN","https://xuyibottles.com").rstrip("/")
@@ -68,14 +69,15 @@ def main():
    reviewed_evidence=post.get("editorialEvidence") or post.get("evidence") or {}
    expected_primary_sources=[str(item.get("url") or "").strip() for item in (reviewed_evidence.get("sources") or []) if isinstance(item,dict) and str(item.get("url") or "").strip()]
    if len(expected_primary_sources)!=3: raise RuntimeError(f"Blog post has no 3 reviewed primary sources: {slug}")
-   validate_blog_html_contract(html,slug=str(post.get("slug","")).strip(),locale=locale,locale_prefix=prefix,expected_related_slugs=post.get("related") or [],expected_primary_source_urls=expected_primary_sources)
+   validate_blog_html_contract(html,slug=str(post.get("slug","")).strip(),locale=locale,locale_prefix=prefix,expected_related_slugs=post.get("related") or [],expected_primary_source_urls=expected_primary_sources,expected_product_skus=[note.get("sku") for note in (post.get("product_notes") or [])])
    if locale != source_locale:
-    if extract_faq_pairs(html)==source_faq:
-     raise RuntimeError(f"Blog localized FAQ is an exact English copy: {link}")
-    if extract_checklist_items(html)==source_checklist:
-     raise RuntimeError(f"Blog localized checklist is an exact English copy: {link}")
+    try:
+     validate_localized_blocks(source_faq, extract_faq_pairs(html), source_checklist, extract_checklist_items(html), slug=slug, locale=locale)
+    except ValueError as exc:
+     raise RuntimeError(str(exc) + ": " + link) from exc
    if "BreadcrumbList" not in html or 'rel="canonical"' not in html:raise RuntimeError(f"Blog detail SEO contract failed: {link}")
    if cover and cover not in html:raise RuntimeError(f"Blog detail cover mismatch: {link} -> {cover}")
    checked["details"]+=1
  print("XUYI_LIVE_BLOG_BATCH_VERIFY_PASS",json.dumps(checked,sort_keys=True))
 if __name__=="__main__":main()
+

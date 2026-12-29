@@ -7,7 +7,11 @@ import json
 from pathlib import Path
 
 from blog_batch_transport import request_json
-from blog_html_contract import validate_blog_html_contract
+from blog_html_contract import (
+    BLOG_UI_KEYS,
+    validate_blog_html_contract,
+    validate_localized_blocks,
+)
 
 
 BLOG_BYLINES = {
@@ -81,6 +85,20 @@ def _nonempty(value):
     return isinstance(value, str) and bool(value.strip())
 
 
+def _assert_no_repeated_long_paragraphs(sections, slug, locale):
+    """Reject repeated boilerplate before it can be written to D1."""
+
+    seen = set()
+    for index, section in enumerate(sections or [], 1):
+        paragraph = str(section.get("paragraph") or "") if isinstance(section, dict) else ""
+        for part in paragraph.split("\n\n"):
+            normalized = " ".join(part.split()).strip().casefold()
+            if len(normalized) >= 80 and normalized in seen:
+                raise ValueError(f"{slug} {locale} repeats a long paragraph in section {index}")
+            if normalized:
+                seen.add(normalized)
+
+
 def validate_source_post(post, targets):
     """Validate the exact object shape accepted by the D1 batch endpoint."""
 
@@ -107,6 +125,7 @@ def validate_source_post(post, targets):
             raise ValueError(f"{slug} section {index} must be an object with heading and paragraph")
         if len(section["paragraph"].strip()) < 650:
             raise ValueError(f"{slug} section {index} paragraph must be at least 650 characters")
+    _assert_no_repeated_long_paragraphs(sections, slug, "en")
 
     checklist = post.get("checklist")
     if not isinstance(checklist, list) or len(checklist) != 10 or not all(_nonempty(item) for item in checklist):
@@ -157,6 +176,9 @@ def validate_translation(data, slug, locale, source_post=None):
         raise ValueError(slug + " " + locale + " missing " + ", ".join(missing))
     if not all(_nonempty(data.get(key)) for key in ("title", "description", "intro", "category")):
         raise ValueError(slug + " " + locale + " has incomplete translated header")
+    ui_values = data.get("ui")
+    if not isinstance(ui_values, dict) or any(not _nonempty(ui_values.get(key)) for key in BLOG_UI_KEYS):
+        raise ValueError(slug + " " + locale + " must provide every localized Blog UI label")
     sections = data.get("sections")
     if not isinstance(sections, list) or len(sections) != 7 or any(
         not isinstance(section, dict) or not _nonempty(section.get("heading")) or len(str(section.get("paragraph") or "").strip()) < 120
@@ -167,10 +189,14 @@ def validate_translation(data, slug, locale, source_post=None):
     if locale != "en" and isinstance(source_post, dict):
         source_faqs = source_post.get("faqs") or []
         source_checklist = source_post.get("checklist") or []
-        if faqs == source_faqs:
-            raise ValueError(slug + " " + locale + " FAQ block is an untranslated English copy")
-        if checklist == source_checklist:
-            raise ValueError(slug + " " + locale + " checklist is an untranslated English copy")
+        validate_localized_blocks(
+            source_faqs,
+            faqs,
+            source_checklist,
+            checklist,
+            slug=slug,
+            locale=locale,
+        )
 
     if not isinstance(checklist, list) or len(checklist) != 10 or not all(_nonempty(item) for item in checklist):
         raise ValueError(slug + " " + locale + " must have exactly 10 checklist items")
@@ -179,6 +205,7 @@ def validate_translation(data, slug, locale, source_post=None):
         for item in faqs
     ):
         raise ValueError(slug + " " + locale + " FAQs must be 4 translated objects")
+    _assert_no_repeated_long_paragraphs(sections, slug, locale)
     matrix = data.get("matrix")
     if not isinstance(matrix, dict) or not _nonempty(matrix.get("title")) or not _nonempty(matrix.get("intro")) or not isinstance(matrix.get("head"), list) or len(matrix["head"]) != 3 or not isinstance(matrix.get("rows"), list) or len(matrix["rows"]) < 4:
         raise ValueError(slug + " " + locale + " decision matrix is incomplete")
@@ -230,6 +257,7 @@ def build_batch_payload(document, source_locale, prefixes, targets, batch_path, 
                 locale_prefix=prefixes.get(locale, "/" + locale),
                 expected_related_slugs=[item["slug"] for item in data["related"]],
                 expected_primary_source_urls=expected_primary_sources,
+                expected_product_skus=[note["sku"] for note in source.get("product_notes", [])],
                 expected_faq_pairs=[
                     (str(item["question"]).strip(), str(item["answer"]).strip())
                     for item in data.get("faqs", [])
@@ -257,3 +285,4 @@ def build_batch_payload(document, source_locale, prefixes, targets, batch_path, 
         "indexCards": cards,
         "media": resolve_media(media, batch_path),
     }
+

@@ -47,6 +47,7 @@ POST_MIGRATION_CORE: tuple[tuple[tuple[str, ...], dict[str, str]], ...] = (
     (node("scripts/test_pages_editor_contract.mjs"), {}),
     (py("scripts/test_turkish_bottle_cap_terminology.py"), {}),
     (py("scripts/test_blog_html_contract.py"), {}),
+        (node("scripts/test_blog_batch_content_contract.mjs"), {}),
 )
 
 
@@ -86,6 +87,7 @@ SUITES: dict[str, tuple[tuple[tuple[str, ...], dict[str, str]], ...]] = {
         (node("scripts/test_blog_primary_reference_origins.mjs"), {}),
         (py("scripts/test_blog_batch_readback.py"), {}),
         (py("scripts/test_blog_html_contract.py"), {}),
+        (node("scripts/test_blog_batch_content_contract.mjs"), {}),
         (py("scripts/test_editorial_d1_overrides.py"), {}),
         (py("scripts/test_blog_source_migrations.py"), {}),
         (py("scripts/test_blog_catalog_growth.py"), {}),
@@ -168,6 +170,7 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
 
 
 
