@@ -268,6 +268,48 @@ def localize_blog_byline(body,locale,route):
     updated,count=re.subn(pattern,lambda match:match.group(1)+label+match.group(2),body,count=1,flags=re.S)
     return updated if count else body
 
+def dedupe_blog_evidence_heading(body, route):
+    """Remove a repeated visible evidence label from localized Blog HTML.
+
+    Some already-approved D1 translation rows contain both an eyebrow and the
+    same adjacent ``h2`` in the ``blog-evidence`` section. The row remains the
+    owner-controlled source; this presentation guard removes only the
+    redundant span during a locale build. A different eyebrow is preserved,
+    and all other markup is returned byte-for-byte unchanged.
+    """
+    if not re.fullmatch(r"/blog/[a-z0-9-]+/", route):
+        return body
+
+    section_pattern = re.compile(
+        r'<section\\b[^>]*class=["\\'][^"\\']*\\bblog-evidence\\b[^"\\']*["\\'][^>]*>[\\s\\S]*?</section>',
+        re.I,
+    )
+    pair_pattern = re.compile(
+        r'(<span\\b[^>]*class=["\\'][^"\\']*\\beyebrow\\b[^"\\']*["\\'][^>]*>)'
+        r'([\\s\\S]*?)'
+        r'(</span>)(\\s*)'
+        r'(<h2\\b[^>]*>)([\\s\\S]*?)(</h2>)',
+        re.I,
+    )
+
+    def normalized_visible(value):
+        visible = html.unescape(re.sub(r"<[^>]+>", " ", value))
+        return re.sub(r"[\\s.!?。！？:：]+", " ", visible).strip().casefold()
+
+    def replace_section(section_match):
+        section = section_match.group(0)
+
+        def replace_pair(pair_match):
+            if normalized_visible(pair_match.group(2)) != normalized_visible(pair_match.group(6)):
+                return pair_match.group(0)
+            # Keep the exact whitespace, h2 attributes and h2 content; only
+            # the redundant eyebrow span is removed.
+            return pair_match.group(4) + pair_match.group(5) + pair_match.group(6) + pair_match.group(7)
+
+        return pair_pattern.sub(replace_pair, section)
+
+    return section_pattern.sub(replace_section, body)
+
 def dedupe_localized_blog_sections(body,route):
     """Hide exact repeated long section copy at render time.
 
