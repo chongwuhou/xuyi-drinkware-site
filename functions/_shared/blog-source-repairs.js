@@ -98,15 +98,74 @@ function daily20261228Patch(post) {
 }
 
 const DAILY_OEM_REQUOTE_SOURCE = {"slug":"how-should-buyers-compare-custom-plastic-water-bottle-quotes-before-an-oem-order","oldTitle":"How Should Buyers Compare Custom Plastic Water Bottle Quotes Before an OEM Order?","oldDesc":"A practical B2B guide to making custom plastic bottle quotations comparable by model, components, decoration, packing, quantity, destination and open assumptions.","oldIntro":"Compare the same physical and commercial scope before comparing price. A low quote is not equivalent when it omits a cap, decoration method, carton or destination assumption.","oldHeads":["Ask for like-for-like quote rows before discussing price","Lock the physical configuration and variant identity","Separate decoration from colour and artwork approval","Make packing and order quantity part of the same comparison","State commercial assumptions and open items plainly","Use the sample to verify the quote, not to replace the quote","Release the comparable quote and protect future reorders"],"newTitle":"What Should Buyers Reconfirm Before Requoting a Custom Plastic Water Bottle?","newDesc":"A B2B guide to deciding when an approved sample, component, artwork, packing or market change requires a new custom bottle quotation and a new revision record.","newIntro":"Once a custom bottle quote is normalized, the next question is whether the approved sample, artwork, components, packing and market scope are still the same. Requote only the changed scope, preserve the prior revision and record what the new price now includes.","newHeads":["Freeze the approved quote before changing anything","Classify the change before requesting a price","Requote component changes at SKU level","Separate artwork, colour and decoration changes","Recheck packing, quantity and destination assumptions","Use the approved sample as the change-control gate","Record the new quotation as a revision"],"paras":["Once the first quote is comparable, freeze the row that was actually reviewed: model and variant, stated ml capacity, closure, accessories, decoration, packing basis, destination and approved sample revision. A second quote should answer a change question, not restart the whole comparison. If one field changed, name it and keep the previous row beside the new row so the price difference is traceable.","Classify the requested change before asking for a new number. A body or closure change is a product-configuration change; a logo position or colour-process change is a decoration change; a carton or unit-count change is a packing change; a different destination or delivery basis is a commercial change. Write each bucket separately and identify what stayed frozen.","When a cap, seal, handle, accessory or bottle body changes, compare the exact SKU and variant rather than a similar catalogue name. Record the previous component, proposed component, reason and supporting sample or drawing. A new component can alter fit, handling, packing or the product link used in an offer.","Treat artwork, colour and decoration as separate quote inputs. Record method, position, artwork revision, proof status, colour reference and any confirmed preparation or tooling. Ask the supplier to identify what the new price includes and excludes.","Recheck packing, quantity basis and destination even when the bottle itself is unchanged. Unit pack, inner pack, carton count, carton marks, gross weight, currency, delivery term, destination and order basis can change the commercial scope. Do not transfer a carton assumption between variants.","Use the approved production-representative sample as the change-control gate. Compare body, closure, colour, decoration, instructions and packed presentation; record the model, sample revision and open confirmations. The sample does not by itself prove carton count or destination terms. If the physical sample changes, create a new quote revision.","Store the new quotation beside the old one with a revision number, date, changed fields, sample reference, owner and decision. Mark the previous quote superseded only after the buyer approves the new scope; reopen the affected check if the model, component, colour, decoration, packing or market changes again."]};
+const DAILY_OEM_PRODUCT_NOTES = {
+ es: {label:"Modelo cp03001", text:"Use {product} como referencia personalizada solo cuando coincidan muestra y cotización."},
+ pt: {label:"Modelo cp03001", text:"Use {product} como referência personalizada quando amostra e cotação coincidirem."},
+ ru: {label:"Модель cp03001", text:"Используйте {product} как кастомную ссылку только при совпадении образца и предложения."},
+ tr: {label:"Model cp03001", text:"{product} yalnızca numune ve teklif satırı eşleşirse özel referans olsun."}
+};
+
+const DAILY_20261229_SOURCE_REPAIRS = {
+ "what-should-buyers-put-in-a-wholesale-water-bottle-reorder-sheet": {
+  old: "without changing the article URL or relying on a memory of the previous order.",
+  next: "without relying on a memory of the previous order."
+ }
+};
+const DAILY_20261229_EVIDENCE_SLUGS = new Set([
+ "what-should-buyers-put-in-a-wholesale-water-bottle-reorder-sheet",
+ "how-should-buyers-build-a-custom-water-bottle-production-timeline-before-a-bulk-order",
+ "what-should-importers-reconcile-when-a-wholesale-water-bottle-packing-list-is-ready"
+]);
+
+function daily20261229SourcePatch(post){
+ const plan=DAILY_20261229_SOURCE_REPAIRS[post?.slug];
+ if(!plan)return {state:"not-targeted",changed:false,next:post};
+ const sections=Array.isArray(post?.sections)?post.sections:[];
+ const matches=sections.filter(section=>String(section?.paragraph||"").includes(plan.old));
+ if(matches.length===0){
+  const already=sections.some(section=>String(section?.paragraph||"").includes(plan.next));
+  if(already)return {state:"already-correct",changed:false,next:post};
+  throw Error("Reviewed 2026-12-29 source guard mismatch: "+post.slug);
+ }
+ if(matches.length!==1)throw Error("Reviewed 2026-12-29 source marker is not unique: "+post.slug);
+ return {state:"changed",changed:true,next:{...post,sections:sections.map(section=>({...section,paragraph:String(section?.paragraph||"").split(plan.old).join(plan.next)}))}};
+}
+
+function sectionParagraph(html,index){
+ const re=new RegExp('<section\\b[^>]*id=["\\\']article-section-'+index+'["\\\'][\\s\\S]*?<p\\b[^>]*>([\\s\\S]*?)</p>','i');
+ const match=String(html||"").match(re);
+ const body=match?String(match[1]).replace(/<span\b[^>]*class=["'][^"']*\bblog-editorial__product-note\b[^"']*["'][\s\S]*?<\/span>/i,""):"";
+ return body?decode(body):"";
+}
+
+function ensureDailyOemProductNote(html,locale){
+ const note=DAILY_OEM_PRODUCT_NOTES[locale];
+ if(!note)return {html,state:"not-targeted"};
+ const prefix=locale==="en"?"":"/"+locale;
+ const href=prefix+"/products/cp03001/";
+ const sectionRe=/<section\b[^>]*id=["']article-section-5["'][\s\S]*?<\/section>/i;
+ const section=String(html||"").match(sectionRe);
+ if(!section)throw Error("Reviewed OEM product-note section missing: "+locale);
+ if(section[0].includes('href="'+href+'"')||section[0].includes("href='"+href+"'"))return {html,state:"already-correct"};
+ const product=note.text.replace("{product}",'<a class="blog-editorial__product-link" href="'+href+'">'+note.label+"</a>");
+ const productNote='<span class="blog-editorial__product-note" data-editorial-model="cp03001">'+product+"</span>";
+ const updated=section[0].replace(/(<p\b[^>]*>[\s\S]*?)(<\/p>)/i,"$1 "+productNote+"$2");
+ if(updated===section[0])throw Error("Reviewed OEM product-note paragraph missing: "+locale);
+ return {html:String(html).replace(section[0],updated),state:"changed"};
+}
+
 function dailyOemRequoteSourcePatch(post){
  const plan=DAILY_OEM_REQUOTE_SOURCE;
- if(post?.slug!==plan.slug)return {state:"not-targeted",changed:false};
- const heads=Array.isArray(post?.sections)?post.sections.map(x=>String(x?.heading||"")):[];
- const ready=post?.title===plan.newTitle&&post?.description===plan.newDesc&&post?.intro===plan.newIntro&&heads.length===7&&heads.every((x,i)=>x===plan.newHeads[i]);
+ if(post?.slug!==plan.slug)return {state:"not-targeted",changed:false,next:post};
+ const sections=Array.isArray(post?.sections)?post.sections:[];
+ const heads=sections.map(x=>String(x?.heading||""));
+ const paragraphs=sections.map(x=>String(x?.paragraph||""));
+ const ready=post?.title===plan.newTitle&&post?.description===plan.newDesc&&post?.intro===plan.newIntro&&heads.length===7&&heads.every((x,i)=>x===plan.newHeads[i])&&paragraphs.every((x,i)=>x===plan.paras[i]);
  if(ready)return {state:"already-correct",changed:false,next:post};
  const oldReady=post?.title===plan.oldTitle&&post?.description===plan.oldDesc&&post?.intro===plan.oldIntro&&heads.length===7&&heads.every((x,i)=>x===plan.oldHeads[i]);
- if(!oldReady)throw Error("Reviewed OEM re-quote source guard mismatch: "+plan.slug);
- return {state:"changed",changed:true,next:{...post,title:plan.newTitle,description:plan.newDesc,intro:plan.newIntro,sections:post.sections.map((s,i)=>({...s,heading:plan.newHeads[i],paragraph:plan.paras[i]}))}};
+ const mixedReady=post?.title===plan.newTitle&&post?.description===plan.newDesc&&post?.intro===plan.newIntro&&heads.length===7&&heads.every((x,i)=>x===plan.newHeads[i]);
+ if(!oldReady&&!mixedReady)throw Error("Reviewed OEM re-quote source guard mismatch: "+plan.slug);
+ return {state:"changed",changed:true,next:{...post,title:plan.newTitle,description:plan.newDesc,intro:plan.newIntro,sections:sections.map((s,i)=>({...s,heading:plan.newHeads[i],paragraph:plan.paras[i]}))}};
 }
 const SLUG = "bicycle-shop-water-bottle-cage-fit-wholesale-buying";
 // Exact, reviewed translation repairs for one legacy article. These are
@@ -245,20 +304,49 @@ function dailyOemRequoteTranslation(content,locale,resource){
  if(!plan||resource!=="page:/blog/how-should-buyers-compare-custom-plastic-water-bottle-quotes-before-an-oem-order/")return {content,state:"not-targeted"};
  const html=String(content?.mainHtml||"");
  const oldMarkers=[plan.oldTitle,...plan.oldHeads];
- const ready=content?.title===plan.newTitle&&content?.description===plan.newDesc&&plan.newHeads.every(x=>html.includes(x));
+ const paragraphsReady=plan.paras.every((paragraph,index)=>sectionParagraph(html,index)===paragraph);
+ const sectionFive=(html.match(/<section\b[^>]*id=["']article-section-5["'][\s\S]*?<\/section>/i)||[])[0]||"";
+ const productReady=locale==="en"||sectionFive.includes('href="/'+locale+'/products/cp03001/"')||sectionFive.includes("href='/"+locale+"/products/cp03001/'");
+ const ready=content?.title===plan.newTitle&&content?.description===plan.newDesc&&plan.newHeads.every(x=>html.includes(x))&&paragraphsReady&&productReady;
  if(ready)return {content,state:"already-correct"};
- if(content?.title!==plan.oldTitle||content?.description!==plan.oldDesc||!oldMarkers.every(x=>html.includes(x)))throw Error("Reviewed OEM re-quote translation guard mismatch: "+locale);
+ const oldShape=content?.title===plan.oldTitle&&content?.description===plan.oldDesc&&oldMarkers.every(x=>html.includes(x));
+ const mixedShape=content?.title===plan.newTitle&&content?.description===plan.newDesc&&plan.newHeads.every(x=>html.includes(x));
+ if(!oldShape&&!mixedShape)throw Error("Reviewed OEM re-quote translation guard mismatch: "+locale);
  let next={...content,title:plan.newTitle,description:plan.newDesc,mainHtml:html.split(plan.oldTitle).join(plan.newTitle).split(plan.oldDesc).join(plan.newDesc).split(plan.oldIntro).join(plan.newIntro)};
  for(let i=0;i<plan.oldHeads.length;i++)next.mainHtml=next.mainHtml.split(plan.oldHeads[i]).join(plan.newHeads[i]);
- for(const index of [0,2,5,6]){
+ for(const index of [0,1,2,3,4,5,6]){
   const re=new RegExp('(<section\\b[^>]*id=["\']article-section-'+index+'["\'][\\s\\S]*?<p\\b[^>]*>)([\\s\\S]*?)(</p>)','i');
   const match=next.mainHtml.match(re);
   if(!match)throw Error("Reviewed OEM re-quote section missing: "+locale+" "+index);
-  const note=(match[2].match(/<span\\b[^>]*class=["\'][^"\']*blog-editorial__product-note[^"\']*["\'][\\s\\S]*?<\/span>/i)||[])[0]||"";
+  const note=(match[2].match(/<span\b[^>]*class=["'][^"']*blog-editorial__product-note[^"']*["'][\s\S]*?<\/span>/i)||[])[0]||"";
   next.mainHtml=next.mainHtml.replace(re,(_,open,_body,close)=>open+plan.paras[index]+(note?" "+note:"")+close);
  }
- if(locale==="es")next.mainHtml=next.mainHtml.split("Solicite unidad, inner, caja, cantidad por caja, peso, marcas y etiquetas.").join("Solicite unidad, embalaje interior, caja, cantidad por caja, peso, marcas y etiquetas.");
+ const productNote=ensureDailyOemProductNote(next.mainHtml,locale);
+ if(productNote.state==="changed")next.mainHtml=productNote.html;
  return {content:next,state:"changed"};
+}
+
+function normalizedVisible(value){
+ return decode(value).replace(/[\s.!?。！？:：]+/g," ").trim().toLowerCase();
+}
+
+function repairDuplicateEvidenceHeading(content,resource){
+ const slug=resource?.startsWith("page:/blog/")?resource.slice("page:/blog/".length,-1):"";
+ if(!DAILY_20261229_EVIDENCE_SLUGS.has(slug))return {content,state:"not-targeted"};
+ const html=String(content?.mainHtml||"");
+ const re=/(<section\b[^>]*class=["'][^"']*\bblog-evidence\b[^"']*["'][\s\S]*?<h2\b[^>]*>)([\s\S]*?)(<\/h2>[\s\S]*?<p\b[^>]*>)([\s\S]*?)(<\/p>)/i;
+ const match=html.match(re);
+ if(!match)throw Error("Reviewed evidence section missing: "+slug);
+ const evidenceSection=(html.match(/<section\b[^>]*class=["'][^"']*\bblog-evidence\b[^"']*["'][\s\S]*?<\/section>/i)||[])[0]||"";
+ const heading=normalizedVisible(match[2]);
+ const insight=normalizedVisible(match[4]);
+ const title=normalizedVisible(content?.title||"");
+ if(!heading)return {content,state:"already-correct"};
+ if(heading!==insight&&heading!==title)return {content,state:"already-correct"};
+ const eyebrow=(evidenceSection.match(/<span\b[^>]*class=["'][^"']*\beyebrow\b[^"']*["'][\s\S]*?>([\s\S]*?)<\/span>/i)||[])[1];
+ if(!eyebrow||!decode(eyebrow).trim())throw Error("Reviewed evidence label missing: "+slug);
+ const nextHtml=html.replace(re,(_,open,_oldHeading,between,paragraph,close)=>open+decode(eyebrow)+between+paragraph+close);
+ return {content:{...content,mainHtml:nextHtml},state:"changed"};
 }
 function repairTranslationText(content,locale,resource){
  let prepared=content,changed=false;
@@ -266,6 +354,8 @@ function repairTranslationText(content,locale,resource){
  prepared=sourceRepair.content; changed=sourceRepair.state==="changed";
  const daily=dailyOemRequoteTranslation(prepared,locale,resource);
  prepared=daily.content; changed=changed||daily.state==="changed";
+ const evidenceRepair=repairDuplicateEvidenceHeading(prepared,resource);
+ prepared=evidenceRepair.content; changed=changed||evidenceRepair.state==="changed";
  const repairs=TRANSLATION_TEXT_REPAIRS[locale]||[];
  let serialized=JSON.stringify(prepared);
  for(const [oldValue,newValue] of repairs){
@@ -334,7 +424,7 @@ export async function repairReviewedBlogSource(db){
  const publishedRows=(await db.prepare("SELECT slug,status,content_json FROM xuyi_blog_posts WHERE status='published'").all()).results||[];
  const publishedBySlug=new Map(publishedRows.map(row=>[String(row.slug),row]));
  const postSlugs=[...new Set([...publishedBySlug.keys(),SLUG,...Object.keys(FAQ_REPAIRS),...Object.keys(BUYER_TABLE_REPAIRS),...BOILERPLATE_SLUGS,...FAQ_PAIR_FORMAT_SLUGS])];
- const postPatches=new Map(),states={editorial:{},tables:{},buyerTables:{},faqs:{},boilerplate:{},daily20261228:{}};
+ const postPatches=new Map(),states={editorial:{},tables:{},buyerTables:{},faqs:{},boilerplate:{},daily20261228:{},daily20261229:{}};
  for(const slug of postSlugs){
   const source=publishedBySlug.get(slug)||await db.prepare("SELECT status,content_json FROM xuyi_blog_posts WHERE slug=?").bind(slug).first();
   if(!source||source.status!=="published")throw Error("Reviewed Blog source is not published: "+slug);
@@ -391,6 +481,11 @@ export async function repairReviewedBlogSource(db){
    states.daily20261228[slug]=dailyPatch.state;
    if(dailyPatch.changed){post=dailyPatch.next;changed=true;}
   }
+   const daily20261229Patch=daily20261229SourcePatch(post);
+   if(daily20261229Patch.state!=="not-targeted"){
+    states.daily20261229[slug]=daily20261229Patch.state;
+    if(daily20261229Patch.changed){post=daily20261229Patch.next;changed=true;}
+   }
   const oemPatch=dailyOemRequoteSourcePatch(post);
   if(oemPatch.state!=="not-targeted"){
    states.dailyOemRequoteSource=states.dailyOemRequoteSource||{};

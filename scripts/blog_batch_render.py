@@ -6,6 +6,32 @@ from blog_content_normalization import dedupe_section_paragraphs
 from blog_batch_input import BLOG_BYLINES, esc, ui
 
 
+def _normalized_evidence_text(value: str) -> str:
+    """Normalize short visible evidence text for duplicate-heading checks."""
+    return " ".join(str(value or "").strip().rstrip(".!?。！？").split()).casefold()
+
+
+def evidence_heading(data, evidence) -> str:
+    """Return a useful source heading without repeating the first conclusion.
+
+    Reviewed batches sometimes use the same one-sentence buyer conclusion for
+    ``editorialEvidence.title`` and ``editorialEvidence.insight``.  The old
+    renderer then split the insight and printed the same sentence as both the
+    H2 and the following paragraph.  Keep the conclusion as body evidence, but
+    use the existing localized UI label as the heading when the two values are
+    the same.
+    """
+    insight = str(evidence.get("insight") or "").strip()
+    title = str(evidence.get("title") or data.get("title") or "").strip()
+    first_sentence = insight.split(".", 1)[0].split("。", 1)[0].strip()
+    if (
+        _normalized_evidence_text(insight) == _normalized_evidence_text(first_sentence)
+        or _normalized_evidence_text(first_sentence) == _normalized_evidence_text(title)
+    ):
+        return str(ui(data, "sourceCheckedNotes", "SOURCE-CHECKED BUYER NOTES"))
+    return first_sentence or str(ui(data, "sourceCheckedNotes", "SOURCE-CHECKED BUYER NOTES"))
+
+
 def localized_product_note(post, locale, prefixes, section_index):
     for note in post.get("product_notes", []):
         if int(note.get("section", -1)) != section_index:
@@ -74,7 +100,7 @@ def main_html(post, locale, data, prefixes, source_locale):
         body += '<section class="blog-section" id="article-section-' + str(i) + '"><h2>' + esc(heading) + '</h2><p>' + esc(paragraph) + localized_product_note(post, locale, prefixes, i) + '</p></section>'
     ev = data.get("evidence") or post["evidence"]
     body += ('<section class="blog-evidence" id="primary-sources" aria-labelledby="primary-sources-heading"><span class="eyebrow">' + esc(ui(data, "sourceCheckedNotes", "SOURCE-CHECKED BUYER NOTES"))
-             + '</span><h2 id="primary-sources-heading">' + esc(ev["insight"].split(".")[0]) + '</h2><p>' + esc(ev["insight"]) + '</p><p><strong>' + esc(ui(data, "practicalNextStep", "Practical next step:")) + '</strong> ' + esc(ev["next_step"]) + '</p><h3>' + esc(ui(data, "primaryReferences", "Primary references")) + '</h3><ul>')
+             + '</span><h2 id="primary-sources-heading">' + esc(evidence_heading(data, ev)) + '</h2><p>' + esc(ev["insight"]) + '</p><p><strong>' + esc(ui(data, "practicalNextStep", "Practical next step:")) + '</strong> ' + esc(ev["next_step"]) + '</p><h3>' + esc(ui(data, "primaryReferences", "Primary references")) + '</h3><ul>')
     for i, ref in enumerate(ev["sources"]):
         label = data["sourceLabels"][i] if i < len(data["sourceLabels"]) else ref["label"]
         body += '<li><a href="' + esc(ref["url"]) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + ' ↗</a></li>'

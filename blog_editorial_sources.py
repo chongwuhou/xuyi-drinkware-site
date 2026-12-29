@@ -20,6 +20,16 @@ BLOG_DEPTH = {
 }
 
 
+def _evidence_heading(evidence: dict) -> str:
+    title = str(evidence.get("title") or "").strip()
+    insight = str(evidence.get("insight") or "").strip()
+    first_sentence = re.split(r"[.!?。！？]", insight, maxsplit=1)[0].strip()
+    normalize = lambda value: re.sub(r"[\s.!?。！？:：]+", " ", str(value or "")).strip().casefold()
+    if normalize(title) in {normalize(insight), normalize(first_sentence)}:
+        return "SOURCE-CHECKED BUYER NOTES"
+    return title or "SOURCE-CHECKED BUYER NOTES"
+
+
 def render_primary_evidence(slug):
     evidence = GUIDES.get(slug, {}).get("editorialEvidence")
     if not evidence:
@@ -28,7 +38,7 @@ def render_primary_evidence(slug):
         '<section class="blog-evidence" id="primary-sources" '
         'aria-labelledby="primary-sources-heading"><span class="eyebrow">'
         'SOURCE-CHECKED BUYER NOTES</span><h2 id="primary-sources-heading">'
-        + e(evidence["title"])
+        + e(_evidence_heading(evidence))
         + '</h2><p>'
         + e(evidence["insight"])
         + '</p><p><strong>Practical next step:</strong> '

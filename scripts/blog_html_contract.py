@@ -66,6 +66,10 @@ def _visible_text(value: str) -> str:
     return re.sub(r"\s+", " ", html_lib.unescape(value)).strip()
 
 
+def _normalized_visible_text(value: str) -> str:
+    return re.sub(r"[\s.!?。！？:：]+", " ", _visible_text(value)).strip().casefold()
+
+
 def extract_faq_pairs(html: str) -> list[tuple[str, str]]:
     """Return visible Blog FAQ pairs in DOM order."""
     match = re.search(
@@ -164,6 +168,22 @@ def validate_blog_html_contract(
             raise ValueError(f"{slug} {locale} section {index} has an empty H2")
         if not any(_visible_text(paragraph) for paragraph in paragraphs):
             raise ValueError(f"{slug} {locale} section {index} has an empty main paragraph")
+
+    evidence_match = re.search(
+        r'<section\b[^>]*class=["\'][^"\']*\bblog-evidence\b[^"\']*["\'][^>]*>.*?</section>',
+        html or "",
+        re.IGNORECASE | re.DOTALL,
+    )
+    if evidence_match:
+        heading = _H2_RE.search(evidence_match.group(0))
+        paragraphs = _P_RE.findall(evidence_match.group(0))
+        if heading and paragraphs:
+            heading_text = _normalized_visible_text(heading.group(1))
+            insight_text = _normalized_visible_text(paragraphs[0])
+            if heading_text and heading_text == insight_text:
+                raise ValueError(
+                    f"{slug} {locale} source heading repeats the first evidence conclusion"
+                )
 
     related = _RELATED_RE.search(html or "")
     hrefs = []
