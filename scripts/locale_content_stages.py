@@ -281,20 +281,20 @@ def dedupe_blog_evidence_heading(body, route):
         return body
 
     section_pattern = re.compile(
-        r'<section\\b[^>]*class=["\\'][^"\\']*\\bblog-evidence\\b[^"\\']*["\\'][^>]*>[\\s\\S]*?</section>',
+        r'<section\b[^>]*class=["\'][^"\']*\bblog-evidence\b[^"\']*["\'][^>]*>[\s\S]*?</section>',
         re.I,
     )
     pair_pattern = re.compile(
-        r'(<span\\b[^>]*class=["\\'][^"\\']*\\beyebrow\\b[^"\\']*["\\'][^>]*>)'
-        r'([\\s\\S]*?)'
-        r'(</span>)(\\s*)'
-        r'(<h2\\b[^>]*>)([\\s\\S]*?)(</h2>)',
+        r'(<span\b[^>]*class=["\'][^"\']*\beyebrow\b[^"\']*["\'][^>]*>)'
+        r'([\s\S]*?)'
+        r'(</span>)(\s*)'
+        r'(<h2\b[^>]*>)([\s\S]*?)(</h2>)',
         re.I,
     )
 
     def normalized_visible(value):
         visible = html.unescape(re.sub(r"<[^>]+>", " ", value))
-        return re.sub(r"[\\s.!?。！？:：]+", " ", visible).strip().casefold()
+        return re.sub(r"[\s.!?。！？:：]+", " ", visible).strip().casefold()
 
     def replace_section(section_match):
         section = section_match.group(0)
