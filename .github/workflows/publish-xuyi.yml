@@ -72,6 +72,7 @@ jobs:
       build_needed: ${{ steps.plan.outputs.needed }}
       publish_revision: ${{ steps.release-meta.outputs.revision }}
       blog_batch_path: ${{ steps.blog-batch.outputs.path }}
+      blog_repair_requested: ${{ steps.blog-repair.outputs.requested }}
       migration_pending: ${{ steps.source-migration-before.outputs.pending }}
       localized_migration_pending: ${{ steps.localized-source-migration-before.outputs.pending }}
       product_editorial_migration_pending: ${{ steps.product-editorial-source-migration-before.outputs.pending }}
@@ -165,6 +166,19 @@ jobs:
           if [ -z "$batch_path" ]; then echo "A reviewed batch path is required for manual Blog publishing" >&2; exit 2; fi
           python scripts/publish_blog_batch.py "$batch_path"
 
+      - name: Source / Resolve guarded Blog repair marker
+        id: blog-repair
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_EVENT_NAME" = "push" ] && git show -s --format=%B "$GITHUB_SHA" | grep -Fxq 'XUYI_BLOG_REPAIR: reviewed'; then
+            echo "requested=true" >> "$GITHUB_OUTPUT"
+            echo "Guarded Blog source repair selected by explicit commit marker"
+          else
+            echo "requested=false" >> "$GITHUB_OUTPUT"
+            echo "No guarded Blog source repair selected"
+          fi
+
 
       - name: Source / Prepare stable IndexNow ownership key
         if: steps.credential.outputs.ready == 'true'
@@ -189,7 +203,7 @@ jobs:
             | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const j=JSON.parse(s);if(!j.success||j.result?.name!=='xuyi-drinkware-site')throw new Error('XUYI project identity mismatch');const c=j.result?.source?.config||{};if(c.production_deployments_enabled!==false||c.preview_deployment_setting!=='none')throw new Error('Disable old Git auto deploy for XUYI before enabling the CI publisher');console.log('One controlled production publisher verified')})"
       - name: Source / Apply guarded Blog source migrations before build
         id: source-migration-before
-        if: steps.credential.outputs.ready == 'true' && github.event_name == 'workflow_dispatch' && inputs.run_source_migrations == true
+        if: steps.credential.outputs.ready == 'true' && ((github.event_name == 'workflow_dispatch' && inputs.run_source_migrations == true) || (github.event_name == 'push' && steps.blog-repair.outputs.requested == 'true'))
         shell: bash
         run: |
           set +e
@@ -453,7 +467,7 @@ jobs:
           exit 1
       - name: Online / Apply guarded Blog source migration after Pages deployment
         id: source-migration-after
-        if: github.event_name == 'workflow_dispatch' && inputs.run_source_migrations == true
+        if: (github.event_name == 'workflow_dispatch' && inputs.run_source_migrations == true) || (github.event_name == 'push' && needs.build-and-validate.outputs.blog_repair_requested == 'true')
         run: python scripts/repair_blog_source.py
       - name: Online / Apply guarded localized source migration after Pages deployment
         id: localized-source-migration-after

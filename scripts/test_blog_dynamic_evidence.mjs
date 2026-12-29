@@ -31,6 +31,22 @@ for(const [slug,evidence] of Object.entries(EVIDENCE)){
 const other=blogHtml({slug:"independent-buyer-guide",title:"Unrelated Blog",description:"Other content",cover:"/media/ppt/slide-030.webp",intro:"Original text",updated:"2026-10-08",sections:[],checklist:[],faqs:[]});
 assert(!other.includes("id=\"primary-sources\""));
 
+const duplicateEvidencePost={
+ slug:"duplicate-evidence-heading",title:"A reorder sheet is a control document, not a copied old quote.",
+ description:"A reviewed buyer note.",cover:"/media/ppt/slide-030.webp",updated:"2026-10-08",
+ intro:"Original text",sections:[],checklist:[],faqs:[],
+ editorialEvidence:{
+  title:"A reorder sheet is a control document, not a copied old quote.",
+  insight:"A reorder sheet is a control document, not a copied old quote.",
+  next_step:"Compare the current sheet with the retained approval sample.",
+  sources:[{label:"ASQ check sheet",url:"https://asq.org/quality-resources/check-sheet"}]
+ }
+};
+const duplicateBody=blogHtml(duplicateEvidencePost);
+assert(duplicateBody.includes('<h2 id="primary-sources-heading">SOURCE-CHECKED BUYER NOTES</h2>'));
+const duplicateEvidenceSection=duplicateBody.match(/<section class="blog-evidence"[\s\S]*?<\/section>/)?.[0]||"";
+assert.equal((duplicateEvidenceSection.match(/A reorder sheet is a control document, not a copied old quote\./g)||[]).length,1);
+
 const ownerChangedPost={
  slug:"owner-changed-cover",title:"Independent factory buying guide",description:"Buyer references",
  cover:"/media/ppt/slide-030.webp",updated:"2026-10-09",

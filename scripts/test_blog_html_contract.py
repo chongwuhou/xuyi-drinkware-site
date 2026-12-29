@@ -3,7 +3,13 @@
 # This file is intentionally under scripts/ so the standard release gate runs it.
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
 from blog_html_contract import validate_blog_html_contract
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from blog_batch_render import evidence_heading
 
 
 def page(*, empty_index: int | None = None, related=None, english_step=False, english_defaults=False) -> str:
@@ -213,6 +219,37 @@ def test_english_default_ui_rejected_for_non_english() -> None:
     raise AssertionError("English default Blog UI leaked into a non-English page")
 
 
+def test_duplicate_evidence_heading_is_rejected() -> None:
+    html = page(related=["one", "two", "three"]) + (
+        '<section class="blog-evidence" id="primary-sources">'
+        '<span class="eyebrow">SOURCE-CHECKED BUYER NOTES</span>'
+        '<h2>Same conclusion</h2><p>Same conclusion.</p></section>'
+    )
+    try:
+        validate_blog_html_contract(
+            html,
+            slug="fixture",
+            locale="en",
+            locale_prefix="",
+            expected_related_slugs=["one", "two", "three"],
+        )
+    except ValueError:
+        return
+    raise AssertionError("duplicate evidence heading was accepted")
+
+
+def test_renderer_uses_localized_source_label_for_duplicate_conclusion() -> None:
+    data = {
+        "title": "A reorder sheet is a control document",
+        "ui": {"sourceCheckedNotes": "NOTAS DE COMPRA CON FUENTES"},
+    }
+    evidence = {
+        "title": "A reorder sheet is a control document",
+        "insight": "A reorder sheet is a control document.",
+    }
+    assert evidence_heading(data, evidence) == "NOTAS DE COMPRA CON FUENTES"
+
+
 if __name__ == "__main__":
     test_valid_contract()
     test_empty_section_rejected()
@@ -222,5 +259,7 @@ if __name__ == "__main__":
     test_reviewed_sources_reject_noncanonical_origin()
     test_visible_and_schema_faq_must_match()
     test_reviewed_contract_requires_faq_and_checklist()
+    test_duplicate_evidence_heading_is_rejected()
+    test_renderer_uses_localized_source_label_for_duplicate_conclusion()
     print("XUYI_BLOG_HTML_CONTRACT_PASSED")
 
