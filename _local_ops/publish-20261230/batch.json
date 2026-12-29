@@ -171,16 +171,16 @@
         "next_step": "Ask for an itemized tool scope and connect every paid item to a drawing, sample, owner and transfer rule before approving the development charge.",
         "sources": [
           {
-            "label": "Custom bottle mold questions: ownership and storage",
-            "url": "https://santaclaracontainers.com/insights/creating-custom-bottle-mold/"
+            "label": "ISO quality management and documented process control",
+            "url": "https://www.iso.org/quality-management"
           },
           {
-            "label": "OEM water bottle tooling ownership framework",
-            "url": "https://www.dillerbottle.com/info/water-bottle-tooling-ownership.html"
+            "label": "ISO 9001 process approach and change evidence",
+            "url": "https://www.iso.org/insights/iso-9001-explained"
           },
           {
-            "label": "Custom bottle molding and tooling scope guide",
-            "url": "https://www.jarsking.com/custom-bottle-molding-tooling-guide/"
+            "label": "ASQ supplier auditing and objective evidence",
+            "url": "https://asq.org/quality-resources/auditing"
           }
         ]
       },
@@ -190,16 +190,16 @@
         "next_step": "Ask for an itemized tool scope and connect every paid item to a drawing, sample, owner and transfer rule before approving the development charge.",
         "sources": [
           {
-            "label": "Custom bottle mold questions: ownership and storage",
-            "url": "https://santaclaracontainers.com/insights/creating-custom-bottle-mold/"
+            "label": "ISO quality management and documented process control",
+            "url": "https://www.iso.org/quality-management"
           },
           {
-            "label": "OEM water bottle tooling ownership framework",
-            "url": "https://www.dillerbottle.com/info/water-bottle-tooling-ownership.html"
+            "label": "ISO 9001 process approach and change evidence",
+            "url": "https://www.iso.org/insights/iso-9001-explained"
           },
           {
-            "label": "Custom bottle molding and tooling scope guide",
-            "url": "https://www.jarsking.com/custom-bottle-molding-tooling-guide/"
+            "label": "ASQ supplier auditing and objective evidence",
+            "url": "https://asq.org/quality-resources/auditing"
           }
         ]
       },
@@ -311,23 +311,23 @@
             "next_step": "Pida un alcance por pieza y relacione cada pago con un dibujo, una muestra, un propietario y una regla de transferencia.",
             "sources": [
               {
-                "label": "Preguntas sobre moldes de botellas",
-                "url": "https://santaclaracontainers.com/insights/creating-custom-bottle-mold/"
+                "label": "Gestión de calidad ISO y control documentado",
+                "url": "https://www.iso.org/quality-management"
               },
               {
-                "label": "Propiedad del utillaje para botellas OEM",
-                "url": "https://www.dillerbottle.com/info/water-bottle-tooling-ownership.html"
+                "label": "Proceso ISO 9001 y evidencia de cambios",
+                "url": "https://www.iso.org/insights/iso-9001-explained"
               },
               {
-                "label": "Alcance de moldes para botellas personalizadas",
-                "url": "https://www.jarsking.com/custom-bottle-molding-tooling-guide/"
+                "label": "Auditoría de proveedores y evidencia objetiva ASQ",
+                "url": "https://asq.org/quality-resources/auditing"
               }
             ]
           },
           "sourceLabels": [
-            "Moldes de botellas: propiedad y almacenamiento",
-            "Propiedad del utillaje OEM",
-            "Alcance del molde de botella personalizada"
+            "Gestión de calidad ISO y control documentado",
+            "Proceso ISO 9001 y evidencia de cambios",
+            "Auditoría de proveedores y evidencia objetiva ASQ"
           ],
           "ui": {
             "home": "Inicio",
@@ -460,23 +460,23 @@
             "next_step": "Peça o escopo por peça e ligue cada pagamento a desenho, amostra, proprietário e regra de transferência antes de aprovar o desenvolvimento.",
             "sources": [
               {
-                "label": "Perguntas sobre molde de garrafa: propriedade e armazenamento",
-                "url": "https://santaclaracontainers.com/insights/creating-custom-bottle-mold/"
+                "label": "Gestão da qualidade ISO e controle documentado",
+                "url": "https://www.iso.org/quality-management"
               },
               {
-                "label": "Estrutura de propriedade de ferramental OEM",
-                "url": "https://www.dillerbottle.com/info/water-bottle-tooling-ownership.html"
+                "label": "Abordagem de processo ISO 9001 e evidência de mudanças",
+                "url": "https://www.iso.org/insights/iso-9001-explained"
               },
               {
-                "label": "Escopo de moldagem de garrafa personalizada",
-                "url": "https://www.jarsking.com/custom-bottle-molding-tooling-guide/"
+                "label": "Auditoria de fornecedores e evidência objetiva ASQ",
+                "url": "https://asq.org/quality-resources/auditing"
               }
             ]
           },
           "sourceLabels": [
-            "Perguntas sobre molde de garrafa: propriedade e armazenamento",
-            "Estrutura de propriedade de ferramental OEM",
-            "Escopo de moldagem de garrafa personalizada"
+            "Gestão da qualidade ISO e controle documentado",
+            "Abordagem de processo ISO 9001 e evidência de mudanças",
+            "Auditoria de fornecedores e evidência objetiva ASQ"
           ],
           "ui": {
             "home": "Início",
@@ -609,23 +609,23 @@
             "next_step": "Попросите состав по деталям и свяжите оплату с чертежом, образцом, владельцем и правилом передачи.",
             "sources": [
               {
-                "label": "Вопросы о форме бутылки: собственность и хранение",
-                "url": "https://santaclaracontainers.com/insights/creating-custom-bottle-mold/"
+                "label": "Управление качеством ISO и документированный контроль",
+                "url": "https://www.iso.org/quality-management"
               },
               {
-                "label": "Система собственности OEM-оснастки",
-                "url": "https://www.dillerbottle.com/info/water-bottle-tooling-ownership.html"
+                "label": "Процессный подход ISO 9001 и доказательства изменений",
+                "url": "https://www.iso.org/insights/iso-9001-explained"
               },
               {
-                "label": "Руководство по составу формы",
-                "url": "https://www.jarsking.com/custom-bottle-molding-tooling-guide/"
+                "label": "Аудит поставщиков ASQ и объективные доказательства",
+                "url": "https://asq.org/quality-resources/auditing"
               }
             ]
           },
           "sourceLabels": [
-            "Вопросы о форме бутылки: собственность и хранение",
-            "Система собственности OEM-оснастки",
-            "Руководство по составу формы"
+            "Управление качеством ISO и документированный контроль",
+            "Процессный подход ISO 9001 и доказательства изменений",
+            "Аудит поставщиков ASQ и объективные доказательства"
           ],
           "ui": {
             "home": "Главная",
@@ -758,23 +758,23 @@
             "next_step": "Parça bazlı kapsam isteyin ve her ödemeyi çizim, numune, sahip ve devir kuralına bağlayın.",
             "sources": [
               {
-                "label": "Perguntas sobre molde de garrafa",
-                "url": "https://santaclaracontainers.com/insights/creating-custom-bottle-mold/"
+                "label": "ISO kalite yönetimi ve dokümante süreç kontrolü",
+                "url": "https://www.iso.org/quality-management"
               },
               {
-                "label": "Propriedade de ferramental OEM",
-                "url": "https://www.dillerbottle.com/info/water-bottle-tooling-ownership.html"
+                "label": "ISO 9001 proses yaklaşımı ve değişiklik kanıtı",
+                "url": "https://www.iso.org/insights/iso-9001-explained"
               },
               {
-                "label": "Escopo de molde personalizado",
-                "url": "https://www.jarsking.com/custom-bottle-molding-tooling-guide/"
+                "label": "ASQ tedarikçi denetimi ve objektif kanıt",
+                "url": "https://asq.org/quality-resources/auditing"
               }
             ]
           },
           "sourceLabels": [
-            "Perguntas sobre molde de garrafa",
-            "Propriedade de ferramental OEM",
-            "Escopo de molde personalizado"
+            "ISO kalite yönetimi ve dokümante süreç kontrolü",
+            "ISO 9001 proses yaklaşımı ve değişiklik kanıtı",
+            "ASQ tedarikçi denetimi ve objektif kanıt"
           ],
           "ui": {
             "home": "Ana sayfa",
@@ -1031,16 +1031,16 @@
         "next_step": "Send the supplier the exact configuration and audit questions first, then record each observation as verified, documented or still open.",
         "sources": [
           {
-            "label": "B2B custom drinkware manufacturer audit checklist",
-            "url": "https://www.bluegreendrinkware.com/www-bluegreendrinkware-com-blog-oem-odm-custom-drinkware-manufacturing-checklist"
+            "label": "ASQ supplier auditing and objective evidence",
+            "url": "https://asq.org/quality-resources/auditing"
           },
           {
-            "label": "Wholesale drinkware QC and documentation framework",
-            "url": "https://frozl.com/stainless-steel-water-bottles-wholesale-aql-qc-documentation/"
+            "label": "ISO quality management and documented responsibilities",
+            "url": "https://www.iso.org/quality-management"
           },
           {
-            "label": "Water bottle compliance documents by market",
-            "url": "https://www.dillerbottle.com/info/water-bottle-compliance-documents.html"
+            "label": "ISO quality management principles",
+            "url": "https://www.iso.org/quality-management/principles"
           }
         ]
       },
@@ -1050,16 +1050,16 @@
         "next_step": "Send the supplier the exact configuration and audit questions first, then record each observation as verified, documented or still open.",
         "sources": [
           {
-            "label": "B2B custom drinkware manufacturer audit checklist",
-            "url": "https://www.bluegreendrinkware.com/www-bluegreendrinkware-com-blog-oem-odm-custom-drinkware-manufacturing-checklist"
+            "label": "ASQ supplier auditing and objective evidence",
+            "url": "https://asq.org/quality-resources/auditing"
           },
           {
-            "label": "Wholesale drinkware QC and documentation framework",
-            "url": "https://frozl.com/stainless-steel-water-bottles-wholesale-aql-qc-documentation/"
+            "label": "ISO quality management and documented responsibilities",
+            "url": "https://www.iso.org/quality-management"
           },
           {
-            "label": "Water bottle compliance documents by market",
-            "url": "https://www.dillerbottle.com/info/water-bottle-compliance-documents.html"
+            "label": "ISO quality management principles",
+            "url": "https://www.iso.org/quality-management/principles"
           }
         ]
       },
@@ -1171,23 +1171,23 @@
             "next_step": "Envíe primero la configuración exacta y las preguntas; después clasifique cada punto como verificado, documentado o pendiente.",
             "sources": [
               {
-                "label": "Lista B2B para auditar un fabricante de drinkware",
-                "url": "https://www.bluegreendrinkware.com/www-bluegreendrinkware-com-blog-oem-odm-custom-drinkware-manufacturing-checklist"
+                "label": "Auditoría de proveedores y evidencia ASQ",
+                "url": "https://asq.org/quality-resources/auditing"
               },
               {
-                "label": "Marco de QC y documentos para pedidos al por mayor",
-                "url": "https://frozl.com/stainless-steel-water-bottles-wholesale-aql-qc-documentation/"
+                "label": "Gestión de calidad ISO y responsabilidades documentadas",
+                "url": "https://www.iso.org/quality-management"
               },
               {
-                "label": "Documentos de cumplimiento por mercado",
-                "url": "https://www.dillerbottle.com/info/water-bottle-compliance-documents.html"
+                "label": "Principios de gestión de calidad ISO",
+                "url": "https://www.iso.org/quality-management/principles"
               }
             ]
           },
           "sourceLabels": [
-            "Lista de auditoría de fabricante B2B",
-            "Marco de QC y documentación",
-            "Documentos de cumplimiento por mercado"
+            "Auditoría de proveedores y evidencia ASQ",
+            "Gestión de calidad ISO y responsabilidades documentadas",
+            "Principios de gestión de calidad ISO"
           ],
           "ui": {
             "home": "Inicio",
@@ -1320,23 +1320,23 @@
             "next_step": "Envie primeiro a configuração e as perguntas; depois classifique cada ponto como verificado, documentado ou pendente.",
             "sources": [
               {
-                "label": "Checklist B2B para auditar fabricante de drinkware",
-                "url": "https://www.bluegreendrinkware.com/www-bluegreendrinkware-com-blog-oem-odm-custom-drinkware-manufacturing-checklist"
+                "label": "Auditoria de fornecedores e evidência ASQ",
+                "url": "https://asq.org/quality-resources/auditing"
               },
               {
-                "label": "Estrutura de QC e documentos para atacado",
-                "url": "https://frozl.com/stainless-steel-water-bottles-wholesale-aql-qc-documentation/"
+                "label": "Gestão da qualidade ISO e responsabilidades documentadas",
+                "url": "https://www.iso.org/quality-management"
               },
               {
-                "label": "Documentos de conformidade por mercado",
-                "url": "https://www.dillerbottle.com/info/water-bottle-compliance-documents.html"
+                "label": "Princípios de gestão da qualidade ISO",
+                "url": "https://www.iso.org/quality-management/principles"
               }
             ]
           },
           "sourceLabels": [
-            "Checklist B2B para auditar fabricante de drinkware",
-            "Estrutura de QC e documentos para atacado",
-            "Documentos de conformidade por mercado"
+            "Auditoria de fornecedores e evidência ASQ",
+            "Gestão da qualidade ISO e responsabilidades documentadas",
+            "Princípios de gestão da qualidade ISO"
           ],
           "ui": {
             "home": "Início",
@@ -1469,23 +1469,23 @@
             "next_step": "Сначала отправьте конфигурацию и вопросы, затем классифицируйте пункт как подтверждённый, документированный или открытый.",
             "sources": [
               {
-                "label": "B2B-аудит производителя drinkware",
-                "url": "https://www.bluegreendrinkware.com/www-bluegreendrinkware-com-blog-oem-odm-custom-drinkware-manufacturing-checklist"
+                "label": "Аудит поставщиков ASQ и объективные доказательства",
+                "url": "https://asq.org/quality-resources/auditing"
               },
               {
-                "label": "QC и документы для оптового заказа",
-                "url": "https://frozl.com/stainless-steel-water-bottles-wholesale-aql-qc-documentation/"
+                "label": "Управление качеством ISO и документированные обязанности",
+                "url": "https://www.iso.org/quality-management"
               },
               {
-                "label": "Документы соответствия по рынку",
-                "url": "https://www.dillerbottle.com/info/water-bottle-compliance-documents.html"
+                "label": "Принципы управления качеством ISO",
+                "url": "https://www.iso.org/quality-management/principles"
               }
             ]
           },
           "sourceLabels": [
-            "B2B-аудит производителя drinkware",
-            "QC и документы для оптового заказа",
-            "Документы соответствия по рынку"
+            "Аудит поставщиков ASQ и объективные доказательства",
+            "Управление качеством ISO и документированные обязанности",
+            "Принципы управления качеством ISO"
           ],
           "ui": {
             "home": "Главная",
@@ -1618,23 +1618,23 @@
             "next_step": "Önce tam konfigürasyonu ve soruları gönderin; sonra her noktayı doğrulandı, belgelendi veya bekliyor olarak sınıflandırın.",
             "sources": [
               {
-                "label": "Auditoria B2B de fabricante",
-                "url": "https://www.bluegreendrinkware.com/www-bluegreendrinkware-com-blog-oem-odm-custom-drinkware-manufacturing-checklist"
+                "label": "ASQ tedarikçi denetimi ve objektif kanıt",
+                "url": "https://asq.org/quality-resources/auditing"
               },
               {
-                "label": "QC e documentos de atacado",
-                "url": "https://frozl.com/stainless-steel-water-bottles-wholesale-aql-qc-documentation/"
+                "label": "ISO kalite yönetimi ve dokümante sorumluluklar",
+                "url": "https://www.iso.org/quality-management"
               },
               {
-                "label": "Documentos de conformidade por mercado",
-                "url": "https://www.dillerbottle.com/info/water-bottle-compliance-documents.html"
+                "label": "ISO kalite yönetimi ilkeleri",
+                "url": "https://www.iso.org/quality-management/principles"
               }
             ]
           },
           "sourceLabels": [
-            "Auditoria B2B de fabricante",
-            "QC e documentos de atacado",
-            "Documentos de conformidade por mercado"
+            "ASQ tedarikçi denetimi ve objektif kanıt",
+            "ISO kalite yönetimi ve dokümante sorumluluklar",
+            "ISO kalite yönetimi ilkeleri"
           ],
           "ui": {
             "home": "Ana sayfa",
@@ -1891,16 +1891,16 @@
         "next_step": "Approve one complete configuration, record its limits and reopen the review whenever the bottle, component, artwork, pack or destination changes.",
         "sources": [
           {
-            "label": "Water bottle packaging and master-carton planning",
-            "url": "https://waterbottleworks.com/guide/customization/water-bottle-packaging/"
+            "label": "GS1 GTIN product identification",
+            "url": "https://support.gs1.org/support/solutions/articles/43000734283-what-is-the-global-trade-item-number-gtin-"
           },
           {
-            "label": "Custom drinkware packaging and packed-sample guidance",
-            "url": "https://bgdrinkware.com/packaging/"
+            "label": "GS1 barcode and trade-item variation rules",
+            "url": "https://support.gs1.org/support/solutions/articles/43000734137-what-is-the-gs1-barcode-commonly-used-for-trade-item-identification"
           },
           {
-            "label": "Custom water bottle packaging sample approval guide",
-            "url": "https://insulflaskio.com/custom-water-bottle-packaging-samples/"
+            "label": "FEFCO corrugated packaging design code",
+            "url": "https://www.fefco.org/sites/default/files/FEFCO%20Code_WEB_Secured-LR.pdf"
           }
         ]
       },
@@ -1910,16 +1910,16 @@
         "next_step": "Approve one complete configuration, record its limits and reopen the review whenever the bottle, component, artwork, pack or destination changes.",
         "sources": [
           {
-            "label": "Water bottle packaging and master-carton planning",
-            "url": "https://waterbottleworks.com/guide/customization/water-bottle-packaging/"
+            "label": "GS1 GTIN product identification",
+            "url": "https://support.gs1.org/support/solutions/articles/43000734283-what-is-the-global-trade-item-number-gtin-"
           },
           {
-            "label": "Custom drinkware packaging and packed-sample guidance",
-            "url": "https://bgdrinkware.com/packaging/"
+            "label": "GS1 barcode and trade-item variation rules",
+            "url": "https://support.gs1.org/support/solutions/articles/43000734137-what-is-the-gs1-barcode-commonly-used-for-trade-item-identification"
           },
           {
-            "label": "Custom water bottle packaging sample approval guide",
-            "url": "https://insulflaskio.com/custom-water-bottle-packaging-samples/"
+            "label": "FEFCO corrugated packaging design code",
+            "url": "https://www.fefco.org/sites/default/files/FEFCO%20Code_WEB_Secured-LR.pdf"
           }
         ]
       },
@@ -2031,23 +2031,23 @@
             "next_step": "Apruebe una configuración completa, registre sus límites y reabra la revisión cuando cambien botella, componente, arte, pack o destino.",
             "sources": [
               {
-                "label": "Planificación de embalaje y cajas maestras",
-                "url": "https://waterbottleworks.com/guide/customization/water-bottle-packaging/"
+                "label": "Identificación de producto GTIN de GS1",
+                "url": "https://support.gs1.org/support/solutions/articles/43000734283-what-is-the-global-trade-item-number-gtin-"
               },
               {
-                "label": "Embalaje personalizado para drinkware",
-                "url": "https://bgdrinkware.com/packaging/"
+                "label": "Código de barras GS1 y variantes comerciales",
+                "url": "https://support.gs1.org/support/solutions/articles/43000734137-what-is-the-gs1-barcode-commonly-used-for-trade-item-identification"
               },
               {
-                "label": "Aprobación de muestras de embalaje",
-                "url": "https://insulflaskio.com/custom-water-bottle-packaging-samples/"
+                "label": "Código FEFCO para diseños de embalaje corrugado",
+                "url": "https://www.fefco.org/sites/default/files/FEFCO%20Code_WEB_Secured-LR.pdf"
               }
             ]
           },
           "sourceLabels": [
-            "Plan de embalaje y caja maestra",
-            "Embalaje personalizado para drinkware",
-            "Aprobación de muestras de embalaje"
+            "Identificación de producto GTIN de GS1",
+            "Código de barras GS1 y variantes comerciales",
+            "Código FEFCO para diseños de embalaje corrugado"
           ],
           "ui": {
             "home": "Inicio",
@@ -2180,23 +2180,23 @@
             "next_step": "Aprove uma configuração completa, registre seus limites e reabra a revisão quando mudar garrafa, componente, arte, pack ou destino.",
             "sources": [
               {
-                "label": "Planejamento de embalagem e caixa master",
-                "url": "https://waterbottleworks.com/guide/customization/water-bottle-packaging/"
+                "label": "Identificação do produto GTIN da GS1",
+                "url": "https://support.gs1.org/support/solutions/articles/43000734283-what-is-the-global-trade-item-number-gtin-"
               },
               {
-                "label": "Embalagem personalizada para drinkware",
-                "url": "https://bgdrinkware.com/packaging/"
+                "label": "Código de barras GS1 e variações do item comercial",
+                "url": "https://support.gs1.org/support/solutions/articles/43000734137-what-is-the-gs1-barcode-commonly-used-for-trade-item-identification"
               },
               {
-                "label": "Aprovação de amostras de embalagem",
-                "url": "https://insulflaskio.com/custom-water-bottle-packaging-samples/"
+                "label": "Código FEFCO para projetos de embalagem de cartão",
+                "url": "https://www.fefco.org/sites/default/files/FEFCO%20Code_WEB_Secured-LR.pdf"
               }
             ]
           },
           "sourceLabels": [
-            "Planejamento de embalagem e caixa master",
-            "Embalagem personalizada para drinkware",
-            "Aprovação de amostras de embalagem"
+            "Identificação do produto GTIN da GS1",
+            "Código de barras GS1 e variações do item comercial",
+            "Código FEFCO para projetos de embalagem de cartão"
           ],
           "ui": {
             "home": "Início",
@@ -2329,23 +2329,23 @@
             "next_step": "Утвердите полную конфигурацию, запишите границы и откройте проверку при изменении бутылки, компонента, макета, pack или назначения.",
             "sources": [
               {
-                "label": "Планирование упаковки и мастер-короба",
-                "url": "https://waterbottleworks.com/guide/customization/water-bottle-packaging/"
+                "label": "Идентификация товара GTIN GS1",
+                "url": "https://support.gs1.org/support/solutions/articles/43000734283-what-is-the-global-trade-item-number-gtin-"
               },
               {
-                "label": "Индивидуальная упаковка drinkware",
-                "url": "https://bgdrinkware.com/packaging/"
+                "label": "Штрихкод GS1 и правила вариантов товара",
+                "url": "https://support.gs1.org/support/solutions/articles/43000734137-what-is-the-gs1-barcode-commonly-used-for-trade-item-identification"
               },
               {
-                "label": "Согласование образца упаковки",
-                "url": "https://insulflaskio.com/custom-water-bottle-packaging-samples/"
+                "label": "Код FEFCO для конструкций гофроупаковки",
+                "url": "https://www.fefco.org/sites/default/files/FEFCO%20Code_WEB_Secured-LR.pdf"
               }
             ]
           },
           "sourceLabels": [
-            "Планирование упаковки и мастер-короба",
-            "Индивидуальная упаковка drinkware",
-            "Согласование образца упаковки"
+            "Идентификация товара GTIN GS1",
+            "Штрихкод GS1 и правила вариантов товара",
+            "Код FEFCO для конструкций гофроупаковки"
           ],
           "ui": {
             "home": "Главная",
@@ -2478,23 +2478,23 @@
             "next_step": "Tam konfigürasyonu onaylayın, sınırları kaydedin ve şişe, parça, artwork, pack veya hedef değişince incelemeyi açın.",
             "sources": [
               {
-                "label": "Planejamento de embalagem",
-                "url": "https://waterbottleworks.com/guide/customization/water-bottle-packaging/"
+                "label": "GS1 GTIN ürün tanımlama",
+                "url": "https://support.gs1.org/support/solutions/articles/43000734283-what-is-the-global-trade-item-number-gtin-"
               },
               {
-                "label": "Embalagem personalizada de drinkware",
-                "url": "https://bgdrinkware.com/packaging/"
+                "label": "GS1 barkodu ve ticari ürün varyasyonları",
+                "url": "https://support.gs1.org/support/solutions/articles/43000734137-what-is-the-gs1-barcode-commonly-used-for-trade-item-identification"
               },
               {
-                "label": "Aprovação de amostra de embalagem",
-                "url": "https://insulflaskio.com/custom-water-bottle-packaging-samples/"
+                "label": "Karton ambalaj tasarımları için FEFCO kodu",
+                "url": "https://www.fefco.org/sites/default/files/FEFCO%20Code_WEB_Secured-LR.pdf"
               }
             ]
           },
           "sourceLabels": [
-            "Planejamento de embalagem",
-            "Embalagem personalizada de drinkware",
-            "Aprovação de amostra de embalagem"
+            "GS1 GTIN ürün tanımlama",
+            "GS1 barkodu ve ticari ürün varyasyonları",
+            "Karton ambalaj tasarımları için FEFCO kodu"
           ],
           "ui": {
             "home": "Ana sayfa",
@@ -2602,4 +2602,3 @@
     }
   ]
 }
-
