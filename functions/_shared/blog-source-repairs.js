@@ -324,8 +324,36 @@ function repairDuplicateEvidenceHeading(content,resource){
  const nextHtml=html.replace(re,(_,open,_oldHeading,between,paragraph,close)=>open+decode(eyebrowMatch[1])+between+paragraph+close);
  return {content:{...content,mainHtml:nextHtml},state:"changed"};
 }
+const DAILY_20261230_META_DESCRIPTION_REPAIRS = {
+ "page:/blog/what-should-buyers-confirm-about-custom-water-bottle-mold-ownership-before-tooling-costs/|ru": {
+  old: "Практическое B2B-руководство для проверки поставщика, образца и доказательств до оптового заказа.",
+  next: "Практический B2B-чек-лист: что проверить в объёме работ, праве собственности, хранении, образцах и переносе формы до оплаты оснастки."
+ },
+ "page:/blog/what-should-buyers-confirm-about-custom-water-bottle-mold-ownership-before-tooling-costs/|tr": {
+  old: "OEM ve toptan siparişlerde tedarikçi, numune ve kanıtları kontrol etmek için pratik B2B rehberi.",
+  next: "Özel su şişesi kalıbı için ödeme yapmadan önce kapsamı, mülkiyeti, saklamayı, numuneyi ve devir şartlarını kontrol eden B2B liste."
+ },
+ "page:/blog/what-should-buyers-verify-on-a-custom-water-bottle-packaging-sample-before-bulk-printing/|ru": {
+  old: "Практическое B2B-руководство для проверки поставщика, образца и доказательств до оптового заказа.",
+  next: "Практический B2B-чек-лист для проверки бутылки, аксессуаров, макета, кода, комплектации и короба до массовой печати."
+ },
+ "page:/blog/what-should-buyers-verify-on-a-custom-water-bottle-packaging-sample-before-bulk-printing/|tr": {
+  old: "OEM ve toptan siparişlerde tedarikçi, numune ve kanıtları kontrol etmek için pratik B2B rehberi.",
+  next: "Seri baskıdan önce şişe, aksesuar, artwork, kod alanı, koli içeriği ve master koliyi kontrol eden B2B ambalaj listesi."
+ }
+};
+function daily20261230MetaDescriptionPatch(content,locale,resource){
+ const plan=DAILY_20261230_META_DESCRIPTION_REPAIRS[String(resource||"")+"|"+String(locale||"")];
+ if(!plan)return {content,state:"not-targeted"};
+ const current=String(content?.description||"");
+ if(current===plan.next)return {content,state:"already-correct"};
+ if(current!==plan.old)return {content,state:"skipped-owner-edited"};
+ return {content:{...content,description:plan.next},state:"changed"};
+}
+
 function repairTranslationText(content,locale,resource){
- let prepared=content,changed=false;
+ const metaDescription=daily20261230MetaDescriptionPatch(content,locale,resource);
+ let prepared=metaDescription.content,changed=metaDescription.state==="changed";
  const sourceRepair=repairDailyPrimarySources(prepared,locale,resource);
  prepared=sourceRepair.content; changed=sourceRepair.state==="changed";
  const daily=dailyOemRequoteTranslation(prepared,locale,resource);
@@ -522,7 +550,8 @@ export {
  DAILY_OEM_REQUOTE_LOCALIZED,
  dailyOemRequoteSourcePatch,
  dailyOemRequoteTranslation,
- repairDuplicateEvidenceHeading
+ repairDuplicateEvidenceHeading,
+ daily20261230MetaDescriptionPatch
 };
 
 

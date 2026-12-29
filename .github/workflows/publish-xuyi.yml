@@ -131,6 +131,8 @@ jobs:
         run: node scripts/test_blog_migration_data.mjs
       - name: Source / Verify D1-configured language and single Blog publish guards
         run: python scripts/test_dynamic_language_and_publish_guards.py
+      - name: Source / Verify guarded localized Blog description repair
+        run: node scripts/test_blog_meta_description_repair.mjs
       - name: Source / Check deployment credential
         id: credential
         shell: bash
