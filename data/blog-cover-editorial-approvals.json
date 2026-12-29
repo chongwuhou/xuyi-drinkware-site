@@ -1485,6 +1485,90 @@
       "visualReview": "actual-image-and-article-compared",
       "provenance": "AI-generated natural editorial illustration reviewed for this article; no logos or readable overlay text; not an exact SKU, customer or factory-line claim.",
       "usageDisclosure": "Contextual editorial illustration, not a verified XUYI product, customer, factory, order or performance test."
+    },
+    {
+      "slug": "what-should-buyers-confirm-about-custom-water-bottle-mold-ownership-before-tooling-costs",
+      "visualScene": "B2B buyers and a manufacturing engineer review a metal water bottle mold insert, a sample bottle and a drawing on a procurement table.",
+      "buyerContext": "OEM buyers and sourcing teams deciding ownership, storage and transfer terms before paying custom water bottle tooling costs.",
+      "articleUse": "Tool scope, approved sample, ownership, storage, maintenance and factory-transfer decision control.",
+      "sceneMatch": "The visible mold insert, bottle sample and drawing directly match the article's tooling-ownership decision without claiming a pictured XUYI factory, customer, exact SKU or production result.",
+      "topicAnchors": [
+        "mold",
+        "tooling",
+        "ownership"
+      ],
+      "productVisibility": "clearly-visible",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "articleTitle": "What Should Buyers Confirm About Custom Water Bottle Mold Ownership Before Paying Tooling Costs?",
+      "cover": "/media/blog/custom-water-bottle-mold-ownership-20261230.webp",
+      "source": "assets/blog/custom-water-bottle-mold-ownership-20261230.webp",
+      "sha256": "2b0a59b39fe31ee602b942d0dcfe11ea8e161814fe074fd1a2ce488aca0d5686",
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "actual-image-and-article-compared",
+      "provenance": "AI-generated natural editorial illustration reviewed against this article; no logos or readable overlay text; not an exact SKU, customer, factory line or tooling ownership proof.",
+      "usageDisclosure": "Contextual editorial illustration, not a verified XUYI product, customer, factory, order, tooling asset or performance test."
+    },
+    {
+      "slug": "how-should-buyers-audit-a-water-bottle-supplier-before-an-oem-order",
+      "visualScene": "B2B buyers and a quality engineer check a reusable water bottle, caps, seals and an inspection record on a factory-review table.",
+      "buyerContext": "OEM buyers, quality teams and procurement coordinators auditing a water bottle supplier before an order.",
+      "articleUse": "SKU traceability, process evidence, sample control, inspection records, packing and change-control decisions.",
+      "sceneMatch": "The bottle, caps, seals and inspection record directly match the article's supplier-audit workflow without claiming a pictured XUYI supplier, customer, factory result or certification.",
+      "topicAnchors": [
+        "audit",
+        "supplier",
+        "order"
+      ],
+      "productVisibility": "clearly-visible",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "articleTitle": "How Should Buyers Audit a Water Bottle Supplier Before an OEM Order?",
+      "cover": "/media/blog/water-bottle-supplier-audit-oem-20261230.webp",
+      "source": "assets/blog/water-bottle-supplier-audit-oem-20261230.webp",
+      "sha256": "9fa41655e01dde56313e2f9ae62046227fb605bd2305f9067cc8105a1d4d77ae",
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "actual-image-and-article-compared",
+      "provenance": "AI-generated natural editorial illustration reviewed against this article; no logos or readable overlay text; not an exact SKU, customer, factory line, audit result or certification.",
+      "usageDisclosure": "Contextual editorial illustration, not a verified XUYI product, customer, factory, order, audit report or performance test."
+    },
+    {
+      "slug": "what-should-buyers-verify-on-a-custom-water-bottle-packaging-sample-before-bulk-printing",
+      "visualScene": "Wholesale buyers and a packaging engineer compare a reusable bottle, carton, colour proof and packed sample before a printing release.",
+      "buyerContext": "Private-label brands, packaging teams and wholesale buyers approving a custom water bottle package before bulk printing.",
+      "articleUse": "Physical fit, sellable-unit contents, artwork and barcode version, master-carton pack-out and change-control approval.",
+      "sceneMatch": "The bottle, carton, colour proof and packed sample directly match the article's packaging-sample approval workflow without claiming a pictured XUYI package, customer, factory or transport test.",
+      "topicAnchors": [
+        "packaging",
+        "sample",
+        "printing"
+      ],
+      "productVisibility": "clearly-visible",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "articleTitle": "What Should Buyers Verify on a Custom Water Bottle Packaging Sample Before Bulk Printing?",
+      "cover": "/media/blog/custom-water-bottle-packaging-sample-approval-20261230.webp",
+      "source": "assets/blog/custom-water-bottle-packaging-sample-approval-20261230.webp",
+      "sha256": "592759000126441ba66234f8c4d78fdf331b951a2b819e864ee28c71f5a89f03",
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "actual-image-and-article-compared",
+      "provenance": "AI-generated natural editorial illustration reviewed against this article; no logos or readable overlay text; not an exact SKU, customer, factory line, packaging approval or transport test.",
+      "usageDisclosure": "Contextual editorial illustration, not a verified XUYI product, customer, factory, order, packaging approval or performance test."
     }
   ]
 }
