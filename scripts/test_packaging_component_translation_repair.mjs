@@ -3,8 +3,8 @@ import { daily20261230PackagingComponentPatch, repairTranslationText } from "../
 
 const resource = "page:/blog/what-should-buyers-verify-on-a-custom-water-bottle-packaging-sample-before-bulk-printing/";
 const cases = [
-  ["es", "Marque piezas temporales, blancas o sustituidas.", "Marque cada componente temporal, sin etiqueta o sustituido en el registro de aprobación."],
-  ["pt", "Marque peças temporárias, brancas ou substituídas.", "Marque cada componente temporário, sem etiqueta ou substituído no registo de aprovação."],
+  ["es", "Marque cada componente temporal, sin etiqueta o sustituido en el registro de aprobación.", "Marque en el registro de aprobación cada componente temporal, sin imprimir o sin marcar, o sustituido."],
+  ["pt", "Marque cada componente temporário, sem etiqueta ou substituído no registo de aprovação.", "Assinale no registo de aprovação cada componente temporário, sem impressão ou sem marcação, ou substituído."],
   ["ru", "Отметьте временные, белые или заменённые детали.", "Отметьте в записи об утверждении все временные, немаркированные или заменённые компоненты."],
   ["tr", "Geçici, beyaz veya ikame parçaları işaretleyin.", "Onay kaydında geçici, etiketi veya baskısı olmayan ya da ikame edilen her bileşeni işaretleyin."]
 ];
