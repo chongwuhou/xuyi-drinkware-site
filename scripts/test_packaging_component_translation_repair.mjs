@@ -1,0 +1,43 @@
+import assert from "node:assert/strict";
+import { daily20261230PackagingComponentPatch } from "../functions/_shared/blog-source-repairs.js";
+
+const resource = "page:/blog/what-should-buyers-verify-on-a-custom-water-bottle-packaging-sample-before-bulk-printing/";
+const cases = [
+  ["es", "Marque piezas temporales, blancas o sustituidas.", "Marque cada componente temporal, sin etiqueta o sustituido en el registro de aprobación."],
+  ["pt", "Marque peças temporárias, brancas ou substituídas.", "Marque cada componente temporário, sem etiqueta ou substituído no registo de aprovação."],
+  ["ru", "Отметьте временные, белые или заменённые детали.", "Отметьте в записи об утверждении все временные, немаркированные или заменённые компоненты."],
+  ["tr", "Geçici, beyaz veya ikame parçaları işaretleyin.", "Onay kaydında geçici, etiketi veya baskısı olmayan ya da ikame edilen her bileşeni işaretleyin."]
+];
+
+for (const [locale, oldText, newText] of cases) {
+  const original = {
+    title: "keep title",
+    checklist: [oldText],
+    mainHtml: "<li>" + oldText + "</li><li>" + oldText + "</li>",
+    ownerField: "keep owner value"
+  };
+  const repaired = daily20261230PackagingComponentPatch(original, locale, resource);
+  assert.equal(repaired.state, "changed");
+  assert.equal(repaired.content.checklist[0], newText);
+  assert.equal((repaired.content.mainHtml.split(newText).length - 1), 2);
+  assert.equal(repaired.content.ownerField, original.ownerField);
+  assert.equal(original.checklist[0], oldText);
+
+  const already = daily20261230PackagingComponentPatch(repaired.content, locale, resource);
+  assert.equal(already.state, "already-correct");
+  assert.deepEqual(already.content, repaired.content);
+
+  const ownerEdited = {
+    ...original,
+    mainHtml: "<li>" + oldText + "</li><li>人工已修改的审批项</li>"
+  };
+  const skipped = daily20261230PackagingComponentPatch(ownerEdited, locale, resource);
+  assert.equal(skipped.state, "skipped-owner-edited");
+  assert.deepEqual(skipped.content, ownerEdited);
+
+  const unrelated = daily20261230PackagingComponentPatch(original, locale, "page:/blog/other/");
+  assert.equal(unrelated.state, "not-targeted");
+  assert.deepEqual(unrelated.content, original);
+}
+
+console.log("XUYI_PACKAGING_COMPONENT_TRANSLATION_GUARD_PASSED");
