@@ -390,7 +390,7 @@ function repairTranslationText(content,locale,resource){
  let skippedOwnerEdit=packagingComponent.state==="skipped-owner-edited";
  prepared=packagingComponent.content; changed=changed||packagingComponent.state==="changed";
  const sourceRepair=repairDailyPrimarySources(prepared,locale,resource);
- prepared=sourceRepair.content; changed=sourceRepair.state==="changed";
+ prepared=sourceRepair.content; changed=changed||sourceRepair.state==="changed";
  const daily=dailyOemRequoteTranslation(prepared,locale,resource);
  prepared=daily.content; changed=changed||daily.state==="changed";
  const evidenceRepair=repairDuplicateEvidenceHeading(prepared,resource);
