@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { daily20261230PackagingComponentPatch } from "../functions/_shared/blog-source-repairs.js";
+import { daily20261230PackagingComponentPatch, repairTranslationText } from "../functions/_shared/blog-source-repairs.js";
 
 const resource = "page:/blog/what-should-buyers-verify-on-a-custom-water-bottle-packaging-sample-before-bulk-printing/";
 const cases = [
@@ -22,6 +22,13 @@ for (const [locale, oldText, newText] of cases) {
   assert.equal((repaired.content.mainHtml.split(newText).length - 1), 2);
   assert.equal(repaired.content.ownerField, original.ownerField);
   assert.equal(original.checklist[2], oldText);
+
+  // Exercise the production translation pipeline too; this catches scope errors
+  // in neighboring guarded repair stages before the CMS route is called.
+  const integrated = repairTranslationText(original, locale, resource);
+  assert.equal(integrated.state, "changed");
+  assert.equal(integrated.content.checklist[2], newText);
+  assert.equal((integrated.content.mainHtml.split(newText).length - 1), 2);
 
   const already = daily20261230PackagingComponentPatch(repaired.content, locale, resource);
   assert.equal(already.state, "already-correct");
