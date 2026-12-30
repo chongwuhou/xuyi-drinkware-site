@@ -12,16 +12,16 @@ const cases = [
 for (const [locale, oldText, newText] of cases) {
   const original = {
     title: "keep title",
-    checklist: [oldText],
+    checklist: ["keep item 1", "keep item 2", oldText, "keep item 4", "keep item 5", "keep item 6", "keep item 7", "keep item 8", "keep item 9", "keep item 10"],
     mainHtml: "<li>" + oldText + "</li><li>" + oldText + "</li>",
     ownerField: "keep owner value"
   };
   const repaired = daily20261230PackagingComponentPatch(original, locale, resource);
   assert.equal(repaired.state, "changed");
-  assert.equal(repaired.content.checklist[0], newText);
+  assert.equal(repaired.content.checklist[2], newText);
   assert.equal((repaired.content.mainHtml.split(newText).length - 1), 2);
   assert.equal(repaired.content.ownerField, original.ownerField);
-  assert.equal(original.checklist[0], oldText);
+  assert.equal(original.checklist[2], oldText);
 
   const already = daily20261230PackagingComponentPatch(repaired.content, locale, resource);
   assert.equal(already.state, "already-correct");
