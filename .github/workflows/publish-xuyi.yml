@@ -133,6 +133,8 @@ jobs:
         run: python scripts/test_dynamic_language_and_publish_guards.py
       - name: Source / Verify guarded localized Blog description repair
         run: node scripts/test_blog_meta_description_repair.mjs
+      - name: Source / Verify localized packaging component translation guard
+        run: node scripts/test_packaging_component_translation_repair.mjs
       - name: Source / Verify bounded Blog metadata repair contract
         run: python scripts/test_blog_meta_description_contract.py
       - name: Source / Check deployment credential
