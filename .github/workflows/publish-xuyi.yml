@@ -184,7 +184,8 @@ jobs:
           if [ "$GITHUB_EVENT_NAME" = "push" ]; then
             changed_files="$(git diff --name-only "$GITHUB_SHA^1" "$GITHUB_SHA")"
           fi
-          if { git show -s --format=%B "$GITHUB_SHA" | grep -Fxq 'XUYI_BLOG_REPAIR: reviewed'; } || printf '%s\n' "$changed_files" | grep -Fxq 'functions/_shared/blog-source-repairs.js'; then
+          if git show -s --format=%B "$GITHUB_SHA" | grep -Fxq 'XUYI_BLOG_REPAIR: reviewed'; then
+            # Implementation changes deploy first; only an explicit reviewed marker may write D1.
             echo "requested=true" >> "$GITHUB_OUTPUT"
             echo "Guarded Blog source repair selected by explicit commit marker"
           else
