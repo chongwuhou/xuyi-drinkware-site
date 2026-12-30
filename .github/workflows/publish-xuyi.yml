@@ -231,7 +231,7 @@ jobs:
             echo "pending=false" >> "$GITHUB_OUTPUT"
           fi
       - name: Source / Apply bounded Blog metadata repair before build
-        if: steps.credential.outputs.ready == 'true' && github.event_name == 'push' && contains(github.event.head_commit.message, 'XUYI_BLOG_META_REPAIR: 20261230')
+        if: "${{ steps.credential.outputs.ready == 'true' && github.event_name == 'push' && contains(github.event.head_commit.message, 'XUYI_BLOG_META_REPAIR: 20261230') }}"
         run: python scripts/repair_blog_meta_descriptions.py
       - name: Source / Apply guarded localized source migrations before build
         id: localized-source-migration-before
