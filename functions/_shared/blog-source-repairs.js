@@ -348,8 +348,8 @@ function daily20261230PackagingComponentPatch(content,locale,resource){
  const serialized=JSON.stringify(content);
  const oldCount=serialized.split(plan.old).length-1;
  const nextCount=serialized.split(plan.next).length-1;
- if(oldCount===0&&nextCount===2)return {content,state:"already-correct"};
- if(oldCount!==2||nextCount!==0)return {content,state:"skipped-owner-edited"};
+ if(oldCount===0&&nextCount===3)return {content,state:"already-correct"};
+ if(oldCount!==3||nextCount!==0)return {content,state:"skipped-owner-edited"};
  return {content:JSON.parse(serialized.split(plan.old).join(plan.next)),state:"changed"};
 };
 const DAILY_20261230_META_DESCRIPTION_REPAIRS = {
