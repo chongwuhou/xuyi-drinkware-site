@@ -345,12 +345,16 @@ const DAILY_20261230_PACKAGING_COMPONENT_REPAIRS = {
 function daily20261230PackagingComponentPatch(content,locale,resource){
  const plan=DAILY_20261230_PACKAGING_COMPONENT_REPAIRS[String(resource||"")+"|"+String(locale||"")];
  if(!plan)return {content,state:"not-targeted"};
- const serialized=JSON.stringify(content);
- const oldCount=serialized.split(plan.old).length-1;
- const nextCount=serialized.split(plan.next).length-1;
- if(oldCount===0&&nextCount===3)return {content,state:"already-correct"};
- if(oldCount!==3||nextCount!==0)return {content,state:"skipped-owner-edited"};
- return {content:JSON.parse(serialized.split(plan.old).join(plan.next)),state:"changed"};
+ const html=String(content?.mainHtml||"");
+ const oldHtmlCount=html.split(plan.old).length-1;
+ const nextHtmlCount=html.split(plan.next).length-1;
+ const hasChecklist=Array.isArray(content?.checklist)&&content.checklist.length>2;
+ const checklistValue=hasChecklist?String(content.checklist[2]||""):"";
+ if(oldHtmlCount===0&&nextHtmlCount===2&&(!hasChecklist||checklistValue===plan.next))return {content,state:"already-correct"};
+ if(oldHtmlCount!==2||nextHtmlCount!==0||(hasChecklist&&checklistValue!==plan.old))return {content,state:"skipped-owner-edited"};
+ const nextContent={...content,mainHtml:html.split(plan.old).join(plan.next)};
+ if(hasChecklist){nextContent.checklist=[...content.checklist];nextContent.checklist[2]=plan.next;}
+ return {content:nextContent,state:"changed"};
 };
 const DAILY_20261230_META_DESCRIPTION_REPAIRS = {
  "page:/blog/what-should-buyers-confirm-about-custom-water-bottle-mold-ownership-before-tooling-costs/|ru": {
