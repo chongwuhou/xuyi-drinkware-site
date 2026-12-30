@@ -587,7 +587,8 @@ export {
  dailyOemRequoteTranslation,
  repairDuplicateEvidenceHeading,
  daily20261230MetaDescriptionPatch,
- daily20261230PackagingComponentPatch
+ daily20261230PackagingComponentPatch,
+ repairTranslationText
 };
 
 
