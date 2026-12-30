@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pure guard tests for the bounded localized Blog description repair."""
 
-from scripts.repair_blog_meta_descriptions import PATCHES, prepare_change
+from repair_blog_meta_descriptions import PATCHES, prepare_change
 
 
 def main() -> None:
