@@ -1963,7 +1963,7 @@
           "checklist": [
             "Defina la unidad vendible y cada componente incluido.",
             "Use la botella y el cierre exactos para la muestra.",
-            "Marque piezas temporales, blancas o sustituidas.",
+            "Marque cada componente temporal, sin etiqueta o sustituido en el registro de aprobación.",
             "Compruebe espacio de tapa, hombro, asa, inserto y accesorios.",
             "Relacione SKU, capacidad, material, cuidados, idioma y marcas.",
             "Registre archivo de arte, mapa de código y revisión.",
@@ -2112,7 +2112,7 @@
           "checklist": [
             "Defina a unidade vendável e cada componente incluído.",
             "Use a garrafa e o fechamento exatos na amostra.",
-            "Marque peças temporárias, brancas ou substituídas.",
+            "Marque cada componente temporário, sem etiqueta ou substituído no registo de aprovação.",
             "Confira espaço de tampa, ombro, alça, inserto e acessórios.",
             "Relacione SKU, capacidade, material, cuidados, idioma e marcas.",
             "Registre arquivo de arte, mapa de código e revisão.",
@@ -2261,7 +2261,7 @@
           "checklist": [
             "Определите продаваемую единицу и весь комплект.",
             "Используйте точные бутылку и крышку в образце.",
-            "Отметьте временные, белые или заменённые детали.",
+            "Отметьте в записи об утверждении все временные, немаркированные или заменённые компоненты.",
             "Проверьте место крышки, плеча, ручки, вкладыша и аксессуаров.",
             "Свяжите SKU, объём, материал, уход, язык и маркировку.",
             "Запишите файл макета, карту кода и ревизию.",
@@ -2410,7 +2410,7 @@
           "checklist": [
             "Satılabilir birimi ve tüm parçaları tanımlayın.",
             "Numunede gerçek şişe ve kapağı kullanın.",
-            "Geçici, beyaz veya ikame parçaları işaretleyin.",
+            "Onay kaydında geçici, etiketi veya baskısı olmayan ya da ikame edilen her bileşeni işaretleyin.",
             "Kapak, omuz, sap, insert ve aksesuar boşluğunu kontrol edin.",
             "SKU, kapasite, malzeme, bakım, dil ve işaretleri eşleştirin.",
             "Artwork dosyası, kod haritası ve revizyonu kaydedin.",

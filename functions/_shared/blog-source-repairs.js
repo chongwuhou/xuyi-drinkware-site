@@ -324,6 +324,34 @@ function repairDuplicateEvidenceHeading(content,resource){
  const nextHtml=html.replace(re,(_,open,_oldHeading,between,paragraph,close)=>open+decode(eyebrowMatch[1])+between+paragraph+close);
  return {content:{...content,mainHtml:nextHtml},state:"changed"};
 }
+const DAILY_20261230_PACKAGING_COMPONENT_REPAIRS = {
+ "page:/blog/what-should-buyers-verify-on-a-custom-water-bottle-packaging-sample-before-bulk-printing/|es": {
+  old: "Marque piezas temporales, blancas o sustituidas.",
+  next: "Marque cada componente temporal, sin etiqueta o sustituido en el registro de aprobación."
+ },
+ "page:/blog/what-should-buyers-verify-on-a-custom-water-bottle-packaging-sample-before-bulk-printing/|pt": {
+  old: "Marque peças temporárias, brancas ou substituídas.",
+  next: "Marque cada componente temporário, sem etiqueta ou substituído no registo de aprovação."
+ },
+ "page:/blog/what-should-buyers-verify-on-a-custom-water-bottle-packaging-sample-before-bulk-printing/|ru": {
+  old: "Отметьте временные, белые или заменённые детали.",
+  next: "Отметьте в записи об утверждении все временные, немаркированные или заменённые компоненты."
+ },
+ "page:/blog/what-should-buyers-verify-on-a-custom-water-bottle-packaging-sample-before-bulk-printing/|tr": {
+  old: "Geçici, beyaz veya ikame parçaları işaretleyin.",
+  next: "Onay kaydında geçici, etiketi veya baskısı olmayan ya da ikame edilen her bileşeni işaretleyin."
+ }
+};
+function daily20261230PackagingComponentPatch(content,locale,resource){
+ const plan=DAILY_20261230_PACKAGING_COMPONENT_REPAIRS[String(resource||"")+"|"+String(locale||"")];
+ if(!plan)return {content,state:"not-targeted"};
+ const serialized=JSON.stringify(content);
+ const oldCount=serialized.split(plan.old).length-1;
+ const nextCount=serialized.split(plan.next).length-1;
+ if(oldCount===0&&nextCount===2)return {content,state:"already-correct"};
+ if(oldCount!==2||nextCount!==0)return {content,state:"skipped-owner-edited"};
+ return {content:JSON.parse(serialized.split(plan.old).join(plan.next)),state:"changed"};
+};
 const DAILY_20261230_META_DESCRIPTION_REPAIRS = {
  "page:/blog/what-should-buyers-confirm-about-custom-water-bottle-mold-ownership-before-tooling-costs/|ru": {
   old: "Практическое B2B-руководство для проверки поставщика, образца и доказательств до оптового заказа.",
@@ -354,6 +382,8 @@ function daily20261230MetaDescriptionPatch(content,locale,resource){
 function repairTranslationText(content,locale,resource){
  const metaDescription=daily20261230MetaDescriptionPatch(content,locale,resource);
  let prepared=metaDescription.content,changed=metaDescription.state==="changed";
+ const packagingComponent=daily20261230PackagingComponentPatch(prepared,locale,resource);
+ prepared=packagingComponent.content; changed=changed||packagingComponent.state==="changed";
  const sourceRepair=repairDailyPrimarySources(prepared,locale,resource);
  prepared=sourceRepair.content; changed=sourceRepair.state==="changed";
  const daily=dailyOemRequoteTranslation(prepared,locale,resource);
@@ -551,7 +581,8 @@ export {
  dailyOemRequoteSourcePatch,
  dailyOemRequoteTranslation,
  repairDuplicateEvidenceHeading,
- daily20261230MetaDescriptionPatch
+ daily20261230MetaDescriptionPatch,
+ daily20261230PackagingComponentPatch
 };
 
 
