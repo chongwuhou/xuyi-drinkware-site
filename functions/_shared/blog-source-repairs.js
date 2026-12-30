@@ -326,11 +326,11 @@ function repairDuplicateEvidenceHeading(content,resource){
 }
 const DAILY_20261230_PACKAGING_COMPONENT_REPAIRS = {
  "page:/blog/what-should-buyers-verify-on-a-custom-water-bottle-packaging-sample-before-bulk-printing/|es": {
-  old: "Marque piezas temporales, blancas o sustituidas.",
+  old: "Marque en el registro de aprobación cada componente temporal, sin imprimir o sin marcar, o sustituido.",
   next: "Marque cada componente temporal, sin etiqueta o sustituido en el registro de aprobación."
  },
  "page:/blog/what-should-buyers-verify-on-a-custom-water-bottle-packaging-sample-before-bulk-printing/|pt": {
-  old: "Marque peças temporárias, brancas ou substituídas.",
+  old: "Assinale no registo de aprovação cada componente temporário, sem impressão ou sem marcação, ou substituído.",
   next: "Marque cada componente temporário, sem etiqueta ou substituído no registo de aprovação."
  },
  "page:/blog/what-should-buyers-verify-on-a-custom-water-bottle-packaging-sample-before-bulk-printing/|ru": {
