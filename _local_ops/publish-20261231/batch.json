@@ -310,20 +310,6 @@
             "Recursos ASQ sobre sistemas de calidad",
             "Identificación GTIN de GS1"
           ],
-          "localized_related": {
-            "what-should-buyers-put-in-a-wholesale-water-bottle-technical-specification-sheet-before-requesting-quotes": {
-              "title": "Ficha técnica",
-              "description": "Qué debe incluir antes de pedir cotizaciones"
-            },
-            "compare-oem-water-bottle-quotes-like-for-like": {
-              "title": "Comparar cotizaciones OEM",
-              "description": "Cómo comparar el mismo alcance físico y comercial"
-            },
-            "how-should-importers-confirm-straw-lid-handle-and-bottle-body-compatibility-before-bulk-order": {
-              "title": "Compatibilidad de componentes",
-              "description": "Qué confirmar antes del pedido mayorista"
-            }
-          },
           "ui": {
             "home": "Inicio",
             "blog": "Blog",
@@ -473,20 +459,6 @@
             "Recursos ASQ sobre sistema de qualidade",
             "Identificação GTIN da GS1"
           ],
-          "localized_related": {
-            "what-should-buyers-put-in-a-wholesale-water-bottle-technical-specification-sheet-before-requesting-quotes": {
-              "title": "Ficha técnica",
-              "description": "O que incluir antes de pedir cotações"
-            },
-            "compare-oem-water-bottle-quotes-like-for-like": {
-              "title": "Comparar cotações OEM",
-              "description": "Como comparar o mesmo escopo físico e comercial"
-            },
-            "how-should-importers-confirm-straw-lid-handle-and-bottle-body-compatibility-before-bulk-order": {
-              "title": "Compatibilidade dos componentes",
-              "description": "O que confirmar antes do pedido por atacado"
-            }
-          },
           "ui": {
             "home": "Início",
             "blog": "Blog",
@@ -636,20 +608,6 @@
             "Ресурсы ASQ по системе качества",
             "Идентификация GTIN GS1"
           ],
-          "localized_related": {
-            "what-should-buyers-put-in-a-wholesale-water-bottle-technical-specification-sheet-before-requesting-quotes": {
-              "title": "Техническая спецификация",
-              "description": "Что включить до запроса цен"
-            },
-            "compare-oem-water-bottle-quotes-like-for-like": {
-              "title": "Сравнение OEM-котировок",
-              "description": "Как сравнить одинаковый физический и коммерческий объём"
-            },
-            "how-should-importers-confirm-straw-lid-handle-and-bottle-body-compatibility-before-bulk-order": {
-              "title": "Совместимость компонентов",
-              "description": "Что подтвердить до оптового заказа"
-            }
-          },
           "ui": {
             "home": "Главная",
             "blog": "Блог",
@@ -799,20 +757,6 @@
             "ASQ kalite sistemi kaynakları",
             "GS1 GTIN ürün tanımlama"
           ],
-          "localized_related": {
-            "what-should-buyers-put-in-a-wholesale-water-bottle-technical-specification-sheet-before-requesting-quotes": {
-              "title": "Teknik şartname",
-              "description": "Teklif istemeden önce neler yazılmalı?"
-            },
-            "compare-oem-water-bottle-quotes-like-for-like": {
-              "title": "OEM tekliflerini karşılaştırma",
-              "description": "Aynı fiziksel ve ticari kapsamı nasıl karşılaştırmalı?"
-            },
-            "how-should-importers-confirm-straw-lid-handle-and-bottle-body-compatibility-before-bulk-order": {
-              "title": "Parça uyumluluğu",
-              "description": "Toplu siparişten önce ne doğrulanmalı?"
-            }
-          },
           "ui": {
             "home": "Ana sayfa",
             "blog": "Blog",
@@ -856,6 +800,64 @@
             "url": "https://support.gs1.org/support/solutions/articles/43000734283-what-is-the-global-trade-item-number-gtin-"
           }
         ]
+      },
+      "localized_related": {
+        "es": {
+          "what-should-buyers-put-in-a-wholesale-water-bottle-technical-specification-sheet-before-requesting-quotes": {
+            "title": "Ficha técnica",
+            "description": "Qué debe incluir antes de pedir cotizaciones"
+          },
+          "compare-oem-water-bottle-quotes-like-for-like": {
+            "title": "Comparar cotizaciones OEM",
+            "description": "Cómo comparar el mismo alcance físico y comercial"
+          },
+          "how-should-importers-confirm-straw-lid-handle-and-bottle-body-compatibility-before-bulk-order": {
+            "title": "Compatibilidad de componentes",
+            "description": "Qué confirmar antes del pedido mayorista"
+          }
+        },
+        "pt": {
+          "what-should-buyers-put-in-a-wholesale-water-bottle-technical-specification-sheet-before-requesting-quotes": {
+            "title": "Ficha técnica",
+            "description": "O que incluir antes de pedir cotações"
+          },
+          "compare-oem-water-bottle-quotes-like-for-like": {
+            "title": "Comparar cotações OEM",
+            "description": "Como comparar o mesmo escopo físico e comercial"
+          },
+          "how-should-importers-confirm-straw-lid-handle-and-bottle-body-compatibility-before-bulk-order": {
+            "title": "Compatibilidade dos componentes",
+            "description": "O que confirmar antes do pedido por atacado"
+          }
+        },
+        "ru": {
+          "what-should-buyers-put-in-a-wholesale-water-bottle-technical-specification-sheet-before-requesting-quotes": {
+            "title": "Техническая спецификация",
+            "description": "Что включить до запроса цен"
+          },
+          "compare-oem-water-bottle-quotes-like-for-like": {
+            "title": "Сравнение OEM-котировок",
+            "description": "Как сравнить одинаковый физический и коммерческий объём"
+          },
+          "how-should-importers-confirm-straw-lid-handle-and-bottle-body-compatibility-before-bulk-order": {
+            "title": "Совместимость компонентов",
+            "description": "Что подтвердить до оптового заказа"
+          }
+        },
+        "tr": {
+          "what-should-buyers-put-in-a-wholesale-water-bottle-technical-specification-sheet-before-requesting-quotes": {
+            "title": "Teknik şartname",
+            "description": "Teklif istemeden önce neler yazılmalı?"
+          },
+          "compare-oem-water-bottle-quotes-like-for-like": {
+            "title": "OEM tekliflerini karşılaştırma",
+            "description": "Aynı fiziksel ve ticari kapsamı nasıl karşılaştırmalı?"
+          },
+          "how-should-importers-confirm-straw-lid-handle-and-bottle-body-compatibility-before-bulk-order": {
+            "title": "Parça uyumluluğu",
+            "description": "Toplu siparişten önce ne doğrulanmalı?"
+          }
+        }
       }
     },
     {
@@ -1168,20 +1170,6 @@
             "Principios de gestión de calidad ISO",
             "Identificación de variantes GS1"
           ],
-          "localized_related": {
-            "how-can-importers-plan-wholesale-water-bottle-reorder-quantities": {
-              "title": "Cantidades de reposición",
-              "description": "Planificar sin sobrestock"
-            },
-            "how-should-distributors-measure-water-bottle-sell-through-before-reordering": {
-              "title": "Sell-through",
-              "description": "Qué medir antes de reponer"
-            },
-            "custom-water-bottle-reorder-planning-lead-time-buffer": {
-              "title": "Plan de reposición",
-              "description": "Plazo, buffer y control de variantes"
-            }
-          },
           "ui": {
             "home": "Inicio",
             "blog": "Blog",
@@ -1331,20 +1319,6 @@
             "Princípios de gestão da qualidade ISO",
             "Identificação de variantes GS1"
           ],
-          "localized_related": {
-            "how-can-importers-plan-wholesale-water-bottle-reorder-quantities": {
-              "title": "Quantidades de reposição",
-              "description": "Planear sem excesso de stock"
-            },
-            "how-should-distributors-measure-water-bottle-sell-through-before-reordering": {
-              "title": "Sell-through",
-              "description": "O que medir antes de repor"
-            },
-            "custom-water-bottle-reorder-planning-lead-time-buffer": {
-              "title": "Plano de reposição",
-              "description": "Prazo, buffer e controlo de variantes"
-            }
-          },
           "ui": {
             "home": "Início",
             "blog": "Blog",
@@ -1494,20 +1468,6 @@
             "Принципы управления качеством ISO",
             "Идентификация вариантов GS1"
           ],
-          "localized_related": {
-            "how-can-importers-plan-wholesale-water-bottle-reorder-quantities": {
-              "title": "Объём повторного заказа",
-              "description": "Как планировать без излишка"
-            },
-            "how-should-distributors-measure-water-bottle-sell-through-before-reordering": {
-              "title": "Продажи из запаса",
-              "description": "Что измерить до пополнения"
-            },
-            "custom-water-bottle-reorder-planning-lead-time-buffer": {
-              "title": "План пополнения",
-              "description": "Срок, буфер и варианты"
-            }
-          },
           "ui": {
             "home": "Главная",
             "blog": "Блог",
@@ -1657,20 +1617,6 @@
             "ISO kalite yönetimi ilkeleri",
             "GS1 varyant ürün tanımlama"
           ],
-          "localized_related": {
-            "how-can-importers-plan-wholesale-water-bottle-reorder-quantities": {
-              "title": "Yenileme miktarı",
-              "description": "Fazla stok olmadan planlama"
-            },
-            "how-should-distributors-measure-water-bottle-sell-through-before-reordering": {
-              "title": "Sell-through ölçümü",
-              "description": "Yenilemeden önce ne ölçülmeli?"
-            },
-            "custom-water-bottle-reorder-planning-lead-time-buffer": {
-              "title": "Yenileme planı",
-              "description": "Termin, tampon ve varyant kontrolü"
-            }
-          },
           "ui": {
             "home": "Ana sayfa",
             "blog": "Blog",
@@ -1714,6 +1660,64 @@
             "url": "https://support.gs1.org/support/solutions/articles/43000734283-what-is-the-global-trade-item-number-gtin-"
           }
         ]
+      },
+      "localized_related": {
+        "es": {
+          "how-can-importers-plan-wholesale-water-bottle-reorder-quantities": {
+            "title": "Cantidades de reposición",
+            "description": "Planificar sin sobrestock"
+          },
+          "how-should-distributors-measure-water-bottle-sell-through-before-reordering": {
+            "title": "Sell-through",
+            "description": "Qué medir antes de reponer"
+          },
+          "custom-water-bottle-reorder-planning-lead-time-buffer": {
+            "title": "Plan de reposición",
+            "description": "Plazo, buffer y control de variantes"
+          }
+        },
+        "pt": {
+          "how-can-importers-plan-wholesale-water-bottle-reorder-quantities": {
+            "title": "Quantidades de reposição",
+            "description": "Planear sem excesso de stock"
+          },
+          "how-should-distributors-measure-water-bottle-sell-through-before-reordering": {
+            "title": "Sell-through",
+            "description": "O que medir antes de repor"
+          },
+          "custom-water-bottle-reorder-planning-lead-time-buffer": {
+            "title": "Plano de reposição",
+            "description": "Prazo, buffer e controlo de variantes"
+          }
+        },
+        "ru": {
+          "how-can-importers-plan-wholesale-water-bottle-reorder-quantities": {
+            "title": "Объём повторного заказа",
+            "description": "Как планировать без излишка"
+          },
+          "how-should-distributors-measure-water-bottle-sell-through-before-reordering": {
+            "title": "Продажи из запаса",
+            "description": "Что измерить до пополнения"
+          },
+          "custom-water-bottle-reorder-planning-lead-time-buffer": {
+            "title": "План пополнения",
+            "description": "Срок, буфер и варианты"
+          }
+        },
+        "tr": {
+          "how-can-importers-plan-wholesale-water-bottle-reorder-quantities": {
+            "title": "Yenileme miktarı",
+            "description": "Fazla stok olmadan planlama"
+          },
+          "how-should-distributors-measure-water-bottle-sell-through-before-reordering": {
+            "title": "Sell-through ölçümü",
+            "description": "Yenilemeden önce ne ölçülmeli?"
+          },
+          "custom-water-bottle-reorder-planning-lead-time-buffer": {
+            "title": "Yenileme planı",
+            "description": "Termin, tampon ve varyant kontrolü"
+          }
+        }
       }
     },
     {
@@ -2026,20 +2030,6 @@
             "Principios de gestión de calidad ISO",
             "Identificación de productos GS1"
           ],
-          "localized_related": {
-            "what-should-wholesale-water-bottle-buyers-check-in-a-pre-shipment-inspection-report": {
-              "title": "Informe de inspección",
-              "description": "Qué revisar antes del envío"
-            },
-            "water-bottle-quality-control-checklist": {
-              "title": "Control de calidad",
-              "description": "Lista para pedidos al por mayor"
-            },
-            "how-can-buyers-check-water-bottle-leak-resistance-before-a-wholesale-order": {
-              "title": "Resistencia a fugas",
-              "description": "Cómo revisar muestras antes del pedido"
-            }
-          },
           "ui": {
             "home": "Inicio",
             "blog": "Blog",
@@ -2189,20 +2179,6 @@
             "Princípios de gestão da qualidade ISO",
             "Identificação de produtos GS1"
           ],
-          "localized_related": {
-            "what-should-wholesale-water-bottle-buyers-check-in-a-pre-shipment-inspection-report": {
-              "title": "Relatório de inspeção",
-              "description": "O que rever antes do envio"
-            },
-            "water-bottle-quality-control-checklist": {
-              "title": "Controlo de qualidade",
-              "description": "Lista para pedidos por atacado"
-            },
-            "how-can-buyers-check-water-bottle-leak-resistance-before-a-wholesale-order": {
-              "title": "Resistência a fugas",
-              "description": "Como verificar amostras antes do pedido"
-            }
-          },
           "ui": {
             "home": "Início",
             "blog": "Blog",
@@ -2352,20 +2328,6 @@
             "Принципы управления качеством ISO",
             "Идентификация товаров GS1"
           ],
-          "localized_related": {
-            "what-should-wholesale-water-bottle-buyers-check-in-a-pre-shipment-inspection-report": {
-              "title": "Отчёт об инспекции",
-              "description": "Что проверить до отгрузки"
-            },
-            "water-bottle-quality-control-checklist": {
-              "title": "Контроль качества",
-              "description": "Список для оптового заказа"
-            },
-            "how-can-buyers-check-water-bottle-leak-resistance-before-a-wholesale-order": {
-              "title": "Герметичность",
-              "description": "Как проверить образцы до заказа"
-            }
-          },
           "ui": {
             "home": "Главная",
             "blog": "Блог",
@@ -2515,20 +2477,6 @@
             "ISO kalite yönetimi ilkeleri",
             "GS1 ürün tanımlama"
           ],
-          "localized_related": {
-            "what-should-wholesale-water-bottle-buyers-check-in-a-pre-shipment-inspection-report": {
-              "title": "Sevkiyat öncesi muayene",
-              "description": "Gönderimden önce ne kontrol edilmeli?"
-            },
-            "water-bottle-quality-control-checklist": {
-              "title": "Kalite kontrolü",
-              "description": "Toplu sipariş kontrol listesi"
-            },
-            "how-can-buyers-check-water-bottle-leak-resistance-before-a-wholesale-order": {
-              "title": "Sızıntı direnci",
-              "description": "Sipariş öncesi numune kontrolü"
-            }
-          },
           "ui": {
             "home": "Ana sayfa",
             "blog": "Blog",
@@ -2572,6 +2520,64 @@
             "url": "https://support.gs1.org/support/solutions/articles/43000734283-what-is-the-global-trade-item-number-gtin-"
           }
         ]
+      },
+      "localized_related": {
+        "es": {
+          "what-should-wholesale-water-bottle-buyers-check-in-a-pre-shipment-inspection-report": {
+            "title": "Informe de inspección",
+            "description": "Qué revisar antes del envío"
+          },
+          "water-bottle-quality-control-checklist": {
+            "title": "Control de calidad",
+            "description": "Lista para pedidos al por mayor"
+          },
+          "how-can-buyers-check-water-bottle-leak-resistance-before-a-wholesale-order": {
+            "title": "Resistencia a fugas",
+            "description": "Cómo revisar muestras antes del pedido"
+          }
+        },
+        "pt": {
+          "what-should-wholesale-water-bottle-buyers-check-in-a-pre-shipment-inspection-report": {
+            "title": "Relatório de inspeção",
+            "description": "O que rever antes do envio"
+          },
+          "water-bottle-quality-control-checklist": {
+            "title": "Controlo de qualidade",
+            "description": "Lista para pedidos por atacado"
+          },
+          "how-can-buyers-check-water-bottle-leak-resistance-before-a-wholesale-order": {
+            "title": "Resistência a fugas",
+            "description": "Como verificar amostras antes do pedido"
+          }
+        },
+        "ru": {
+          "what-should-wholesale-water-bottle-buyers-check-in-a-pre-shipment-inspection-report": {
+            "title": "Отчёт об инспекции",
+            "description": "Что проверить до отгрузки"
+          },
+          "water-bottle-quality-control-checklist": {
+            "title": "Контроль качества",
+            "description": "Список для оптового заказа"
+          },
+          "how-can-buyers-check-water-bottle-leak-resistance-before-a-wholesale-order": {
+            "title": "Герметичность",
+            "description": "Как проверить образцы до заказа"
+          }
+        },
+        "tr": {
+          "what-should-wholesale-water-bottle-buyers-check-in-a-pre-shipment-inspection-report": {
+            "title": "Sevkiyat öncesi muayene",
+            "description": "Gönderimden önce ne kontrol edilmeli?"
+          },
+          "water-bottle-quality-control-checklist": {
+            "title": "Kalite kontrolü",
+            "description": "Toplu sipariş kontrol listesi"
+          },
+          "how-can-buyers-check-water-bottle-leak-resistance-before-a-wholesale-order": {
+            "title": "Sızıntı direnci",
+            "description": "Sipariş öncesi numune kontrolü"
+          }
+        }
       }
     }
   ],
