@@ -1792,7 +1792,7 @@
       "related": [
         "what-should-wholesale-water-bottle-buyers-check-in-a-pre-shipment-inspection-report",
         "water-bottle-quality-control-checklist",
-        "how-can-buyers-check-water-bottle-leak-resistance-before-a-wholesale-order"
+        "wholesale-water-bottle-leak-test-sample-approval-guide"
       ],
       "product_notes": [
         {
@@ -2531,9 +2531,9 @@
             "title": "Control de calidad",
             "description": "Lista para pedidos al por mayor"
           },
-          "how-can-buyers-check-water-bottle-leak-resistance-before-a-wholesale-order": {
-            "title": "Resistencia a fugas",
-            "description": "Cómo revisar muestras antes del pedido"
+          "wholesale-water-bottle-leak-test-sample-approval-guide": {
+            "title": "¿Cómo pueden comprobar los compradores la resistencia a fugas antes de un pedido mayorista?",
+            "description": "Guía B2B para aprobar muestras y revisar botella, tapa, sello, transporte, limpieza y controles de fugas antes de comprar al por mayor."
           }
         },
         "pt": {
@@ -2545,9 +2545,9 @@
             "title": "Controlo de qualidade",
             "description": "Lista para pedidos por atacado"
           },
-          "how-can-buyers-check-water-bottle-leak-resistance-before-a-wholesale-order": {
-            "title": "Resistência a fugas",
-            "description": "Como verificar amostras antes do pedido"
+          "wholesale-water-bottle-leak-test-sample-approval-guide": {
+            "title": "Como compradores podem verificar vazamentos antes de um pedido de garrafas no atacado?",
+            "description": "Guia B2B de aprovação de amostra para verificar garrafa, tampa, vedante, transporte, limpeza e testes antes da compra no atacado."
           }
         },
         "ru": {
@@ -2559,9 +2559,9 @@
             "title": "Контроль качества",
             "description": "Список для оптового заказа"
           },
-          "how-can-buyers-check-water-bottle-leak-resistance-before-a-wholesale-order": {
-            "title": "Герметичность",
-            "description": "Как проверить образцы до заказа"
+          "wholesale-water-bottle-leak-test-sample-approval-guide": {
+            "title": "Как покупателям проверить герметичность бутылок до оптового заказа?",
+            "description": "B2B-руководство по утверждению образца: корпус, крышка, уплотнитель, перевозка, очистка и производственная проверка до закупки."
           }
         },
         "tr": {
@@ -2573,9 +2573,9 @@
             "title": "Kalite kontrolü",
             "description": "Toplu sipariş kontrol listesi"
           },
-          "how-can-buyers-check-water-bottle-leak-resistance-before-a-wholesale-order": {
-            "title": "Sızıntı direnci",
-            "description": "Sipariş öncesi numune kontrolü"
+          "wholesale-water-bottle-leak-test-sample-approval-guide": {
+            "title": "Alıcılar toptan siparişten önce su şişesi sızdırmazlığını nasıl kontrol etmeli?",
+            "description": "Toptan alımdan önce şişe, kapak, conta, taşıma, temizlik ve üretim sızdırmazlık şartlarını inceleyen B2B numune onay rehberi."
           }
         }
       }
