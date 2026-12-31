@@ -113,6 +113,45 @@ const DAILY_20261229_EVIDENCE_SLUGS = new Set([
  "what-should-importers-reconcile-when-a-wholesale-water-bottle-packing-list-is-ready"
 ]);
 
+const DAILY_20261231_RELATED_LINK_REPAIR = {
+ slug: "what-should-buyers-check-in-a-water-bottle-aql-inspection-plan-before-shipment",
+ old: "how-can-buyers-check-water-bottle-leak-resistance-before-a-wholesale-order",
+ next: "wholesale-water-bottle-leak-test-sample-approval-guide",
+ localized: {
+  es: {oldTitle:"Resistencia a fugas",oldDescription:"Cómo revisar muestras antes del pedido",newTitle:"¿Cómo pueden comprobar los compradores la resistencia a fugas antes de un pedido mayorista?",newDescription:"Guía B2B para aprobar muestras y revisar botella, tapa, sello, transporte, limpieza y controles de fugas antes de comprar al por mayor."},
+  pt: {oldTitle:"Resistência a fugas",oldDescription:"Como verificar amostras antes do pedido",newTitle:"Como compradores podem verificar vazamentos antes de um pedido de garrafas no atacado?",newDescription:"Guia B2B de aprovação de amostra para verificar garrafa, tampa, vedante, transporte, limpeza e testes antes da compra no atacado."},
+  ru: {oldTitle:"Герметичность",oldDescription:"Как проверить образцы до заказа",newTitle:"Как покупателям проверить герметичность бутылок до оптового заказа?",newDescription:"B2B-руководство по утверждению образца: корпус, крышка, уплотнитель, перевозка, очистка и производственная проверка до закупки."},
+  tr: {oldTitle:"Sızıntı direnci",oldDescription:"Sipariş öncesi numune kontrolü",newTitle:"Alıcılar toptan siparişten önce su şişesi sızdırmazlığını nasıl kontrol etmeli?",newDescription:"Toptan alımdan önce şişe, kapak, conta, taşıma, temizlik ve üretim sızdırmazlık şartlarını inceleyen B2B numune onay rehberi."}
+ }
+};
+function daily20261231RelatedPostPatch(post){
+ const plan=DAILY_20261231_RELATED_LINK_REPAIR;
+ if(post?.slug!==plan.slug)return {state:"not-targeted",changed:false,next:post};
+ const related=Array.isArray(post?.related)?post.related:[];
+ const index=related.indexOf(plan.old);
+ if(index<0){
+  if(related.includes(plan.next))return {state:"already-correct",changed:false,next:post};
+  throw Error("Reviewed related-link guard mismatch: "+plan.slug);
+ }
+ const next={...post,related:[...related]};
+ next.related[index]=plan.next;
+ return {state:"changed",changed:true,next};
+}
+function daily20261231RelatedTranslationPatch(html,locale){
+ const plan=DAILY_20261231_RELATED_LINK_REPAIR;
+ const spec=plan.localized[locale];
+ if(!spec)return {state:"not-targeted",changed:false,html};
+ const oldHref="/"+locale+"/blog/"+plan.old+"/";
+ const newHref="/"+locale+"/blog/"+plan.next+"/";
+ const body=String(html||"");
+ if(body.includes(newHref))return {state:"already-correct",changed:false,html:body};
+ if(!body.includes(oldHref))return {state:"not-targeted",changed:false,html:body};
+ let next=body.split(oldHref).join(newHref);
+ if(spec.oldTitle)next=next.split(spec.oldTitle).join(spec.newTitle);
+ if(spec.oldDescription)next=next.split(spec.oldDescription).join(spec.newDescription);
+ return {state:"changed",changed:true,html:next};
+}
+
 function daily20261229SourcePatch(post){
  const plan=DAILY_20261229_SOURCE_REPAIRS[post?.slug];
  if(!plan)return {state:"not-targeted",changed:false,next:post};
@@ -463,7 +502,7 @@ export async function repairReviewedBlogSource(db){
  const publishedRows=(await db.prepare("SELECT slug,status,content_json FROM xuyi_blog_posts WHERE status='published'").all()).results||[];
  const publishedBySlug=new Map(publishedRows.map(row=>[String(row.slug),row]));
  const postSlugs=[...new Set([...publishedBySlug.keys(),SLUG,...Object.keys(FAQ_REPAIRS),...Object.keys(BUYER_TABLE_REPAIRS),...BOILERPLATE_SLUGS,...FAQ_PAIR_FORMAT_SLUGS])];
- const postPatches=new Map(),states={editorial:{},tables:{},buyerTables:{},faqs:{},boilerplate:{},daily20261228:{},daily20261229:{}};
+ const postPatches=new Map(),states={editorial:{},tables:{},buyerTables:{},faqs:{},boilerplate:{},daily20261228:{},daily20261229:{},relatedLinks:{}};
  for(const slug of postSlugs){
   const source=publishedBySlug.get(slug)||await db.prepare("SELECT status,content_json FROM xuyi_blog_posts WHERE slug=?").bind(slug).first();
   if(!source||source.status!=="published")throw Error("Reviewed Blog source is not published: "+slug);
@@ -525,6 +564,11 @@ export async function repairReviewedBlogSource(db){
     states.daily20261229[slug]=daily20261229Patch.state;
     if(daily20261229Patch.changed){post=daily20261229Patch.next;changed=true;}
    }
+  const relatedLinkPatch=daily20261231RelatedPostPatch(post);
+  if(relatedLinkPatch.state!=="not-targeted"){
+   states.relatedLinks[slug]=relatedLinkPatch.state;
+   if(relatedLinkPatch.changed){post=relatedLinkPatch.next;changed=true;}
+  }
   const oemPatch=dailyOemRequoteSourcePatch(post);
   if(oemPatch.state!=="not-targeted"){
    states.dailyOemRequoteSource=states.dailyOemRequoteSource||{};
@@ -561,6 +605,13 @@ export async function repairReviewedBlogSource(db){
     const post=publishedBySlug.get(slug);
     prepared=await reviewedLocalizedTranslation(prepared,post,locale);
     prepared={...prepared,mainHtml:reviewedLocalizedMedia(prepared.mainHtml||"",locale)};
+   const relatedTranslationPatch=plan.localizedEditorial&&resource==="page:/blog/"+DAILY_20261231_RELATED_LINK_REPAIR.slug+"/"
+    ?daily20261231RelatedTranslationPatch(prepared.mainHtml||"",locale)
+    :{state:"not-targeted",changed:false,html:prepared.mainHtml||""};
+   if(relatedTranslationPatch.state!=="not-targeted"){
+    states.relatedLinks[resource+"|"+locale]=relatedTranslationPatch.state;
+    if(relatedTranslationPatch.changed)prepared={...prepared,mainHtml:relatedTranslationPatch.html};
+   }
    }
    const editorialChanged=prepared.mainHtml!==content.mainHtml;
    const repaired=plan.table
