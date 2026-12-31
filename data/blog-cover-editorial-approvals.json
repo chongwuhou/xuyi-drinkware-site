@@ -1569,7 +1569,91 @@
       "visualReview": "actual-image-and-article-compared",
       "provenance": "AI-generated natural editorial illustration reviewed against this article; no logos or readable overlay text; not an exact SKU, customer, factory line, packaging approval or transport test.",
       "usageDisclosure": "Contextual editorial illustration, not a verified XUYI product, customer, factory, order, packaging approval or performance test."
+    },
+    {
+      "slug": "what-should-b2b-buyers-put-in-a-water-bottle-bill-of-materials-before-an-oem-quote",
+      "articleTitle": "What Should B2B Buyers Put in a Water Bottle Bill of Materials Before an OEM Quote?",
+      "cover": "/media/blog/water-bottle-bom-oem-buyer-20261231.webp",
+      "source": "assets/blog/water-bottle-bom-oem-buyer-20261231.webp",
+      "sha256": "567dba2f82d4b0e4bdb9a4c2c2cd659eb8989d412996279e4efd843a234557f1",
+      "visualScene": "Real factory worker reviewing sheet materials at a production table.",
+      "buyerContext": "B2B buyers preparing a component-level water bottle BOM before an OEM quote.",
+      "articleUse": "Component scope, evidence and variant control before quoting.",
+      "sceneMatch": "The real factory inspection scene supports the article's production-record context; it is not an XUYI factory, bottle SKU, customer or test.",
+      "topicAnchors": [
+        "factory",
+        "materials",
+        "BOM"
+      ],
+      "productVisibility": "clearly-visible",
+      "scores": {
+        "sector": 4,
+        "productUse": 3,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "actual-photo-and-article-compared",
+      "provenance": "Pexels free stock photo by Ruslan Alekso, source https://www.pexels.com/photo/industrial-worker-inspecting-materials-in-factory-35383622/. Contextual editorial photography; not an XUYI product, factory, customer or performance proof.",
+      "usageDisclosure": "Contextual licensed stock photo only; no XUYI product, customer, factory, order or certification is implied."
+    },
+    {
+      "slug": "how-should-distributors-set-a-wholesale-water-bottle-reorder-point-from-sell-through-data",
+      "articleTitle": "How Should Distributors Set a Wholesale Water Bottle Reorder Point From Sell-Through Data?",
+      "cover": "/media/blog/wholesale-water-bottle-reorder-point-20261231.webp",
+      "source": "assets/blog/wholesale-water-bottle-reorder-point-20261231.webp",
+      "sha256": "febe0c18d8362a3957d6ba43c1191641f3d53dec6bfacdd972d756e135ea5d03",
+      "visualScene": "Real warehouse worker checking stacked cartons with a clipboard.",
+      "buyerContext": "Distributors reviewing wholesale bottle stock and replenishment inputs.",
+      "articleUse": "Sell-through, inventory position and reorder-point planning.",
+      "sceneMatch": "The real warehouse inventory scene matches the article's replenishment workflow; branded cartons are contextual and not evidence about XUYI products.",
+      "topicAnchors": [
+        "warehouse",
+        "inventory",
+        "reorder"
+      ],
+      "productVisibility": "clearly-visible",
+      "scores": {
+        "sector": 5,
+        "productUse": 4,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "actual-photo-and-article-compared",
+      "provenance": "Pexels free stock photo by Lagos Food Bank Initiative, source https://www.pexels.com/photo/a-back-view-of-a-woman-in-blue-cap-counting-boxes-in-the-warehouse-8069576/. Contextual editorial photography; visible third-party carton branding is not a product or supplier claim.",
+      "usageDisclosure": "Contextual licensed stock photo only; visible cartons are not XUYI products and do not prove inventory, MOQ or delivery performance."
+    },
+    {
+      "slug": "what-should-buyers-check-in-a-water-bottle-aql-inspection-plan-before-shipment",
+      "articleTitle": "What Should Buyers Check in a Water Bottle AQL Inspection Plan Before Shipment?",
+      "cover": "/media/blog/water-bottle-aql-inspection-plan-20261231.webp",
+      "source": "assets/blog/water-bottle-aql-inspection-plan-20261231.webp",
+      "sha256": "d7bbedfb6308e772f5e86e3ba714060c741cf8838f52bf85f6eaeb556e8d5237",
+      "visualScene": "Real warehouse worker holding a shipping checklist over a carton.",
+      "buyerContext": "Wholesale buyers reviewing a pre-shipment inspection and AQL release record.",
+      "articleUse": "Lot identity, defect classification, sampling evidence and shipment release.",
+      "sceneMatch": "The real checklist-and-carton scene directly supports inspection-record context; it is not an XUYI inspection report or shipment.",
+      "topicAnchors": [
+        "inspection",
+        "checklist",
+        "shipment"
+      ],
+      "productVisibility": "clearly-visible",
+      "scores": {
+        "sector": 5,
+        "productUse": 4,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "actual-photo-and-article-compared",
+      "provenance": "Pexels free stock photo by Tima Miroshnichenko, source https://www.pexels.com/photo/clipboard-with-data-on-top-of-box-6170102/. Contextual editorial photography; not an XUYI inspection result.",
+      "usageDisclosure": "Contextual licensed stock photo only; it does not certify an XUYI SKU, lot, factory, test or shipment."
     }
   ],
-  "publishMarker": "_local_ops/publish-20261230/batch.json"
+  "publishMarker": "_local_ops/publish-20261231/batch.json"
 }

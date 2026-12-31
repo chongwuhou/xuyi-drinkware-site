@@ -1,0 +1,2598 @@
+{
+  "posts": [
+    {
+      "slug": "what-should-b2b-buyers-put-in-a-water-bottle-bill-of-materials-before-an-oem-quote",
+      "title": "What Should B2B Buyers Put in a Water Bottle Bill of Materials Before an OEM Quote?",
+      "description": "A practical B2B guide to building a component-level water bottle BOM before comparing OEM quotes, samples, tooling, evidence and repeat-order controls.",
+      "intro": "Short answer: list the exact saleable unit and every component that makes it a sellable product before asking for a final OEM quote. Separate the bottle body, lid, gasket, straw, handle, decoration, accessories and packaging; link each line to a model, drawing, artwork file or approved sample; mark unknown values as pending confirmation; and keep capacity, closure, colour and pack variants separate. A product nickname or reference photo is not a complete bill of materials. The BOM should let purchasing, quality and the supplier compare the same physical scope without inventing a material, MOQ, tooling cost or lead time.",
+      "cover": "/media/blog/water-bottle-bom-oem-buyer-20261231.webp",
+      "coverAlt": "A real factory worker reviews sheet materials at a production table; contextual photo for a B2B water bottle component-list and OEM quoting guide.",
+      "updated": "2026-12-31",
+      "publishedAt": "2026-12-31",
+      "sections": [
+        {
+          "heading": "Start with the saleable unit, not a product nickname",
+          "paragraph": "A bill of materials is useful because it turns a general request for a reusable water bottle into a controlled list of parts. Start with the unit you intend to buy and sell: one bottle, a bottle with a spare lid, a cleaning set, a gift pack or another defined configuration. Then list everything that arrives with that unit and everything needed to make it work, such as the bottle body, lid, gasket, straw, handle, valve, button, decoration, insert and protective packaging where applicable. A name such as “500 ml sports bottle” is not enough to distinguish two closures, two gasket versions or two packing formats. The first buyer decision is therefore not a material grade or a price; it is the boundary of the item being quoted. Put that boundary in the RFQ and keep the same identifier on the sample, drawing, quotation, purchase order and inspection record."
+        },
+        {
+          "heading": "Separate confirmed facts from open specification questions",
+          "paragraph": "Do not fill a BOM with assumptions simply because a catalogue page or a reference photo looks familiar. For every component, record the fact that is confirmed, the source of that fact and the item that still needs supplier confirmation. Capacity, body material, lid material, seal construction, colour, finish, decoration, accessory and package are separate fields. If a value is unknown, write pending confirmation instead of borrowing a value from a similar model. This is especially important when one bottle body can be paired with different lids or when a product family contains multiple variants. A clean BOM can therefore contain a confirmed model code and several open fields; that is better than a complete-looking sheet that quietly combines data from different products. The goal is traceability, not the appearance of certainty."
+        },
+        {
+          "heading": "Map each component to a drawing, sample and revision",
+          "paragraph": "A component list becomes actionable when every line points to a versioned record. Give the body, lid, gasket, straw, handle, button, decoration and package a drawing, photograph, artwork file or approved physical sample reference where one exists. Record the revision and approval date rather than saying “latest.” If a supplier sends a new cap drawing, a new artwork file or a replacement sample, the BOM should show whether the change affects one component or the assembled product. A buyer should be able to ask, “Which exact lid was inspected?” and answer from the project file without searching a long message thread. This also helps when the same bottle family appears in more than one colour, capacity or sales pack. The BOM does not replace the drawing or the sample; it connects those records so that the quotation and production release refer to the same configuration."
+        },
+        {
+          "heading": "Use the BOM to expose quote and tooling boundaries",
+          "paragraph": "A supplier cannot quote a meaningful custom project from a product photograph alone if the buyer has not separated the component scope. A new bottle body, new lid housing, insert, handle or button may require a different development route from a colour, logo or package change. Ask the supplier to mark each BOM line as existing, modified, new, customer-supplied or still to be confirmed, and to identify whether a tool, fixture or test method is affected. Request that exclusions and conditional items are written beside the affected component rather than hidden in a general note. The buyer can then compare two quotes on the same physical scope and see why one includes tooling or a replacement component while another does not. The BOM should clarify the question; it should not invent an MOQ, tooling price or production lead time that has not been quoted for the exact configuration."
+        },
+        {
+          "heading": "Connect materials to the intended evidence",
+          "paragraph": "For food-contact and performance questions, a material name alone is not the complete answer. Ask which component the evidence covers, which formulation or grade was evaluated, which supplier or production route it relates to, and whether the document matches the intended product and market. Body, lid, gasket, straw, ink, adhesive and package may have different evidence needs. Do not copy a generic statement for one resin or one factory and present it as proof for the assembled bottle. Record the requested document, owner, date and status in the BOM or its linked evidence register. If the buyer has a claim about use, cleaning, temperature or market compliance, connect that claim to the exact configuration and a review decision. A responsible BOM makes missing evidence visible before the order is released rather than allowing a familiar material word to hide an unresolved component."
+        },
+        {
+          "heading": "Keep variants separate instead of broadcasting one value",
+          "paragraph": "Variant control is where many product sheets quietly fail. If the same bottle body is offered with different lids, colours, capacities or accessories, keep the variant rows distinct even when several fields are shared. Do not broadcast one confirmed value to every variant merely because the product family has one model name. A capacity can belong to the body, a lid can change the sellable set, and an accessory can change the carton or label requirement. Mark shared fields as shared and variant-specific fields with their own identifier. When a buyer compares a sample or receives a shipment, the inspection record should point to the same variant key used by the BOM. This makes reorders safer and protects the buyer from approving one configuration while the supplier produces another that happens to look similar in a catalogue image."
+        },
+        {
+          "heading": "Turn the BOM into a release gate for the RFQ and order",
+          "paragraph": "Before requesting final quotes, review the BOM with the people who own product, packaging, quality and purchasing decisions. The release version should show the exact product scope, open questions, requested evidence, sample requirement, artwork or label revision, package format and approval owner. A supplier may return a quote with a different lid, a different pack count or an excluded accessory; record that response against the affected line instead of silently editing the buyer's original requirement. Before the purchase order is released, reconcile the final quotation, approved sample, BOM, artwork and packaging record. If any item differs, either update the revision with approval or keep production blocked. This is a practical B2B control: one structured component list reduces ambiguity, but it does not replace model-specific confirmation, human approval or an agreed change process."
+        }
+      ],
+      "checklist": [
+        "Define the saleable unit and every component included with it.",
+        "Give the bottle, lid, seal, straw, handle and accessory lines separate identifiers.",
+        "Mark each fact as confirmed, pending confirmation, customer-supplied or excluded.",
+        "Link every important component to a drawing, artwork file, photo or approved sample.",
+        "Record the revision and approval date instead of using the word latest.",
+        "Ask whether each component is existing, modified, new or shared with another model.",
+        "Connect material documents to the exact component, configuration and market.",
+        "Keep capacity, lid, colour, accessory and packing variants in separate rows.",
+        "Reconcile the BOM with the quotation, sample, purchase order and inspection record.",
+        "Name the person who may approve open items or release a revised configuration."
+      ],
+      "faqs": [
+        {
+          "question": "Does a product name count as a complete bill of materials?",
+          "answer": "No. A product name does not distinguish the exact body, lid, seal, accessory, decoration or packing configuration. The RFQ should list the components and link them to the relevant revision or approved sample."
+        },
+        {
+          "question": "Should a buyer fill an unknown material or capacity from a similar model?",
+          "answer": "No. Mark the field pending confirmation and ask for the exact model or variant evidence. Borrowing a value from a similar product can make the quotation, sample and shipment refer to different configurations."
+        },
+        {
+          "question": "Can one BOM cover several bottle colours?",
+          "answer": "It can cover shared components, but the colour or decoration variants should remain identifiable. Record which fields are shared, which artwork or colour reference changes and which sellable SKU each row represents."
+        },
+        {
+          "question": "What should be compared after the supplier returns a quote?",
+          "answer": "Compare the quote line by line with the BOM, approved sample, artwork and packing scope. Check included, excluded and conditional items, tooling or fixture effects, evidence status and any component substitution before releasing the order."
+        }
+      ],
+      "related": [
+        "what-should-buyers-put-in-a-wholesale-water-bottle-technical-specification-sheet-before-requesting-quotes",
+        "compare-oem-water-bottle-quotes-like-for-like",
+        "how-should-importers-confirm-straw-lid-handle-and-bottle-body-compatibility-before-bulk-order"
+      ],
+      "product_notes": [
+        {
+          "sku": "cp01001",
+          "section": 2,
+          "label": {
+            "en": "Model cp01001",
+            "es": "Modelo cp01001",
+            "pt": "Modelo cp01001",
+            "ru": "Модель cp01001",
+            "tr": "Model cp01001"
+          },
+          "text": {
+            "en": "Use {product} as a model reference, but confirm the exact component and variant before adding it to the BOM.",
+            "es": "Use {product} como referencia de modelo, pero confirme el componente y la variante exactos antes de añadirlos a la BOM.",
+            "pt": "Use {product} como referência do modelo, mas confirme o componente e a variante exatos antes de os incluir na BOM.",
+            "ru": "Используйте {product} как ориентир модели, но перед добавлением в BOM подтвердите точный компонент и вариант.",
+            "tr": "{product} modelini referans alın; BOM'a eklemeden önce doğru parça ve varyantı doğrulayın."
+          }
+        },
+        {
+          "sku": "cp03001",
+          "section": 3,
+          "label": {
+            "en": "Model cp03001",
+            "es": "Modelo cp03001",
+            "pt": "Modelo cp03001",
+            "ru": "Модель cp03001",
+            "tr": "Model cp03001"
+          },
+          "text": {
+            "en": "Link {product} to the drawing, component list and approved sample instead of relying on the model name alone.",
+            "es": "Relacione {product} con el plano, la lista de componentes y la muestra aprobada; no se base solo en el nombre.",
+            "pt": "Relacione {product} com o desenho, a lista de componentes e a amostra aprovada; não dependa apenas do nome.",
+            "ru": "Свяжите {product} с чертежом, списком компонентов и утверждённым образцом, а не только с названием.",
+            "tr": "{product} modelini çizim, parça listesi ve onaylı numuneyle ilişkilendirin; yalnızca ada güvenmeyin."
+          }
+        },
+        {
+          "sku": "2302",
+          "section": 5,
+          "label": {
+            "en": "Model 2302",
+            "es": "Modelo 2302",
+            "pt": "Modelo 2302",
+            "ru": "Модель 2302",
+            "tr": "Model 2302"
+          },
+          "text": {
+            "en": "Use {product} to compare a catalog configuration, while keeping any unresolved field marked for confirmation.",
+            "es": "Use {product} para comparar una configuración de catálogo y mantenga cualquier campo pendiente para confirmación.",
+            "pt": "Use {product} para comparar uma configuração de catálogo e mantenha os campos pendentes para confirmação.",
+            "ru": "Используйте {product} для сравнения каталоговой конфигурации, отмечая неподтверждённые поля.",
+            "tr": "{product} modelini katalog konfigürasyonuyla karşılaştırın; doğrulanmamış alanları açık bırakın."
+          }
+        }
+      ],
+      "buyerDecisionTable": {
+        "title": "BOM review before an OEM quote",
+        "intro": "Use the table to decide what evidence is needed before a buyer treats a component line as controlled.",
+        "head": [
+          "BOM decision",
+          "Evidence to attach",
+          "Buyer action"
+        ],
+        "rows": [
+          [
+            "Saleable unit",
+            "Unit definition and pack contents",
+            "Confirm what one sellable item includes"
+          ],
+          [
+            "Component identity",
+            "Model, drawing, photo or sample reference",
+            "Separate body, lid, seal and accessories"
+          ],
+          [
+            "Open value",
+            "Pending field and supplier question",
+            "Do not infer a value from another SKU"
+          ],
+          [
+            "Tooling impact",
+            "Existing/modified/new status and quote note",
+            "Compare the same physical scope"
+          ],
+          [
+            "Release version",
+            "BOM revision, quote, sample and approval",
+            "Block release when records disagree"
+          ]
+        ]
+      },
+      "evidence": {
+        "insight": "A component-level BOM makes a water bottle quote traceable, but it does not replace model-specific confirmation or approval.",
+        "next_step": "Ask the supplier to return the BOM line by line with component status, evidence, exclusions and revision before comparing the final quote.",
+        "sources": [
+          {
+            "label": "ISO quality management principles and documented information",
+            "url": "https://www.iso.org/quality-management"
+          },
+          {
+            "label": "ASQ quality management system resources",
+            "url": "https://asq.org/quality-resources/quality-management-system"
+          },
+          {
+            "label": "GS1 Global Trade Item Number identification",
+            "url": "https://support.gs1.org/support/solutions/articles/43000734283-what-is-the-global-trade-item-number-gtin-"
+          }
+        ]
+      },
+      "locales": {
+        "es": {
+          "title": "¿Qué debe incluir un comprador B2B en la lista de materiales de una botella antes de pedir una cotización OEM?",
+          "description": "Guía B2B para preparar una BOM por componentes antes de comparar cotizaciones, muestras, moldes, evidencias y pedidos repetidos.",
+          "intro": "Respuesta breve: defina la unidad vendible y cada componente antes de pedir la cotización OEM final. Separe cuerpo, tapa, junta, pajita, asa, decoración, accesorios y embalaje; relacione cada línea con un modelo, plano, archivo de arte o muestra aprobada; marque lo desconocido como pendiente y mantenga separadas las variantes de capacidad, tapa, color y pack. El nombre comercial o una foto de referencia no son una lista de materiales completa.",
+          "category": "RECURSOS PARA COMPRADORES",
+          "coverAlt": "Un trabajador real revisa materiales en una fábrica; foto contextual para una guía B2B sobre BOM y cotizaciones OEM.",
+          "sections": [
+            {
+              "heading": "Empiece por la unidad vendible, no por un apodo",
+              "paragraph": "La BOM debe explicar qué compra y vende el cliente: una botella, un kit con tapa de repuesto, un set de limpieza o un pack de regalo. Liste lo que llega con esa unidad y lo que hace que funcione. “Botella deportiva de 500 ml” no distingue cierres, juntas ni embalajes. Mantenga el mismo identificador en RFQ, muestra, plano, pedido y registro de inspección."
+            },
+            {
+              "heading": "Separe los datos confirmados de las preguntas abiertas",
+              "paragraph": "No complete una casilla con el valor de otro modelo porque la foto parezca similar. Capacidad, material del cuerpo, material de la tapa, junta, color, acabado, decoración, accesorio y paquete son campos separados. Si algo no está confirmado, escriba pendiente de confirmación y anote quién debe responder. Una BOM incompleta pero honesta es más segura que una hoja completa con datos mezclados."
+            },
+            {
+              "heading": "Relacione cada componente con una revisión",
+              "paragraph": "Cada línea debe apuntar a un plano, foto, archivo de arte o muestra física aprobada cuando exista. Registre revisión y fecha, no simplemente “última”. Si llega un nuevo plano de tapa o una nueva muestra, indique si cambia solo un componente o el conjunto. Así el comprador puede identificar qué tapa fue inspeccionada sin buscar en mensajes."
+            },
+            {
+              "heading": "Haga visibles el alcance de cotización y moldes",
+              "paragraph": "Pida que el proveedor marque cada línea como existente, modificada, nueva, aportada por el cliente o pendiente. Indique si afecta a molde, útil o método de prueba. Las exclusiones y condiciones deben aparecer junto al componente. La BOM permite comparar dos cotizaciones sobre el mismo alcance, pero no inventa MOQ, precio de molde ni plazo."
+            },
+            {
+              "heading": "Conecte los materiales con la evidencia solicitada",
+              "paragraph": "El nombre de un material no demuestra por sí solo que el documento cubra el conjunto. Pregunte qué componente, formulación, proveedor, ruta de producción y mercado cubre la evidencia. Cuerpo, tapa, junta, tinta y adhesivo pueden tener documentos distintos. Registre estado, responsable y fecha, y no convierta una declaración genérica en prueba del producto completo."
+            },
+            {
+              "heading": "Mantenga separadas las variantes",
+              "paragraph": "Si un cuerpo tiene varias tapas, capacidades, colores o accesorios, conserve filas diferenciadas aunque algunos campos sean comunes. Marque lo compartido como compartido y dé a cada variante una clave. La capacidad puede pertenecer al cuerpo, pero la tapa cambia el artículo vendible y el accesorio puede cambiar la caja o la etiqueta."
+            },
+            {
+              "heading": "Convierta la BOM en una puerta de liberación",
+              "paragraph": "Antes de cerrar la cotización, revise la BOM con compras, calidad, producto y embalaje. Compare cotización, muestra, arte, BOM y packing antes de liberar el pedido. Si hay una tapa, cantidad por caja o accesorio distinto, actualice la revisión con aprobación o bloquee la producción. La estructura reduce ambigüedad, pero no reemplaza la confirmación humana."
+            }
+          ],
+          "checklist": [
+            "Defina la unidad vendible y todas sus piezas.",
+            "Dé identificadores separados al cuerpo, tapa, junta, pajita, asa y accesorios.",
+            "Marque cada dato como confirmado, pendiente, aportado o excluido.",
+            "Relacione cada componente con plano, arte, foto o muestra aprobada.",
+            "Registre revisión y fecha de aprobación.",
+            "Pregunte si cada pieza es existente, modificada, nueva o compartida.",
+            "Conecte documentos de material con componente, configuración y mercado.",
+            "Mantenga separadas capacidad, tapa, color, accesorio y embalaje.",
+            "Concilie BOM, cotización, muestra, pedido e inspección.",
+            "Nombre quién puede aprobar pendientes o una nueva revisión."
+          ],
+          "faqs": [
+            {
+              "question": "¿El nombre del producto es una BOM completa?",
+              "answer": "No. No distingue cuerpo, tapa, junta, decoración, accesorios ni embalaje. Liste los componentes y relaciónelos con la revisión o muestra aprobada."
+            },
+            {
+              "question": "¿Puedo copiar la capacidad de un modelo parecido?",
+              "answer": "No. Marque el campo como pendiente y pida evidencia del modelo exacto; copiarlo puede hacer que cotización, muestra y envío sean configuraciones distintas."
+            },
+            {
+              "question": "¿Una BOM puede cubrir varios colores?",
+              "answer": "Puede compartir componentes, pero cada color o arte debe seguir siendo identificable y estar vinculado al SKU vendible correspondiente."
+            },
+            {
+              "question": "¿Qué comparo al recibir la cotización?",
+              "answer": "Compare cada línea con BOM, muestra, arte y embalaje; revise incluidos, excluidos, condiciones, moldes, evidencias y sustituciones antes de liberar."
+            }
+          ],
+          "matrix": {
+            "title": "Revisión de la BOM antes de la cotización OEM",
+            "intro": "Decida qué evidencia hace controlada cada línea.",
+            "head": [
+              "Decisión",
+              "Evidencia",
+              "Acción"
+            ],
+            "rows": [
+              [
+                "Unidad vendible",
+                "Definición y contenido del pack",
+                "Confirmar qué incluye una unidad"
+              ],
+              [
+                "Componente",
+                "Modelo, plano, foto o muestra",
+                "Separar cuerpo, tapa y accesorios"
+              ],
+              [
+                "Dato abierto",
+                "Campo pendiente y pregunta",
+                "No inferir de otro SKU"
+              ],
+              [
+                "Moldes",
+                "Estado existente/modificado/nuevo",
+                "Comparar el mismo alcance"
+              ],
+              [
+                "Versión de liberación",
+                "BOM, cotización, muestra y aprobación",
+                "Bloquear si hay diferencias"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Una BOM por componentes hace trazable una cotización, pero no sustituye la confirmación del modelo ni la aprobación.",
+            "next_step": "Pida al proveedor devolver la BOM línea por línea con estado, evidencia, exclusiones y revisión antes de comparar precios.",
+            "sources": [
+              {
+                "label": "Principios de gestión de calidad ISO",
+                "url": "https://www.iso.org/quality-management"
+              },
+              {
+                "label": "Recursos ASQ sobre sistemas de calidad",
+                "url": "https://asq.org/quality-resources/quality-management-system"
+              },
+              {
+                "label": "Identificación GTIN de GS1",
+                "url": "https://support.gs1.org/support/solutions/articles/43000734283-what-is-the-global-trade-item-number-gtin-"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Principios de gestión de calidad ISO",
+            "Recursos ASQ sobre sistemas de calidad",
+            "Identificación GTIN de GS1"
+          ],
+          "localized_related": {
+            "what-should-buyers-put-in-a-wholesale-water-bottle-technical-specification-sheet-before-requesting-quotes": {
+              "title": "Ficha técnica",
+              "description": "Qué debe incluir antes de pedir cotizaciones"
+            },
+            "compare-oem-water-bottle-quotes-like-for-like": {
+              "title": "Comparar cotizaciones OEM",
+              "description": "Cómo comparar el mismo alcance físico y comercial"
+            },
+            "how-should-importers-confirm-straw-lid-handle-and-bottle-body-compatibility-before-bulk-order": {
+              "title": "Compatibilidad de componentes",
+              "description": "Qué confirmar antes del pedido mayorista"
+            }
+          },
+          "ui": {
+            "home": "Inicio",
+            "blog": "Blog",
+            "buyingGuide": "Guía para compradores",
+            "inThisGuide": "EN ESTA GUÍA",
+            "articleSections": "Secciones del artículo",
+            "discussProject": "Hablemos de su proyecto →",
+            "authorByline": "XUYI Bottles · Equipo editorial de abastecimiento de productos",
+            "beforeOrder": "Antes de liberar el pedido mayorista",
+            "sourceCheckedNotes": "NOTAS DEL COMPRADOR CON FUENTES COMPROBADAS",
+            "practicalNextStep": "Siguiente paso práctico:",
+            "primaryReferences": "Fuentes principales",
+            "evidenceCaveat": "Estas fuentes independientes no certifican una botella, fábrica, material o prueba de XUYI. Verifique el modelo exacto, el mercado de destino y los requisitos vigentes.",
+            "matrixNote": "Son criterios de decisión del comprador, no un certificado de XUYI, MOQ publicado ni plazo garantizado. Verifique el modelo y los requisitos del mercado.",
+            "buyerChecklist": "Lista de control del comprador",
+            "faqHeading": "Preguntas frecuentes",
+            "quoteHeading": "¿Necesita una cotización para un modelo concreto?",
+            "quoteBody": "Envíe el modelo, la cantidad prevista, la personalización y el mercado de destino para revisar el alcance confirmado.",
+            "quoteButton": "Solicitar cotización de botellas plásticas →",
+            "continueReading": "SEGUIR LEYENDO",
+            "relatedGuides": "Guías relacionadas para compradores",
+            "readArticle": "Leer el artículo →"
+          }
+        },
+        "pt": {
+          "title": "O que compradores B2B devem colocar numa BOM de garrafa de água antes de pedir uma cotação OEM?",
+          "description": "Guia B2B para preparar uma BOM por componentes antes de comparar cotações, amostras, moldes, evidências e reposições.",
+          "intro": "Resposta curta: defina a unidade vendável e cada componente antes da cotação OEM final. Separe corpo, tampa, vedação, palhinha, pega, decoração, acessórios e embalagem; ligue cada linha a um modelo, desenho, artwork ou amostra aprovada; marque o que falta como pendente e mantenha separadas as variantes de capacidade, tampa, cor e embalagem. Um nome comercial ou fotografia não é uma BOM completa.",
+          "category": "RECURSOS PARA COMPRADORES",
+          "coverAlt": "Trabalhador real numa fábrica a rever materiais; fotografia contextual para um guia B2B de BOM e cotação OEM.",
+          "sections": [
+            {
+              "heading": "Comece pela unidade vendável, não por um apelido",
+              "paragraph": "A BOM deve explicar o que será comprado e vendido: uma garrafa, um conjunto com tampa de reserva, um kit de limpeza ou um pack. Liste o que acompanha a unidade e o que é necessário para funcionar. “Garrafa desportiva de 500 ml” não separa fechos, vedações ou embalagens. Use o mesmo identificador no RFQ, na amostra, no desenho, na encomenda e na inspeção."
+            },
+            {
+              "heading": "Separe factos confirmados das perguntas abertas",
+              "paragraph": "Não preencha uma célula com dados de outro modelo só porque a foto parece igual. Capacidade, material, tampa, vedação, cor, acabamento, decoração, acessório e embalagem são campos separados. Se faltar confirmação, escreva pendente e registe quem deve responder. Uma BOM incompleta mas honesta é mais segura do que uma folha completa com dados misturados."
+            },
+            {
+              "heading": "Ligue cada componente a uma revisão",
+              "paragraph": "Cada linha deve apontar para desenho, fotografia, ficheiro de artwork ou amostra aprovada. Registe revisão e data, não apenas “mais recente”. Se surgir um novo desenho de tampa ou uma amostra nova, indique se muda um componente ou o conjunto. Assim o comprador sabe exatamente qual tampa foi inspecionada."
+            },
+            {
+              "heading": "Torne visíveis o escopo da cotação e as ferramentas",
+              "paragraph": "Peça ao fornecedor que marque cada linha como existente, modificada, nova, fornecida pelo cliente ou pendente. Indique se afeta molde, ferramenta ou método de teste. Exclusões e condições devem ficar junto ao componente. A BOM permite comparar duas cotações no mesmo escopo, mas não inventa MOQ, preço de molde ou prazo."
+            },
+            {
+              "heading": "Ligue os materiais à evidência necessária",
+              "paragraph": "O nome de um material não prova que o documento cobre o conjunto. Pergunte qual componente, formulação, fornecedor, processo e mercado a evidência cobre. Corpo, tampa, vedação, tinta e adesivo podem ter documentos diferentes. Registe estado, responsável e data, sem transformar uma declaração genérica em prova do produto completo."
+            },
+            {
+              "heading": "Mantenha as variantes separadas",
+              "paragraph": "Se o corpo tem várias tampas, capacidades, cores ou acessórios, mantenha linhas diferentes mesmo com campos comuns. Marque o que é partilhado e dê uma chave a cada variante. A capacidade pode pertencer ao corpo, mas a tampa muda a unidade vendável e o acessório pode mudar a caixa ou a etiqueta."
+            },
+            {
+              "heading": "Use a BOM como barreira de liberação",
+              "paragraph": "Antes de fechar a cotação, reveja a BOM com compras, qualidade, produto e embalagem. Concilie cotação, amostra, artwork, BOM e packing antes de liberar a encomenda. Se houver outra tampa, quantidade por caixa ou acessório, atualize a revisão com aprovação ou bloqueie a produção. A estrutura reduz ambiguidade, mas não substitui a confirmação humana."
+            }
+          ],
+          "checklist": [
+            "Defina a unidade vendável e todas as peças.",
+            "Dê identificadores separados ao corpo, tampa, vedação, palhinha, pega e acessórios.",
+            "Marque cada dado como confirmado, pendente, fornecido ou excluído.",
+            "Ligue cada componente a desenho, artwork, foto ou amostra aprovada.",
+            "Registe a revisão e a data de aprovação.",
+            "Pergunte se cada peça é existente, modificada, nova ou partilhada.",
+            "Ligue documentos de material ao componente, configuração e mercado.",
+            "Mantenha separadas capacidade, tampa, cor, acessório e embalagem.",
+            "Concilie BOM, cotação, amostra, encomenda e inspeção.",
+            "Indique quem pode aprovar pendências ou uma nova revisão."
+          ],
+          "faqs": [
+            {
+              "question": "O nome do produto é uma BOM completa?",
+              "answer": "Não. Não distingue corpo, tampa, vedação, decoração, acessórios e embalagem. Liste os componentes e ligue-os à revisão ou à amostra aprovada."
+            },
+            {
+              "question": "Posso copiar a capacidade de um modelo parecido?",
+              "answer": "Não. Marque como pendente e peça evidência do modelo exato; copiar pode fazer a cotação, a amostra e o envio referirem configurações diferentes."
+            },
+            {
+              "question": "Uma BOM pode cobrir várias cores?",
+              "answer": "Pode partilhar componentes, mas cada cor ou artwork deve continuar identificável e ligado ao SKU vendável."
+            },
+            {
+              "question": "O que comparar quando chega a cotação?",
+              "answer": "Compare cada linha com BOM, amostra, artwork e embalagem; reveja incluídos, excluídos, condições, moldes, evidências e substituições antes de liberar."
+            }
+          ],
+          "matrix": {
+            "title": "Revisão da BOM antes da cotação OEM",
+            "intro": "Decida que evidência torna cada linha controlada.",
+            "head": [
+              "Decisão",
+              "Evidência",
+              "Ação"
+            ],
+            "rows": [
+              [
+                "Unidade vendável",
+                "Definição e conteúdo do pack",
+                "Confirmar o conteúdo de uma unidade"
+              ],
+              [
+                "Componente",
+                "Modelo, desenho, foto ou amostra",
+                "Separar corpo, tampa e acessórios"
+              ],
+              [
+                "Dado aberto",
+                "Campo pendente e pergunta",
+                "Não inferir de outro SKU"
+              ],
+              [
+                "Ferramenta",
+                "Estado existente/modificada/nova",
+                "Comparar o mesmo escopo"
+              ],
+              [
+                "Versão de liberação",
+                "BOM, cotação, amostra e aprovação",
+                "Bloquear se houver diferença"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Uma BOM por componentes torna a cotação rastreável, mas não substitui a confirmação do modelo nem a aprovação.",
+            "next_step": "Peça ao fornecedor que devolva a BOM linha a linha com estado, evidência, exclusões e revisão antes de comparar preços.",
+            "sources": [
+              {
+                "label": "Princípios de gestão da qualidade ISO",
+                "url": "https://www.iso.org/quality-management"
+              },
+              {
+                "label": "Recursos ASQ sobre sistema de qualidade",
+                "url": "https://asq.org/quality-resources/quality-management-system"
+              },
+              {
+                "label": "Identificação GTIN da GS1",
+                "url": "https://support.gs1.org/support/solutions/articles/43000734283-what-is-the-global-trade-item-number-gtin-"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Princípios de gestão da qualidade ISO",
+            "Recursos ASQ sobre sistema de qualidade",
+            "Identificação GTIN da GS1"
+          ],
+          "localized_related": {
+            "what-should-buyers-put-in-a-wholesale-water-bottle-technical-specification-sheet-before-requesting-quotes": {
+              "title": "Ficha técnica",
+              "description": "O que incluir antes de pedir cotações"
+            },
+            "compare-oem-water-bottle-quotes-like-for-like": {
+              "title": "Comparar cotações OEM",
+              "description": "Como comparar o mesmo escopo físico e comercial"
+            },
+            "how-should-importers-confirm-straw-lid-handle-and-bottle-body-compatibility-before-bulk-order": {
+              "title": "Compatibilidade dos componentes",
+              "description": "O que confirmar antes do pedido por atacado"
+            }
+          },
+          "ui": {
+            "home": "Início",
+            "blog": "Blog",
+            "buyingGuide": "Guia do comprador",
+            "inThisGuide": "NESTE GUIA",
+            "articleSections": "Seções do artigo",
+            "discussProject": "Fale sobre o seu projeto →",
+            "authorByline": "XUYI Bottles · Equipa editorial de sourcing de produtos",
+            "beforeOrder": "Antes de liberar o pedido por atacado",
+            "sourceCheckedNotes": "NOTAS DO COMPRADOR COM FONTES VERIFICADAS",
+            "practicalNextStep": "Próximo passo prático:",
+            "primaryReferences": "Fontes principais",
+            "evidenceCaveat": "Estas fontes independentes não certificam uma garrafa, fábrica, material ou teste da XUYI. Confirme o modelo, o mercado de destino e os requisitos atuais.",
+            "matrixNote": "São critérios de decisão do comprador, não um certificado XUYI, MOQ publicado ou prazo garantido. Confirme o modelo e as exigências do mercado.",
+            "buyerChecklist": "Lista de verificação do comprador",
+            "faqHeading": "Perguntas frequentes",
+            "quoteHeading": "Precisa de uma cotação para um modelo específico?",
+            "quoteBody": "Envie o modelo, a quantidade prevista, a personalização e o mercado de destino para analisarmos o escopo confirmado.",
+            "quoteButton": "Pedir cotação de garrafas plásticas →",
+            "continueReading": "CONTINUAR A LER",
+            "relatedGuides": "Guias relacionados para compradores",
+            "readArticle": "Ler o artigo →"
+          }
+        },
+        "ru": {
+          "title": "Что B2B-покупателю включить в ведомость материалов бутылки до запроса OEM-котировки?",
+          "description": "Практическое B2B-руководство по BOM: компоненты, варианты, образцы, оснастка, доказательства и контроль повторных заказов.",
+          "intro": "Короткий ответ: до итоговой OEM-котировки определите продаваемую единицу и каждый её компонент. Отдельно укажите корпус, крышку, уплотнение, трубку, ручку, декор, аксессуары и упаковку; свяжите строки с моделью, чертежом, макетом или утверждённым образцом; неизвестные значения отметьте как неподтверждённые, а варианты объёма, крышки, цвета и комплекта не смешивайте. Названия модели или фотографии недостаточно для полной BOM.",
+          "category": "РЕСУРСЫ ДЛЯ ПОКУПАТЕЛЕЙ",
+          "coverAlt": "Реальный рабочий на заводе проверяет листовые материалы; контекстное фото для B2B-руководства по BOM и OEM-котировке.",
+          "sections": [
+            {
+              "heading": "Начните с продаваемой единицы, а не с названия",
+              "paragraph": "BOM должна описывать, что покупатель продаёт: бутылку, комплект с запасной крышкой, набор для очистки или gift pack. Перечислите содержимое и детали, необходимые для работы. Название «спортивная бутылка 500 мл» не различает крышки, уплотнения и упаковку. Один идентификатор должен использоваться в RFQ, образце, чертеже, заказе и инспекционной записи."
+            },
+            {
+              "heading": "Отделите подтверждённые факты от открытых вопросов",
+              "paragraph": "Не переносите значение из похожей модели только потому, что фотография выглядит знакомо. Объём, материал корпуса, материал крышки, уплотнение, цвет, отделка, декор, аксессуар и упаковка — отдельные поля. Если данных нет, пишите «требует подтверждения» и назначайте ответственного. Честно неполная BOM безопаснее полной таблицы со смешанными данными."
+            },
+            {
+              "heading": "Свяжите компонент с ревизией, чертежом и образцом",
+              "paragraph": "Каждая строка должна ссылаться на чертёж, фото, файл макета или утверждённый образец. Записывайте номер ревизии и дату, а не слово «последний». Новый чертёж крышки или новый образец должен показывать, меняется ли один компонент или вся сборка. Тогда можно доказать, какая крышка проходила проверку."
+            },
+            {
+              "heading": "Покажите границы котировки и оснастки",
+              "paragraph": "Попросите отметить каждую строку как существующую, изменённую, новую, предоставленную покупателем или неподтверждённую. Укажите влияние на форму, приспособление или метод проверки. Исключения и условия должны быть рядом с компонентом. BOM помогает сравнить одинаковый физический объём, но не создаёт цену, MOQ или срок из предположения."
+            },
+            {
+              "heading": "Свяжите материалы с нужными доказательствами",
+              "paragraph": "Название материала не доказывает, что документ относится к готовой сборке. Уточните компонент, формулу или марку, поставщика, производственный маршрут и рынок, которые покрывает документ. Для корпуса, крышки, уплотнения, краски и клея могут требоваться разные записи. Храните статус, владельца и дату и не превращайте общую декларацию в доказательство всего товара."
+            },
+            {
+              "heading": "Не объединяйте варианты",
+              "paragraph": "Если один корпус имеет разные крышки, объёмы, цвета или аксессуары, держите их в отдельных строках. Общие поля можно отметить общими, но каждой вариации нужна собственная ключевая запись. Объём может относиться к корпусу, а крышка и аксессуар меняют продаваемый комплект, короб и маркировку."
+            },
+            {
+              "heading": "Сделайте BOM воротами выпуска",
+              "paragraph": "До финальной котировки проверьте BOM вместе с закупками, качеством, продуктом и упаковкой. Сверьте котировку, образец, макет, BOM и packing до выпуска заказа. Любое отличие крышки, количества в коробе или аксессуара требует новой утверждённой ревизии либо блокировки производства. BOM снижает двусмысленность, но не заменяет проверку человека."
+            }
+          ],
+          "checklist": [
+            "Определите продаваемую единицу и все её детали.",
+            "Дайте отдельные идентификаторы корпусу, крышке, уплотнению, трубке, ручке и аксессуарам.",
+            "Отметьте каждый факт как подтверждённый, ожидающий подтверждения, предоставленный или исключённый.",
+            "Свяжите компонент с чертежом, макетом, фото или образцом.",
+            "Запишите ревизию и дату утверждения.",
+            "Уточните, является ли деталь существующей, изменённой, новой или общей.",
+            "Свяжите документы материала с компонентом, конфигурацией и рынком.",
+            "Держите объём, крышку, цвет, аксессуар и упаковку раздельно.",
+            "Сверьте BOM с котировкой, образцом, заказом и инспекцией.",
+            "Назначьте владельца открытых пунктов и новых ревизий."
+          ],
+          "faqs": [
+            {
+              "question": "Название товара — это полная BOM?",
+              "answer": "Нет. Оно не различает корпус, крышку, уплотнение, декор, аксессуары и упаковку. Нужны строки компонентов и ссылки на ревизию или образец."
+            },
+            {
+              "question": "Можно взять объём похожей модели?",
+              "answer": "Нет. Отметьте поле как неподтверждённое и запросите доказательство по точной модели; иначе котировка, образец и отгрузка могут относиться к разным конфигурациям."
+            },
+            {
+              "question": "Может ли одна BOM покрывать разные цвета?",
+              "answer": "Общие детали можно показать общими, но цвет, макет и продаваемый SKU должны оставаться различимыми."
+            },
+            {
+              "question": "Что сравнивать после получения цены?",
+              "answer": "Сверьте каждую строку с BOM, образцом, макетом и упаковкой, включая включённые, исключённые и условные позиции, оснастку, доказательства и замены."
+            }
+          ],
+          "matrix": {
+            "title": "Проверка BOM до OEM-котировки",
+            "intro": "Определите доказательства для каждой контролируемой строки.",
+            "head": [
+              "Решение",
+              "Доказательство",
+              "Действие"
+            ],
+            "rows": [
+              [
+                "Продаваемая единица",
+                "Состав и упаковка",
+                "Подтвердить содержимое единицы"
+              ],
+              [
+                "Компонент",
+                "Модель, чертёж, фото или образец",
+                "Разделить корпус, крышку и аксессуары"
+              ],
+              [
+                "Открытое значение",
+                "Поле и вопрос поставщику",
+                "Не переносить данные другого SKU"
+              ],
+              [
+                "Оснастка",
+                "Статус существующей/новой",
+                "Сравнить одинаковый объём"
+              ],
+              [
+                "Версия выпуска",
+                "BOM, цена, образец и утверждение",
+                "Заблокировать при расхождении"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Компонентная BOM делает котировку прослеживаемой, но не заменяет подтверждение модели и утверждение.",
+            "next_step": "Попросите поставщика вернуть BOM построчно со статусом, доказательством, исключениями и ревизией до сравнения цены.",
+            "sources": [
+              {
+                "label": "Принципы управления качеством ISO",
+                "url": "https://www.iso.org/quality-management"
+              },
+              {
+                "label": "Ресурсы ASQ по системе качества",
+                "url": "https://asq.org/quality-resources/quality-management-system"
+              },
+              {
+                "label": "Идентификация GTIN GS1",
+                "url": "https://support.gs1.org/support/solutions/articles/43000734283-what-is-the-global-trade-item-number-gtin-"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Принципы управления качеством ISO",
+            "Ресурсы ASQ по системе качества",
+            "Идентификация GTIN GS1"
+          ],
+          "localized_related": {
+            "what-should-buyers-put-in-a-wholesale-water-bottle-technical-specification-sheet-before-requesting-quotes": {
+              "title": "Техническая спецификация",
+              "description": "Что включить до запроса цен"
+            },
+            "compare-oem-water-bottle-quotes-like-for-like": {
+              "title": "Сравнение OEM-котировок",
+              "description": "Как сравнить одинаковый физический и коммерческий объём"
+            },
+            "how-should-importers-confirm-straw-lid-handle-and-bottle-body-compatibility-before-bulk-order": {
+              "title": "Совместимость компонентов",
+              "description": "Что подтвердить до оптового заказа"
+            }
+          },
+          "ui": {
+            "home": "Главная",
+            "blog": "Блог",
+            "buyingGuide": "Руководство покупателя",
+            "inThisGuide": "В ЭТОМ РУКОВОДСТВЕ",
+            "articleSections": "Разделы статьи",
+            "discussProject": "Обсудить проект →",
+            "authorByline": "XUYI Bottles · Редакционная команда по подбору продукции",
+            "beforeOrder": "До выпуска оптового заказа",
+            "sourceCheckedNotes": "ЗАМЕТКИ ПОКУПАТЕЛЯ С ПРОВЕРЕННЫМИ ИСТОЧНИКАМИ",
+            "practicalNextStep": "Практический следующий шаг:",
+            "primaryReferences": "Основные источники",
+            "evidenceCaveat": "Эти независимые источники не сертифицируют бутылку, завод, материал или испытание XUYI. Проверьте точную модель, рынок назначения и действующие требования.",
+            "matrixNote": "Это критерии решения покупателя, а не сертификат XUYI, опубликованный MOQ или гарантированный срок. Проверьте модель и требования рынка.",
+            "buyerChecklist": "Контрольный список покупателя",
+            "faqHeading": "Частые вопросы",
+            "quoteHeading": "Нужен расчёт для конкретной модели?",
+            "quoteBody": "Отправьте модель, планируемое количество, параметры кастомизации и рынок назначения для проверки подтверждённого объёма.",
+            "quoteButton": "Запросить цену на пластиковые бутылки →",
+            "continueReading": "ПРОДОЛЖИТЬ ЧТЕНИЕ",
+            "relatedGuides": "Связанные руководства для покупателей",
+            "readArticle": "Читать статью →"
+          }
+        },
+        "tr": {
+          "title": "B2B alıcıları OEM teklifi öncesi su şişesi BOM'una neleri koymalı?",
+          "description": "OEM tekliflerini, numuneleri, kalıbı, kanıtları ve tekrar sipariş kontrollerini karşılaştırmak için parça bazlı BOM hazırlama rehberi.",
+          "intro": "Kısa cevap: son OEM teklifini istemeden önce satılabilir birimi ve onu oluşturan her parçayı tanımlayın. Gövde, kapak, conta, pipet, sap, dekorasyon, aksesuar ve ambalajı ayırın; her satırı model, çizim, artwork veya onaylı numuneye bağlayın; bilinmeyenleri doğrulama bekliyor olarak işaretleyin; kapasite, kapak, renk ve paket varyantlarını karıştırmayın. Model adı veya fotoğraf tek başına tam BOM değildir.",
+          "category": "ALICI KAYNAKLARI",
+          "coverAlt": "Gerçek bir fabrika çalışanı levha malzemeleri inceliyor; BOM ve OEM teklifi B2B rehberi için bağlam fotoğrafı.",
+          "sections": [
+            {
+              "heading": "Ürün lakabından değil satılabilir birimden başlayın",
+              "paragraph": "BOM, ne satın alıp satacağınızı açıklamalı: tek şişe, yedek kapaklı şişe, temizlik seti veya hediye paketi. Birime gelen ve çalışması için gereken parçaları yazın. “500 ml spor şişesi” iki kapağı, contayı veya paket tipini ayırmaz. RFQ, numune, çizim, sipariş ve muayene kaydında aynı kimliği kullanın."
+            },
+            {
+              "heading": "Doğrulanmış bilgiyi açık sorulardan ayırın",
+              "paragraph": "Fotoğraf benzer görünüyor diye başka modelin değerini kopyalamayın. Kapasite, gövde malzemesi, kapak, conta, renk, yüzey, dekorasyon, aksesuar ve ambalaj ayrı alanlardır. Bilgi yoksa doğrulama bekliyor yazın ve sorumluyu belirtin. Eksik ama dürüst BOM, karışık verilerle dolu bir sayfadan daha güvenlidir."
+            },
+            {
+              "heading": "Her parçayı çizim, numune ve revizyona bağlayın",
+              "paragraph": "Her satır mevcutsa çizim, fotoğraf, artwork veya onaylı numuneye bağlanmalı. Yalnızca “son” demek yerine revizyon ve tarihi kaydedin. Yeni kapak çizimi veya yeni numune gelirse yalnızca parçanın mı yoksa tüm setin mi değiştiğini yazın. Böylece hangi kapağın kontrol edildiği mesaj aramadan bulunur."
+            },
+            {
+              "heading": "Teklif ve kalıp kapsamını görünür kılın",
+              "paragraph": "Tedarikçiden her BOM satırını mevcut, değiştirilmiş, yeni, alıcı tarafından sağlanan veya beklemede olarak işaretlemesini isteyin. Kalıp, fikstür veya test yöntemine etkisini yazın. Hariçler ve şartlar ilgili parçanın yanında olsun. BOM aynı fiziksel kapsamı karşılaştırır; varsayımdan MOQ, kalıp fiyatı veya termin üretmez."
+            },
+            {
+              "heading": "Malzemeyi gerekli kanıta bağlayın",
+              "paragraph": "Malzeme adı, belgenin tüm şişe setini kapsadığını göstermez. Belgenin hangi parça, formül, tedarikçi, üretim yolu ve pazar için geçerli olduğunu sorun. Gövde, kapak, conta, mürekkep ve yapıştırıcının kanıtları farklı olabilir. Durumu, sorumluyu ve tarihi yazın; genel beyanı tüm ürünün kanıtı saymayın."
+            },
+            {
+              "heading": "Varyantları tek değere yaymayın",
+              "paragraph": "Bir gövdenin farklı kapakları, kapasiteleri, renkleri veya aksesuarları varsa satırları ayrı tutun. Ortak alanları ortak olarak işaretleyin; her varyanta anahtar verin. Kapasite gövdeye ait olabilir, ancak kapak satılabilir seti, aksesuar da koli veya etiketi değiştirebilir."
+            },
+            {
+              "heading": "BOM'u RFQ ve sipariş serbest bırakma kapısı yapın",
+              "paragraph": "Son teklifi kapatmadan önce BOM'u satın alma, kalite, ürün ve ambalaj sahipleriyle inceleyin. Teklif, numune, artwork, BOM ve packing kaydını siparişten önce eşleştirin. Kapak, koli adedi veya aksesuar farklıysa onaylı revizyon açın veya üretimi durdurun. Yapı belirsizliği azaltır, insan onayının yerini almaz."
+            }
+          ],
+          "checklist": [
+            "Satılabilir birimi ve bütün parçaları tanımlayın.",
+            "Gövde, kapak, conta, pipet, sap ve aksesuarlara ayrı kimlik verin.",
+            "Her bilgiyi doğrulanmış, beklemede, alıcı kaynaklı veya hariç olarak işaretleyin.",
+            "Parçayı çizim, artwork, fotoğraf veya onaylı numuneye bağlayın.",
+            "Revizyon ve onay tarihini yazın.",
+            "Parçanın mevcut, değiştirilmiş, yeni veya ortak olduğunu sorun.",
+            "Malzeme belgesini parça, konfigürasyon ve pazara bağlayın.",
+            "Kapasite, kapak, renk, aksesuar ve ambalaj varyantlarını ayırın.",
+            "BOM'u teklif, numune, sipariş ve muayeneyle eşleştirin.",
+            "Açık noktaları veya yeni revizyonu onaylayacak kişiyi yazın."
+          ],
+          "faqs": [
+            {
+              "question": "Ürün adı tam BOM sayılır mı?",
+              "answer": "Hayır. Gövde, kapak, conta, dekorasyon, aksesuar ve ambalajı ayırmaz. Parçaları ve ilgili revizyon veya numuneyi listeleyin."
+            },
+            {
+              "question": "Benzer modelin kapasitesi kopyalanabilir mi?",
+              "answer": "Hayır. Alanı beklemede bırakıp doğru model kanıtını isteyin; aksi halde teklif, numune ve sevkiyat farklı konfigürasyonlara dönebilir."
+            },
+            {
+              "question": "Bir BOM birkaç rengi kapsayabilir mi?",
+              "answer": "Ortak parçaları kapsayabilir; ancak renk, artwork ve satılabilir SKU yine ayırt edilebilir olmalıdır."
+            },
+            {
+              "question": "Teklif gelince ne karşılaştırılır?",
+              "answer": "Her satırı BOM, numune, artwork ve ambalajla karşılaştırın; dahil, hariç, şartlı kalemleri, kalıp etkisini, kanıtı ve ikameyi kontrol edin."
+            }
+          ],
+          "matrix": {
+            "title": "OEM teklifi öncesi BOM incelemesi",
+            "intro": "Her kontrol edilen satır için hangi kanıtın gerektiğini ayırın.",
+            "head": [
+              "Karar",
+              "Kanıt",
+              "Alıcı eylemi"
+            ],
+            "rows": [
+              [
+                "Satılabilir birim",
+                "Birim tanımı ve paket içeriği",
+                "Birimin ne içerdiğini doğrula"
+              ],
+              [
+                "Parça kimliği",
+                "Model, çizim, fotoğraf veya numune",
+                "Gövde, kapak ve aksesuarı ayır"
+              ],
+              [
+                "Açık değer",
+                "Bekleyen alan ve tedarikçi sorusu",
+                "Başka SKU'dan değer alma"
+              ],
+              [
+                "Kalıp etkisi",
+                "Mevcut/değişmiş/yeni durumu",
+                "Aynı fiziksel kapsamı karşılaştır"
+              ],
+              [
+                "Serbest bırakma sürümü",
+                "BOM, teklif, numune ve onay",
+                "Kayıtlar uyuşmazsa durdur"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Parça bazlı BOM teklifin izlenebilirliğini artırır; model doğrulamasının ve onayın yerine geçmez.",
+            "next_step": "Fiyat karşılaştırmasından önce tedarikçiden BOM'u durum, kanıt, hariçler ve revizyonla satır satır geri vermesini isteyin.",
+            "sources": [
+              {
+                "label": "ISO kalite yönetimi ilkeleri",
+                "url": "https://www.iso.org/quality-management"
+              },
+              {
+                "label": "ASQ kalite sistemi kaynakları",
+                "url": "https://asq.org/quality-resources/quality-management-system"
+              },
+              {
+                "label": "GS1 GTIN ürün tanımlama",
+                "url": "https://support.gs1.org/support/solutions/articles/43000734283-what-is-the-global-trade-item-number-gtin-"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "ISO kalite yönetimi ilkeleri",
+            "ASQ kalite sistemi kaynakları",
+            "GS1 GTIN ürün tanımlama"
+          ],
+          "localized_related": {
+            "what-should-buyers-put-in-a-wholesale-water-bottle-technical-specification-sheet-before-requesting-quotes": {
+              "title": "Teknik şartname",
+              "description": "Teklif istemeden önce neler yazılmalı?"
+            },
+            "compare-oem-water-bottle-quotes-like-for-like": {
+              "title": "OEM tekliflerini karşılaştırma",
+              "description": "Aynı fiziksel ve ticari kapsamı nasıl karşılaştırmalı?"
+            },
+            "how-should-importers-confirm-straw-lid-handle-and-bottle-body-compatibility-before-bulk-order": {
+              "title": "Parça uyumluluğu",
+              "description": "Toplu siparişten önce ne doğrulanmalı?"
+            }
+          },
+          "ui": {
+            "home": "Ana sayfa",
+            "blog": "Blog",
+            "buyingGuide": "Satın alma rehberi",
+            "inThisGuide": "BU REHBERDE",
+            "articleSections": "Makale bölümleri",
+            "discussProject": "Projenizi görüşün →",
+            "authorByline": "XUYI Bottles · Ürün tedarik editör ekibi",
+            "beforeOrder": "Toplu siparişi serbest bırakmadan önce",
+            "sourceCheckedNotes": "KAYNAKLARI KONTROL EDİLMİŞ ALICI NOTLARI",
+            "practicalNextStep": "Pratik sonraki adım:",
+            "primaryReferences": "Temel kaynaklar",
+            "evidenceCaveat": "Bu bağımsız kaynaklar bir XUYI şişesini, fabrikasını, malzemesini veya testini sertifikalandırmaz. Tam modeli, hedef pazarı ve güncel şartları doğrulayın.",
+            "matrixNote": "Alıcı karar kriterleridir; XUYI sertifikası, yayımlanmış MOQ veya garanti edilen termin değildir. Modeli ve pazar şartlarını doğrulayın.",
+            "buyerChecklist": "Alıcı kontrol listesi",
+            "faqHeading": "Sık sorulan sorular",
+            "quoteHeading": "Belirli bir model için teklif mi gerekiyor?",
+            "quoteBody": "Onaylanmış kapsamı incelememiz için model, beklenen miktar, özelleştirme ve hedef pazarı gönderin.",
+            "quoteButton": "Plastik şişe teklifi isteyin →",
+            "continueReading": "OKUMAYA DEVAM",
+            "relatedGuides": "İlgili satın alma rehberleri",
+            "readArticle": "Makaleyi okuyun →"
+          }
+        }
+      },
+      "editorialEvidence": {
+        "title": "Evidence-led buyer decision",
+        "insight": "A component-level BOM makes a water bottle quote traceable, but it does not replace model-specific confirmation or approval.",
+        "next_step": "Ask the supplier to return the BOM line by line with component status, evidence, exclusions and revision before comparing the final quote.",
+        "sources": [
+          {
+            "label": "ISO quality management principles and documented information",
+            "url": "https://www.iso.org/quality-management"
+          },
+          {
+            "label": "ASQ quality management system resources",
+            "url": "https://asq.org/quality-resources/quality-management-system"
+          },
+          {
+            "label": "GS1 Global Trade Item Number identification",
+            "url": "https://support.gs1.org/support/solutions/articles/43000734283-what-is-the-global-trade-item-number-gtin-"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "how-should-distributors-set-a-wholesale-water-bottle-reorder-point-from-sell-through-data",
+      "title": "How Should Distributors Set a Wholesale Water Bottle Reorder Point From Sell-Through Data?",
+      "description": "A practical distributor guide to setting a water bottle reorder point from sell-through, replenishment lead time, safety stock, MOQ and case-pack facts.",
+      "intro": "Short answer: set a reorder point for each sellable SKU from demand during the full replenishment cycle, then add a deliberate safety-stock allowance and compare the result with MOQ, case pack and storage limits. A useful starting formula is average daily sell-through multiplied by the complete replenishment lead time, plus safety stock. The hard part is defining each input: separate colours, capacities and lid versions; include supplier, inspection and transport time; remove one-off event spikes from the baseline; and record the reason for the safety stock. Do not turn a supplier’s unconfirmed lead time or a catalogue MOQ into a guaranteed planning number.",
+      "cover": "/media/blog/wholesale-water-bottle-reorder-point-20261231.webp",
+      "coverAlt": "A real warehouse inventory photo shows a worker checking stacked cartons with a clipboard; contextual photo for a wholesale water bottle reorder-point guide.",
+      "updated": "2026-12-31",
+      "publishedAt": "2026-12-31",
+      "sections": [
+        {
+          "heading": "Define the sellable SKU before doing the calculation",
+          "paragraph": "A reorder point is only useful when the item being replenished is clearly defined. Separate the bottle body, capacity, colour, closure, logo version, package and case pack that a customer can actually order. A 500 ml bottle with a straw lid is not automatically interchangeable with the same body and a screw cap, and a blank unit is not the same sellable SKU as a printed unit. Start with the identifier used on your sales and warehouse records, then connect it to the approved product revision and pack specification. If your ERP groups several variants under one family name, do not average them together until you have checked whether customers, cartons and supplier replenishment are genuinely interchangeable. Clean SKU boundaries prevent an apparently healthy stock number from hiding a shortage of the one variant a buyer actually needs."
+        },
+        {
+          "heading": "Use sell-through, not shipment history alone",
+          "paragraph": "Shipment history tells you what was sent into a channel; sell-through tells you what customers actually bought or consumed from available stock. Use the most reliable period your business has and document how returns, transfers, promotions, stock-outs and one-off event orders are treated. If the bottle was unavailable for part of the period, raw average shipments can understate demand. If a one-time campaign created a temporary spike, raw sell-through can overstate the next normal cycle. Keep the calculation by SKU and, where the decision depends on it, by colour or capacity. The output should show the date range, units sold, days available, excluded events and the resulting average daily rate. That makes the reorder point explainable to purchasing instead of looking like an arbitrary number copied from a spreadsheet."
+        },
+        {
+          "heading": "Measure the complete replenishment lead time",
+          "paragraph": "The lead time used in the reorder point should cover the time from an approved reorder decision to usable stock being available, not only the supplier’s production estimate. Define which steps apply to the program: purchase-order confirmation, material or component preparation, production, decoration, inspection, packing, export handover, transport, customs or receiving and internal put-away. Some steps may be variable or destination-specific. Ask the supplier to separate quoted production timing from transport and other buyer-side steps, and record whether a date is confirmed or only a planning assumption. If a product needs a new artwork, a component approval or a special pack, its replenishment path may not equal the path of a standard catalog unit. A documented lead-time range gives you a better planning input than a single optimistic promise."
+        },
+        {
+          "heading": "Add safety stock for known uncertainty, not for fear",
+          "paragraph": "Safety stock is a buffer against demand or supply variation; it is not a substitute for reliable records. Decide what risk the buffer is protecting against: demand swings, seasonal promotion, variable freight, inspection delay, supplier capacity, a shared lid or a destination deadline. Keep the reason beside the value and review it when the risk changes. A core SKU with stable sell-through may need a different rule from a slow colour, a new launch or a bottle tied to an event date. Do not publish a universal number of safety-stock days as if it applies to every product. Use your own demand and lead-time history where possible, and if the evidence is weak, mark the planning assumption and set a review date. The buyer can then reduce the buffer when evidence improves instead of carrying hidden overstock forever."
+        },
+        {
+          "heading": "Reconcile reorder point with MOQ and case pack",
+          "paragraph": "The calculated reorder point answers when to act; it does not automatically answer how many units to buy. Compare the trigger with the supplier’s current MOQ, carton quantity, mixed-SKU rules, available storage, budget and expected demand. A reorder quantity that rounds up to a full case may be practical, while a colour-specific MOQ may create more stock than the sell-through supports. If the supplier has not confirmed the current MOQ or pack, mark it as an open commercial input rather than presenting an old value as a rule. For mixed cartons, document the units by SKU and the receiving label requirement. The planning file should show the difference between the calculated demand need and the commercial order constraint, so a buyer can decide whether to combine variants, delay a slow colour or request a different pack arrangement."
+        },
+        {
+          "heading": "Calculate inventory position, not just stock on the shelf",
+          "paragraph": "A reorder decision should consider usable stock, confirmed incoming units and stock already committed to customer orders. A simple on-hand figure can trigger an unnecessary order when a shipment is arriving, or delay an order when most of the shelf stock is already allocated. Define the inventory-position fields your team will use and keep SKU and revision identifiers consistent across purchase orders, cartons and receiving. Separate damaged, quarantined, returned or unapproved units from sellable stock. If a supplier change, artwork revision or packaging change makes old units unsuitable for a new order, do not count them as interchangeable inventory. A weekly exception list can flag a SKU that is below its trigger, has an overdue inbound order, shows unusual returns or is affected by a pending component decision. This is more useful than a single red or green stock colour without context."
+        },
+        {
+          "heading": "Make the trigger a repeatable buyer review",
+          "paragraph": "A reorder point should lead to an action that a buyer can audit. Set the review cadence, the data owner, the approval threshold and the conditions that require a fresh supplier check. When a SKU reaches the trigger, confirm the current product revision, sales forecast, open orders, destination, MOQ, case pack, artwork and any component or packaging changes before sending the purchase order. Keep a rolling forecast separate from the firm order so the supplier can plan without treating an estimate as a binding quantity. After the shipment arrives, compare actual sell-through and actual replenishment time with the assumptions. Update the record with the reason for the change. The practical outcome is not a perfect formula; it is a controlled decision that keeps a proven bottle version available without turning uncertain demand into unnecessary stock."
+        }
+      ],
+      "checklist": [
+        "Define the sellable SKU by model, capacity, colour, closure, logo and pack.",
+        "Use sell-through by SKU and record the period, availability and exclusions.",
+        "Include supplier, production, inspection, transport, receiving and put-away time.",
+        "Mark each lead-time input as confirmed, estimated or pending confirmation.",
+        "Document the business reason for any safety-stock allowance.",
+        "Compare the calculated trigger with MOQ, case pack, storage and budget.",
+        "Subtract committed, quarantined, damaged or obsolete units from usable stock.",
+        "Add confirmed inbound stock only when its SKU and revision match.",
+        "Keep forecast quantities separate from firm purchase-order quantities.",
+        "Review actual sell-through and replenishment time after each cycle."
+      ],
+      "faqs": [
+        {
+          "question": "What is a basic wholesale water bottle reorder-point formula?",
+          "answer": "A starting point is average daily sell-through multiplied by the complete replenishment lead time, plus safety stock. The result is only as good as the SKU definition and the demand and lead-time evidence behind each input."
+        },
+        {
+          "question": "Should the reorder point be the same for every colour?",
+          "answer": "Not automatically. Colours can have different sell-through, MOQ constraints and stock risks. Calculate or review them separately unless the sales and supply evidence shows that one rule is appropriate."
+        },
+        {
+          "question": "Does the reorder point tell me how many bottles to buy?",
+          "answer": "No. It tells you when to review or trigger an order. The order quantity must also consider current inventory position, MOQ, case pack, storage, budget and expected demand."
+        },
+        {
+          "question": "How should a buyer handle a supplier lead time that is not confirmed?",
+          "answer": "Label it as an assumption, avoid presenting it as a guarantee, and set a review date. Ask the supplier to separate production timing from inspection, shipping and receiving steps that affect usable stock."
+        }
+      ],
+      "related": [
+        "how-can-importers-plan-wholesale-water-bottle-reorder-quantities",
+        "how-should-distributors-measure-water-bottle-sell-through-before-reordering",
+        "custom-water-bottle-reorder-planning-lead-time-buffer"
+      ],
+      "product_notes": [
+        {
+          "sku": "cp01001",
+          "section": 1,
+          "label": {
+            "en": "Model cp01001",
+            "es": "Modelo cp01001",
+            "pt": "Modelo cp01001",
+            "ru": "Модель cp01001",
+            "tr": "Model cp01001"
+          },
+          "text": {
+            "en": "Use {product} as a concrete SKU reference only after confirming its current variant, pack and published product record.",
+            "es": "Use {product} como referencia de SKU solo después de confirmar la variante, el embalaje y el registro publicado vigente.",
+            "pt": "Use {product} como referência de SKU somente depois de confirmar a variante, a embalagem e o registo publicado atual.",
+            "ru": "Используйте {product} как конкретный SKU только после проверки текущего варианта, упаковки и записи товара.",
+            "tr": "{product} modelini somut SKU referansı olarak ancak güncel varyant, paket ve ürün kaydı doğrulandıktan sonra kullanın."
+          }
+        },
+        {
+          "sku": "cp03001",
+          "section": 3,
+          "label": {
+            "en": "Model cp03001",
+            "es": "Modelo cp03001",
+            "pt": "Modelo cp03001",
+            "ru": "Модель cp03001",
+            "tr": "Model cp03001"
+          },
+          "text": {
+            "en": "When planning {product}, separate supplier production timing from the rest of the replenishment path.",
+            "es": "Al planificar {product}, separe el tiempo de producción del proveedor del resto del ciclo de reposición.",
+            "pt": "Ao planear {product}, separe o tempo de produção do fornecedor do restante do ciclo de reposição.",
+            "ru": "При планировании {product} отделяйте производственное время поставщика от остального цикла пополнения.",
+            "tr": "{product} planında tedarikçi üretim süresini toplam yenileme döngüsünün diğer adımlarından ayırın."
+          }
+        },
+        {
+          "sku": "2302",
+          "section": 6,
+          "label": {
+            "en": "Model 2302",
+            "es": "Modelo 2302",
+            "pt": "Modelo 2302",
+            "ru": "Модель 2302",
+            "tr": "Model 2302"
+          },
+          "text": {
+            "en": "Keep {product} units separate from other capacities when calculating sell-through and usable inbound stock.",
+            "es": "Mantenga las unidades de {product} separadas de otras capacidades al calcular ventas y entradas utilizables.",
+            "pt": "Mantenha as unidades de {product} separadas de outras capacidades ao calcular vendas e entradas utilizáveis.",
+            "ru": "Учитывайте единицы {product} отдельно от других объёмов при расчёте продаж и поступлений.",
+            "tr": "Satış ve kullanılabilir giriş stoğunu hesaplarken {product} birimlerini diğer kapasitelerden ayrı tutun."
+          }
+        }
+      ],
+      "buyerDecisionTable": {
+        "title": "Wholesale water bottle reorder-point review",
+        "intro": "Check the planning inputs before a calculated trigger becomes a purchase decision.",
+        "head": [
+          "Planning input",
+          "Evidence to review",
+          "Buyer action"
+        ],
+        "rows": [
+          [
+            "Sell-through rate",
+            "SKU sales, availability and exclusions",
+            "Use a documented demand window"
+          ],
+          [
+            "Replenishment lead time",
+            "Production, inspection, transport and receiving steps",
+            "Use the full path to usable stock"
+          ],
+          [
+            "Safety stock",
+            "Reason and uncertainty evidence",
+            "Set a review date instead of guessing"
+          ],
+          [
+            "Commercial constraint",
+            "Current MOQ, case pack and storage",
+            "Separate trigger from order quantity"
+          ],
+          [
+            "Inventory position",
+            "On hand, allocated, quarantined and inbound",
+            "Count only matching usable stock"
+          ]
+        ]
+      },
+      "evidence": {
+        "insight": "A reorder point is a planning trigger built from SKU-level demand, full replenishment time and an explicit buffer.",
+        "next_step": "Build one line per sellable SKU, show the evidence for every input and review actual sell-through and replenishment time after the next cycle.",
+        "sources": [
+          {
+            "label": "ASQ quality management and process control resources",
+            "url": "https://asq.org/quality-resources/quality-management-system"
+          },
+          {
+            "label": "ISO quality management principles",
+            "url": "https://www.iso.org/quality-management"
+          },
+          {
+            "label": "GS1 identification for trade-item and variant control",
+            "url": "https://support.gs1.org/support/solutions/articles/43000734283-what-is-the-global-trade-item-number-gtin-"
+          }
+        ]
+      },
+      "locales": {
+        "es": {
+          "title": "¿Cómo deben fijar los distribuidores el punto de reposición de botellas al por mayor según el sell-through?",
+          "description": "Guía para usar ventas reales, plazo completo, stock de seguridad, MOQ y caja para planificar reposiciones B2B.",
+          "intro": "Respuesta breve: calcule el punto de reposición por SKU a partir del sell-through durante todo el ciclo de reposición y añada un stock de seguridad con una razón documentada. La fórmula inicial es venta media diaria × plazo completo de reposición + stock de seguridad. Separe color, capacidad y tapa; incluya producción, inspección, transporte y recepción; elimine picos de eventos del promedio; y no convierta un MOQ o plazo sin confirmar en una garantía.",
+          "category": "RECURSOS PARA COMPRADORES",
+          "coverAlt": "Una trabajadora real revisa cajas apiladas con una hoja de inventario; foto contextual para una guía de reposición B2B.",
+          "sections": [
+            {
+              "heading": "Defina el SKU que realmente se vende",
+              "paragraph": "Separe modelo, capacidad, color, cierre, logo, embalaje y caja. Una botella con pajita no es automáticamente intercambiable con la misma botella de rosca. Use el identificador de ventas y conéctelo con la revisión aprobada. Si el ERP agrupa variantes, no las promedie hasta confirmar que son intercambiables."
+            },
+            {
+              "heading": "Use sell-through, no solo envíos",
+              "paragraph": "Los envíos indican lo que entró en el canal; el sell-through muestra lo que compraron los clientes. Registre periodo, días disponibles, devoluciones, promociones, faltas de stock y pedidos puntuales. Un evento puede inflar el promedio y una falta de stock puede ocultar demanda."
+            },
+            {
+              "heading": "Mida el plazo completo hasta stock utilizable",
+              "paragraph": "Incluya confirmación del pedido, preparación, producción, decoración, inspección, embalaje, transporte, aduanas, recepción y ubicación. Pida al proveedor separar el plazo de producción de los pasos de transporte. Una variante personalizada puede tener otro ciclo."
+            },
+            {
+              "heading": "Añada seguridad por un riesgo concreto",
+              "paragraph": "El stock de seguridad debe responder a variación de demanda, promoción, transporte, inspección, capacidad del proveedor o fecha de evento. Anote la razón y la fecha de revisión; no publique un número universal de días para todas las botellas."
+            },
+            {
+              "heading": "Concilie el punto con MOQ y caja",
+              "paragraph": "El punto indica cuándo revisar, no cuánto comprar. Compare MOQ actual, unidades por caja, reglas de mezcla, espacio y presupuesto. Si el MOQ no está confirmado, déjelo abierto. Muestre la diferencia entre necesidad calculada y restricción comercial."
+            },
+            {
+              "heading": "Calcule la posición de inventario",
+              "paragraph": "Considere stock utilizable, entradas confirmadas y unidades comprometidas. Separe dañadas, retenidas, devueltas o de otra revisión. Una lista semanal debe señalar SKU bajo el punto, entrada atrasada, devoluciones anómalas o cambios pendientes."
+            },
+            {
+              "heading": "Convierta el disparador en una revisión repetible",
+              "paragraph": "Al llegar al punto, confirme versión, demanda, pedidos abiertos, destino, MOQ, caja, arte y cambios. Mantenga el pronóstico separado del pedido firme. Después de recibir, compare ventas y plazo reales con los supuestos y documente el ajuste."
+            }
+          ],
+          "checklist": [
+            "Defina el SKU por modelo, capacidad, color, cierre, logo y pack.",
+            "Use sell-through por SKU y registre periodo y exclusiones.",
+            "Incluya producción, inspección, transporte, recepción y ubicación.",
+            "Marque cada plazo como confirmado, estimado o pendiente.",
+            "Explique el motivo del stock de seguridad.",
+            "Compare el disparador con MOQ, caja, espacio y presupuesto.",
+            "Reste unidades comprometidas, retenidas, dañadas u obsoletas.",
+            "Cuente entradas solo si coinciden SKU y revisión.",
+            "Separe previsión y pedido firme.",
+            "Revise ventas y plazo reales después de cada ciclo."
+          ],
+          "faqs": [
+            {
+              "question": "¿Cuál es una fórmula básica de punto de reposición?",
+              "answer": "Una base es venta media diaria × plazo completo de reposición + stock de seguridad. La definición del SKU y la calidad de los datos importan tanto como la fórmula."
+            },
+            {
+              "question": "¿Todas las variantes necesitan el mismo punto?",
+              "answer": "No necesariamente. Color, capacidad y cierre pueden tener ventas y restricciones distintas; revíselos por separado si la evidencia lo indica."
+            },
+            {
+              "question": "¿El punto dice cuántas botellas comprar?",
+              "answer": "No. Indica cuándo revisar. La cantidad también depende de inventario, MOQ, caja, espacio, presupuesto y demanda esperada."
+            },
+            {
+              "question": "¿Qué hago con un plazo no confirmado?",
+              "answer": "Márquelo como supuesto, no como garantía, pida el desglose al proveedor y establezca una fecha de revisión."
+            }
+          ],
+          "matrix": {
+            "title": "Revisión del punto de reposición",
+            "intro": "Compruebe los datos antes de convertir el disparador en un pedido.",
+            "head": [
+              "Entrada",
+              "Evidencia",
+              "Acción"
+            ],
+            "rows": [
+              [
+                "Sell-through",
+                "Ventas, disponibilidad y exclusiones",
+                "Use una ventana documentada"
+              ],
+              [
+                "Plazo",
+                "Producción, inspección, transporte y recepción",
+                "Use el camino completo"
+              ],
+              [
+                "Seguridad",
+                "Motivo y riesgo",
+                "Fije una fecha de revisión"
+              ],
+              [
+                "Restricción",
+                "MOQ, caja y espacio",
+                "Separe disparador y cantidad"
+              ],
+              [
+                "Inventario",
+                "Disponible, asignado, retenido y entrante",
+                "Cuente solo stock utilizable"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "El punto de reposición combina demanda por SKU, plazo completo y un buffer explícito.",
+            "next_step": "Prepare una línea por SKU, muestre la evidencia de cada entrada y compare los resultados reales después del próximo ciclo.",
+            "sources": [
+              {
+                "label": "Recursos ASQ de control de procesos",
+                "url": "https://asq.org/quality-resources/quality-management-system"
+              },
+              {
+                "label": "Principios de gestión de calidad ISO",
+                "url": "https://www.iso.org/quality-management"
+              },
+              {
+                "label": "Identificación de variantes GS1",
+                "url": "https://support.gs1.org/support/solutions/articles/43000734283-what-is-the-global-trade-item-number-gtin-"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Recursos ASQ de control de procesos",
+            "Principios de gestión de calidad ISO",
+            "Identificación de variantes GS1"
+          ],
+          "localized_related": {
+            "how-can-importers-plan-wholesale-water-bottle-reorder-quantities": {
+              "title": "Cantidades de reposición",
+              "description": "Planificar sin sobrestock"
+            },
+            "how-should-distributors-measure-water-bottle-sell-through-before-reordering": {
+              "title": "Sell-through",
+              "description": "Qué medir antes de reponer"
+            },
+            "custom-water-bottle-reorder-planning-lead-time-buffer": {
+              "title": "Plan de reposición",
+              "description": "Plazo, buffer y control de variantes"
+            }
+          },
+          "ui": {
+            "home": "Inicio",
+            "blog": "Blog",
+            "buyingGuide": "Guía para compradores",
+            "inThisGuide": "EN ESTA GUÍA",
+            "articleSections": "Secciones del artículo",
+            "discussProject": "Hablemos de su proyecto →",
+            "authorByline": "XUYI Bottles · Equipo editorial de abastecimiento de productos",
+            "beforeOrder": "Antes de liberar el pedido mayorista",
+            "sourceCheckedNotes": "NOTAS DEL COMPRADOR CON FUENTES COMPROBADAS",
+            "practicalNextStep": "Siguiente paso práctico:",
+            "primaryReferences": "Fuentes principales",
+            "evidenceCaveat": "Estas fuentes independientes no certifican una botella, fábrica, material o prueba de XUYI. Verifique el modelo exacto, el mercado de destino y los requisitos vigentes.",
+            "matrixNote": "Son criterios de decisión del comprador, no un certificado de XUYI, MOQ publicado ni plazo garantizado. Verifique el modelo y los requisitos del mercado.",
+            "buyerChecklist": "Lista de control del comprador",
+            "faqHeading": "Preguntas frecuentes",
+            "quoteHeading": "¿Necesita una cotización para un modelo concreto?",
+            "quoteBody": "Envíe el modelo, la cantidad prevista, la personalización y el mercado de destino para revisar el alcance confirmado.",
+            "quoteButton": "Solicitar cotización de botellas plásticas →",
+            "continueReading": "SEGUIR LEYENDO",
+            "relatedGuides": "Guías relacionadas para compradores",
+            "readArticle": "Leer el artículo →"
+          }
+        },
+        "pt": {
+          "title": "Como devem os distribuidores definir o ponto de reposição de garrafas por atacado com base no sell-through?",
+          "description": "Guia B2B para usar vendas reais, prazo completo, stock de segurança, MOQ e caixa no planeamento de reposição.",
+          "intro": "Resposta curta: calcule o ponto de reposição por SKU a partir do sell-through durante todo o ciclo de reposição e acrescente um stock de segurança com motivo registado. A fórmula inicial é venda média diária × prazo completo + stock de segurança. Separe cor, capacidade e tampa; inclua produção, inspeção, transporte e receção; retire picos de eventos do padrão; e não transforme MOQ ou prazo não confirmado em garantia.",
+          "category": "RECURSOS PARA COMPRADORES",
+          "coverAlt": "Uma trabalhadora real verifica caixas empilhadas com uma folha de inventário; fotografia contextual para um guia B2B de reposição.",
+          "sections": [
+            {
+              "heading": "Defina o SKU que é realmente vendido",
+              "paragraph": "Separe modelo, capacidade, cor, fecho, logo, embalagem e caixa. Uma garrafa com palhinha não é automaticamente a mesma SKU de uma garrafa com rosca. Use o identificador de vendas e ligue-o à revisão aprovada. Não faça médias entre variantes sem confirmar que são intercambiáveis."
+            },
+            {
+              "heading": "Use sell-through, não apenas expedições",
+              "paragraph": "As expedições mostram o que entrou no canal; o sell-through mostra o que os clientes compraram. Registe período, dias disponíveis, devoluções, promoções, ruturas e eventos. Um evento pode inflacionar a média e uma rutura pode esconder procura."
+            },
+            {
+              "heading": "Meça o prazo completo até stock utilizável",
+              "paragraph": "Inclua confirmação da encomenda, preparação, produção, decoração, inspeção, embalagem, transporte, alfândega, receção e arrumação. Peça ao fornecedor para separar produção de transporte. Uma variante personalizada pode ter um ciclo diferente."
+            },
+            {
+              "heading": "Adicione segurança para um risco conhecido",
+              "paragraph": "O stock de segurança deve responder a procura variável, promoção, transporte, inspeção, capacidade do fornecedor ou uma data fixa. Registe o motivo e a data de revisão; não use um número universal para todas as garrafas."
+            },
+            {
+              "heading": "Concilie o ponto com MOQ e caixa",
+              "paragraph": "O ponto diz quando rever, não quanto comprar. Compare MOQ atual, unidades por caixa, mistura, espaço e orçamento. Se o MOQ não estiver confirmado, mantenha-o pendente. Mostre a diferença entre a necessidade calculada e a restrição comercial."
+            },
+            {
+              "heading": "Calcule a posição de inventário",
+              "paragraph": "Considere stock utilizável, entradas confirmadas e unidades comprometidas. Separe danificadas, retidas, devolvidas ou de outra revisão. Uma lista semanal pode sinalizar SKU abaixo do ponto, entrada atrasada, devoluções anormais ou alteração pendente."
+            },
+            {
+              "heading": "Faça do gatilho uma revisão repetível",
+              "paragraph": "Quando atingir o ponto, confirme versão, procura, encomendas abertas, destino, MOQ, caixa, artwork e alterações. Mantenha previsão separada da encomenda firme. Após receber, compare vendas e prazo reais com os pressupostos e registe o ajuste."
+            }
+          ],
+          "checklist": [
+            "Defina o SKU por modelo, capacidade, cor, fecho, logo e pack.",
+            "Use sell-through por SKU e registe período e exclusões.",
+            "Inclua produção, inspeção, transporte, receção e arrumação.",
+            "Marque cada prazo como confirmado, estimado ou pendente.",
+            "Explique o motivo do stock de segurança.",
+            "Compare o gatilho com MOQ, caixa, espaço e orçamento.",
+            "Subtraia unidades comprometidas, retidas, danificadas ou obsoletas.",
+            "Conte entradas apenas quando SKU e revisão coincidirem.",
+            "Separe previsão e encomenda firme.",
+            "Reveja vendas e prazo reais após cada ciclo."
+          ],
+          "faqs": [
+            {
+              "question": "Qual é uma fórmula básica de ponto de reposição?",
+              "answer": "Uma base é venda média diária × prazo completo de reposição + stock de segurança. A definição do SKU e os dados são tão importantes como a fórmula."
+            },
+            {
+              "question": "Todas as variantes precisam do mesmo ponto?",
+              "answer": "Não necessariamente. Cor, capacidade e tampa podem ter vendas e restrições diferentes; reveja-as separadamente quando os dados indicarem."
+            },
+            {
+              "question": "O ponto diz quantas garrafas comprar?",
+              "answer": "Não. Diz quando rever. A quantidade também depende de inventário, MOQ, caixa, espaço, orçamento e procura."
+            },
+            {
+              "question": "O que fazer com um prazo não confirmado?",
+              "answer": "Marque-o como pressuposto, não como garantia, peça o detalhe ao fornecedor e defina uma data de revisão."
+            }
+          ],
+          "matrix": {
+            "title": "Revisão do ponto de reposição",
+            "intro": "Confirme os dados antes de transformar o gatilho numa encomenda.",
+            "head": [
+              "Entrada",
+              "Evidência",
+              "Ação"
+            ],
+            "rows": [
+              [
+                "Sell-through",
+                "Vendas, disponibilidade e exclusões",
+                "Use uma janela documentada"
+              ],
+              [
+                "Prazo",
+                "Produção, inspeção, transporte e receção",
+                "Use o percurso completo"
+              ],
+              [
+                "Segurança",
+                "Motivo e risco",
+                "Defina revisão"
+              ],
+              [
+                "Restrição",
+                "MOQ, caixa e espaço",
+                "Separe gatilho e quantidade"
+              ],
+              [
+                "Inventário",
+                "Disponível, alocado, retido e a chegar",
+                "Conte apenas stock utilizável"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "O ponto de reposição combina procura por SKU, prazo completo e um buffer explícito.",
+            "next_step": "Prepare uma linha por SKU, mostre a evidência de cada entrada e compare os resultados reais após o próximo ciclo.",
+            "sources": [
+              {
+                "label": "Recursos ASQ de controlo de processos",
+                "url": "https://asq.org/quality-resources/quality-management-system"
+              },
+              {
+                "label": "Princípios de gestão da qualidade ISO",
+                "url": "https://www.iso.org/quality-management"
+              },
+              {
+                "label": "Identificação de variantes GS1",
+                "url": "https://support.gs1.org/support/solutions/articles/43000734283-what-is-the-global-trade-item-number-gtin-"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Recursos ASQ de controlo de processos",
+            "Princípios de gestão da qualidade ISO",
+            "Identificação de variantes GS1"
+          ],
+          "localized_related": {
+            "how-can-importers-plan-wholesale-water-bottle-reorder-quantities": {
+              "title": "Quantidades de reposição",
+              "description": "Planear sem excesso de stock"
+            },
+            "how-should-distributors-measure-water-bottle-sell-through-before-reordering": {
+              "title": "Sell-through",
+              "description": "O que medir antes de repor"
+            },
+            "custom-water-bottle-reorder-planning-lead-time-buffer": {
+              "title": "Plano de reposição",
+              "description": "Prazo, buffer e controlo de variantes"
+            }
+          },
+          "ui": {
+            "home": "Início",
+            "blog": "Blog",
+            "buyingGuide": "Guia do comprador",
+            "inThisGuide": "NESTE GUIA",
+            "articleSections": "Seções do artigo",
+            "discussProject": "Fale sobre o seu projeto →",
+            "authorByline": "XUYI Bottles · Equipa editorial de sourcing de produtos",
+            "beforeOrder": "Antes de liberar o pedido por atacado",
+            "sourceCheckedNotes": "NOTAS DO COMPRADOR COM FONTES VERIFICADAS",
+            "practicalNextStep": "Próximo passo prático:",
+            "primaryReferences": "Fontes principais",
+            "evidenceCaveat": "Estas fontes independentes não certificam uma garrafa, fábrica, material ou teste da XUYI. Confirme o modelo, o mercado de destino e os requisitos atuais.",
+            "matrixNote": "São critérios de decisão do comprador, não um certificado XUYI, MOQ publicado ou prazo garantido. Confirme o modelo e as exigências do mercado.",
+            "buyerChecklist": "Lista de verificação do comprador",
+            "faqHeading": "Perguntas frequentes",
+            "quoteHeading": "Precisa de uma cotação para um modelo específico?",
+            "quoteBody": "Envie o modelo, a quantidade prevista, a personalização e o mercado de destino para analisarmos o escopo confirmado.",
+            "quoteButton": "Pedir cotação de garrafas plásticas →",
+            "continueReading": "CONTINUAR A LER",
+            "relatedGuides": "Guias relacionados para compradores",
+            "readArticle": "Ler o artigo →"
+          }
+        },
+        "ru": {
+          "title": "Как дистрибьюторам определить точку пополнения оптовых бутылок по sell-through?",
+          "description": "B2B-руководство по продажам из запаса, полному циклу поставки, страховому запасу, MOQ и упаковке.",
+          "intro": "Короткий ответ: рассчитывайте точку пополнения для каждого SKU по продажам за полный цикл поставки и добавляйте обоснованный страховой запас. Базовая формула: средние продажи в день × полный срок пополнения + страховой запас. Разделяйте цвет, объём и крышку; включайте производство, инспекцию, транспорт и приёмку; убирайте разовые пики; не выдавайте неподтверждённый MOQ или срок за гарантию.",
+          "category": "РЕСУРСЫ ДЛЯ ПОКУПАТЕЛЕЙ",
+          "coverAlt": "Реальный работник склада проверяет коробки и инвентарный лист; контекстное фото для B2B-руководства по пополнению.",
+          "sections": [
+            {
+              "heading": "Определите реально продаваемый SKU",
+              "paragraph": "Разделите модель, объём, цвет, крышку, логотип, упаковку и короб. Бутылка с трубкой не равна версии с резьбовой крышкой. Используйте торговый идентификатор и связывайте его с утверждённой ревизией. Не усредняйте варианты без подтверждения взаимозаменяемости."
+            },
+            {
+              "heading": "Используйте продажи из запаса, а не только отгрузки",
+              "paragraph": "Отгрузки показывают вход в канал, sell-through — покупки клиентов. Запишите период, доступность, возвраты, акции, дефицит и разовые события. Акция завысит среднее, а дефицит скроет спрос."
+            },
+            {
+              "heading": "Считайте полный срок до пригодного запаса",
+              "paragraph": "Включите подтверждение заказа, подготовку, производство, декор, инспекцию, упаковку, транспорт, таможню, приёмку и размещение. Попросите поставщика отделить производство от доставки. Кастомный вариант может иметь другой цикл."
+            },
+            {
+              "heading": "Добавляйте запас под конкретный риск",
+              "paragraph": "Буфер должен отвечать на колебания спроса, акцию, задержку транспорта, инспекцию, мощность поставщика или дату события. Запишите причину и дату пересмотра; универсальное число дней не подходит всем бутылкам."
+            },
+            {
+              "heading": "Сверяйте точку с MOQ и коробом",
+              "paragraph": "Точка показывает, когда пересмотреть заказ, а не сколько купить. Сравните текущий MOQ, количество в коробе, правила смешения, площадь и бюджет. Неподтверждённый MOQ оставьте открытым."
+            },
+            {
+              "heading": "Считайте позицию запаса",
+              "paragraph": "Учитывайте пригодный остаток, подтверждённые поступления и зарезервированные единицы. Отдельно ведите повреждённые, карантинные, возвращённые и старые ревизии. Еженедельный список должен показывать просроченный вход или нерешённое изменение."
+            },
+            {
+              "heading": "Сделайте триггер повторяемой проверкой",
+              "paragraph": "При достижении точки подтвердите ревизию, спрос, открытые заказы, рынок, MOQ, короб, макет и изменения. Прогноз отделяйте от твёрдого заказа. После приёмки сравните фактические продажи и срок с предположениями."
+            }
+          ],
+          "checklist": [
+            "Определите SKU по модели, объёму, цвету, крышке, логотипу и упаковке.",
+            "Используйте sell-through по SKU и запишите период и исключения.",
+            "Включите производство, инспекцию, транспорт, приёмку и размещение.",
+            "Отметьте срок как подтверждённый, оценочный или ожидающий.",
+            "Объясните причину страхового запаса.",
+            "Сравните триггер с MOQ, коробом, площадью и бюджетом.",
+            "Вычтите зарезервированные, повреждённые, карантинные и устаревшие единицы.",
+            "Считайте поступление только при совпадении SKU и ревизии.",
+            "Отделяйте прогноз от твёрдого заказа.",
+            "После цикла сравните фактические продажи и срок."
+          ],
+          "faqs": [
+            {
+              "question": "Какова базовая формула точки пополнения?",
+              "answer": "Начальная формула: средние продажи в день × полный срок пополнения + страховой запас. Важны точное определение SKU и доказательства входных данных."
+            },
+            {
+              "question": "Нужна ли одна точка для всех цветов?",
+              "answer": "Не обязательно. Цвет, объём и крышка могут иметь разный спрос и ограничения; при необходимости проверяйте их отдельно."
+            },
+            {
+              "question": "Точка показывает количество заказа?",
+              "answer": "Нет. Она показывает момент проверки. Количество зависит также от остатка, MOQ, короба, места, бюджета и спроса."
+            },
+            {
+              "question": "Как учитывать неподтверждённый срок?",
+              "answer": "Пометьте его как предположение, запросите разбивку у поставщика и назначьте дату пересмотра; не называйте его гарантией."
+            }
+          ],
+          "matrix": {
+            "title": "Проверка точки пополнения",
+            "intro": "Проверьте входные данные до формирования заказа.",
+            "head": [
+              "Вход",
+              "Доказательство",
+              "Действие"
+            ],
+            "rows": [
+              [
+                "Sell-through",
+                "Продажи, доступность и исключения",
+                "Выбрать документированный период"
+              ],
+              [
+                "Срок",
+                "Производство, инспекция, транспорт и приёмка",
+                "Считать полный путь"
+              ],
+              [
+                "Буфер",
+                "Причина и риск",
+                "Назначить пересмотр"
+              ],
+              [
+                "Ограничение",
+                "MOQ, короб и место",
+                "Разделить триггер и количество"
+              ],
+              [
+                "Позиция",
+                "Доступно, зарезервировано, карантин, вход",
+                "Считать только пригодный запас"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Точка пополнения соединяет спрос по SKU, полный срок и явно описанный буфер.",
+            "next_step": "Сделайте строку для каждого SKU, покажите доказательства входных данных и сравните фактический цикл после следующего заказа.",
+            "sources": [
+              {
+                "label": "Ресурсы ASQ по управлению процессами",
+                "url": "https://asq.org/quality-resources/quality-management-system"
+              },
+              {
+                "label": "Принципы управления качеством ISO",
+                "url": "https://www.iso.org/quality-management"
+              },
+              {
+                "label": "Идентификация вариантов GS1",
+                "url": "https://support.gs1.org/support/solutions/articles/43000734283-what-is-the-global-trade-item-number-gtin-"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Ресурсы ASQ по управлению процессами",
+            "Принципы управления качеством ISO",
+            "Идентификация вариантов GS1"
+          ],
+          "localized_related": {
+            "how-can-importers-plan-wholesale-water-bottle-reorder-quantities": {
+              "title": "Объём повторного заказа",
+              "description": "Как планировать без излишка"
+            },
+            "how-should-distributors-measure-water-bottle-sell-through-before-reordering": {
+              "title": "Продажи из запаса",
+              "description": "Что измерить до пополнения"
+            },
+            "custom-water-bottle-reorder-planning-lead-time-buffer": {
+              "title": "План пополнения",
+              "description": "Срок, буфер и варианты"
+            }
+          },
+          "ui": {
+            "home": "Главная",
+            "blog": "Блог",
+            "buyingGuide": "Руководство покупателя",
+            "inThisGuide": "В ЭТОМ РУКОВОДСТВЕ",
+            "articleSections": "Разделы статьи",
+            "discussProject": "Обсудить проект →",
+            "authorByline": "XUYI Bottles · Редакционная команда по подбору продукции",
+            "beforeOrder": "До выпуска оптового заказа",
+            "sourceCheckedNotes": "ЗАМЕТКИ ПОКУПАТЕЛЯ С ПРОВЕРЕННЫМИ ИСТОЧНИКАМИ",
+            "practicalNextStep": "Практический следующий шаг:",
+            "primaryReferences": "Основные источники",
+            "evidenceCaveat": "Эти независимые источники не сертифицируют бутылку, завод, материал или испытание XUYI. Проверьте точную модель, рынок назначения и действующие требования.",
+            "matrixNote": "Это критерии решения покупателя, а не сертификат XUYI, опубликованный MOQ или гарантированный срок. Проверьте модель и требования рынка.",
+            "buyerChecklist": "Контрольный список покупателя",
+            "faqHeading": "Частые вопросы",
+            "quoteHeading": "Нужен расчёт для конкретной модели?",
+            "quoteBody": "Отправьте модель, планируемое количество, параметры кастомизации и рынок назначения для проверки подтверждённого объёма.",
+            "quoteButton": "Запросить цену на пластиковые бутылки →",
+            "continueReading": "ПРОДОЛЖИТЬ ЧТЕНИЕ",
+            "relatedGuides": "Связанные руководства для покупателей",
+            "readArticle": "Читать статью →"
+          }
+        },
+        "tr": {
+          "title": "Distribütörler toptan su şişesi yenileme noktasını sell-through verisiyle nasıl belirlemeli?",
+          "description": "Gerçek satış, toplam yenileme süresi, güvenlik stoğu, MOQ ve koli bilgisiyle B2B yenileme planı.",
+          "intro": "Kısa cevap: her satılabilir SKU için yenileme süresi boyunca gerçekleşen sell-through'a göre nokta belirleyin ve nedeni yazılı bir güvenlik stoğu ekleyin. Başlangıç formülü ortalama günlük satış × toplam yenileme süresi + güvenlik stoğudur. Renk, kapasite ve kapağı ayırın; üretim, muayene, taşıma ve kabul süresini ekleyin; tek seferlik etkinlikleri ayıklayın; doğrulanmamış MOQ veya termini garanti gibi göstermeyin.",
+          "category": "ALICI KAYNAKLARI",
+          "coverAlt": "Gerçek bir depo çalışanı istiflenmiş kolileri ve envanter formunu kontrol ediyor; B2B yenileme rehberi için bağlam fotoğrafı.",
+          "sections": [
+            {
+              "heading": "Gerçekten satılan SKU'yu tanımlayın",
+              "paragraph": "Model, kapasite, renk, kapak, logo, ambalaj ve koli bilgisini ayırın. Pipetli şişe vidalı kapaklı sürümle otomatik olarak aynı değildir. Satış kimliğini onaylı revizyona bağlayın. Varyantlar değiştirilebilir değilse ortalama yapmayın."
+            },
+            {
+              "heading": "Sadece sevkiyata değil sell-through'a bakın",
+              "paragraph": "Sevkiyat kanala gireni, sell-through müşterinin aldığı ürünü gösterir. Dönem, stokta bulunma, iade, kampanya, stok yokluğu ve tek seferlik etkinliği kaydedin. Kampanya ortalamayı yükseltir; stok yokluğu talebi gizler."
+            },
+            {
+              "heading": "Kullanılabilir stoka kadar toplam süreyi ölçün",
+              "paragraph": "Sipariş onayı, hazırlık, üretim, dekorasyon, muayene, paketleme, taşıma, gümrük, kabul ve yerleştirmeyi dahil edin. Tedarikçiden üretim süresini taşımadan ayırmasını isteyin. Özelleştirilmiş varyantın döngüsü farklı olabilir."
+            },
+            {
+              "heading": "Güvenlik stoğunu belirli riske bağlayın",
+              "paragraph": "Tamponu talep dalgalanması, kampanya, taşıma gecikmesi, muayene, kapasite veya etkinlik tarihi için belirleyin. Nedeni ve gözden geçirme tarihini yazın; tüm ürünlere tek bir gün sayısı vermeyin."
+            },
+            {
+              "heading": "Yenileme noktasını MOQ ve koliyle karşılaştırın",
+              "paragraph": "Nokta ne zaman kontrol edileceğini söyler, kaç adet alınacağını değil. Güncel MOQ, koli adedi, karışım kuralı, alan ve bütçeyi kontrol edin. MOQ doğrulanmadıysa açık bırakın."
+            },
+            {
+              "heading": "Stok pozisyonunu hesaplayın",
+              "paragraph": "Kullanılabilir stok, onaylı giriş ve ayrılmış birimleri birlikte değerlendirin. Hasarlı, karantina, iade veya eski revizyonu ayırın. Haftalık listede geciken giriş, olağandışı iade ve bekleyen değişiklik görünsün."
+            },
+            {
+              "heading": "Tetikleyiciyi tekrar edilebilir kontrole çevirin",
+              "paragraph": "Noktaya gelince revizyon, talep, açık sipariş, hedef pazar, MOQ, koli, artwork ve değişiklikleri doğrulayın. Tahmini kesin siparişten ayırın. Kabulden sonra gerçek satış ve süreyi varsayımla karşılaştırın."
+            }
+          ],
+          "checklist": [
+            "SKU'yu model, kapasite, renk, kapak, logo ve paketle tanımlayın.",
+            "SKU bazında sell-through ve dönem istisnalarını kaydedin.",
+            "Üretim, muayene, taşıma, kabul ve yerleştirmeyi dahil edin.",
+            "Süreyi doğrulanmış, tahmini veya beklemede işaretleyin.",
+            "Güvenlik stoğu nedenini açıklayın.",
+            "Tetikleyiciyi MOQ, koli, alan ve bütçeyle karşılaştırın.",
+            "Ayrılmış, hasarlı, karantina ve eski birimleri düşürün.",
+            "Girişi yalnızca SKU ve revizyon aynıysa sayın.",
+            "Tahmini kesin siparişten ayırın.",
+            "Her döngü sonrası gerçek satış ve süreyi gözden geçirin."
+          ],
+          "faqs": [
+            {
+              "question": "Temel yenileme noktası formülü nedir?",
+              "answer": "Başlangıç olarak ortalama günlük satış × toplam yenileme süresi + güvenlik stoğu kullanılabilir. SKU tanımı ve veri kalitesi formül kadar önemlidir."
+            },
+            {
+              "question": "Tüm renkler aynı noktaya sahip olabilir mi?",
+              "answer": "Mutlaka değil. Renk, kapasite ve kapak farklı satış ve ticari kısıtlara sahip olabilir; gerektiğinde ayrı inceleyin."
+            },
+            {
+              "question": "Nokta sipariş miktarını gösterir mi?",
+              "answer": "Hayır. Kontrol zamanını gösterir. Miktar stok, MOQ, koli, alan, bütçe ve talebe de bağlıdır."
+            },
+            {
+              "question": "Doğrulanmamış termin nasıl kullanılmalı?",
+              "answer": "Varsayım olarak işaretleyin, tedarikçiden ayrıntı isteyin ve gözden geçirme tarihi koyun; garanti gibi sunmayın."
+            }
+          ],
+          "matrix": {
+            "title": "Yenileme noktası incelemesi",
+            "intro": "Tetikleyiciyi siparişe çevirmeden önce girdileri doğrulayın.",
+            "head": [
+              "Girdi",
+              "Kanıt",
+              "Alıcı eylemi"
+            ],
+            "rows": [
+              [
+                "Sell-through",
+                "Satış, bulunabilirlik, istisnalar",
+                "Belgelendirilmiş dönem kullan"
+              ],
+              [
+                "Süre",
+                "Üretim, muayene, taşıma, kabul",
+                "Toplam yolu hesapla"
+              ],
+              [
+                "Tampon",
+                "Neden ve risk",
+                "Gözden geçirme tarihi koy"
+              ],
+              [
+                "Kısıt",
+                "MOQ, koli, alan",
+                "Tetikleyici ile miktarı ayır"
+              ],
+              [
+                "Stok pozisyonu",
+                "Kullanılabilir, ayrılmış, giriş",
+                "Yalnız kullanılabilir stoğu say"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Yenileme noktası SKU talebini, toplam süreyi ve açıkça açıklanan tamponu birleştirir.",
+            "next_step": "Her SKU için bir satır hazırlayın, girdilerin kanıtını gösterin ve sonraki döngüde gerçek sonuçları varsayımla karşılaştırın.",
+            "sources": [
+              {
+                "label": "ASQ süreç kontrolü kaynakları",
+                "url": "https://asq.org/quality-resources/quality-management-system"
+              },
+              {
+                "label": "ISO kalite yönetimi ilkeleri",
+                "url": "https://www.iso.org/quality-management"
+              },
+              {
+                "label": "GS1 varyant ürün tanımlama",
+                "url": "https://support.gs1.org/support/solutions/articles/43000734283-what-is-the-global-trade-item-number-gtin-"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "ASQ süreç kontrolü kaynakları",
+            "ISO kalite yönetimi ilkeleri",
+            "GS1 varyant ürün tanımlama"
+          ],
+          "localized_related": {
+            "how-can-importers-plan-wholesale-water-bottle-reorder-quantities": {
+              "title": "Yenileme miktarı",
+              "description": "Fazla stok olmadan planlama"
+            },
+            "how-should-distributors-measure-water-bottle-sell-through-before-reordering": {
+              "title": "Sell-through ölçümü",
+              "description": "Yenilemeden önce ne ölçülmeli?"
+            },
+            "custom-water-bottle-reorder-planning-lead-time-buffer": {
+              "title": "Yenileme planı",
+              "description": "Termin, tampon ve varyant kontrolü"
+            }
+          },
+          "ui": {
+            "home": "Ana sayfa",
+            "blog": "Blog",
+            "buyingGuide": "Satın alma rehberi",
+            "inThisGuide": "BU REHBERDE",
+            "articleSections": "Makale bölümleri",
+            "discussProject": "Projenizi görüşün →",
+            "authorByline": "XUYI Bottles · Ürün tedarik editör ekibi",
+            "beforeOrder": "Toplu siparişi serbest bırakmadan önce",
+            "sourceCheckedNotes": "KAYNAKLARI KONTROL EDİLMİŞ ALICI NOTLARI",
+            "practicalNextStep": "Pratik sonraki adım:",
+            "primaryReferences": "Temel kaynaklar",
+            "evidenceCaveat": "Bu bağımsız kaynaklar bir XUYI şişesini, fabrikasını, malzemesini veya testini sertifikalandırmaz. Tam modeli, hedef pazarı ve güncel şartları doğrulayın.",
+            "matrixNote": "Alıcı karar kriterleridir; XUYI sertifikası, yayımlanmış MOQ veya garanti edilen termin değildir. Modeli ve pazar şartlarını doğrulayın.",
+            "buyerChecklist": "Alıcı kontrol listesi",
+            "faqHeading": "Sık sorulan sorular",
+            "quoteHeading": "Belirli bir model için teklif mi gerekiyor?",
+            "quoteBody": "Onaylanmış kapsamı incelememiz için model, beklenen miktar, özelleştirme ve hedef pazarı gönderin.",
+            "quoteButton": "Plastik şişe teklifi isteyin →",
+            "continueReading": "OKUMAYA DEVAM",
+            "relatedGuides": "İlgili satın alma rehberleri",
+            "readArticle": "Makaleyi okuyun →"
+          }
+        }
+      },
+      "editorialEvidence": {
+        "title": "Evidence-led buyer decision",
+        "insight": "A reorder point is a planning trigger built from SKU-level demand, full replenishment time and an explicit buffer.",
+        "next_step": "Build one line per sellable SKU, show the evidence for every input and review actual sell-through and replenishment time after the next cycle.",
+        "sources": [
+          {
+            "label": "ASQ quality management and process control resources",
+            "url": "https://asq.org/quality-resources/quality-management-system"
+          },
+          {
+            "label": "ISO quality management principles",
+            "url": "https://www.iso.org/quality-management"
+          },
+          {
+            "label": "GS1 identification for trade-item and variant control",
+            "url": "https://support.gs1.org/support/solutions/articles/43000734283-what-is-the-global-trade-item-number-gtin-"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "what-should-buyers-check-in-a-water-bottle-aql-inspection-plan-before-shipment",
+      "title": "What Should Buyers Check in a Water Bottle AQL Inspection Plan Before Shipment?",
+      "description": "A practical B2B guide to reviewing a water bottle AQL inspection plan: lot identity, defect classes, sample method, tests, packing records and release evidence.",
+      "intro": "Short answer: an AQL inspection plan should define the lot, sample method, defect categories, acceptance rule, product-specific checks, packaging records and release authority before inspection starts. AQL is not a universal permission to ship a fixed percentage of defective bottles, and an AQL number alone does not tell an inspector what to check. The buyer and supplier need the same product revision, approved sample, test method and defect definitions. For reusable bottles, the plan may cover the body, closure, seal, decoration, capacity or measurement marks, accessories, labels and cartons, depending on the exact order. Agree the plan for the product and market; do not copy a generic inspection table and treat it as evidence for every SKU.",
+      "cover": "/media/blog/water-bottle-aql-inspection-plan-20261231.webp",
+      "coverAlt": "A real warehouse worker holds a shipping checklist over a carton; contextual photo for a B2B water bottle AQL inspection-plan guide.",
+      "updated": "2026-12-31",
+      "publishedAt": "2026-12-31",
+      "sections": [
+        {
+          "heading": "Define the lot and the exact product revision",
+          "paragraph": "An inspection plan begins with the lot, not with a sample number. Record the purchase order, supplier, production date or lot reference, model, capacity, closure, colour, logo version, package and quantity that the inspection represents. If a shipment contains several sellable variants, do not blend them into one vague population unless the agreed plan explains how they will be separated and sampled. The sample must be traceable to the same product revision as the approved sample and purchase order. A bottle that looks similar but has a different lid, accessory or artwork is not automatically interchangeable for inspection purposes. Write the lot boundary and any mixed-SKU rule before the inspector selects units; otherwise a passing result can be impossible to connect to the stock that the buyer will actually receive."
+        },
+        {
+          "heading": "Classify defects by consequence, not by appearance alone",
+          "paragraph": "The plan should explain how the buyer and supplier classify critical, major and minor defects for this product. A dangerous or legally significant condition, a closure that fails the agreed function, a wrong material or a wrong model may have a different consequence from a small cosmetic mark, but the exact categories and acceptance rules belong in the quality agreement or order record. Avoid calling every visible imperfection major, and avoid treating every functional failure as minor because the bottle still looks attractive. Define examples using the approved sample and the intended use, then state who may decide when a defect does not fit an example. This makes the inspector’s result repeatable and prevents the AQL label from hiding an unresolved disagreement about what the buyer is accepting."
+        },
+        {
+          "heading": "Choose the sampling and acceptance rule before inspection",
+          "paragraph": "AQL plans normally connect a lot size, inspection level or sample size, defect class and acceptance or rejection rule. The buyer should confirm which sampling standard or company procedure is being used, how the sample is selected, whether the plan is normal or tightened, and what happens if the lot is split or reworked. Do not publish a universal AQL value as if it were correct for every bottle program; the appropriate rule depends on product function, market requirements, customer contract, risk and the quality agreement. The written plan should let an independent reviewer reproduce the decision from the lot size, sampled units, defects found and rule applied. If the method or acceptance limit is still pending, mark the release as pending instead of allowing a generic table to become a silent promise."
+        },
+        {
+          "heading": "Define bottle and closure checks in observable terms",
+          "paragraph": "A water bottle inspection needs checks that an inspector can actually perform and record. Depending on the configuration, the plan may include model and capacity identification, body dimensions, closure fit, opening and closing function, seal or leakage method, accessory presence, decoration placement, measurement marks, care information and visible damage. State the test setup, fill condition, time, orientation, tool or reference sample when those details affect the result. A sentence such as “check leakproof quality” is not a reproducible method. At the same time, do not invent a temperature, pressure, drop height or duration that has not been approved for the product. The plan should reference the buyer’s actual method or mark the item for agreement. Good inspection language is specific about the action and honest about what has not been validated."
+        },
+        {
+          "heading": "Treat artwork, labels and cartons as part of the release",
+          "paragraph": "A bottle can pass a body check and still be wrong for a retail or wholesale shipment. Include the logo or decoration version, colour reference, product code, barcode or label data where applicable, language, care text, package contents and carton marks in the release record. Compare the inspected units with the approved artwork and packing specification, not with a screenshot from an earlier order. For mixed cartons, record the SKU and quantity by carton or pallet rule used by the buyer. Confirm that carton labels, packing lists and purchase-order references reconcile with the inspected lot. A visual photograph can support a finding but does not replace the agreed data or a code-verification method. The plan should make it clear which checks release the physical product and which checks release the commercial data used by the warehouse or retailer."
+        },
+        {
+          "heading": "Record evidence, exceptions and corrective action",
+          "paragraph": "The inspection report should identify the inspector, date, location, lot, sample units, methods, results, defect counts, photos or measurements where relevant and the final decision. If a sample is replaced, a carton is reworked or a defect is excluded, record who authorized that action and why. Do not quietly remove failed units and then report the reduced sample as the original result. When the result is conditional, state the open item, owner, deadline and whether shipment is blocked. The same record should point to a corrective-action response when the lot fails or when the buyer accepts a deviation. A clean evidence chain protects both sides: it lets the buyer make a release decision and gives the supplier a specific basis for correction rather than a general statement that quality was not good."
+        },
+        {
+          "heading": "Separate inspection acceptance from market compliance",
+          "paragraph": "An accepted inspection report is evidence about the agreed sample and method; it is not automatically a certification of every market, material claim or future production lot. The buyer still needs the product-specific documents, label review and destination-market checks that apply to the order. If a claim concerns food contact, cleaning, temperature, sustainability or a regulated mark, connect it to the exact construction, evidence scope and market review rather than using the AQL result as proof. Before shipment, reconcile the approved sample, current BOM or specification, inspection report, packaging record and commercial documents. Release the lot only when the responsible buyer accepts the defined evidence and any deviations. This boundary keeps the inspection plan useful without overstating what a sampling result can prove."
+        }
+      ],
+      "checklist": [
+        "Identify the purchase order, lot, model, variant, revision and quantity.",
+        "Separate mixed SKUs or document the approved mixed-lot sampling rule.",
+        "Define critical, major and minor defect examples for this product.",
+        "Record the sampling method, sample size, inspection level and acceptance rule.",
+        "State the observable method for closure, seal, decoration and accessory checks.",
+        "Use the approved artwork, sample, product record and packing specification.",
+        "Reconcile carton labels, quantities, SKU marks and commercial documents.",
+        "Record inspector, date, location, sample units, defects, photos and measurements.",
+        "Document rework, replacement samples, deviations and corrective-action owners.",
+        "Keep inspection acceptance separate from market compliance or certification claims."
+      ],
+      "faqs": [
+        {
+          "question": "Does an AQL number mean the buyer accepts the same defect level for every bottle order?",
+          "answer": "No. The sampling rule and acceptance values must be agreed for the product, risk, contract and market. An AQL label alone does not define the defect examples or the inspection method."
+        },
+        {
+          "question": "What should an inspector do when the shipment contains several SKUs?",
+          "answer": "Identify the lot and variant boundaries before sampling. Follow the agreed mixed-lot rule or separate the SKUs so the result can be connected to the stock each buyer will receive."
+        },
+        {
+          "question": "Is a leak test part of every water bottle AQL plan?",
+          "answer": "It can be, but the method, fill condition, time, orientation and acceptance criterion must be defined for the exact product. Do not assume that a generic visual check proves leak performance."
+        },
+        {
+          "question": "Does a passing inspection report prove regulatory compliance?",
+          "answer": "No. It records the result of the agreed inspection. Market, material, label and claim requirements need their own product-specific review and evidence."
+        }
+      ],
+      "related": [
+        "what-should-wholesale-water-bottle-buyers-check-in-a-pre-shipment-inspection-report",
+        "water-bottle-quality-control-checklist",
+        "how-can-buyers-check-water-bottle-leak-resistance-before-a-wholesale-order"
+      ],
+      "product_notes": [
+        {
+          "sku": "cp01001",
+          "section": 4,
+          "label": {
+            "en": "Model cp01001",
+            "es": "Modelo cp01001",
+            "pt": "Modelo cp01001",
+            "ru": "Модель cp01001",
+            "tr": "Model cp01001"
+          },
+          "text": {
+            "en": "For {product}, define the closure and seal method in the inspection plan instead of treating the model name as a test method.",
+            "es": "Para {product}, defina el método para la tapa y el sellado; el nombre del modelo no es un método de prueba.",
+            "pt": "Para {product}, defina o método para a tampa e a vedação; o nome do modelo não é um método de teste.",
+            "ru": "Для {product} задайте метод проверки крышки и уплотнения; название модели не является методом испытания.",
+            "tr": "{product} için kapak ve sızdırmazlık yöntemini tanımlayın; model adı test yöntemi değildir."
+          }
+        },
+        {
+          "sku": "cp03001",
+          "section": 5,
+          "label": {
+            "en": "Model cp03001",
+            "es": "Modelo cp03001",
+            "pt": "Modelo cp03001",
+            "ru": "Модель cp03001",
+            "tr": "Model cp03001"
+          },
+          "text": {
+            "en": "Keep the {product} artwork, code and package records with the inspected lot so the commercial release matches the physical sample.",
+            "es": "Mantenga el artwork, los códigos y el embalaje de {product} junto al lote inspeccionado para que la liberación comercial coincida con la muestra.",
+            "pt": "Mantenha o artwork, os códigos e a embalagem de {product} junto do lote inspecionado para que a liberação comercial corresponda à amostra.",
+            "ru": "Храните макет, коды и упаковочные записи {product} вместе с проверяемой партией, чтобы коммерческий выпуск соответствовал образцу.",
+            "tr": "Ticari serbest bırakmanın fiziksel numuneyle eşleşmesi için {product} artwork, kod ve paket kayıtlarını incelenen lotla birlikte tutun."
+          }
+        },
+        {
+          "sku": "2302",
+          "section": 7,
+          "label": {
+            "en": "Model 2302",
+            "es": "Modelo 2302",
+            "pt": "Modelo 2302",
+            "ru": "Модель 2302",
+            "tr": "Model 2302"
+          },
+          "text": {
+            "en": "Use {product} as the exact product record for the inspection file; do not generalize a result to another capacity or variant.",
+            "es": "Use {product} como registro exacto del producto; no extienda el resultado a otra capacidad o variante.",
+            "pt": "Use {product} como registo exato do produto; não generalize o resultado para outra capacidade ou variante.",
+            "ru": "Используйте {product} как точную запись товара; не переносите результат на другой объём или вариант.",
+            "tr": "{product} modelini doğru ürün kaydı olarak kullanın; sonucu başka kapasite veya varyanta genellemeyin."
+          }
+        }
+      ],
+      "buyerDecisionTable": {
+        "title": "Water bottle AQL plan review",
+        "intro": "Separate the sampling decision from the product, packaging and market evidence around it.",
+        "head": [
+          "Inspection question",
+          "Evidence to attach",
+          "Release action"
+        ],
+        "rows": [
+          [
+            "Lot identity",
+            "PO, SKU, revision, quantity and lot",
+            "Define the population before sampling"
+          ],
+          [
+            "Defect class",
+            "Approved examples and quality agreement",
+            "Apply the same consequence rule"
+          ],
+          [
+            "Sampling rule",
+            "Lot size, level, sample and acceptance rule",
+            "Make the decision reproducible"
+          ],
+          [
+            "Functional test",
+            "Method, setup, duration and criterion",
+            "Do not claim an undefined test"
+          ],
+          [
+            "Release file",
+            "Report, packaging, deviations and documents",
+            "Accept, block or condition the lot visibly"
+          ]
+        ]
+      },
+      "evidence": {
+        "insight": "An AQL inspection plan is a product-specific sampling and release rule, not a universal permission to ship defects.",
+        "next_step": "Agree the lot, defect classes, sampling rule and observable bottle checks in writing before the inspector starts, then retain the complete release evidence.",
+        "sources": [
+          {
+            "label": "ASQ acceptance sampling and quality resources",
+            "url": "https://asq.org/quality-resources/acceptance-sampling"
+          },
+          {
+            "label": "ISO quality management principles",
+            "url": "https://www.iso.org/quality-management"
+          },
+          {
+            "label": "GS1 product and variant identification",
+            "url": "https://support.gs1.org/support/solutions/articles/43000734283-what-is-the-global-trade-item-number-gtin-"
+          }
+        ]
+      },
+      "locales": {
+        "es": {
+          "title": "¿Qué deben revisar los compradores en un plan de inspección AQL de botellas antes del envío?",
+          "description": "Guía B2B para revisar lote, defectos, muestreo, pruebas, embalaje y liberación en un plan AQL de botellas.",
+          "intro": "Respuesta breve: el plan AQL debe definir lote, muestreo, clases de defecto, regla de aceptación, controles del producto, embalaje y responsable de liberación. Un número AQL no es permiso universal para enviar defectos ni describe por sí solo la prueba. El plan debe referirse al mismo modelo, revisión, muestra aprobada y método acordado. Según el pedido, puede incluir cuerpo, tapa, junta, decoración, capacidad, accesorios, etiquetas y cajas.",
+          "category": "RECURSOS PARA COMPRADORES",
+          "coverAlt": "Una persona real sostiene una hoja de inspección sobre una caja de envío; foto contextual para una guía B2B de AQL y botellas.",
+          "sections": [
+            {
+              "heading": "Defina el lote y la revisión exacta",
+              "paragraph": "Registre pedido, proveedor, lote, modelo, capacidad, tapa, color, logo, embalaje y cantidad. Si hay varios SKU, sepárelos o documente la regla de mezcla. La muestra debe corresponder a la misma revisión de la muestra aprobada y del pedido. Una botella parecida no es automáticamente intercambiable."
+            },
+            {
+              "heading": "Clasifique defectos por consecuencia",
+              "paragraph": "Explique qué es crítico, mayor o menor para este producto. Un cierre que falla, material incorrecto o modelo equivocado no tiene la misma consecuencia que una marca estética pequeña. Use ejemplos aprobados y diga quién decide un caso nuevo; el rótulo AQL no debe ocultar un desacuerdo."
+            },
+            {
+              "heading": "Fije muestreo y aceptación antes de inspeccionar",
+              "paragraph": "Especifique tamaño de lote, nivel o procedimiento, tamaño de muestra, clases y regla de aceptación o rechazo. No copie un valor universal. La regla depende del uso, contrato, mercado y acuerdo de calidad. El resultado debe poder reproducirse con lote, unidades, defectos y regla."
+            },
+            {
+              "heading": "Defina controles observables de botella y cierre",
+              "paragraph": "Indique identificación, capacidad, ajuste de tapa, sellado, fuga, accesorios, decoración o marcas de medida cuando aplique. Escriba condición, orientación, tiempo, herramienta y referencia. “Revisar calidad” no es un método; tampoco invente temperatura o presión no aprobadas."
+            },
+            {
+              "heading": "Incluya arte, etiquetas y cajas",
+              "paragraph": "El cuerpo puede pasar y el envío seguir siendo incorrecto. Compare logo, color, código, barcode, idioma, cuidado, contenido del pack y marcas de caja con la versión aprobada. En cajas mixtas registre SKU y cantidad. Una foto ayuda, pero no sustituye la verificación de datos."
+            },
+            {
+              "heading": "Registre evidencias, excepciones y acciones",
+              "paragraph": "El informe debe incluir inspector, fecha, lugar, lote, muestra, método, resultados, defectos, fotos o medidas y decisión. Si se reemplaza una muestra o se reprocesa una caja, registre quién lo autorizó. No quite unidades fallidas y presente la muestra reducida como original."
+            },
+            {
+              "heading": "Separe aceptación de cumplimiento de mercado",
+              "paragraph": "El informe demuestra el método acordado, no certifica automáticamente todos los mercados, materiales o claims. Relacione documentos, etiquetas y claims con la configuración exacta. Antes de enviar, concilie muestra, especificación, informe, packing y documentos."
+            }
+          ],
+          "checklist": [
+            "Identifique pedido, lote, SKU, revisión y cantidad.",
+            "Separe SKU mezclados o documente la regla de muestreo.",
+            "Defina ejemplos de defecto crítico, mayor y menor.",
+            "Registre método, tamaño de muestra, nivel y aceptación.",
+            "Especifique cómo revisar tapa, sello, decoración y accesorios.",
+            "Use muestra, arte, ficha y packing aprobados.",
+            "Concilie etiquetas, cantidades, SKU y documentos.",
+            "Registre inspector, fecha, lugar, defectos, fotos y medidas.",
+            "Documente reproceso, sustituciones, desviaciones y responsables.",
+            "Separe aceptación AQL de cumplimiento normativo y claims."
+          ],
+          "faqs": [
+            {
+              "question": "¿Un número AQL es igual para todos los pedidos?",
+              "answer": "No. El plan y los valores deben acordarse para el producto, riesgo, contrato y mercado. El número no define por sí solo defectos ni método."
+            },
+            {
+              "question": "¿Qué hago con un envío de varios SKU?",
+              "answer": "Defina límites y regla antes de muestrear. Separe los SKU o siga una regla de lote mixto aprobada para conectar el resultado con el stock."
+            },
+            {
+              "question": "¿Todo plan AQL debe incluir prueba de fugas?",
+              "answer": "Puede incluirla, pero método, condición, tiempo y criterio deben estar definidos para ese producto. Una revisión visual genérica no prueba estanqueidad."
+            },
+            {
+              "question": "¿Un informe aprobado demuestra cumplimiento legal?",
+              "answer": "No. Registra la inspección acordada; los requisitos de mercado, materiales, etiquetas y claims necesitan su propia revisión."
+            }
+          ],
+          "matrix": {
+            "title": "Revisión del plan AQL de botellas",
+            "intro": "Separe el muestreo de la evidencia del producto, embalaje y mercado.",
+            "head": [
+              "Pregunta",
+              "Evidencia",
+              "Acción"
+            ],
+            "rows": [
+              [
+                "Lote",
+                "Pedido, SKU, revisión y cantidad",
+                "Defina la población"
+              ],
+              [
+                "Defectos",
+                "Ejemplos aprobados",
+                "Aplique la misma regla"
+              ],
+              [
+                "Muestreo",
+                "Tamaño, nivel y aceptación",
+                "Haga reproducible la decisión"
+              ],
+              [
+                "Prueba",
+                "Método, condición y criterio",
+                "No afirme un test indefinido"
+              ],
+              [
+                "Liberación",
+                "Informe, desviaciones y documentos",
+                "Aceptar, bloquear o condicionar"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Un plan AQL es una regla de muestreo y liberación específica del producto, no un permiso universal para enviar defectos.",
+            "next_step": "Acuerde lote, clases de defecto, muestreo y controles observables antes de inspeccionar, y conserve la evidencia completa.",
+            "sources": [
+              {
+                "label": "Recursos ASQ sobre aceptación por muestreo",
+                "url": "https://asq.org/quality-resources/acceptance-sampling"
+              },
+              {
+                "label": "Principios de gestión de calidad ISO",
+                "url": "https://www.iso.org/quality-management"
+              },
+              {
+                "label": "Identificación de productos GS1",
+                "url": "https://support.gs1.org/support/solutions/articles/43000734283-what-is-the-global-trade-item-number-gtin-"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Recursos ASQ sobre aceptación por muestreo",
+            "Principios de gestión de calidad ISO",
+            "Identificación de productos GS1"
+          ],
+          "localized_related": {
+            "what-should-wholesale-water-bottle-buyers-check-in-a-pre-shipment-inspection-report": {
+              "title": "Informe de inspección",
+              "description": "Qué revisar antes del envío"
+            },
+            "water-bottle-quality-control-checklist": {
+              "title": "Control de calidad",
+              "description": "Lista para pedidos al por mayor"
+            },
+            "how-can-buyers-check-water-bottle-leak-resistance-before-a-wholesale-order": {
+              "title": "Resistencia a fugas",
+              "description": "Cómo revisar muestras antes del pedido"
+            }
+          },
+          "ui": {
+            "home": "Inicio",
+            "blog": "Blog",
+            "buyingGuide": "Guía para compradores",
+            "inThisGuide": "EN ESTA GUÍA",
+            "articleSections": "Secciones del artículo",
+            "discussProject": "Hablemos de su proyecto →",
+            "authorByline": "XUYI Bottles · Equipo editorial de abastecimiento de productos",
+            "beforeOrder": "Antes de liberar el pedido mayorista",
+            "sourceCheckedNotes": "NOTAS DEL COMPRADOR CON FUENTES COMPROBADAS",
+            "practicalNextStep": "Siguiente paso práctico:",
+            "primaryReferences": "Fuentes principales",
+            "evidenceCaveat": "Estas fuentes independientes no certifican una botella, fábrica, material o prueba de XUYI. Verifique el modelo exacto, el mercado de destino y los requisitos vigentes.",
+            "matrixNote": "Son criterios de decisión del comprador, no un certificado de XUYI, MOQ publicado ni plazo garantizado. Verifique el modelo y los requisitos del mercado.",
+            "buyerChecklist": "Lista de control del comprador",
+            "faqHeading": "Preguntas frecuentes",
+            "quoteHeading": "¿Necesita una cotización para un modelo concreto?",
+            "quoteBody": "Envíe el modelo, la cantidad prevista, la personalización y el mercado de destino para revisar el alcance confirmado.",
+            "quoteButton": "Solicitar cotización de botellas plásticas →",
+            "continueReading": "SEGUIR LEYENDO",
+            "relatedGuides": "Guías relacionadas para compradores",
+            "readArticle": "Leer el artículo →"
+          }
+        },
+        "pt": {
+          "title": "O que compradores devem verificar num plano de inspeção AQL de garrafas antes do envio?",
+          "description": "Guia B2B para rever lote, defeitos, amostragem, testes, embalagem e liberação num plano AQL.",
+          "intro": "Resposta curta: o plano AQL deve definir lote, amostragem, classes de defeito, regra de aceitação, verificações do produto, embalagem e responsável pela liberação. Um número AQL não autoriza universalmente o envio de defeitos nem descreve sozinho o teste. Use o mesmo modelo, revisão, amostra aprovada e método acordado. Conforme o pedido, inclua corpo, tampa, vedação, decoração, capacidade, acessórios, etiquetas e caixas.",
+          "category": "RECURSOS PARA COMPRADORES",
+          "coverAlt": "Uma pessoa real segura uma folha de inspeção sobre uma caixa de envio; fotografia contextual para um guia B2B de AQL e garrafas.",
+          "sections": [
+            {
+              "heading": "Defina o lote e a revisão exatos",
+              "paragraph": "Registe encomenda, fornecedor, lote, modelo, capacidade, tampa, cor, logo, embalagem e quantidade. Separe SKUs ou documente a regra de mistura. A amostra deve corresponder à revisão aprovada e à encomenda; uma garrafa parecida não é automaticamente substituível."
+            },
+            {
+              "heading": "Classifique defeitos pela consequência",
+              "paragraph": "Explique o que é crítico, maior ou menor para este produto. Uma tampa que falha, material errado ou modelo errado não equivale a uma marca estética pequena. Use exemplos aprovados e indique quem decide um caso novo."
+            },
+            {
+              "heading": "Defina amostragem e aceitação antes da inspeção",
+              "paragraph": "Especifique lote, nível ou procedimento, tamanho da amostra, classes e regra de aceitar ou rejeitar. Não copie um valor universal: uso, contrato, mercado e acordo de qualidade mudam a decisão. O resultado deve ser reproduzível."
+            },
+            {
+              "heading": "Descreva verificações observáveis",
+              "paragraph": "Inclua identificação, capacidade, encaixe da tampa, vedação, fuga, acessórios, decoração ou marcas quando aplicável. Registe condição, orientação, tempo, ferramenta e referência. “Verificar qualidade” não é um método."
+            },
+            {
+              "heading": "Inclua artwork, etiquetas e caixas",
+              "paragraph": "O corpo pode passar e a expedição continuar errada. Compare logo, cor, código, barcode, idioma, cuidados, conteúdo e marcas da caixa com a versão aprovada. Em caixas mistas registe SKU e quantidade."
+            },
+            {
+              "heading": "Registe evidência e exceções",
+              "paragraph": "O relatório deve identificar inspetor, data, local, lote, amostra, método, resultados, defeitos, fotos ou medidas e decisão. Se houver substituição ou retrabalho, registe a autorização; não retire unidades reprovadas silenciosamente."
+            },
+            {
+              "heading": "Separe aceitação de conformidade de mercado",
+              "paragraph": "O relatório prova o método acordado, não certifica todos os mercados, materiais ou claims. Ligue documentos e etiquetas à configuração exata. Antes do envio, concilie amostra, especificação, relatório, packing e documentos."
+            }
+          ],
+          "checklist": [
+            "Identifique encomenda, lote, SKU, revisão e quantidade.",
+            "Separe SKUs mistos ou documente a regra de amostragem.",
+            "Defina exemplos de defeito crítico, maior e menor.",
+            "Registe método, amostra, nível e aceitação.",
+            "Descreva o controlo de tampa, vedação, decoração e acessórios.",
+            "Use amostra, artwork, ficha e packing aprovados.",
+            "Concilie etiquetas, quantidades, SKU e documentos.",
+            "Registe inspetor, data, local, defeitos, fotos e medidas.",
+            "Documente retrabalho, substituições, desvios e responsáveis.",
+            "Separe aceitação AQL de conformidade e claims."
+          ],
+          "faqs": [
+            {
+              "question": "Um número AQL vale para todos os pedidos?",
+              "answer": "Não. O plano deve ser acordado para o produto, risco, contrato e mercado; o número não define sozinho defeitos e método."
+            },
+            {
+              "question": "Como tratar um envio com vários SKUs?",
+              "answer": "Defina limites antes da amostragem. Separe os SKUs ou use uma regra de lote misto aprovada e rastreável."
+            },
+            {
+              "question": "Todo plano AQL inclui teste de fugas?",
+              "answer": "Pode incluir, mas método, condição, tempo e critério devem ser definidos para o produto. Uma verificação visual não prova vedação."
+            },
+            {
+              "question": "O relatório aprovado prova conformidade legal?",
+              "answer": "Não. Regista a inspeção acordada; mercado, materiais, etiquetas e claims precisam de revisão própria."
+            }
+          ],
+          "matrix": {
+            "title": "Revisão do plano AQL de garrafas",
+            "intro": "Separe a amostragem da evidência do produto, embalagem e mercado.",
+            "head": [
+              "Pergunta",
+              "Evidência",
+              "Ação"
+            ],
+            "rows": [
+              [
+                "Lote",
+                "Encomenda, SKU, revisão e quantidade",
+                "Definir a população"
+              ],
+              [
+                "Defeitos",
+                "Exemplos aprovados",
+                "Aplicar a mesma regra"
+              ],
+              [
+                "Amostragem",
+                "Tamanho, nível e aceitação",
+                "Tornar a decisão reproduzível"
+              ],
+              [
+                "Teste",
+                "Método, condição e critério",
+                "Não afirmar teste indefinido"
+              ],
+              [
+                "Liberação",
+                "Relatório, desvios e documentos",
+                "Aceitar, bloquear ou condicionar"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Um plano AQL é uma regra de amostragem e liberação específica do produto, não uma autorização universal para enviar defeitos.",
+            "next_step": "Acorde lote, defeitos, amostragem e verificações observáveis antes da inspeção e guarde a evidência completa.",
+            "sources": [
+              {
+                "label": "Recursos ASQ sobre aceitação por amostragem",
+                "url": "https://asq.org/quality-resources/acceptance-sampling"
+              },
+              {
+                "label": "Princípios de gestão da qualidade ISO",
+                "url": "https://www.iso.org/quality-management"
+              },
+              {
+                "label": "Identificação de produtos GS1",
+                "url": "https://support.gs1.org/support/solutions/articles/43000734283-what-is-the-global-trade-item-number-gtin-"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Recursos ASQ sobre aceitação por amostragem",
+            "Princípios de gestão da qualidade ISO",
+            "Identificação de produtos GS1"
+          ],
+          "localized_related": {
+            "what-should-wholesale-water-bottle-buyers-check-in-a-pre-shipment-inspection-report": {
+              "title": "Relatório de inspeção",
+              "description": "O que rever antes do envio"
+            },
+            "water-bottle-quality-control-checklist": {
+              "title": "Controlo de qualidade",
+              "description": "Lista para pedidos por atacado"
+            },
+            "how-can-buyers-check-water-bottle-leak-resistance-before-a-wholesale-order": {
+              "title": "Resistência a fugas",
+              "description": "Como verificar amostras antes do pedido"
+            }
+          },
+          "ui": {
+            "home": "Início",
+            "blog": "Blog",
+            "buyingGuide": "Guia do comprador",
+            "inThisGuide": "NESTE GUIA",
+            "articleSections": "Seções do artigo",
+            "discussProject": "Fale sobre o seu projeto →",
+            "authorByline": "XUYI Bottles · Equipa editorial de sourcing de produtos",
+            "beforeOrder": "Antes de liberar o pedido por atacado",
+            "sourceCheckedNotes": "NOTAS DO COMPRADOR COM FONTES VERIFICADAS",
+            "practicalNextStep": "Próximo passo prático:",
+            "primaryReferences": "Fontes principais",
+            "evidenceCaveat": "Estas fontes independentes não certificam uma garrafa, fábrica, material ou teste da XUYI. Confirme o modelo, o mercado de destino e os requisitos atuais.",
+            "matrixNote": "São critérios de decisão do comprador, não um certificado XUYI, MOQ publicado ou prazo garantido. Confirme o modelo e as exigências do mercado.",
+            "buyerChecklist": "Lista de verificação do comprador",
+            "faqHeading": "Perguntas frequentes",
+            "quoteHeading": "Precisa de uma cotação para um modelo específico?",
+            "quoteBody": "Envie o modelo, a quantidade prevista, a personalização e o mercado de destino para analisarmos o escopo confirmado.",
+            "quoteButton": "Pedir cotação de garrafas plásticas →",
+            "continueReading": "CONTINUAR A LER",
+            "relatedGuides": "Guias relacionados para compradores",
+            "readArticle": "Ler o artigo →"
+          }
+        },
+        "ru": {
+          "title": "Что покупателю проверить в плане AQL-инспекции бутылок до отгрузки?",
+          "description": "B2B-руководство по партии, дефектам, выборке, испытаниям, упаковке и выпуску в плане AQL.",
+          "intro": "Короткий ответ: план AQL должен определить партию, выборку, классы дефектов, правило принятия, проверки товара, упаковку и ответственного. Число AQL не является универсальным разрешением на отправку дефектов и само по себе не описывает испытание. План должен относиться к той же модели, ревизии, утверждённому образцу и методу. Для заказа он может охватывать корпус, крышку, уплотнение, декор, объём, аксессуары, этикетки и короба.",
+          "category": "РЕСУРСЫ ДЛЯ ПОКУПАТЕЛЕЙ",
+          "coverAlt": "Реальный сотрудник держит инспекционный лист над коробкой; контекстное фото для B2B-руководства по AQL и бутылкам.",
+          "sections": [
+            {
+              "heading": "Определите партию и точную ревизию",
+              "paragraph": "Запишите заказ, поставщика, партию, модель, объём, крышку, цвет, логотип, упаковку и количество. Разделите SKU или опишите правило смешанной партии. Образец должен соответствовать заказу и утверждённой ревизии; похожая бутылка не является заменой автоматически."
+            },
+            {
+              "heading": "Классифицируйте дефекты по последствиям",
+              "paragraph": "Опишите критический, серьёзный и малый дефект для товара. Неисправная крышка, неверный материал или модель не равны косметической отметине. Используйте утверждённые примеры и назначьте решение для нового случая."
+            },
+            {
+              "heading": "Согласуйте выборку и принятие до проверки",
+              "paragraph": "Укажите размер партии, уровень или процедуру, размер выборки, классы и правило принятия или брака. Не копируйте универсальное значение: оно зависит от использования, договора, рынка и соглашения о качестве. Решение должно воспроизводиться."
+            },
+            {
+              "heading": "Опишите наблюдаемые проверки",
+              "paragraph": "Укажите модель, объём, посадку крышки, герметичность, протечку, аксессуары, декор и отметки, если применимо. Запишите условие, положение, время, инструмент и эталон. «Проверить качество» не является методом."
+            },
+            {
+              "heading": "Включите макет, этикетку и короб",
+              "paragraph": "Корпус может пройти, а отгрузка быть неверной. Сверьте логотип, цвет, код, barcode, язык, уход, состав комплекта и маркировку короба с утверждённой версией. В смешанных коробах укажите SKU и количество."
+            },
+            {
+              "heading": "Сохраните доказательства и исключения",
+              "paragraph": "Отчёт должен содержать инспектора, дату, место, партию, образец, метод, результаты, дефекты, фото или измерения и решение. Замена образца или переработка должны иметь автора и причину. Нельзя тихо убрать брак."
+            },
+            {
+              "heading": "Отделите принятие от требований рынка",
+              "paragraph": "Отчёт подтверждает согласованный метод, но автоматически не сертифицирует рынки, материалы или claims. Свяжите документы и маркировку с конфигурацией. До отгрузки сверяйте образец, спецификацию, отчёт, packing и документы."
+            }
+          ],
+          "checklist": [
+            "Определите заказ, партию, SKU, ревизию и количество.",
+            "Разделите смешанные SKU или опишите правило выборки.",
+            "Задайте примеры критического, серьёзного и малого дефекта.",
+            "Запишите метод, размер выборки, уровень и принятие.",
+            "Опишите проверку крышки, уплотнения, декора и аксессуаров.",
+            "Используйте утверждённые образец, макет, спецификацию и packing.",
+            "Сверьте этикетки, количество, SKU и документы.",
+            "Сохраните инспектора, дату, место, дефекты, фото и измерения.",
+            "Запишите переработку, замены, отклонения и владельцев.",
+            "Отделяйте AQL-принятие от требований рынка и claims."
+          ],
+          "faqs": [
+            {
+              "question": "Одинаково ли AQL-число для каждого заказа?",
+              "answer": "Нет. План согласуют для товара, риска, договора и рынка. Число не определяет само по себе дефекты и метод."
+            },
+            {
+              "question": "Что делать при нескольких SKU в отгрузке?",
+              "answer": "До выборки определить границы и правило. Разделить SKU либо применять утверждённое правило смешанной партии."
+            },
+            {
+              "question": "Всегда ли нужен тест на протечку?",
+              "answer": "Он может входить в план, но метод, условие, время и критерий должны быть определены для товара. Общая визуальная проверка не доказывает герметичность."
+            },
+            {
+              "question": "Доказывает ли прошедший отчёт соответствие закону?",
+              "answer": "Нет. Он фиксирует согласованную инспекцию; рынок, материалы, этикетки и claims требуют отдельной проверки."
+            }
+          ],
+          "matrix": {
+            "title": "Проверка AQL-плана бутылок",
+            "intro": "Отделите выборку от доказательств товара, упаковки и рынка.",
+            "head": [
+              "Вопрос",
+              "Доказательство",
+              "Действие"
+            ],
+            "rows": [
+              [
+                "Партия",
+                "Заказ, SKU, ревизия и количество",
+                "Определить совокупность"
+              ],
+              [
+                "Дефекты",
+                "Утверждённые примеры",
+                "Применить единую логику"
+              ],
+              [
+                "Выборка",
+                "Размер, уровень и принятие",
+                "Сделать решение воспроизводимым"
+              ],
+              [
+                "Испытание",
+                "Метод, условие и критерий",
+                "Не заявлять неопределённый тест"
+              ],
+              [
+                "Выпуск",
+                "Отчёт, отклонения и документы",
+                "Принять, блокировать или условно выпустить"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "AQL-план — это специальное для товара правило выборки и выпуска, а не универсальное разрешение на дефекты.",
+            "next_step": "До инспекции согласуйте партию, классы дефектов, выборку и наблюдаемые проверки и сохраните полный пакет доказательств.",
+            "sources": [
+              {
+                "label": "Ресурсы ASQ по выборочному контролю",
+                "url": "https://asq.org/quality-resources/acceptance-sampling"
+              },
+              {
+                "label": "Принципы управления качеством ISO",
+                "url": "https://www.iso.org/quality-management"
+              },
+              {
+                "label": "Идентификация товаров GS1",
+                "url": "https://support.gs1.org/support/solutions/articles/43000734283-what-is-the-global-trade-item-number-gtin-"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Ресурсы ASQ по выборочному контролю",
+            "Принципы управления качеством ISO",
+            "Идентификация товаров GS1"
+          ],
+          "localized_related": {
+            "what-should-wholesale-water-bottle-buyers-check-in-a-pre-shipment-inspection-report": {
+              "title": "Отчёт об инспекции",
+              "description": "Что проверить до отгрузки"
+            },
+            "water-bottle-quality-control-checklist": {
+              "title": "Контроль качества",
+              "description": "Список для оптового заказа"
+            },
+            "how-can-buyers-check-water-bottle-leak-resistance-before-a-wholesale-order": {
+              "title": "Герметичность",
+              "description": "Как проверить образцы до заказа"
+            }
+          },
+          "ui": {
+            "home": "Главная",
+            "blog": "Блог",
+            "buyingGuide": "Руководство покупателя",
+            "inThisGuide": "В ЭТОМ РУКОВОДСТВЕ",
+            "articleSections": "Разделы статьи",
+            "discussProject": "Обсудить проект →",
+            "authorByline": "XUYI Bottles · Редакционная команда по подбору продукции",
+            "beforeOrder": "До выпуска оптового заказа",
+            "sourceCheckedNotes": "ЗАМЕТКИ ПОКУПАТЕЛЯ С ПРОВЕРЕННЫМИ ИСТОЧНИКАМИ",
+            "practicalNextStep": "Практический следующий шаг:",
+            "primaryReferences": "Основные источники",
+            "evidenceCaveat": "Эти независимые источники не сертифицируют бутылку, завод, материал или испытание XUYI. Проверьте точную модель, рынок назначения и действующие требования.",
+            "matrixNote": "Это критерии решения покупателя, а не сертификат XUYI, опубликованный MOQ или гарантированный срок. Проверьте модель и требования рынка.",
+            "buyerChecklist": "Контрольный список покупателя",
+            "faqHeading": "Частые вопросы",
+            "quoteHeading": "Нужен расчёт для конкретной модели?",
+            "quoteBody": "Отправьте модель, планируемое количество, параметры кастомизации и рынок назначения для проверки подтверждённого объёма.",
+            "quoteButton": "Запросить цену на пластиковые бутылки →",
+            "continueReading": "ПРОДОЛЖИТЬ ЧТЕНИЕ",
+            "relatedGuides": "Связанные руководства для покупателей",
+            "readArticle": "Читать статью →"
+          }
+        },
+        "tr": {
+          "title": "Alıcılar sevkiyattan önce su şişesi AQL muayene planında neyi kontrol etmeli?",
+          "description": "Lot, kusur, örnekleme, test, ambalaj ve serbest bırakmayı kapsayan B2B AQL planı rehberi.",
+          "intro": "Kısa cevap: AQL planı lotu, örneklemeyi, kusur sınıflarını, kabul kuralını, ürün kontrollerini, ambalajı ve sorumluyu tanımlamalıdır. AQL sayısı kusurlu ürün gönderme izni değildir ve tek başına test yöntemi göstermez. Plan aynı model, revizyon, onaylı numune ve anlaşılmış yönteme bağlı olmalıdır. Siparişe göre gövde, kapak, conta, dekorasyon, kapasite, aksesuar, etiket ve koli dahil edilebilir.",
+          "category": "ALICI KAYNAKLARI",
+          "coverAlt": "Gerçek bir depo çalışanı sevkiyat kolisi üzerinde muayene formu tutuyor; AQL ve su şişesi B2B rehberi için bağlam fotoğrafı.",
+          "sections": [
+            {
+              "heading": "Lotu ve doğru revizyonu tanımlayın",
+              "paragraph": "Sipariş, tedarikçi, lot, model, kapasite, kapak, renk, logo, ambalaj ve adedi yazın. Birden fazla SKU varsa ayırın veya karışık lot kuralını belirtin. Numune onaylı numune ve siparişle aynı revizyona ait olmalı. Benzer şişe otomatik olarak eşdeğer değildir."
+            },
+            {
+              "heading": "Kusurları sonuca göre sınıflandırın",
+              "paragraph": "Bu ürün için kritik, majör ve minör kusuru açıklayın. Çalışmayan kapak, yanlış malzeme veya model küçük kozmetik iz ile aynı değildir. Onaylı örnek kullanın ve örnekte olmayan kusuru kimin kararlaştıracağını yazın."
+            },
+            {
+              "heading": "Örnekleme ve kabul kuralını önce belirleyin",
+              "paragraph": "Lot büyüklüğü, seviye veya prosedür, örnek adedi, kusur sınıfı ve kabul/red kuralını kaydedin. Evrensel AQL değeri kopyalamayın; kullanım, sözleşme, pazar ve kalite anlaşması önemlidir. Sonuç tekrarlanabilir olmalı."
+            },
+            {
+              "heading": "Gövde ve kapağı gözlenebilir yöntemle kontrol edin",
+              "paragraph": "Model, kapasite, kapak oturması, conta, sızıntı, aksesuar, dekorasyon ve işaretleri tanımlayın. Koşul, yön, süre, araç ve referans numuneyi yazın. “Kaliteyi kontrol et” yöntem değildir; değer uydurmayın."
+            },
+            {
+              "heading": "Artwork, etiket ve koliyi dahil edin",
+              "paragraph": "Gövde geçse de sevkiyat yanlış olabilir. Logo, renk, kod, barkod, dil, bakım, paket içeriği ve koli işaretlerini onaylı sürümle karşılaştırın. Karışık kolide SKU ve adedi kaydedin. Fotoğraf verinin yerine geçmez."
+            },
+            {
+              "heading": "Kanıtı, istisnayı ve düzeltmeyi kaydedin",
+              "paragraph": "Rapor muayeneci, tarih, yer, lot, örnek, yöntem, sonuç, kusur, fotoğraf veya ölçü ve kararı içermeli. Numune değişimi veya yeniden işlem yetkisini kaydedin. Başarısız parçaları sessizce çıkarmayın."
+            },
+            {
+              "heading": "Kabul ile pazar uygunluğunu ayırın",
+              "paragraph": "Rapor anlaşılmış yöntemi gösterir; tüm pazarları, malzemeleri veya iddiaları sertifikalandırmaz. Belgeleri doğru konfigürasyona bağlayın. Sevkiyattan önce numune, şartname, rapor, packing ve ticari belgeleri eşleştirin."
+            }
+          ],
+          "checklist": [
+            "Sipariş, lot, SKU, revizyon ve adedi belirleyin.",
+            "Karışık SKU'ları ayırın veya örnekleme kuralını yazın.",
+            "Kritik, majör ve minör kusur örneklerini tanımlayın.",
+            "Yöntem, örnek adedi, seviye ve kabul kuralını kaydedin.",
+            "Kapak, conta, dekorasyon ve aksesuar kontrollerini yazın.",
+            "Onaylı numune, artwork, şartname ve packing kullanın.",
+            "Etiket, adet, SKU ve belgeleri eşleştirin.",
+            "Muayeneci, tarih, yer, kusur, fotoğraf ve ölçüyü saklayın.",
+            "Yeniden işleme, ikame, sapma ve sorumluyu kaydedin.",
+            "AQL kabulünü pazar uygunluğu ve iddialardan ayırın."
+          ],
+          "faqs": [
+            {
+              "question": "AQL sayısı her siparişte aynı mıdır?",
+              "answer": "Hayır. Plan ürün, risk, sözleşme ve pazara göre anlaşılmalıdır. Sayı tek başına kusur ve yöntem tanımlamaz."
+            },
+            {
+              "question": "Sevkiyatta birkaç SKU varsa ne yapılır?",
+              "answer": "Örneklemeden önce sınır ve kuralı belirleyin. SKU'ları ayırın veya onaylı karışık lot kuralını izleyin."
+            },
+            {
+              "question": "Her AQL planında sızıntı testi var mı?",
+              "answer": "Olabilir; ancak yöntem, koşul, süre ve kriter ilgili ürün için tanımlanmalıdır. Genel görsel kontrol sızdırmazlığı kanıtlamaz."
+            },
+            {
+              "question": "Geçen rapor mevzuat uygunluğunu kanıtlar mı?",
+              "answer": "Hayır. Anlaşılmış muayeneyi kaydeder; pazar, malzeme, etiket ve iddia kontrolleri ayrıca yapılır."
+            }
+          ],
+          "matrix": {
+            "title": "Su şişesi AQL planı incelemesi",
+            "intro": "Örneklemeyi ürün, ambalaj ve pazar kanıtından ayırın.",
+            "head": [
+              "Soru",
+              "Kanıt",
+              "Eylem"
+            ],
+            "rows": [
+              [
+                "Lot",
+                "Sipariş, SKU, revizyon, adet",
+                "Kitleyi tanımla"
+              ],
+              [
+                "Kusur",
+                "Onaylı örnekler",
+                "Aynı sonucu uygula"
+              ],
+              [
+                "Örnekleme",
+                "Adet, seviye, kabul",
+                "Kararı tekrarlanabilir yap"
+              ],
+              [
+                "Test",
+                "Yöntem, koşul, kriter",
+                "Tanımsız testi iddia etme"
+              ],
+              [
+                "Serbest bırakma",
+                "Rapor, sapma, belge",
+                "Kabul et, durdur veya şartlı bırak"
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "AQL planı ürüne özel örnekleme ve serbest bırakma kuralıdır; kusurlu ürün için evrensel izin değildir.",
+            "next_step": "Muayeneden önce lotu, kusur sınıflarını, örneklemeyi ve gözlenebilir kontrolleri anlaşın; tam kanıtı saklayın.",
+            "sources": [
+              {
+                "label": "ASQ örnekleme kabul kaynakları",
+                "url": "https://asq.org/quality-resources/acceptance-sampling"
+              },
+              {
+                "label": "ISO kalite yönetimi ilkeleri",
+                "url": "https://www.iso.org/quality-management"
+              },
+              {
+                "label": "GS1 ürün tanımlama",
+                "url": "https://support.gs1.org/support/solutions/articles/43000734283-what-is-the-global-trade-item-number-gtin-"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "ASQ örnekleme kabul kaynakları",
+            "ISO kalite yönetimi ilkeleri",
+            "GS1 ürün tanımlama"
+          ],
+          "localized_related": {
+            "what-should-wholesale-water-bottle-buyers-check-in-a-pre-shipment-inspection-report": {
+              "title": "Sevkiyat öncesi muayene",
+              "description": "Gönderimden önce ne kontrol edilmeli?"
+            },
+            "water-bottle-quality-control-checklist": {
+              "title": "Kalite kontrolü",
+              "description": "Toplu sipariş kontrol listesi"
+            },
+            "how-can-buyers-check-water-bottle-leak-resistance-before-a-wholesale-order": {
+              "title": "Sızıntı direnci",
+              "description": "Sipariş öncesi numune kontrolü"
+            }
+          },
+          "ui": {
+            "home": "Ana sayfa",
+            "blog": "Blog",
+            "buyingGuide": "Satın alma rehberi",
+            "inThisGuide": "BU REHBERDE",
+            "articleSections": "Makale bölümleri",
+            "discussProject": "Projenizi görüşün →",
+            "authorByline": "XUYI Bottles · Ürün tedarik editör ekibi",
+            "beforeOrder": "Toplu siparişi serbest bırakmadan önce",
+            "sourceCheckedNotes": "KAYNAKLARI KONTROL EDİLMİŞ ALICI NOTLARI",
+            "practicalNextStep": "Pratik sonraki adım:",
+            "primaryReferences": "Temel kaynaklar",
+            "evidenceCaveat": "Bu bağımsız kaynaklar bir XUYI şişesini, fabrikasını, malzemesini veya testini sertifikalandırmaz. Tam modeli, hedef pazarı ve güncel şartları doğrulayın.",
+            "matrixNote": "Alıcı karar kriterleridir; XUYI sertifikası, yayımlanmış MOQ veya garanti edilen termin değildir. Modeli ve pazar şartlarını doğrulayın.",
+            "buyerChecklist": "Alıcı kontrol listesi",
+            "faqHeading": "Sık sorulan sorular",
+            "quoteHeading": "Belirli bir model için teklif mi gerekiyor?",
+            "quoteBody": "Onaylanmış kapsamı incelememiz için model, beklenen miktar, özelleştirme ve hedef pazarı gönderin.",
+            "quoteButton": "Plastik şişe teklifi isteyin →",
+            "continueReading": "OKUMAYA DEVAM",
+            "relatedGuides": "İlgili satın alma rehberleri",
+            "readArticle": "Makaleyi okuyun →"
+          }
+        }
+      },
+      "editorialEvidence": {
+        "title": "Evidence-led buyer decision",
+        "insight": "An AQL inspection plan is a product-specific sampling and release rule, not a universal permission to ship defects.",
+        "next_step": "Agree the lot, defect classes, sampling rule and observable bottle checks in writing before the inspector starts, then retain the complete release evidence.",
+        "sources": [
+          {
+            "label": "ASQ acceptance sampling and quality resources",
+            "url": "https://asq.org/quality-resources/acceptance-sampling"
+          },
+          {
+            "label": "ISO quality management principles",
+            "url": "https://www.iso.org/quality-management"
+          },
+          {
+            "label": "GS1 product and variant identification",
+            "url": "https://support.gs1.org/support/solutions/articles/43000734283-what-is-the-global-trade-item-number-gtin-"
+          }
+        ]
+      }
+    }
+  ],
+  "media": [
+    {
+      "path": "/media/blog/water-bottle-bom-oem-buyer-20261231.webp",
+      "contentType": "image/webp",
+      "sourcePath": "publish-20261231/assets/water-bottle-bom-oem-buyer-20261231.webp",
+      "sha256": "567dba2f82d4b0e4bdb9a4c2c2cd659eb8989d412996279e4efd843a234557f1"
+    },
+    {
+      "path": "/media/blog/wholesale-water-bottle-reorder-point-20261231.webp",
+      "contentType": "image/webp",
+      "sourcePath": "publish-20261231/assets/wholesale-water-bottle-reorder-point-20261231.webp",
+      "sha256": "febe0c18d8362a3957d6ba43c1191641f3d53dec6bfacdd972d756e135ea5d03"
+    },
+    {
+      "path": "/media/blog/water-bottle-aql-inspection-plan-20261231.webp",
+      "contentType": "image/webp",
+      "sourcePath": "publish-20261231/assets/water-bottle-aql-inspection-plan-20261231.webp",
+      "sha256": "d7bbedfb6308e772f5e86e3ba714060c741cf8838f52bf85f6eaeb556e8d5237"
+    }
+  ]
+}
