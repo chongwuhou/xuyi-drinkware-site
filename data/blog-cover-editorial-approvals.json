@@ -1653,6 +1653,93 @@
       "visualReview": "actual-photo-and-article-compared",
       "provenance": "Pexels free stock photo by Tima Miroshnichenko, source https://www.pexels.com/photo/clipboard-with-data-on-top-of-box-6170102/. Contextual editorial photography; not an XUYI inspection result.",
       "usageDisclosure": "Contextual licensed stock photo only; it does not certify an XUYI SKU, lot, factory, test or shipment."
+    },
+    {
+      "slug": "what-should-buyers-record-when-a-custom-water-bottle-order-changes-after-sample-approval",
+      "visualScene": "A real natural stock photograph shows a buyer holding a clear plastic water bottle with a blank label while reviewing physical changes and an artwork decision and recording the approval.",
+      "buyerContext": "OEM buyers and brand teams comparing a bottle, label area and approved order version before accepting a post-sample change.",
+      "articleUse": "Visual context for version control, artwork proof review, sample comparison and buyer release evidence after sample approval.",
+      "sceneMatch": "The visible clear plastic bottle and blank label directly support the article's customer-visible change and artwork-proof workflow without claiming an XUYI sample, customer order or production result.",
+      "topicAnchors": [
+        "record",
+        "changes",
+        "approval"
+      ],
+      "productVisibility": "clearly-visible",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "articleTitle": "What Should Buyers Record When a Custom Water Bottle Order Changes After Sample Approval?",
+      "cover": "/media/blog/water-bottle-order-change-after-approval.webp",
+      "source": "assets/blog/water-bottle-order-change-after-approval.webp",
+      "sha256": "716d6b94c140d72315c2f53535d228b482866d0d5430e312573a12fd386e068b",
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "actual-image-and-article-compared",
+      "provenance": "Real natural Pexels stock photograph reviewed against the article and retained with its public source page; it is not an XUYI product, customer or factory-line record.",
+      "usageDisclosure": "Contextual stock photograph, not a verified XUYI product, customer order, approved sample or performance test.",
+      "sourceUrl": "https://www.pexels.com/photo/a-person-holding-a-water-bottle-with-a-blank-label-8217497/"
+    },
+    {
+      "slug": "what-should-buyers-include-in-a-partial-shipment-plan-for-custom-water-bottle-orders",
+      "visualScene": "A real natural stock photograph shows multiple wrapped water-bottle packs moving on a factory conveyor with visible cartons, equipment and a production line.",
+      "buyerContext": "Importers, purchasing teams and warehouse receivers mapping SKU quantities, cartons and release tranches before partial shipment orders.",
+      "articleUse": "Visual context for shipment readiness, carton identification, packing-line handoff and receiving reconciliation.",
+      "sceneMatch": "The visible grouped bottles and active packaging line directly support the article's tranche and carton-planning workflow without claiming a pictured XUYI shipment, quantity or delivery result.",
+      "topicAnchors": [
+        "partial",
+        "shipment",
+        "orders"
+      ],
+      "productVisibility": "clearly-visible",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 4
+      },
+      "articleTitle": "What Should Buyers Include in a Partial Shipment Plan for Custom Water Bottle Orders?",
+      "cover": "/media/blog/custom-water-bottle-partial-shipment-plan.webp",
+      "source": "assets/blog/custom-water-bottle-partial-shipment-plan.webp",
+      "sha256": "df56578aa56b6d96fa8d56242d21998da424b60a45c124651a434da014f8b108",
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "actual-image-and-article-compared",
+      "provenance": "Real natural Pexels stock photograph reviewed against the article and retained with its public source page; it is not an XUYI product, shipment or factory claim.",
+      "usageDisclosure": "Contextual stock photograph, not a verified XUYI shipment, carton count, customer order or delivery test.",
+      "sourceUrl": "https://www.pexels.com/photo/bottles-of-water-in-factory-18631424/"
+    },
+    {
+      "slug": "how-should-buyers-build-a-water-bottle-supplier-scorecard-before-an-oem-order",
+      "visualScene": "A real natural stock photograph shows a clear plastic bottle moving through a monitored factory line beside inspection equipment.",
+      "buyerContext": "OEM buyers comparing supplier evidence for product fit, process ownership, inspection, packing and corrective action before an order.",
+      "articleUse": "Visual context for production evidence, inspection ownership and a supplier scorecard that links claims to retrievable proof.",
+      "sceneMatch": "The visible plastic bottle, production line and inspection equipment directly support the article's supplier-evidence workflow without claiming the pictured line belongs to XUYI or proving a certification.",
+      "topicAnchors": [
+        "buyers",
+        "supplier",
+        "scorecard"
+      ],
+      "productVisibility": "clearly-visible",
+      "scores": {
+        "sector": 5,
+        "productUse": 5,
+        "commercialRealism": 5,
+        "truthfulness": 5,
+        "composition": 5
+      },
+      "articleTitle": "How Should Buyers Build a Water Bottle Supplier Scorecard Before an OEM Order?",
+      "cover": "/media/blog/water-bottle-supplier-scorecard.webp",
+      "source": "assets/blog/water-bottle-supplier-scorecard.webp",
+      "sha256": "ca90054464bf9afd4b9531a3cfae34119345f276d4d58ae69700a4bb7cc4146d",
+      "reviewDecision": "visually-reviewed-approved",
+      "visualReview": "actual-image-and-article-compared",
+      "provenance": "Real natural Pexels stock photograph reviewed against the article and retained with its public source page; it is not an XUYI product, supplier, factory or inspection record.",
+      "usageDisclosure": "Contextual stock photograph, not a verified XUYI factory, supplier audit, product specification or test result.",
+      "sourceUrl": "https://www.pexels.com/photo/plastic-bottle-on-production-line-at-factory-18631423/"
     }
   ],
   "publishMarker": "_local_ops/publish-20261231/batch.json"
