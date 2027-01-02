@@ -1,0 +1,2574 @@
+{
+  "batchId": "2027-01-01-b2b-procurement-guides",
+  "reviewedAt": "2027-01-01T08:20:00+08:00",
+  "editorialStandard": "D1/R2 first, three distinct B2B buyer questions, verified search intent, seven substantive sections, ten checks, four FAQs, a decision matrix, source evidence, complete localized pages, real product links, reviewed natural covers and no fabricated specifications.",
+  "topicReview": {
+    "what-should-buyers-record-when-a-custom-water-bottle-order-changes-after-sample-approval": "Post-sample change-control record; distinct from supplier change notices because it focuses on the buyer's old/new order scope, evidence and release decision.",
+    "what-should-buyers-include-in-a-partial-shipment-plan-for-custom-water-bottle-orders": "Partial-shipment planning and reconciliation; distinct from export-document or receiving checklists because it defines the tranche before dispatch and keeps the balance open.",
+    "how-should-buyers-build-a-water-bottle-supplier-scorecard-before-an-oem-order": "Evidence-based supplier decision scorecard; distinct from factory audits and capability questionnaires because it normalizes the same OEM questions and exposes decision status."
+  },
+  "posts": [
+    {
+      "slug": "what-should-buyers-record-when-a-custom-water-bottle-order-changes-after-sample-approval",
+      "title": "What Should Buyers Record When a Custom Water Bottle Order Changes After Sample Approval?",
+      "description": "B2B change-control guide for custom water bottles: record old and new scope, affected lines, sample evidence, cost, timing and release decision.",
+      "intro": "When a custom water bottle order changes after sample approval, record the approved baseline, the exact change, affected order lines, new evidence, commercial impact and the person who releases it.",
+      "group": "Post-approval change control",
+      "primary_keyword": "custom water bottle order change after sample approval",
+      "cover": "/media/blog/water-bottle-order-change-after-approval.webp",
+      "coverAlt": "Buyer holding a real water bottle with a blank label while reviewing an artwork or order change; contextual stock photo, not an XUYI sample.",
+      "sections": [
+        {
+          "heading": "Freeze the approved baseline before changing anything",
+          "paragraph": "When a custom water bottle order changes after sample approval, the first job is to freeze the version that the buyer actually approved. Put the exact model or SKU, capacity in ml, body and closure configuration, colour or finish, decoration method, artwork revision, unit and carton packing, quantity, destination and approval date on one record. Attach the approved sample photographs and the quote or purchase-order line that the change may affect. A message saying “use the new cap” is not a controlled change request because it does not say which cap, which order lines or which artwork and packing records are now obsolete. Give the record a clear revision identifier and keep the old version visible as the comparison baseline. This makes the next conversation concrete: the supplier can state what changed, the buyer can state what was approved, and the receiving team can identify the version that should arrive."
+        },
+        {
+          "heading": "Classify the change by what the buyer will actually receive",
+          "paragraph": "Do not treat every change as a simple wording update. Sort the request into physical configuration, decoration or colour, packaging, commercial scope, schedule, or documentation. A new lid, seal, handle or body is a physical change; a new logo position or artwork file is a decoration change; a new inner pack or carton mark is a packing change. A revised quantity, delivery split or destination can change the commercial or logistics scope without changing the bottle itself. The category matters because it tells the buyer which evidence must be repeated. It also prevents a supplier from closing a physical change with only a revised PDF, or from reopening an unchanged sample because a shipping document was corrected. Record the affected fields and the fields that remain unchanged, then ask the supplier to confirm whether the same approved sample still represents the requested order."
+        },
+        {
+          "heading": "Record the affected order lines and production stage",
+          "paragraph": "A change has a different risk when it is requested before sampling, after the buyer has approved a sample, during production, or after some cartons have already been packed. Record the purchase-order number, model and variant, affected colour or decoration, planned quantity, completed quantity if confirmed, sample revision, production status and any stock or shipment already separated. Do not assume that one change applies to every line just because the email subject names one project. Ask the supplier to return a line-by-line impact statement and mark any line that needs a separate review. If the supplier cannot confirm the stage, leave the status open instead of writing a date or quantity as fact. This record gives the buyer a defensible hold or release decision and helps prevent old and new configurations from being mixed in one receiving lot."
+        },
+        {
+          "heading": "Ask for the cost and timing impact as separate evidence",
+          "paragraph": "Once the physical scope is clear, request a written impact on price, sample or proof work, packaging, tooling or setup, production timing and shipment plan. Keep each item in its own row and state whether it is confirmed, estimated or still awaiting supplier confirmation. A change request is not a reason to invent a new MOQ, lead time or fee from a generic catalogue statement. If the supplier says there is no impact, ask them to say which rows were checked and why the approved configuration remains valid. If there is an impact, compare the new quote with the old approved scope rather than looking only at the final total. This makes the decision useful for purchasing and finance while preserving the technical record needed by the person approving the sample."
+        },
+        {
+          "heading": "Require a new proof or sample when the customer will see a difference",
+          "paragraph": "If the proposed change affects the body, closure, handle, colour appearance, decoration position, packaging presentation or any instruction that the end customer will see, define the new evidence before release. That evidence may be a revised artwork proof, a physical sample, a component photograph, a packing sample or a controlled document revision, depending on the change. Say what the buyer must compare: fit, operation, visible colour, logo position, label text, unit presentation, carton marks or included components. A supplier's statement that the replacement is “similar” does not replace the agreed comparison. Mark the old sample as superseded only after the new evidence is reviewed and the buyer records the decision. Do not let a new image or a verbal promise silently become the production reference."
+        },
+        {
+          "heading": "Set the decision owner, hold rule and release evidence",
+          "paragraph": "Name one buyer-side decision owner and the supplier contact responsible for returning the change evidence. Quality, artwork, logistics or merchandising colleagues can add checks, but the release record should show who accepted the changed scope and when. Define the hold rule in plain language: for example, the affected line remains pending until the required proof, sample, quote and packing confirmation are attached. If the buyer accepts a deviation, record the deviation and its limit instead of calling the old specification approved. The release package should contain the new revision, a short change summary, the affected order lines, the evidence reviewed, open confirmations and the approval. This is a small control that keeps an urgent email from becoming an untraceable production instruction."
+        },
+        {
+          "heading": "Carry the change record into the next reorder",
+          "paragraph": "A change record is still useful after the current order ships. Store the reason, old and new values, affected SKU or variant, sample or artwork revision, supplier response, buyer decision, production or packing note and any condition for the next order. Before a repeat order, compare the supplier's current confirmation with the last released version and ask whether the same change is still active. If the body, lid, seal, colour process, decoration, packaging or destination changes again, open a new revision rather than editing the previous approval in place. This gives the reorder team a short, searchable history and stops a temporary substitute from becoming an accidental permanent product fact. It also lets the buyer ask a precise follow-up question instead of rebuilding the entire project from email threads."
+        }
+      ],
+      "checklist": [
+        "Name the approved model, variant and capacity in ml.",
+        "Attach the approved sample and artwork revision.",
+        "List old and proposed new values side by side.",
+        "Classify the change as physical, decoration, packing, commercial, schedule or document.",
+        "List every affected PO line, colour and quantity.",
+        "Record the confirmed production or packing stage.",
+        "Separate confirmed, estimated and pending cost or timing impact.",
+        "Define the proof, sample or document needed for release.",
+        "Name the buyer decision owner and hold rule.",
+        "Carry the released revision into the next reorder record."
+      ],
+      "faqs": [
+        {
+          "question": "Does a supplier email saying “same bottle” close a change request?",
+          "answer": "No. Ask the supplier to identify the exact model, component, order lines and evidence that show the approved configuration is unchanged."
+        },
+        {
+          "question": "When is a new physical sample normally useful?",
+          "answer": "Use a new sample when the body, closure, handle, visible colour, decoration position, packaging presentation or another customer-visible component changes."
+        },
+        {
+          "question": "Should a change request combine all cost and timing effects in one total?",
+          "answer": "No. Keep sample, decoration, packaging, tooling or setup, production timing and shipment effects in separate rows so the buyer can see what is confirmed."
+        },
+        {
+          "question": "How should a buyer handle a temporary substitute?",
+          "answer": "Record it as a dated, limited deviation with the affected line, evidence, approver and return or re-approval condition. Do not silently update the permanent product record."
+        }
+      ],
+      "buyerDecisionTable": {
+        "title": "What should a post-approval change record prove?",
+        "intro": "Put the evidence beside the decision it supports.",
+        "head": [
+          "Question",
+          "Evidence to keep",
+          "Buyer decision"
+        ],
+        "rows": [
+          [
+            "What was approved?",
+            "SKU, variant, sample and artwork revision",
+            "Use it as the comparison baseline."
+          ],
+          [
+            "What changed?",
+            "Old value, new value and affected lines",
+            "Open only the affected scope."
+          ],
+          [
+            "Is new evidence needed?",
+            "Customer-visible impact classification",
+            "Request proof, sample or document review."
+          ],
+          [
+            "Can the order proceed?",
+            "Cost, timing, packing and open items",
+            "Hold, approve or accept a recorded deviation."
+          ],
+          [
+            "What protects the reorder?",
+            "Released revision and change history",
+            "Reuse only after a new confirmation."
+          ]
+        ]
+      },
+      "evidence": {
+        "insight": "A post-sample change needs a version, affected order lines and release evidence; these references do not certify a specific XUYI bottle.",
+        "next_step": "Send the supplier a table with the old version, change, affected lines, required proof, pending cost and responsible owner.",
+        "sources": [
+          {
+            "label": "ISO 9001 quality management systems overview",
+            "url": "https://www.iso.org/iso-9001-quality-management.html"
+          },
+          {
+            "label": "ASQ quality tools and structured problem solving",
+            "url": "https://asq.org/quality-resources/quality-tools"
+          },
+          {
+            "label": "FEFCO official corrugated packaging resources",
+            "url": "https://www.fefco.org/"
+          }
+        ]
+      },
+      "related": [
+        "water-bottle-supplier-change-notice-repeat-order-approval",
+        "how-should-buyers-approve-a-wholesale-water-bottle-sample-before-mass-production",
+        "distributor-bottle-component-change-control-checklist"
+      ],
+      "product_notes": [
+        {
+          "sku": "cp03001",
+          "section": 2,
+          "label": {
+            "en": "Model cp03001",
+            "es": "Modelo cp03001",
+            "pt": "Modelo cp03001",
+            "ru": "Модель cp03001",
+            "tr": "Model cp03001"
+          },
+          "text": {
+            "en": "Use {product} as a real change-record reference only after the approved sample and current configuration match.",
+            "es": "Use {product} como referencia real del cambio solo cuando coincidan la muestra aprobada y la configuración actual.",
+            "pt": "Use {product} como referência real da alteração só quando a amostra aprovada e a configuração atual coincidirem.",
+            "ru": "Используйте {product} как референс изменения только после сверки утверждённого образца и текущей конфигурации.",
+            "tr": "{product} yalnızca onaylı numune ile güncel konfigürasyon eşleştiğinde gerçek değişiklik referansı olsun."
+          }
+        },
+        {
+          "sku": "2302",
+          "section": 4,
+          "label": {
+            "en": "Model 2302",
+            "es": "Modelo 2302",
+            "pt": "Modelo 2302",
+            "ru": "Модель 2302",
+            "tr": "Model 2302"
+          },
+          "text": {
+            "en": "Keep {product} on its own revision row; do not transfer another model's packing or change impact.",
+            "es": "Mantenga {product} en su propia fila de revisión; no copie el embalaje ni el impacto de otro modelo.",
+            "pt": "Mantenha {product} na sua própria linha de revisão; não transfira embalagem ou impacto de outro modelo.",
+            "ru": "Оставьте {product} отдельной строкой ревизии; не переносите упаковку или влияние другой модели.",
+            "tr": "{product} kendi revizyon satırında kalsın; başka modelin ambalaj veya değişiklik etkisini taşımayın."
+          }
+        },
+        {
+          "sku": "2416",
+          "section": 6,
+          "label": {
+            "en": "Model 2416",
+            "es": "Modelo 2416",
+            "pt": "Modelo 2416",
+            "ru": "Модель 2416",
+            "tr": "Model 2416"
+          },
+          "text": {
+            "en": "Carry {product} into the reorder record only when the component, sample and revision remain confirmed.",
+            "es": "Lleve {product} al registro de reposición solo cuando componente, muestra y revisión sigan confirmados.",
+            "pt": "Leve {product} para o registo de reposição apenas quando componente, amostra e revisão continuarem confirmados.",
+            "ru": "Переносите {product} в запись повторного заказа только после подтверждения детали, образца и ревизии.",
+            "tr": "{product} yalnızca parça, numune ve sürüm teyitli kaldığında yenileme kaydına taşınsın."
+          }
+        }
+      ],
+      "updated": "2027-01-01",
+      "publishedAt": "2027-01-01T06:30:00Z",
+      "category": "Post-approval change control",
+      "locales": {
+        "es": {
+          "title": "¿Qué deben registrar los compradores cuando cambia un pedido de botellas tras aprobar la muestra?",
+          "description": "Guía B2B para registrar cambios de modelo, tapa, decoración, embalaje, coste y aprobación después de validar una muestra OEM.",
+          "intro": "Después de aprobar una muestra, todo cambio debe quedar ligado a la versión, la línea de pedido, la evidencia nueva y la persona que libera el alcance.",
+          "category": "Control de cambios en pedidos OEM",
+          "coverAlt": "Compradores revisando una botella plástica con etiqueta sin imprimir mientras registran un cambio de pedido.",
+          "sections": [
+            {
+              "heading": "Fije la versión aprobada antes de cambiar nada",
+              "paragraph": "Anote el modelo o SKU, capacidad en ml, cuerpo, cierre, color, decoración, revisión del arte, embalaje, cantidad, destino y fecha de aprobación. Guarde fotos de la muestra y la línea de la oferta o pedido que puede verse afectada. Una frase como «use la tapa nueva» no identifica el componente ni las líneas. Mantenga la versión anterior como base de comparación."
+            },
+            {
+              "heading": "Clasifique qué recibirá realmente el comprador",
+              "paragraph": "Separe cambios físicos, de decoración o color, de embalaje, comerciales, de calendario y documentales. Una tapa nueva exige evidencia distinta a una corrección de un documento. Anote qué campos cambian y cuáles siguen iguales, y pida al proveedor que confirme si la muestra aprobada todavía representa el pedido."
+            },
+            {
+              "heading": "Registre las líneas afectadas y la fase de producción",
+              "paragraph": "Indique número de pedido, modelo, variante, color, cantidad, revisión de muestra y fase confirmada: antes de muestra, en producción, embalado o enviado. No aplique un cambio a todo el proyecto solo porque aparece en el asunto del correo. Pida una respuesta por línea y deje abierta cualquier fase no confirmada."
+            },
+            {
+              "heading": "Pida por separado el efecto en coste y calendario",
+              "paragraph": "Solicite el impacto en muestra, prueba de arte, embalaje, herramienta o preparación, producción y envío. Marque cada dato como confirmado, estimado o pendiente. No invente MOQ, plazo o tarifa desde una frase de catálogo. Compare la nueva oferta con el alcance aprobado y no solo con el total."
+            },
+            {
+              "heading": "Exija una nueva prueba cuando el cliente verá una diferencia",
+              "paragraph": "Si cambia el cuerpo, cierre, asa, color, posición del logo, presentación o instrucción, defina la prueba necesaria: arte revisado, muestra física, foto de componente, muestra de empaque o documento controlado. Escriba qué se debe comparar y no convierta una imagen nueva en referencia de producción sin aprobación."
+            },
+            {
+              "heading": "Defina responsable, bloqueo y evidencia de liberación",
+              "paragraph": "Nombre un responsable del comprador y un contacto del proveedor. Calidad, arte y logística pueden revisar, pero la liberación debe mostrar quién aceptó el cambio y cuándo. Mantenga la línea pendiente hasta adjuntar la prueba, muestra, oferta y confirmación de embalaje necesarias. Guarde un resumen breve de la decisión."
+            },
+            {
+              "heading": "Lleve el registro al próximo pedido",
+              "paragraph": "Conserve motivo, valores anterior y nuevo, SKU, revisión de muestra o arte, respuesta del proveedor, decisión y condición para el siguiente pedido. Antes de repetir, compare la confirmación actual con la última versión liberada. Si vuelve a cambiar cuerpo, tapa, color, decoración o caja, abra una revisión nueva."
+            }
+          ],
+          "checklist": [
+            "Identifique modelo, variante y capacidad en ml aprobados.",
+            "Adjunte muestra y revisión del arte aprobadas.",
+            "Liste valor anterior y valor propuesto.",
+            "Clasifique cambio físico, decoración, embalaje, comercial, calendario o documento.",
+            "Liste cada línea, color y cantidad afectados.",
+            "Registre la fase de producción o embalaje confirmada.",
+            "Separe impacto confirmado, estimado y pendiente.",
+            "Defina la prueba, muestra o documento de liberación.",
+            "Nombre responsable y regla de bloqueo.",
+            "Lleve la revisión liberada al registro de reposición."
+          ],
+          "faqs": [
+            {
+              "question": "¿Basta un correo que diga «es la misma botella»?",
+              "answer": "No. Pida modelo, componente, líneas afectadas y evidencia que demuestre que la configuración aprobada no cambió."
+            },
+            {
+              "question": "¿Cuándo conviene pedir una nueva muestra física?",
+              "answer": "Cuando cambian cuerpo, cierre, asa, color visible, posición del logo, presentación del embalaje u otro componente que verá el cliente."
+            },
+            {
+              "question": "¿Se deben juntar todos los efectos en un total?",
+              "answer": "No. Separe muestra, decoración, embalaje, herramienta, producción y envío para ver qué está confirmado."
+            },
+            {
+              "question": "¿Cómo se registra un sustituto temporal?",
+              "answer": "Como una desviación fechada y limitada, con línea afectada, evidencia, aprobador y condición de retorno o reaprobación."
+            }
+          ],
+          "matrix": {
+            "title": "¿Qué debe demostrar el registro de cambio?",
+            "intro": "Coloque cada evidencia junto a la decisión que respalda.",
+            "head": [
+              "Pregunta",
+              "Evidencia",
+              "Decisión"
+            ],
+            "rows": [
+              [
+                "¿Qué se aprobó?",
+                "SKU, variante, muestra y arte",
+                "Usarlo como base de comparación."
+              ],
+              [
+                "¿Qué cambió?",
+                "Valor anterior, nuevo y líneas",
+                "Abrir solo el alcance afectado."
+              ],
+              [
+                "¿Hace falta nueva evidencia?",
+                "Clasificación del impacto",
+                "Pedir prueba, muestra o documento."
+              ],
+              [
+                "¿Puede avanzar el pedido?",
+                "Coste, calendario, embalaje y pendientes",
+                "Bloquear, aprobar o aceptar desviación."
+              ],
+              [
+                "¿Cómo proteger la reposición?",
+                "Revisión liberada e historial",
+                "Reutilizar solo tras confirmar."
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Un cambio posterior a la muestra necesita una versión, líneas afectadas y evidencia de liberación; estas fuentes no certifican una botella XUYI concreta.",
+            "next_step": "Envíe una tabla con versión anterior, cambio, líneas, prueba requerida, coste pendiente y responsable.",
+            "sources": [
+              {
+                "label": "ISO 9001 quality management systems overview",
+                "url": "https://www.iso.org/iso-9001-quality-management.html"
+              },
+              {
+                "label": "ASQ quality tools and structured problem solving",
+                "url": "https://asq.org/quality-resources/quality-tools"
+              },
+              {
+                "label": "FEFCO official corrugated packaging resources",
+                "url": "https://www.fefco.org/"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Resumen de gestión de calidad ISO 9001",
+            "Herramientas de calidad de ASQ",
+            "Recursos de embalaje corrugado de FEFCO"
+          ],
+          "ui": {
+            "home": "Inicio",
+            "blog": "Blog",
+            "buyingGuide": "Guía de compras",
+            "inThisGuide": "EN ESTA GUÍA",
+            "articleSections": "Secciones del artículo",
+            "discussProject": "Hablemos de su proyecto →",
+            "authorByline": "Por XUYI Bottles · Equipo editorial de abastecimiento de productos",
+            "beforeOrder": "Antes de liberar un pedido mayorista",
+            "sourceCheckedNotes": "NOTAS DE COMPRA CON FUENTES",
+            "practicalNextStep": "Siguiente paso práctico:",
+            "primaryReferences": "Referencias principales",
+            "evidenceCaveat": "Estas referencias independientes no certifican una botella, fábrica, material ni prueba de XUYI. Verifique el modelo, el mercado de destino y los requisitos vigentes.",
+            "matrixNote": "Son criterios de decisión del comprador, no una certificación de XUYI, un MOQ publicado ni una garantía de plazo. Verifique el modelo exacto y el mercado.",
+            "buyerChecklist": "Lista de verificación del comprador",
+            "faqHeading": "Preguntas frecuentes",
+            "quoteHeading": "¿Necesita una cotización para un modelo concreto?",
+            "quoteBody": "Indique el modelo, la cantidad prevista, la personalización y el mercado de destino para revisar el alcance confirmado.",
+            "quoteButton": "Solicitar cotización de botellas plásticas →",
+            "continueReading": "SEGUIR LEYENDO",
+            "relatedGuides": "Otras guías de compras",
+            "readArticle": "Leer el artículo →"
+          }
+        },
+        "pt": {
+          "title": "O que devem registar os compradores quando uma encomenda de garrafas muda após a aprovação da amostra?",
+          "description": "Guia B2B para registar alterações de modelo, tampa, decoração, embalagem, custo e aprovação depois de validar uma amostra OEM.",
+          "intro": "Depois de aprovar uma amostra, cada alteração deve ficar ligada à versão, à linha da encomenda, à nova evidência e à pessoa que liberta o âmbito.",
+          "category": "Controlo de alterações em encomendas OEM",
+          "coverAlt": "Compradores a rever uma garrafa plástica com etiqueta sem impressão enquanto registam uma alteração de encomenda.",
+          "sections": [
+            {
+              "heading": "Fixe a versão aprovada antes de alterar",
+              "paragraph": "Registe modelo ou SKU, capacidade em ml, corpo, fecho, cor, decoração, revisão do artwork, embalagem, quantidade, destino e data de aprovação. Guarde fotografias da amostra e da linha da proposta ou encomenda afetada. «Usar a tampa nova» não identifica o componente nem as linhas. Mantenha a versão anterior como base."
+            },
+            {
+              "heading": "Classifique o que o comprador vai receber",
+              "paragraph": "Separe alterações físicas, de decoração ou cor, de embalagem, comerciais, de calendário e documentais. Uma tampa nova exige evidência diferente de uma correção documental. Indique o que muda e o que permanece, e peça ao fornecedor que confirme se a amostra aprovada ainda representa a encomenda."
+            },
+            {
+              "heading": "Registe linhas afetadas e fase de produção",
+              "paragraph": "Indique pedido, modelo, variante, cor, quantidade, revisão da amostra e fase confirmada: antes da amostra, em produção, embalada ou enviada. Não aplique a alteração ao projeto inteiro só por aparecer no assunto do email. Peça resposta por linha e deixe a fase não confirmada em aberto."
+            },
+            {
+              "heading": "Peça separadamente o impacto em custo e prazo",
+              "paragraph": "Solicite impacto em amostra, prova de arte, embalagem, ferramenta ou preparação, produção e envio. Marque cada valor como confirmado, estimado ou pendente. Não invente MOQ, prazo ou taxa a partir de uma frase de catálogo. Compare a nova proposta com o âmbito aprovado."
+            },
+            {
+              "heading": "Exija nova prova quando o cliente verá diferença",
+              "paragraph": "Se mudar corpo, fecho, asa, cor, posição do logo, apresentação ou instrução, defina a evidência: artwork revisto, amostra física, foto do componente, amostra de embalagem ou documento controlado. Escreva o que será comparado e não transforme uma imagem nova em referência sem aprovação."
+            },
+            {
+              "heading": "Defina responsável, bloqueio e libertação",
+              "paragraph": "Nomeie o responsável do comprador e o contacto do fornecedor. Qualidade, arte e logística podem rever, mas a libertação deve mostrar quem aceitou a alteração e quando. Mantenha a linha pendente até anexar a prova, amostra, proposta e confirmação de embalagem necessárias."
+            },
+            {
+              "heading": "Leve o registo para a próxima reposição",
+              "paragraph": "Conserve motivo, valores antigo e novo, SKU, revisão da amostra ou arte, resposta, decisão e condição para a próxima encomenda. Antes de repetir, compare a confirmação atual com a última versão libertada. Se corpo, tampa, cor, decoração ou caixa mudar novamente, abra uma nova revisão."
+            }
+          ],
+          "checklist": [
+            "Identifique modelo, variante e capacidade em ml.",
+            "Anexe amostra e revisão do artwork aprovadas.",
+            "Liste valor anterior e valor proposto.",
+            "Classifique alteração física, decoração, embalagem, comercial, calendário ou documento.",
+            "Liste cada linha, cor e quantidade afetadas.",
+            "Registe a fase confirmada de produção ou embalagem.",
+            "Separe impacto confirmado, estimado e pendente.",
+            "Defina prova, amostra ou documento de libertação.",
+            "Nomeie responsável e regra de bloqueio.",
+            "Leve a revisão libertada para a reposição."
+          ],
+          "faqs": [
+            {
+              "question": "Basta um email a dizer «é a mesma garrafa»?",
+              "answer": "Não. Peça modelo, componente, linhas afetadas e evidência de que a configuração aprovada não mudou."
+            },
+            {
+              "question": "Quando é útil pedir uma nova amostra física?",
+              "answer": "Quando mudam corpo, fecho, asa, cor visível, posição do logo, apresentação da embalagem ou outro componente visto pelo cliente."
+            },
+            {
+              "question": "Devem todos os impactos ficar num total?",
+              "answer": "Não. Separe amostra, decoração, embalagem, ferramenta, produção e envio para saber o que está confirmado."
+            },
+            {
+              "question": "Como registar um substituto temporário?",
+              "answer": "Como desvio datado e limitado, com linha afetada, evidência, aprovador e condição de retorno ou nova aprovação."
+            }
+          ],
+          "matrix": {
+            "title": "O que deve provar o registo da alteração?",
+            "intro": "Coloque cada evidência junto da decisão que apoia.",
+            "head": [
+              "Pergunta",
+              "Evidência",
+              "Decisão"
+            ],
+            "rows": [
+              [
+                "O que foi aprovado?",
+                "SKU, variante, amostra e arte",
+                "Usar como base de comparação."
+              ],
+              [
+                "O que mudou?",
+                "Valor antigo, novo e linhas",
+                "Abrir só o âmbito afetado."
+              ],
+              [
+                "É necessária nova evidência?",
+                "Classificação do impacto",
+                "Pedir prova, amostra ou documento."
+              ],
+              [
+                "A encomenda pode avançar?",
+                "Custo, prazo, embalagem e pendências",
+                "Bloquear, aprovar ou aceitar desvio."
+              ],
+              [
+                "Como proteger a reposição?",
+                "Revisão libertada e histórico",
+                "Reutilizar só depois de confirmar."
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Uma alteração depois da amostra precisa de versão, linhas afetadas e evidência de libertação; estas fontes não certificam uma garrafa XUYI específica.",
+            "next_step": "Envie uma tabela com versão anterior, alteração, linhas, prova necessária, custo pendente e responsável.",
+            "sources": [
+              {
+                "label": "ISO 9001 quality management systems overview",
+                "url": "https://www.iso.org/iso-9001-quality-management.html"
+              },
+              {
+                "label": "ASQ quality tools and structured problem solving",
+                "url": "https://asq.org/quality-resources/quality-tools"
+              },
+              {
+                "label": "FEFCO official corrugated packaging resources",
+                "url": "https://www.fefco.org/"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Resumo de gestão da qualidade ISO 9001",
+            "Ferramentas da qualidade da ASQ",
+            "Recursos de embalagem de cartão da FEFCO"
+          ],
+          "ui": {
+            "home": "Início",
+            "blog": "Blog",
+            "buyingGuide": "Guia de compras",
+            "inThisGuide": "NESTE GUIA",
+            "articleSections": "Secções do artigo",
+            "discussProject": "Falar sobre o seu projeto →",
+            "authorByline": "Por XUYI Bottles · Equipa editorial de aprovisionamento de produtos",
+            "beforeOrder": "Antes de libertar uma encomenda por grosso",
+            "sourceCheckedNotes": "NOTAS DE COMPRA COM FONTES",
+            "practicalNextStep": "Próximo passo prático:",
+            "primaryReferences": "Referências principais",
+            "evidenceCaveat": "Estas referências independentes não certificam uma garrafa, fábrica, material ou ensaio da XUYI. Confirme o modelo, o mercado de destino e os requisitos atuais.",
+            "matrixNote": "São critérios de decisão do comprador, não uma certificação XUYI, MOQ publicado ou garantia de prazo. Confirme o modelo exato e o mercado.",
+            "buyerChecklist": "Lista de verificação do comprador",
+            "faqHeading": "Perguntas frequentes",
+            "quoteHeading": "Precisa de uma cotação para um modelo específico?",
+            "quoteBody": "Indique o modelo, a quantidade prevista, a personalização e o mercado de destino para analisarmos o âmbito confirmado.",
+            "quoteButton": "Pedir cotação de garrafas plásticas →",
+            "continueReading": "CONTINUE A LER",
+            "relatedGuides": "Outros guias de compras",
+            "readArticle": "Ler o artigo →"
+          }
+        },
+        "ru": {
+          "title": "Что закупщику записать, если заказ бутылок изменился после утверждения образца?",
+          "description": "B2B-руководство по фиксации изменений модели, крышки, декора, упаковки, стоимости и согласования после утверждения OEM-образца.",
+          "intro": "После утверждения образца каждое изменение нужно связать с версией, строкой заказа, новой проверкой и ответственным за выпуск решения.",
+          "category": "Контроль изменений в OEM-заказе",
+          "coverAlt": "Закупщики рассматривают пластиковую бутылку с чистой этикеткой и записывают изменение заказа.",
+          "sections": [
+            {
+              "heading": "Зафиксируйте утверждённую версию",
+              "paragraph": "Запишите модель или SKU, объём в мл, корпус, крышку, цвет, декор, версию макета, упаковку, количество, рынок и дату утверждения. Сохраните фото образца и строку предложения или заказа. Фраза «поставьте новую крышку» не описывает деталь и строки. Старую версию оставьте базой сравнения."
+            },
+            {
+              "heading": "Классифицируйте то, что получит покупатель",
+              "paragraph": "Разделите физические изменения, декор и цвет, упаковку, коммерческие условия, сроки и документы. Новая крышка требует другой проверки, чем исправленный документ. Укажите изменившиеся и неизменные поля и спросите, соответствует ли утверждённый образец новому заказу."
+            },
+            {
+              "heading": "Запишите строки заказа и стадию производства",
+              "paragraph": "Укажите номер заказа, модель, вариант, цвет, количество, версию образца и подтверждённую стадию: до образца, производство, упаковка или отправка. Не применяйте изменение ко всему проекту из-за темы письма. Попросите ответ по каждой строке."
+            },
+            {
+              "heading": "Разделите влияние на стоимость и сроки",
+              "paragraph": "Запросите влияние на образец, пробу макета, упаковку, инструмент или подготовку, производство и отправку. Для каждого поля укажите подтверждено, оценка или ожидается. Не придумывайте MOQ, срок или плату из каталожной фразы. Сравните новую смету с утверждённым объёмом."
+            },
+            {
+              "heading": "Попросите новую проверку видимого изменения",
+              "paragraph": "Если меняются корпус, крышка, ручка, цвет, место логотипа, вид упаковки или инструкция, определите доказательство: новый макет, физический образец, фото детали, образец упаковки или контролируемый документ. Укажите, что сравнивается; новая фотография сама не становится производственной нормой."
+            },
+            {
+              "heading": "Назначьте ответственного и правило блокировки",
+              "paragraph": "Назовите ответственного покупателя и контакт поставщика. Качество, дизайн и логистика могут добавить проверки, но выпуск должен содержать имя и дату решения. Строка остаётся на удержании, пока не приложены требуемые доказательства, образец, расчёт и подтверждение упаковки."
+            },
+            {
+              "heading": "Перенесите запись в повторный заказ",
+              "paragraph": "Сохраните причину, старое и новое значение, SKU, версию образца или макета, ответ поставщика, решение и условие следующего заказа. Перед повтором сравните новую заявку с последней выпущенной версией. Новое изменение корпуса, крышки, цвета, декора или коробки открывает новую ревизию."
+            }
+          ],
+          "checklist": [
+            "Укажите утверждённую модель, вариант и объём в мл.",
+            "Приложите утверждённый образец и макет.",
+            "Покажите старое и новое значение.",
+            "Классифицируйте физику, декор, упаковку, коммерцию, срок или документ.",
+            "Перечислите строки, цвета и количества.",
+            "Запишите подтверждённую стадию производства.",
+            "Разделите подтверждённое, оценку и ожидание.",
+            "Определите нужную пробу, образец или документ.",
+            "Назначьте ответственного и правило удержания.",
+            "Перенесите выпущенную ревизию в повторный заказ."
+          ],
+          "faqs": [
+            {
+              "question": "Достаточно ли письма «бутылка та же»?",
+              "answer": "Нет. Нужны модель, деталь, строки заказа и доказательство, что утверждённая конфигурация не изменилась."
+            },
+            {
+              "question": "Когда нужен новый физический образец?",
+              "answer": "Когда меняются корпус, крышка, ручка, видимый цвет, положение логотипа, упаковка или другая видимая клиенту деталь."
+            },
+            {
+              "question": "Можно ли свести влияние в одну сумму?",
+              "answer": "Нет. Разделите образец, декор, упаковку, инструмент, производство и отправку, чтобы видеть подтверждённые данные."
+            },
+            {
+              "question": "Как записать временную замену?",
+              "answer": "Как датированное ограниченное отклонение со строкой, доказательством, согласующим и условием возврата или повторного утверждения."
+            }
+          ],
+          "matrix": {
+            "title": "Что должна показывать запись изменения?",
+            "intro": "Храните доказательство рядом с решением.",
+            "head": [
+              "Вопрос",
+              "Доказательство",
+              "Решение"
+            ],
+            "rows": [
+              [
+                "Что утверждено?",
+                "SKU, вариант, образец и макет",
+                "Взять за основу сравнения."
+              ],
+              [
+                "Что изменилось?",
+                "Старое, новое значение и строки",
+                "Открыть только затронутый объём."
+              ],
+              [
+                "Нужна новая проверка?",
+                "Классификация влияния",
+                "Попросить пробу, образец или документ."
+              ],
+              [
+                "Можно продолжать заказ?",
+                "Стоимость, срок, упаковка и открытые пункты",
+                "Удержать, утвердить или принять отклонение."
+              ],
+              [
+                "Как защитить повторный заказ?",
+                "Выпущенная ревизия и история",
+                "Использовать после новой сверки."
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Изменение после образца требует версии, затронутых строк и доказательства выпуска; эти источники не сертифицируют конкретную бутылку XUYI.",
+            "next_step": "Отправьте таблицу со старой версией, изменением, строками, требуемой проверкой, открытой стоимостью и ответственным.",
+            "sources": [
+              {
+                "label": "ISO 9001 quality management systems overview",
+                "url": "https://www.iso.org/iso-9001-quality-management.html"
+              },
+              {
+                "label": "ASQ quality tools and structured problem solving",
+                "url": "https://asq.org/quality-resources/quality-tools"
+              },
+              {
+                "label": "FEFCO official corrugated packaging resources",
+                "url": "https://www.fefco.org/"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Обзор систем менеджмента качества ISO 9001",
+            "Инструменты качества ASQ",
+            "Ресурсы FEFCO по картонной упаковке"
+          ],
+          "ui": {
+            "home": "Главная",
+            "blog": "Блог",
+            "buyingGuide": "Руководство по закупкам",
+            "inThisGuide": "В ЭТОМ РУКОВОДСТВЕ",
+            "articleSections": "Разделы статьи",
+            "discussProject": "Обсудить ваш проект →",
+            "authorByline": "XUYI Bottles · Редакция руководств по подбору продукции",
+            "beforeOrder": "До выпуска оптового заказа",
+            "sourceCheckedNotes": "ЗАМЕТКИ ЗАКУПЩИКА С ИСТОЧНИКАМИ",
+            "practicalNextStep": "Практический следующий шаг:",
+            "primaryReferences": "Основные источники",
+            "evidenceCaveat": "Эти независимые источники не сертифицируют бутылку, фабрику, материал или испытание XUYI. Проверьте модель, рынок назначения и действующие требования.",
+            "matrixNote": "Это критерии решения закупщика, а не сертификат XUYI, опубликованный MOQ или гарантия срока. Проверьте точную модель и требования рынка.",
+            "buyerChecklist": "Контрольный список закупщика",
+            "faqHeading": "Частые вопросы",
+            "quoteHeading": "Нужен расчёт для конкретной модели?",
+            "quoteBody": "Укажите модель, планируемый объём, кастомизацию и рынок назначения, чтобы согласовать подтверждённый состав предложения.",
+            "quoteButton": "Запросить расчёт на пластиковые бутылки →",
+            "continueReading": "ЧИТАЙТЕ ДАЛЬШЕ",
+            "relatedGuides": "Другие руководства по закупкам",
+            "readArticle": "Читать статью →"
+          }
+        },
+        "tr": {
+          "title": "Numune onayından sonra özel su şişesi siparişi değişirse alıcı neyi kaydetmeli?",
+          "description": "OEM numunesi onayından sonra model, kapak, dekorasyon, ambalaj, maliyet ve onay değişikliklerini kaydetmek için B2B rehberi.",
+          "intro": "Numune onayından sonra her değişiklik; sürüm, sipariş satırı, yeni kanıt ve kapsamı serbest bırakan kişiyle ilişkilendirilmelidir.",
+          "category": "OEM siparişlerinde değişiklik kontrolü",
+          "coverAlt": "Alıcılar baskısız etiketli plastik şişeyi incelerken sipariş değişikliğini kaydediyor.",
+          "sections": [
+            {
+              "heading": "Değiştirmeden önce onaylı sürümü sabitleyin",
+              "paragraph": "Model veya SKU, ml kapasitesi, gövde, kapak, renk, dekorasyon, artwork sürümü, ambalaj, miktar, hedef pazar ve onay tarihini yazın. Numune fotoğraflarını ve etkilenen teklif ya da sipariş satırını saklayın. «Yeni kapağı kullanın» ifadesi parça ve satırları tanımlamaz. Eski sürümü karşılaştırma tabanı olarak koruyun."
+            },
+            {
+              "heading": "Alıcının gerçekten alacağı değişikliği sınıflandırın",
+              "paragraph": "Fiziksel, dekorasyon veya renk, ambalaj, ticari, takvim ve belge değişikliklerini ayırın. Yeni kapak ile düzeltilen belge aynı kanıtı gerektirmez. Değişen ve sabit alanları yazın; onaylı numunenin yeni siparişi hâlâ temsil edip etmediğini sorun."
+            },
+            {
+              "heading": "Etkilenen sipariş satırlarını ve üretim aşamasını yazın",
+              "paragraph": "Sipariş numarası, model, varyant, renk, miktar, numune sürümü ve teyitli aşamayı belirtin: numune öncesi, üretim, ambalaj veya sevk. E-posta konusu nedeniyle değişikliği tüm projeye uygulamayın. Tedarikçiden satır bazında cevap isteyin."
+            },
+            {
+              "heading": "Maliyet ve takvim etkisini ayrı kanıtlayın",
+              "paragraph": "Numune, artwork provası, ambalaj, kalıp veya hazırlık, üretim ve sevk etkisini ayrı isteyin. Her alanı teyitli, tahmini veya beklemede olarak işaretleyin. Katalog cümlesinden MOQ, süre ya da ücret üretmeyin. Yeni teklifi onaylı kapsamla karşılaştırın."
+            },
+            {
+              "heading": "Müşteri farkı görecekse yeni prova isteyin",
+              "paragraph": "Gövde, kapak, tutacak, görünür renk, logo konumu, sunum veya talimat değişirse yeni artwork, fiziksel numune, parça fotoğrafı, ambalaj numunesi ya da kontrollü belgeyi tanımlayın. Ne karşılaştırılacağını yazın; yeni fotoğraf tek başına üretim referansı olmaz."
+            },
+            {
+              "heading": "Sorumlu, bekletme kuralı ve serbest bırakma kanıtını belirleyin",
+              "paragraph": "Alıcı sorumlusunu ve tedarikçi irtibatını adlandırın. Kalite, tasarım ve lojistik katkı verebilir; ancak serbest bırakma kararı kişi ve tarih içermelidir. Gerekli prova, numune, teklif ve ambalaj teyidi gelene kadar satırı bekletin."
+            },
+            {
+              "heading": "Değişiklik kaydını sonraki tekrarlı siparişe taşıyın",
+              "paragraph": "Gerekçe, eski-yeni değer, SKU, numune veya artwork sürümü, tedarikçi cevabı, karar ve sonraki sipariş koşulunu saklayın. Tekrar siparişten önce güncel teyidi son sürümle karşılaştırın. Gövde, kapak, renk, dekorasyon ya da koli yine değişirse yeni revizyon açın."
+            }
+          ],
+          "checklist": [
+            "Onaylı model, varyant ve ml kapasitesini yazın.",
+            "Onaylı numune ve artwork sürümünü ekleyin.",
+            "Eski ve önerilen değeri yan yana listeleyin.",
+            "Fiziksel, dekorasyon, ambalaj, ticari, takvim veya belge değişikliğini sınıflandırın.",
+            "Etkilenen her satır, renk ve miktarı listeleyin.",
+            "Teyitli üretim veya ambalaj aşamasını kaydedin.",
+            "Teyitli, tahmini ve bekleyen etkileri ayırın.",
+            "Serbest bırakma için gereken kanıtı tanımlayın.",
+            "Sorumlu ve bekletme kuralını belirtin.",
+            "Serbest sürümü yenileme kaydına taşıyın."
+          ],
+          "faqs": [
+            {
+              "question": "«Aynı şişe» diyen bir e-posta yeterli mi?",
+              "answer": "Hayır. Model, parça, etkilenen satırlar ve onaylı yapının değişmediğini gösteren kanıt gerekir."
+            },
+            {
+              "question": "Ne zaman yeni fiziksel numune istenmeli?",
+              "answer": "Gövde, kapak, tutacak, görünür renk, logo konumu, ambalaj sunumu veya müşterinin göreceği başka bir parça değiştiğinde."
+            },
+            {
+              "question": "Tüm maliyet ve süre etkileri tek toplam olabilir mi?",
+              "answer": "Hayır. Numune, dekorasyon, ambalaj, kalıp, üretim ve sevki ayrı satırlarda tutun."
+            },
+            {
+              "question": "Geçici ikame nasıl yazılmalı?",
+              "answer": "Etkilenen satır, kanıt, onaylayan kişi ve geri dönüş ya da yeniden onay koşuluyla tarihli ve sınırlı sapma olarak yazılmalı."
+            }
+          ],
+          "matrix": {
+            "title": "Değişiklik kaydı neyi göstermeli?",
+            "intro": "Kanıtı desteklediği kararla birlikte saklayın.",
+            "head": [
+              "Soru",
+              "Kanıt",
+              "Karar"
+            ],
+            "rows": [
+              [
+                "Ne onaylandı?",
+                "SKU, varyant, numune ve artwork",
+                "Karşılaştırma tabanı yapın."
+              ],
+              [
+                "Ne değişti?",
+                "Eski, yeni değer ve satırlar",
+                "Yalnız etkilenen kapsamı açın."
+              ],
+              [
+                "Yeni kanıt gerekiyor mu?",
+                "Etki sınıflandırması",
+                "Prova, numune veya belge isteyin."
+              ],
+              [
+                "Sipariş ilerleyebilir mi?",
+                "Maliyet, takvim, ambalaj ve açık maddeler",
+                "Bekletin, onaylayın veya sapmayı kabul edin."
+              ],
+              [
+                "Yenileme nasıl korunur?",
+                "Serbest sürüm ve geçmiş",
+                "Yeni teyitten sonra kullanın."
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Numune sonrası değişiklik; sürüm, etkilenen satırlar ve serbest bırakma kanıtı ister; bu kaynaklar belirli bir XUYI şişesini sertifikalandırmaz.",
+            "next_step": "Eski sürüm, değişiklik, satırlar, gereken prova, bekleyen maliyet ve sorumluyu içeren tabloyu gönderin.",
+            "sources": [
+              {
+                "label": "ISO 9001 quality management systems overview",
+                "url": "https://www.iso.org/iso-9001-quality-management.html"
+              },
+              {
+                "label": "ASQ quality tools and structured problem solving",
+                "url": "https://asq.org/quality-resources/quality-tools"
+              },
+              {
+                "label": "FEFCO official corrugated packaging resources",
+                "url": "https://www.fefco.org/"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "ISO 9001 kalite yönetimi özeti",
+            "ASQ kalite araçları",
+            "FEFCO oluklu ambalaj kaynakları"
+          ],
+          "ui": {
+            "home": "Ana sayfa",
+            "blog": "Blog",
+            "buyingGuide": "Satın alma rehberi",
+            "inThisGuide": "BU REHBERDE",
+            "articleSections": "Makale bölümleri",
+            "discussProject": "Projenizi görüşelim →",
+            "authorByline": "XUYI Bottles · Ürün tedarik editör ekibi",
+            "beforeOrder": "Toptan siparişi serbest bırakmadan önce",
+            "sourceCheckedNotes": "KAYNAKLI ALICI NOTLARI",
+            "practicalNextStep": "Pratik sonraki adım:",
+            "primaryReferences": "Temel kaynaklar",
+            "evidenceCaveat": "Bu bağımsız kaynaklar XUYI şişesini, fabrikasını, malzemesini veya testini sertifikalandırmaz. Modeli, hedef pazarı ve güncel gereklilikleri doğrulayın.",
+            "matrixNote": "Bunlar alıcının karar ölçütleridir; XUYI sertifikası, ilan edilmiş MOQ veya teslim süresi garantisi değildir. Modeli ve pazar şartlarını doğrulayın.",
+            "buyerChecklist": "Alıcı kontrol listesi",
+            "faqHeading": "Sık sorulan sorular",
+            "quoteHeading": "Belirli bir model için fiyat teklifi mi gerekiyor?",
+            "quoteBody": "Onaylanmış kapsamı inceleyebilmemiz için model, tahmini miktar, özelleştirme ve hedef pazarı paylaşın.",
+            "quoteButton": "Plastik şişe fiyatı isteyin →",
+            "continueReading": "OKUMAYA DEVAM EDİN",
+            "relatedGuides": "İlgili satın alma rehberleri",
+            "readArticle": "Makaleyi okuyun →"
+          }
+        }
+      },
+      "localized_related": {
+        "es": {
+          "water-bottle-supplier-change-notice-repeat-order-approval": {
+            "title": "¿Cómo aprobar un aviso de cambio del proveedor antes de repetir un pedido?",
+            "description": "Flujo B2B para revisar cambios del proveedor y proteger un pedido repetido."
+          },
+          "how-should-buyers-approve-a-wholesale-water-bottle-sample-before-mass-production": {
+            "title": "¿Cómo aprobar una muestra mayorista antes de la producción masiva?",
+            "description": "Lista práctica para aprobar modelo, muestra, logo, embalaje y documentos."
+          },
+          "distributor-bottle-component-change-control-checklist": {
+            "title": "¿Cómo revisar componentes cuando el proveedor anuncia un cambio?",
+            "description": "Comprobaciones para cuerpo, tapa, junta, decoración y documentación."
+          }
+        },
+        "pt": {
+          "water-bottle-supplier-change-notice-repeat-order-approval": {
+            "title": "Como aprovar um aviso de alteração do fornecedor antes de repetir uma encomenda?",
+            "description": "Fluxo B2B para rever alterações e proteger uma encomenda repetida."
+          },
+          "how-should-buyers-approve-a-wholesale-water-bottle-sample-before-mass-production": {
+            "title": "Como aprovar uma amostra por grosso antes da produção em massa?",
+            "description": "Lista prática para modelo, amostra, logo, embalagem e documentos."
+          },
+          "distributor-bottle-component-change-control-checklist": {
+            "title": "Como rever componentes quando o fornecedor anuncia uma alteração?",
+            "description": "Verificações para corpo, tampa, vedante, decoração e documentos."
+          }
+        },
+        "ru": {
+          "water-bottle-supplier-change-notice-repeat-order-approval": {
+            "title": "Как утвердить уведомление поставщика об изменении перед повторным заказом?",
+            "description": "B2B-процесс проверки изменений для защиты повторной закупки."
+          },
+          "how-should-buyers-approve-a-wholesale-water-bottle-sample-before-mass-production": {
+            "title": "Как закупщику утвердить оптовый образец до массового производства?",
+            "description": "Практический список для модели, образца, логотипа, упаковки и документов."
+          },
+          "distributor-bottle-component-change-control-checklist": {
+            "title": "Как проверить компоненты после уведомления поставщика об изменении?",
+            "description": "Проверка корпуса, крышки, уплотнителя, декора и документов."
+          }
+        },
+        "tr": {
+          "water-bottle-supplier-change-notice-repeat-order-approval": {
+            "title": "Tekrar siparişten önce tedarikçi değişiklik bildirimi nasıl onaylanır?",
+            "description": "Tekrar siparişi korumak için değişiklikleri inceleyen B2B akışı."
+          },
+          "how-should-buyers-approve-a-wholesale-water-bottle-sample-before-mass-production": {
+            "title": "Alıcı toptan su şişesi numunesini seri üretimden önce nasıl onaylamalı?",
+            "description": "Model, numune, logo, ambalaj ve belgeler için pratik liste."
+          },
+          "distributor-bottle-component-change-control-checklist": {
+            "title": "Tedarikçi değişiklik duyurduğunda şişe parçaları nasıl kontrol edilir?",
+            "description": "Gövde, kapak, conta, dekorasyon ve belge kontrolleri."
+          }
+        }
+      }
+    },
+    {
+      "slug": "what-should-buyers-include-in-a-partial-shipment-plan-for-custom-water-bottle-orders",
+      "title": "What Should Buyers Include in a Partial Shipment Plan for Custom Water Bottle Orders?",
+      "description": "B2B guide to partial custom water bottle shipments: define ready conditions, SKUs, cartons, documents, split costs and the open balance.",
+      "intro": "Before splitting a custom water bottle order, define what is ready, what remains open, who approves the tranche and how every delivery will be reconciled against the purchase order.",
+      "group": "Partial shipment planning",
+      "primary_keyword": "partial shipment plan custom water bottle order",
+      "cover": "/media/blog/custom-water-bottle-partial-shipment-plan.webp",
+      "coverAlt": "Water bottles moving through a real packaging line while a buyer plans a partial shipment and receiving reconciliation; contextual stock photo, not an XUYI shipment.",
+      "sections": [
+        {
+          "heading": "Start the partial-shipment plan before asking for a final quote",
+          "paragraph": "A partial shipment is easier to control when the buyer decides the rules before the order is placed. Write why the order may be split, which goods are most urgent, what must be available together and who will approve an extra shipment or a delayed balance. A plan for custom water bottles should name the models, variants, colours, decoration and packaging that make up the order; “ship what is ready” is not enough. Confirm whether the first release is a commercial delivery, a production sample movement or only a warehouse transfer. Keep the plan beside the purchase order so the supplier, freight coordinator and receiving team use the same language. This avoids a common problem: cartons leave the factory with no agreed definition of what has been delivered, what remains open or how the buyer should reconcile the balance."
+        },
+        {
+          "heading": "Define the trigger and the ready-to-ship condition",
+          "paragraph": "Choose a clear trigger for a split, such as an approved subset being complete while another named line remains under review, but do not turn the trigger into an automatic release without evidence. For each tranche, define the ready condition: exact model and variant, capacity in ml, component and decoration scope, unit count, carton count, packing status, marks, documents and any open approval. If one colour or SKU is not ready, say whether the rest may ship and whether the missing line must stay on the same order. The supplier should confirm the actual ready set in writing, not simply say that the order is partially available. A controlled condition keeps an urgent first shipment from being mistaken for full order completion and gives the buyer a precise basis for the next logistics decision."
+        },
+        {
+          "heading": "Map every SKU, carton and quantity to a shipment tranche",
+          "paragraph": "Create a shipment table with one row per SKU or approved variant. Include the model reference, capacity or other confirmed product identifier, colour or decoration, ordered quantity, quantity in this tranche, balance quantity, cartons, units per carton, carton marks and the responsible confirmation. Keep unit counts and carton counts separate; a carton count cannot replace the quantity of sellable units. If mixed cartons are used, record the mix and the label or packing-list reference that lets receiving identify it. Do not copy an old carton quantity from a similar bottle or infer a balance from a rounded total. The table should make it possible for a warehouse to answer three simple questions on arrival: which lines are present, how many units were expected in this tranche and what is still due under the order."
+        },
+        {
+          "heading": "Align documents, labels and marks before the first release",
+          "paragraph": "Before a partial shipment leaves, compare the purchase order, commercial invoice, packing list, carton marks and any required receiving references for the same tranche. The SKU, variant, quantity, carton count, gross or net weight where confirmed, destination and document revision should not contradict one another. If a document field is not available yet, mark it as pending and assign the owner instead of filling it with a guess. Check that the carton or pallet label can be read by the receiving team and that the balance is not presented as shipped. For custom decoration, keep the artwork or sample revision in the internal release record even if it is not printed on the carton. Good document alignment reduces the chance that the first shipment is received under the wrong SKU or that the remaining balance disappears from the buyer's order control."
+        },
+        {
+          "heading": "Decide who bears the split-shipment cost and which term applies",
+          "paragraph": "A partial shipment can change freight, handling, booking, documentation and receiving work, so the buyer should agree the commercial treatment before release. Ask the supplier to separate any confirmed extra cost from the product price and state whether the cost is included, excluded or still awaiting agreement. Record the destination, currency and applicable delivery basis or Incoterm exactly as confirmed; do not assume that an original quote automatically covers two dispatches. If the buyer requests the split for urgency, record that reason without converting it into a promise about transit time. If the supplier proposes the split, ask what is ready, why the order cannot move as one shipment and what the balance plan is. This keeps a logistics choice from becoming an unreviewed commercial change."
+        },
+        {
+          "heading": "Give the receiving team a reconciliation and acceptance rule",
+          "paragraph": "The first delivery should be checked against the tranche table, not against a general expectation that the order is complete. On arrival, record the received SKU and variant, unit and carton count, visible carton condition, marks, decoration or sample reference where relevant and any discrepancy. Separate a damaged carton, short count, wrong variant or missing document from a later balance quantity; they require different follow-up. If the buyer has a receiving inspection or sample comparison, reference the approved record and state whether the line is accepted, held or accepted with a documented exception. Send the reconciliation back to purchasing and the supplier so the open balance remains visible. A simple signed or dated receiving record gives the team evidence for the next release without pretending that one partial delivery proves the full order."
+        },
+        {
+          "heading": "Release the balance only after the open lines are closed",
+          "paragraph": "After the first tranche is received, update the order control with shipped quantity, accepted quantity, held quantity, unresolved issue and balance quantity by SKU. Ask the supplier for a second release confirmation that uses the same model, variant, packing and document language as the first. Reopen sample or artwork approval if the balance has a changed component, colour, decoration, carton or instruction. Do not mark the purchase order complete because the first shipment was usable; close it only when every line is received or a buyer-approved cancellation or deviation is recorded. Save the two tranche records together with the final packing evidence and any freight agreement. The next reorder can then reuse a tested split rule without reintroducing ambiguity about what “ready” meant."
+        }
+      ],
+      "checklist": [
+        "State why a split shipment may be needed.",
+        "Name the models, variants, colours and decoration lines.",
+        "Define the ready-to-ship condition for each tranche.",
+        "List ordered, shipped, received and balance quantities by SKU.",
+        "Keep units per carton separate from carton count.",
+        "Match invoice, packing list, marks and purchase order.",
+        "Record confirmed or pending freight and handling cost.",
+        "Assign the owner for each missing document or field.",
+        "Reconcile the received tranche against its approved sample.",
+        "Close the balance only after every open line is resolved."
+      ],
+      "faqs": [
+        {
+          "question": "Can a supplier ship any cartons that are ready?",
+          "answer": "Only if the buyer has defined the ready condition, affected lines, document set, cost treatment and approval owner before the release."
+        },
+        {
+          "question": "Is the carton count enough to reconcile a partial shipment?",
+          "answer": "No. Keep the unit quantity, units per carton, carton count, SKU or variant and balance quantity in separate fields."
+        },
+        {
+          "question": "Should the original delivery term automatically cover two dispatches?",
+          "answer": "Do not assume that. Record the destination and delivery basis exactly as confirmed and ask how additional freight or handling is treated."
+        },
+        {
+          "question": "When can the purchase order be closed?",
+          "answer": "Close it after every line is received or a documented buyer-approved cancellation or deviation resolves the remaining balance."
+        }
+      ],
+      "buyerDecisionTable": {
+        "title": "What should a partial-shipment plan prove?",
+        "intro": "Keep the shipment evidence beside the release decision.",
+        "head": [
+          "Question",
+          "Evidence to keep",
+          "Buyer decision"
+        ],
+        "rows": [
+          [
+            "What is ready now?",
+            "SKU, variant, quantity, cartons and marks",
+            "Release only the named tranche."
+          ],
+          [
+            "What remains open?",
+            "Balance by line and reason",
+            "Keep the order open and assign an owner."
+          ],
+          [
+            "Are documents aligned?",
+            "PO, invoice, packing list and labels",
+            "Correct conflicts before dispatch."
+          ],
+          [
+            "Is the cost treatment clear?",
+            "Delivery basis and split-cost note",
+            "Approve, negotiate or hold the split."
+          ],
+          [
+            "Was the tranche accepted?",
+            "Receiving reconciliation and exception record",
+            "Release the balance or investigate."
+          ]
+        ]
+      },
+      "evidence": {
+        "insight": "A controllable partial shipment needs visible lines, quantities, cartons, documents and balance; these references do not certify a specific XUYI shipment.",
+        "next_step": "Send the supplier a tranche table with SKU, units, cartons, open documents, destination and split-shipment cost.",
+        "sources": [
+          {
+            "label": "FEFCO official corrugated packaging resources",
+            "url": "https://www.fefco.org/"
+          },
+          {
+            "label": "GS1 standards and support resources",
+            "url": "https://support.gs1.org/"
+          },
+          {
+            "label": "ISO 9001 quality management systems overview",
+            "url": "https://www.iso.org/iso-9001-quality-management.html"
+          }
+        ]
+      },
+      "related": [
+        "what-should-a-wholesale-water-bottle-commercial-invoice-packing-list-include-before-export",
+        "what-should-importers-reconcile-when-a-wholesale-water-bottle-packing-list-is-ready",
+        "wholesale-water-bottle-receiving-inspection"
+      ],
+      "product_notes": [
+        {
+          "sku": "2302",
+          "section": 1,
+          "label": {
+            "en": "Model 2302",
+            "es": "Modelo 2302",
+            "pt": "Modelo 2302",
+            "ru": "Модель 2302",
+            "tr": "Model 2302"
+          },
+          "text": {
+            "en": "Keep {product} as a separate tranche row; confirm the exact variant, packing and quantity before release.",
+            "es": "Mantenga {product} como fila de tramo separada; confirme variante, embalaje y cantidad exactos antes de liberar.",
+            "pt": "Mantenha {product} numa linha de tramo própria; confirme variante, embalagem e quantidade antes de libertar.",
+            "ru": "Оставьте {product} отдельной строкой части; подтвердите вариант, упаковку и количество до выпуска.",
+            "tr": "{product} ayrı sevkiyat parçası satırı olsun; serbest bırakmadan varyant, ambalaj ve miktarı teyit edin."
+          }
+        },
+        {
+          "sku": "cp03001",
+          "section": 3,
+          "label": {
+            "en": "Model cp03001",
+            "es": "Modelo cp03001",
+            "pt": "Modelo cp03001",
+            "ru": "Модель cp03001",
+            "tr": "Model cp03001"
+          },
+          "text": {
+            "en": "List {product} by the actual bottle-and-component configuration, not by a generic carton total.",
+            "es": "Liste {product} según la configuración real de botella y componentes, no por un total genérico de cajas.",
+            "pt": "Liste {product} pela configuração real da garrafa e componentes, não por um total genérico de caixas.",
+            "ru": "Указывайте {product} по фактической конфигурации бутылки и деталей, а не по общему числу коробов.",
+            "tr": "{product} genel koli toplamıyla değil, gerçek şişe ve parça konfigürasyonuyla listelensin."
+          }
+        },
+        {
+          "sku": "2416",
+          "section": 5,
+          "label": {
+            "en": "Model 2416",
+            "es": "Modelo 2416",
+            "pt": "Modelo 2416",
+            "ru": "Модель 2416",
+            "tr": "Model 2416"
+          },
+          "text": {
+            "en": "Record {product} with its own carton, marks and balance; do not infer shipment data from another model.",
+            "es": "Registre {product} con su propia caja, marcas y saldo; no deduzca datos de otro modelo.",
+            "pt": "Registe {product} com a sua caixa, marcas e saldo; não deduza dados de outro modelo.",
+            "ru": "Записывайте {product} с собственным коробом, маркировкой и остатком; не выводите данные другой модели.",
+            "tr": "{product} kendi koli, işaret ve bakiyesiyle kaydedilsin; sevk bilgisini başka modelden çıkarmayın."
+          }
+        }
+      ],
+      "updated": "2027-01-01",
+      "publishedAt": "2027-01-01T06:30:00Z",
+      "category": "Partial shipment planning",
+      "locales": {
+        "es": {
+          "title": "¿Qué deben incluir los compradores en un plan de envío parcial de botellas personalizadas?",
+          "description": "Guía B2B para planificar envíos parciales de botellas OEM: SKU, cantidades, cajas, documentos, costes, recepción y saldo pendiente.",
+          "intro": "Antes de dividir un pedido, defina qué está listo, qué queda pendiente, quién aprueba el corte y cómo se conciliará cada entrega.",
+          "category": "Plan de envíos parciales OEM",
+          "coverAlt": "Botellas de agua embaladas en una línea industrial para planificar un envío parcial y la recepción.",
+          "sections": [
+            {
+              "heading": "Empiece el plan antes de pedir la oferta final",
+              "paragraph": "Defina por qué puede dividirse el pedido, qué líneas son urgentes y qué mercancía debe viajar junta. Nombre modelos, variantes, colores, decoración y embalaje; «envíe lo que esté listo» no basta. Mantenga el plan junto al pedido para que proveedor, transporte y recepción hablen de la misma entrega."
+            },
+            {
+              "heading": "Defina el disparador y la condición de listo",
+              "paragraph": "Para cada tramo, indique modelo, variante, capacidad en ml, componentes, decoración, unidades, cajas, marcas, documentos y aprobaciones abiertas. Si una línea no está lista, escriba si el resto puede salir. La confirmación debe nombrar el conjunto realmente disponible, no solo decir que el pedido está parcialmente listo."
+            },
+            {
+              "heading": "Asigne SKU, cajas y cantidades a cada tramo",
+              "paragraph": "Use una fila por SKU o variante aprobada. Separe cantidad pedida, cantidad de este tramo, saldo, cajas, unidades por caja y marcas. Si hay cajas mixtas, registre la mezcla y su referencia. No copie el número de cajas de otra botella ni calcule un saldo redondeado."
+            },
+            {
+              "heading": "Alinee documentos, etiquetas y marcas",
+              "paragraph": "Compare pedido, factura comercial, lista de empaque, marcas de caja y referencias de recepción para el mismo tramo. SKU, variante, cantidad, cajas, peso cuando esté confirmado, destino y revisión documental no deben contradecirse. Marque los campos pendientes y asigne responsable, sin rellenar con suposiciones."
+            },
+            {
+              "heading": "Aclare quién paga el corte y qué término aplica",
+              "paragraph": "Un envío parcial puede cambiar transporte, manipulación, documentos y recepción. Pida que el proveedor separe el coste confirmado del precio y escriba si está incluido, excluido o pendiente. Registre destino, moneda y condición de entrega confirmada; no suponga que una cotización cubre dos despachos."
+            },
+            {
+              "heading": "Dé una regla de conciliación a recepción",
+              "paragraph": "La primera entrega se revisa contra la tabla del tramo. Registre SKU, variante, unidades, cajas, estado visible, marcas y cualquier discrepancia. Separe daño, faltante, variante incorrecta y documento ausente del saldo que todavía no se envió. Marque la línea aceptada, retenida o aceptada con excepción."
+            },
+            {
+              "heading": "Libere el saldo cuando se cierren las líneas",
+              "paragraph": "Actualice enviado, recibido, aceptado, retenido y saldo por SKU. Pida una segunda confirmación con el mismo lenguaje de modelo, variante, empaque y documentos. No cierre el pedido porque el primer tramo sea utilizable; ciérrelo cuando cada línea esté recibida o resuelta por cancelación o desviación aprobada."
+            }
+          ],
+          "checklist": [
+            "Explique por qué puede dividirse el envío.",
+            "Nombre modelos, variantes, colores y decoración.",
+            "Defina condición de listo por tramo.",
+            "Liste pedido, envío, recepción y saldo por SKU.",
+            "Separe unidades por caja de número de cajas.",
+            "Alinee factura, lista, marcas y pedido.",
+            "Registre coste confirmado o pendiente.",
+            "Asigne responsable de cada dato faltante.",
+            "Concilie el tramo con la muestra aprobada.",
+            "Cierre el saldo solo con cada línea resuelta."
+          ],
+          "faqs": [
+            {
+              "question": "¿Puede el proveedor enviar cualquier caja que esté lista?",
+              "answer": "Solo si el comprador definió antes la condición de listo, las líneas, los documentos, el coste y la persona que aprueba."
+            },
+            {
+              "question": "¿El número de cajas basta para conciliar?",
+              "answer": "No. Separe unidades, unidades por caja, cajas, SKU o variante y saldo pendiente."
+            },
+            {
+              "question": "¿El término de entrega original cubre dos despachos?",
+              "answer": "No lo suponga. Registre destino y condición confirmada y pregunte cómo se tratarán el transporte y la manipulación adicional."
+            },
+            {
+              "question": "¿Cuándo se cierra el pedido?",
+              "answer": "Cuando todas las líneas estén recibidas o una cancelación o desviación aprobada resuelva el saldo."
+            }
+          ],
+          "matrix": {
+            "title": "¿Qué debe demostrar un plan de envío parcial?",
+            "intro": "Conserve la evidencia junto a la decisión de liberar el tramo.",
+            "head": [
+              "Pregunta",
+              "Evidencia",
+              "Decisión"
+            ],
+            "rows": [
+              [
+                "¿Qué está listo?",
+                "SKU, variante, cantidad, cajas y marcas",
+                "Liberar solo el tramo nombrado."
+              ],
+              [
+                "¿Qué queda pendiente?",
+                "Saldo por línea y motivo",
+                "Mantener abierto y asignar responsable."
+              ],
+              [
+                "¿Los documentos coinciden?",
+                "Pedido, factura, lista y etiquetas",
+                "Corregir antes del despacho."
+              ],
+              [
+                "¿Está claro el coste?",
+                "Condición de entrega y nota de coste",
+                "Aprobar, negociar o retener."
+              ],
+              [
+                "¿Se aceptó el tramo?",
+                "Conciliación y excepción",
+                "Liberar saldo o investigar."
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Un envío parcial controlable necesita líneas, cantidades, cajas, documentos y saldo visibles; estas fuentes no certifican un embarque XUYI concreto.",
+            "next_step": "Envíe al proveedor la tabla por tramo con SKU, unidades, cajas, documentos pendientes, destino y coste de la división.",
+            "sources": [
+              {
+                "label": "FEFCO official corrugated packaging resources",
+                "url": "https://www.fefco.org/"
+              },
+              {
+                "label": "GS1 standards and support resources",
+                "url": "https://support.gs1.org/"
+              },
+              {
+                "label": "ISO 9001 quality management systems overview",
+                "url": "https://www.iso.org/iso-9001-quality-management.html"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Recursos de embalaje de cartón de FEFCO",
+            "Recursos de estándares y soporte de GS1",
+            "Resumen de gestión de calidad ISO 9001"
+          ],
+          "ui": {
+            "home": "Inicio",
+            "blog": "Blog",
+            "buyingGuide": "Guía de compras",
+            "inThisGuide": "EN ESTA GUÍA",
+            "articleSections": "Secciones del artículo",
+            "discussProject": "Hablemos de su proyecto →",
+            "authorByline": "Por XUYI Bottles · Equipo editorial de abastecimiento de productos",
+            "beforeOrder": "Antes de liberar un pedido mayorista",
+            "sourceCheckedNotes": "NOTAS DE COMPRA CON FUENTES",
+            "practicalNextStep": "Siguiente paso práctico:",
+            "primaryReferences": "Referencias principales",
+            "evidenceCaveat": "Estas referencias independientes no certifican una botella, fábrica, material ni prueba de XUYI. Verifique el modelo, el mercado de destino y los requisitos vigentes.",
+            "matrixNote": "Son criterios de decisión del comprador, no una certificación de XUYI, un MOQ publicado ni una garantía de plazo. Verifique el modelo exacto y el mercado.",
+            "buyerChecklist": "Lista de verificación del comprador",
+            "faqHeading": "Preguntas frecuentes",
+            "quoteHeading": "¿Necesita una cotización para un modelo concreto?",
+            "quoteBody": "Indique el modelo, la cantidad prevista, la personalización y el mercado de destino para revisar el alcance confirmado.",
+            "quoteButton": "Solicitar cotización de botellas plásticas →",
+            "continueReading": "SEGUIR LEYENDO",
+            "relatedGuides": "Otras guías de compras",
+            "readArticle": "Leer el artículo →"
+          }
+        },
+        "pt": {
+          "title": "O que devem incluir os compradores num plano de envio parcial de garrafas personalizadas?",
+          "description": "Guia B2B para planear envios parciais de garrafas OEM: SKU, quantidades, caixas, documentos, custos, receção e saldo por linha.",
+          "intro": "Antes de dividir uma encomenda, defina o que está pronto, o que falta, quem aprova o corte e como cada entrega será conciliada.",
+          "category": "Plano de envios parciais OEM",
+          "coverAlt": "Garrafas de água embaladas numa linha industrial para planear um envio parcial e a receção.",
+          "sections": [
+            {
+              "heading": "Comece antes de pedir a proposta final",
+              "paragraph": "Defina por que razão a encomenda pode ser dividida, que linhas são urgentes e que mercadoria deve viajar junta. Nomeie modelos, variantes, cores, decoração e embalagem; «envie o que estiver pronto» não chega. Mantenha o plano junto da encomenda para fornecedor, transporte e receção."
+            },
+            {
+              "heading": "Defina o gatilho e a condição de pronto",
+              "paragraph": "Para cada tramo, indique modelo, variante, capacidade em ml, componentes, decoração, unidades, caixas, marcas, documentos e aprovações abertas. Se uma linha não estiver pronta, escreva se o resto pode sair. A confirmação deve nomear o conjunto disponível, não apenas dizer parcialmente pronto."
+            },
+            {
+              "heading": "Associe SKU, caixas e quantidades a cada tramo",
+              "paragraph": "Use uma linha por SKU ou variante aprovada. Separe quantidade encomendada, deste tramo, saldo, caixas, unidades por caixa e marcas. Se houver caixas mistas, registe a mistura e a referência. Não copie o número de caixas de outra garrafa nem calcule o saldo por arredondamento."
+            },
+            {
+              "heading": "Alinhe documentos, etiquetas e marcas",
+              "paragraph": "Compare encomenda, fatura, lista de embalagem, marcas da caixa e referências de receção para o mesmo tramo. SKU, variante, quantidade, caixas, peso confirmado, destino e revisão documental não devem contradizer-se. Marque pendências e atribua responsável, sem preencher por suposição."
+            },
+            {
+              "heading": "Esclareça o custo da divisão e o termo aplicável",
+              "paragraph": "Um envio parcial pode mudar transporte, manuseamento, documentos e receção. Peça ao fornecedor para separar custo confirmado do preço e dizer se está incluído, excluído ou pendente. Registe destino, moeda e condição de entrega confirmada; não assuma que a proposta cobre dois despachos."
+            },
+            {
+              "heading": "Dê à receção uma regra de conciliação",
+              "paragraph": "A primeira entrega deve ser revista contra a tabela do tramo. Registe SKU, variante, unidades, caixas, estado visível, marcas e diferenças. Separe dano, falta, variante errada e documento ausente do saldo ainda não enviado. Marque a linha aceite, retida ou aceite com exceção."
+            },
+            {
+              "heading": "Libere o saldo depois de fechar as linhas",
+              "paragraph": "Atualize enviado, recebido, aceite, retido e saldo por SKU. Peça uma segunda confirmação com a mesma linguagem de modelo, variante, embalagem e documentos. Não feche a encomenda porque o primeiro tramo é utilizável; feche-a quando cada linha estiver recebida ou resolvida."
+            }
+          ],
+          "checklist": [
+            "Explique por que o envio pode ser dividido.",
+            "Nomeie modelos, variantes, cores e decoração.",
+            "Defina a condição de pronto de cada tramo.",
+            "Liste pedido, envio, receção e saldo por SKU.",
+            "Separe unidades por caixa do número de caixas.",
+            "Alinhe fatura, lista, marcas e encomenda.",
+            "Registe custo confirmado ou pendente.",
+            "Atribua responsável por cada dado em falta.",
+            "Concilie o tramo com a amostra aprovada.",
+            "Feche o saldo só quando cada linha estiver resolvida."
+          ],
+          "faqs": [
+            {
+              "question": "O fornecedor pode enviar qualquer caixa que esteja pronta?",
+              "answer": "Só se o comprador tiver definido a condição, linhas, documentos, custo e responsável pela aprovação antes da saída."
+            },
+            {
+              "question": "O número de caixas chega para conciliar?",
+              "answer": "Não. Separe unidades, unidades por caixa, caixas, SKU ou variante e saldo."
+            },
+            {
+              "question": "O termo de entrega original cobre dois despachos?",
+              "answer": "Não assuma. Registe destino e condição confirmada e pergunte pelo transporte e manuseamento adicional."
+            },
+            {
+              "question": "Quando se fecha a encomenda?",
+              "answer": "Quando todas as linhas forem recebidas ou uma anulação ou desvio aprovado resolver o saldo."
+            }
+          ],
+          "matrix": {
+            "title": "O que deve provar um plano de envio parcial?",
+            "intro": "Guarde a evidência junto da decisão de libertar o tramo.",
+            "head": [
+              "Pergunta",
+              "Evidência",
+              "Decisão"
+            ],
+            "rows": [
+              [
+                "O que está pronto?",
+                "SKU, variante, quantidade, caixas e marcas",
+                "Libertar só o tramo indicado."
+              ],
+              [
+                "O que falta?",
+                "Saldo por linha e motivo",
+                "Manter aberto e atribuir responsável."
+              ],
+              [
+                "Os documentos coincidem?",
+                "Encomenda, fatura, lista e etiquetas",
+                "Corrigir antes do despacho."
+              ],
+              [
+                "O custo é claro?",
+                "Condição de entrega e nota de custo",
+                "Aprovar, negociar ou reter."
+              ],
+              [
+                "O tramo foi aceite?",
+                "Conciliação e exceção",
+                "Libertar saldo ou investigar."
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Um envio parcial controlado precisa de linhas, quantidades, caixas, documentos e saldo visíveis; estas fontes não certificam um embarque específico da XUYI.",
+            "next_step": "Envie a tabela por tramo com SKU, unidades, caixas, documentos pendentes, destino e custo da divisão.",
+            "sources": [
+              {
+                "label": "FEFCO official corrugated packaging resources",
+                "url": "https://www.fefco.org/"
+              },
+              {
+                "label": "GS1 standards and support resources",
+                "url": "https://support.gs1.org/"
+              },
+              {
+                "label": "ISO 9001 quality management systems overview",
+                "url": "https://www.iso.org/iso-9001-quality-management.html"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Recursos de embalagem de cartão da FEFCO",
+            "Recursos de normas e suporte da GS1",
+            "Resumo de gestão da qualidade ISO 9001"
+          ],
+          "ui": {
+            "home": "Início",
+            "blog": "Blog",
+            "buyingGuide": "Guia de compras",
+            "inThisGuide": "NESTE GUIA",
+            "articleSections": "Secções do artigo",
+            "discussProject": "Falar sobre o seu projeto →",
+            "authorByline": "Por XUYI Bottles · Equipa editorial de aprovisionamento de produtos",
+            "beforeOrder": "Antes de libertar uma encomenda por grosso",
+            "sourceCheckedNotes": "NOTAS DE COMPRA COM FONTES",
+            "practicalNextStep": "Próximo passo prático:",
+            "primaryReferences": "Referências principais",
+            "evidenceCaveat": "Estas referências independentes não certificam uma garrafa, fábrica, material ou ensaio da XUYI. Confirme o modelo, o mercado de destino e os requisitos atuais.",
+            "matrixNote": "São critérios de decisão do comprador, não uma certificação XUYI, MOQ publicado ou garantia de prazo. Confirme o modelo exato e o mercado.",
+            "buyerChecklist": "Lista de verificação do comprador",
+            "faqHeading": "Perguntas frequentes",
+            "quoteHeading": "Precisa de uma cotação para um modelo específico?",
+            "quoteBody": "Indique o modelo, a quantidade prevista, a personalização e o mercado de destino para analisarmos o âmbito confirmado.",
+            "quoteButton": "Pedir cotação de garrafas plásticas →",
+            "continueReading": "CONTINUE A LER",
+            "relatedGuides": "Outros guias de compras",
+            "readArticle": "Ler o artigo →"
+          }
+        },
+        "ru": {
+          "title": "Что включить в план частичной отгрузки заказных бутылок для опта?",
+          "description": "B2B-руководство по частичной отгрузке OEM-бутылок: SKU, количество, короба, документы, расходы, приёмка, остаток и выпуск.",
+          "intro": "До разделения заказа определите, что готово, что осталось, кто утверждает отправку и как будет сверена каждая поставка.",
+          "category": "План частичных отгрузок OEM",
+          "coverAlt": "Упакованные бутылки на промышленной линии для планирования частичной отгрузки и приёмки.",
+          "sections": [
+            {
+              "heading": "Начните план до финального расчёта",
+              "paragraph": "Опишите, почему заказ может разделиться, какие строки срочные и какие товары должны ехать вместе. Назовите модели, варианты, цвета, декор и упаковку; фразы «отправьте готовое» недостаточно. Храните план рядом с заказом, чтобы поставщик, перевозчик и приёмка использовали одни термины."
+            },
+            {
+              "heading": "Определите условие запуска и готовности",
+              "paragraph": "Для каждой части укажите модель, вариант, объём в мл, компоненты, декор, единицы, короба, маркировку, документы и открытые согласования. Если строка не готова, напишите, можно ли отправить остальные. Подтверждение должно назвать фактически готовый набор."
+            },
+            {
+              "heading": "Свяжите SKU, короба и количество с каждой частью",
+              "paragraph": "Сделайте строку для каждого SKU или утверждённого варианта. Разделите заказанное, отправляемое, полученное и остаток, а также короба, единицы в коробе и маркировку. Смешанные короба опишите отдельно. Не копируйте количество коробов другой бутылки."
+            },
+            {
+              "heading": "Сверьте документы, этикетки и маркировку",
+              "paragraph": "Сравните заказ, инвойс, упаковочный лист, марки коробов и данные приёмки для одной части. SKU, вариант, количество, короба, подтверждённый вес, назначение и версия документа не должны противоречить. Неизвестные поля отметьте и назначьте владельца."
+            },
+            {
+              "heading": "Согласуйте стоимость разделения и условие поставки",
+              "paragraph": "Частичная отгрузка может изменить перевозку, обработку, документы и приёмку. Попросите отделить подтверждённые расходы от цены и указать, включены они, исключены или ожидаются. Зафиксируйте рынок, валюту и подтверждённое условие; не считайте, что один расчёт покрывает две отправки."
+            },
+            {
+              "heading": "Дайте приёмке правило сверки",
+              "paragraph": "Первую поставку сравнивают с таблицей части. Запишите SKU, вариант, единицы, короба, видимое состояние, маркировку и расхождения. Повреждение, недостачу, неверный вариант и отсутствующий документ отделите от остатка, который ещё не отправлен. Укажите принято, удержано или принято с исключением."
+            },
+            {
+              "heading": "Выпускайте остаток после закрытия строк",
+              "paragraph": "Обновите отправлено, получено, принято, удержано и остаток по SKU. Попросите второе подтверждение с теми же терминами модели, варианта, упаковки и документов. Не закрывайте заказ из-за пригодности первой части; закройте после получения всех строк или согласованного решения."
+            }
+          ],
+          "checklist": [
+            "Укажите причину разделения поставки.",
+            "Назовите модели, варианты, цвета и декор.",
+            "Определите готовность каждой части.",
+            "Запишите заказ, отправку, приёмку и остаток по SKU.",
+            "Разделите единицы в коробе и число коробов.",
+            "Сверьте инвойс, лист, маркировку и заказ.",
+            "Запишите подтверждённые и ожидаемые расходы.",
+            "Назначьте владельца отсутствующего поля.",
+            "Сверьте часть с утверждённым образцом.",
+            "Закройте остаток после решения по каждой строке."
+          ],
+          "faqs": [
+            {
+              "question": "Может ли поставщик отправить любые готовые короба?",
+              "answer": "Только если покупатель заранее определил готовность, строки, документы, стоимость и ответственного за выпуск."
+            },
+            {
+              "question": "Достаточно ли числа коробов для сверки?",
+              "answer": "Нет. Нужны единицы, единицы в коробе, короба, SKU или вариант и остаток."
+            },
+            {
+              "question": "Покрывает ли исходное условие поставки две отправки?",
+              "answer": "Не предполагайте. Зафиксируйте подтверждённый рынок и условие и уточните дополнительную перевозку и обработку."
+            },
+            {
+              "question": "Когда можно закрыть заказ?",
+              "answer": "После получения всех строк либо после утверждённой отмены или отклонения, которое решает остаток."
+            }
+          ],
+          "matrix": {
+            "title": "Что должен показывать план частичной отгрузки?",
+            "intro": "Храните доказательство рядом с решением о выпуске части.",
+            "head": [
+              "Вопрос",
+              "Доказательство",
+              "Решение"
+            ],
+            "rows": [
+              [
+                "Что готово?",
+                "SKU, вариант, количество, короба и маркировка",
+                "Выпустить только названную часть."
+              ],
+              [
+                "Что осталось?",
+                "Остаток по строке и причина",
+                "Оставить открытым и назначить владельца."
+              ],
+              [
+                "Документы совпадают?",
+                "Заказ, инвойс, лист и этикетки",
+                "Исправить до отправки."
+              ],
+              [
+                "Стоимость понятна?",
+                "Условие поставки и запись расходов",
+                "Утвердить, обсудить или удержать."
+              ],
+              [
+                "Часть принята?",
+                "Сверка и запись исключения",
+                "Выпустить остаток или проверить."
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Контролируемая частичная отгрузка требует видимых строк, количеств, коробов, документов и остатка; эти источники не сертифицируют конкретную поставку XUYI.",
+            "next_step": "Отправьте таблицу по частям с SKU, единицами, коробами, открытыми документами, рынком и стоимостью разделения.",
+            "sources": [
+              {
+                "label": "FEFCO official corrugated packaging resources",
+                "url": "https://www.fefco.org/"
+              },
+              {
+                "label": "GS1 standards and support resources",
+                "url": "https://support.gs1.org/"
+              },
+              {
+                "label": "ISO 9001 quality management systems overview",
+                "url": "https://www.iso.org/iso-9001-quality-management.html"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Ресурсы FEFCO по картонной упаковке",
+            "Ресурсы стандартов и поддержки GS1",
+            "Обзор систем менеджмента качества ISO 9001"
+          ],
+          "ui": {
+            "home": "Главная",
+            "blog": "Блог",
+            "buyingGuide": "Руководство по закупкам",
+            "inThisGuide": "В ЭТОМ РУКОВОДСТВЕ",
+            "articleSections": "Разделы статьи",
+            "discussProject": "Обсудить ваш проект →",
+            "authorByline": "XUYI Bottles · Редакция руководств по подбору продукции",
+            "beforeOrder": "До выпуска оптового заказа",
+            "sourceCheckedNotes": "ЗАМЕТКИ ЗАКУПЩИКА С ИСТОЧНИКАМИ",
+            "practicalNextStep": "Практический следующий шаг:",
+            "primaryReferences": "Основные источники",
+            "evidenceCaveat": "Эти независимые источники не сертифицируют бутылку, фабрику, материал или испытание XUYI. Проверьте модель, рынок назначения и действующие требования.",
+            "matrixNote": "Это критерии решения закупщика, а не сертификат XUYI, опубликованный MOQ или гарантия срока. Проверьте точную модель и требования рынка.",
+            "buyerChecklist": "Контрольный список закупщика",
+            "faqHeading": "Частые вопросы",
+            "quoteHeading": "Нужен расчёт для конкретной модели?",
+            "quoteBody": "Укажите модель, планируемый объём, кастомизацию и рынок назначения, чтобы согласовать подтверждённый состав предложения.",
+            "quoteButton": "Запросить расчёт на пластиковые бутылки →",
+            "continueReading": "ЧИТАЙТЕ ДАЛЬШЕ",
+            "relatedGuides": "Другие руководства по закупкам",
+            "readArticle": "Читать статью →"
+          }
+        },
+        "tr": {
+          "title": "Özel su şişesi siparişi için kısmi sevkiyat planına alıcı ne koymalı?",
+          "description": "SKU, miktar, koli, belge, maliyet, teslim alma ve kalan bakiyeyi kapsayan OEM kısmi sevkiyatları için B2B satın alma rehberi.",
+          "intro": "Siparişi bölmeden önce neyin hazır olduğunu, neyin kaldığını, kesintiyi kimin onayladığını ve her teslimin nasıl eşleştirileceğini yazın.",
+          "category": "OEM kısmi sevkiyat planı",
+          "coverAlt": "Kısmi sevkiyat ve teslim alma planı için endüstriyel hatta ambalajlanmış şişeler.",
+          "sections": [
+            {
+              "heading": "Son teklifi istemeden planı başlatın",
+              "paragraph": "Siparişin neden bölünebileceğini, hangi satırların acil olduğunu ve hangi ürünlerin birlikte gitmesi gerektiğini yazın. Model, varyant, renk, dekorasyon ve ambalajı adlandırın; «hazır olanı gönderin» yeterli değildir. Planı siparişin yanında tutarak tedarikçi, taşıma ve teslim alma ekibinin aynı dili kullanmasını sağlayın."
+            },
+            {
+              "heading": "Tetikleyiciyi ve hazır olma koşulunu tanımlayın",
+              "paragraph": "Her parça için model, varyant, ml kapasitesi, bileşen, dekorasyon, adet, koli, işaret, belge ve açık onayı yazın. Bir satır hazır değilse diğerlerinin çıkıp çıkamayacağını belirtin. Teyit, yalnız «kısmen hazır» demek yerine gerçek hazır seti adlandırmalıdır."
+            },
+            {
+              "heading": "Her sevkiyat parçasına SKU, koli ve miktar bağlayın",
+              "paragraph": "Onaylı her SKU veya varyant için bir satır kullanın. Sipariş, bu parça, bakiye, koli, koli içi adet ve işareti ayrı tutun. Karışık koliyi ve referansını yazın. Başka şişenin koli bilgisini kopyalamayın ve bakiyeyi yuvarlayarak hesaplamayın."
+            },
+            {
+              "heading": "Belgeleri, etiketleri ve işaretleri hizalayın",
+              "paragraph": "Aynı parça için sipariş, ticari fatura, çeki listesi, koli işareti ve teslim alma referansını karşılaştırın. SKU, varyant, miktar, koli, teyitli ağırlık, hedef ve belge sürümü çelişmemelidir. Eksik alanı tahminle doldurmayın; beklemede işaretleyip sorumlu atayın."
+            },
+            {
+              "heading": "Bölme maliyetini ve uygulanacak şartı netleştirin",
+              "paragraph": "Kısmi sevkiyat taşıma, elleçleme, belge ve teslim alma işini değiştirebilir. Tedarikçiden teyitli maliyeti ürün fiyatından ayırmasını ve dahil, hariç ya da beklemede olduğunu yazmasını isteyin. Hedef, para birimi ve teyitli teslim şartını kaydedin; tek teklifin iki çıkışı kapsadığını varsaymayın."
+            },
+            {
+              "heading": "Teslim alma ekibine mutabakat kuralı verin",
+              "paragraph": "İlk teslimi parça tablosuyla karşılaştırın. SKU, varyant, adet, koli, görünür durum, işaret ve farkları yazın. Hasar, eksik adet, yanlış varyant ve belge eksikliğini henüz gönderilmemiş bakiyeden ayırın. Satırı kabul, bekletme veya istisnalı kabul olarak işaretleyin."
+            },
+            {
+              "heading": "Bakiyeyi açık satırlar kapandıktan sonra serbest bırakın",
+              "paragraph": "SKU bazında gönderilen, alınan, kabul edilen, bekleyen ve kalan miktarı güncelleyin. İkinci teyidi aynı model, varyant, ambalaj ve belge diliyle isteyin. İlk parçanın kullanılabilir olması siparişi kapatmaz; her satır alınmalı veya onaylı iptal ya da sapmayla çözülmelidir."
+            }
+          ],
+          "checklist": [
+            "Bölünmüş sevkiyatın nedenini yazın.",
+            "Model, varyant, renk ve dekorasyonu adlandırın.",
+            "Her parça için hazır koşulu tanımlayın.",
+            "SKU bazında sipariş, sevk, teslim ve bakiyeyi listeleyin.",
+            "Koli içi adet ile koli sayısını ayırın.",
+            "Fatura, liste, işaret ve siparişi eşleştirin.",
+            "Teyitli veya bekleyen maliyeti kaydedin.",
+            "Eksik alanların sorumlusunu atayın.",
+            "Parçayı onaylı numuneyle mutabık kılın.",
+            "Her açık satır çözülünce bakiyeyi kapatın."
+          ],
+          "faqs": [
+            {
+              "question": "Tedarikçi hazır olan herhangi bir koliyi gönderebilir mi?",
+              "answer": "Yalnız alıcı hazır koşulunu, satırları, belgeleri, maliyeti ve onaylayan kişiyi önceden tanımladıysa."
+            },
+            {
+              "question": "Mutabakat için koli sayısı yeterli mi?",
+              "answer": "Hayır. Adet, koli içi adet, koli, SKU veya varyant ve bakiye ayrı alanlar olmalı."
+            },
+            {
+              "question": "İlk teslim şartı iki sevkiyatı otomatik kapsar mı?",
+              "answer": "Varsaymayın. Hedef ve teyitli şartı yazın; ek taşıma ve elleçleme uygulamasını sorun."
+            },
+            {
+              "question": "Sipariş ne zaman kapatılabilir?",
+              "answer": "Tüm satırlar alındığında veya bakiye onaylı iptal ya da sapmayla çözüldüğünde."
+            }
+          ],
+          "matrix": {
+            "title": "Kısmi sevkiyat planı neyi göstermeli?",
+            "intro": "Kanıtı parçayı serbest bırakma kararıyla birlikte saklayın.",
+            "head": [
+              "Soru",
+              "Kanıt",
+              "Karar"
+            ],
+            "rows": [
+              [
+                "Ne hazır?",
+                "SKU, varyant, adet, koli ve işaret",
+                "Yalnız belirtilen parçayı serbest bırakın."
+              ],
+              [
+                "Ne kaldı?",
+                "Satır bakiyesi ve nedeni",
+                "Açık tutup sorumlu atayın."
+              ],
+              [
+                "Belgeler uyumlu mu?",
+                "Sipariş, fatura, liste ve etiket",
+                "Sevkten önce düzeltin."
+              ],
+              [
+                "Maliyet net mi?",
+                "Teslim şartı ve maliyet notu",
+                "Onaylayın, görüşün veya bekletin."
+              ],
+              [
+                "Parça kabul edildi mi?",
+                "Mutabakat ve istisna kaydı",
+                "Bakiyeyi serbest bırakın veya inceleyin."
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Kontrollü kısmi sevkiyat görünür satır, adet, koli, belge ve bakiye ister; bu kaynaklar belirli bir XUYI sevkiyatını sertifikalandırmaz.",
+            "next_step": "SKU, adet, koli, açık belge, hedef ve bölme maliyetini içeren parça tablosunu tedarikçiye gönderin.",
+            "sources": [
+              {
+                "label": "FEFCO official corrugated packaging resources",
+                "url": "https://www.fefco.org/"
+              },
+              {
+                "label": "GS1 standards and support resources",
+                "url": "https://support.gs1.org/"
+              },
+              {
+                "label": "ISO 9001 quality management systems overview",
+                "url": "https://www.iso.org/iso-9001-quality-management.html"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "FEFCO oluklu ambalaj kaynakları",
+            "GS1 standart ve destek kaynakları",
+            "ISO 9001 kalite yönetimi özeti"
+          ],
+          "ui": {
+            "home": "Ana sayfa",
+            "blog": "Blog",
+            "buyingGuide": "Satın alma rehberi",
+            "inThisGuide": "BU REHBERDE",
+            "articleSections": "Makale bölümleri",
+            "discussProject": "Projenizi görüşelim →",
+            "authorByline": "XUYI Bottles · Ürün tedarik editör ekibi",
+            "beforeOrder": "Toptan siparişi serbest bırakmadan önce",
+            "sourceCheckedNotes": "KAYNAKLI ALICI NOTLARI",
+            "practicalNextStep": "Pratik sonraki adım:",
+            "primaryReferences": "Temel kaynaklar",
+            "evidenceCaveat": "Bu bağımsız kaynaklar XUYI şişesini, fabrikasını, malzemesini veya testini sertifikalandırmaz. Modeli, hedef pazarı ve güncel gereklilikleri doğrulayın.",
+            "matrixNote": "Bunlar alıcının karar ölçütleridir; XUYI sertifikası, ilan edilmiş MOQ veya teslim süresi garantisi değildir. Modeli ve pazar şartlarını doğrulayın.",
+            "buyerChecklist": "Alıcı kontrol listesi",
+            "faqHeading": "Sık sorulan sorular",
+            "quoteHeading": "Belirli bir model için fiyat teklifi mi gerekiyor?",
+            "quoteBody": "Onaylanmış kapsamı inceleyebilmemiz için model, tahmini miktar, özelleştirme ve hedef pazarı paylaşın.",
+            "quoteButton": "Plastik şişe fiyatı isteyin →",
+            "continueReading": "OKUMAYA DEVAM EDİN",
+            "relatedGuides": "İlgili satın alma rehberleri",
+            "readArticle": "Makaleyi okuyun →"
+          }
+        }
+      },
+      "localized_related": {
+        "es": {
+          "what-should-a-wholesale-water-bottle-commercial-invoice-packing-list-include-before-export": {
+            "title": "¿Qué deben incluir la factura comercial y la lista de empaque antes de exportar?",
+            "description": "Lista B2B para alinear SKU, cantidades, cajas, precios y condiciones."
+          },
+          "what-should-importers-reconcile-when-a-wholesale-water-bottle-packing-list-is-ready": {
+            "title": "¿Qué deben conciliar los importadores cuando está lista la lista de empaque?",
+            "description": "Control de SKU, unidades, cajas, pesos, marcas y documentos."
+          },
+          "wholesale-water-bottle-receiving-inspection": {
+            "title": "¿Cómo hacer una inspección de recepción de botellas al por mayor?",
+            "description": "Comprobaciones de cajas, conteo, tapas, decoración y muestras aprobadas."
+          }
+        },
+        "pt": {
+          "what-should-a-wholesale-water-bottle-commercial-invoice-packing-list-include-before-export": {
+            "title": "O que devem incluir a fatura comercial e a lista de embalagem antes da exportação?",
+            "description": "Lista B2B para alinhar SKU, quantidades, caixas, preços e termos."
+          },
+          "what-should-importers-reconcile-when-a-wholesale-water-bottle-packing-list-is-ready": {
+            "title": "O que devem reconciliar os importadores quando a lista de embalagem está pronta?",
+            "description": "Controlo de SKU, unidades, caixas, pesos, marcas e documentos."
+          },
+          "wholesale-water-bottle-receiving-inspection": {
+            "title": "Como fazer uma inspeção de receção de garrafas por grosso?",
+            "description": "Verificações de caixas, contagem, tampas, decoração e amostras aprovadas."
+          }
+        },
+        "ru": {
+          "what-should-a-wholesale-water-bottle-commercial-invoice-packing-list-include-before-export": {
+            "title": "Что включить в инвойс и упаковочный лист до экспорта оптовых бутылок?",
+            "description": "B2B-список для сверки SKU, количества, коробов, цен и условий."
+          },
+          "what-should-importers-reconcile-when-a-wholesale-water-bottle-packing-list-is-ready": {
+            "title": "Что импортёру сверить после подготовки упаковочного листа?",
+            "description": "Проверка SKU, единиц, коробов, веса, маркировки и документов."
+          },
+          "wholesale-water-bottle-receiving-inspection": {
+            "title": "Как провести приёмочную проверку оптовых бутылок?",
+            "description": "Проверка коробов, количества, крышек, декора и утверждённых образцов."
+          }
+        },
+        "tr": {
+          "what-should-a-wholesale-water-bottle-commercial-invoice-packing-list-include-before-export": {
+            "title": "İhracattan önce ticari fatura ve çeki listesinde neler olmalı?",
+            "description": "SKU, miktar, koli, fiyat ve şartları eşleştiren B2B listesi."
+          },
+          "what-should-importers-reconcile-when-a-wholesale-water-bottle-packing-list-is-ready": {
+            "title": "Ambalaj listesi hazır olduğunda ithalatçı neyi mutabık kılmalı?",
+            "description": "SKU, adet, koli, ağırlık, işaret ve belge kontrolü."
+          },
+          "wholesale-water-bottle-receiving-inspection": {
+            "title": "Toptan su şişelerinde teslim alma kontrolü nasıl yapılır?",
+            "description": "Koli, sayım, kapak, dekorasyon ve onaylı numune kontrolleri."
+          }
+        }
+      }
+    },
+    {
+      "slug": "how-should-buyers-build-a-water-bottle-supplier-scorecard-before-an-oem-order",
+      "title": "How Should Buyers Build a Water Bottle Supplier Scorecard Before an OEM Order?",
+      "description": "B2B supplier scorecard for water bottle OEM sourcing: compare product fit, change control, quality evidence, packing, fulfilment and corrective action.",
+      "intro": "A useful supplier scorecard compares the same OEM project with retrievable evidence; it does not reward vague quality claims or a low unit price with hidden scope.",
+      "group": "Supplier scorecard for OEM sourcing",
+      "primary_keyword": "water bottle supplier scorecard before OEM order",
+      "cover": "/media/blog/water-bottle-supplier-scorecard.webp",
+      "coverAlt": "Real factory line with a plastic water bottle under inspection for a supplier scorecard; contextual stock photo, not an XUYI factory or product test.",
+      "sections": [
+        {
+          "heading": "Use a scorecard to make a sourcing decision, not to decorate a supplier list",
+          "paragraph": "A water bottle supplier scorecard is useful when it helps a B2B buyer choose between real options using evidence that can be checked. It is not a collection of flattering adjectives and it is not the same as a factory audit report. Start with the exact OEM project: model or product family, capacity in ml, closure, material questions, decoration, packing, destination, expected order scenario and the evidence still missing. Then create one row per supplier with the same questions and room for a source, sample revision or written confirmation. A supplier that answers quickly but leaves the model or packaging undefined should not receive the same decision status as a supplier whose scope is traceable. The scorecard should make the next action obvious: request evidence, compare samples, clarify a quote, or remove the option from this project."
+        },
+        {
+          "heading": "Set decision categories before reading the answers",
+          "paragraph": "Choose a small set of categories that match the buying decision: product fit, development and change control, quality evidence, packing and fulfilment, commercial clarity, and communication or corrective action. Do not create ten overlapping categories that reward long answers. For each category, define what counts as evidence and what remains an assertion. A product-fit row may require a named model, capacity, component scope and sample; a quality row may require the relevant process or inspection record, not a generic “quality guaranteed” sentence. The buyer may use a simple red, amber and green status or an internal weighting, but the method should be written before comparing suppliers. This reduces the risk that a polished presentation wins simply because it uses stronger adjectives than a more precise quotation."
+        },
+        {
+          "heading": "Score the product and development evidence first",
+          "paragraph": "The first pass should prove that each supplier can discuss the same physical product. Record the exact SKU or model reference, variant, stated ml capacity, body and closure, available accessories, decoration area and packing assumptions. Link the answer to a product page, sample photograph, drawing or written confirmation that the buyer can retrieve later. If the supplier proposes a substitute, create a separate row instead of treating it as an answer to the original model. Ask how artwork, colour, component or packaging changes are handled after sample approval and what revision evidence is returned. A scorecard should not turn an unconfirmed material, MOQ, certification or performance claim into a positive point. Mark it as pending and state the action required before a buying decision."
+        },
+        {
+          "heading": "Check process and quality evidence without overclaiming",
+          "paragraph": "A supplier comparison should ask who owns sampling, incoming material checks, production checks, final inspection, nonconformity response and document revision. The buyer can record what was shown, what was written and what still needs verification. Avoid awarding points for a certificate name unless the scope, validity and issuing evidence are actually relevant to the project; a general statement is not proof for a particular bottle. Likewise, do not treat a single photograph or an unstructured quality promise as a complete inspection system. The useful question is whether the supplier can produce a repeatable record for the exact configuration and explain what happens when the result is outside the agreed scope. Keep the source and date beside each status so another buyer can recheck it."
+        },
+        {
+          "heading": "Make packing and fulfilment visible in the score",
+          "paragraph": "Many supplier comparisons stop at product and unit price, then discover operational risk when cartons arrive. Add fields for unit packing, inner and outer carton, units per carton, measured dimensions or weight when confirmed, carton marks, destination documents, production or approval milestones and the response to a partial shipment request. These are not promises that every supplier uses the same package; they are questions that expose whether the quoted configuration is ready for the buyer's channel. If a value is missing, use an amber status and a named follow-up rather than filling the cell with a catalogue assumption. A supplier with a clear packing record may be easier to scale than a supplier whose unit price is lower but whose carton, label and balance process remain undefined."
+        },
+        {
+          "heading": "Score communication by evidence and corrective action",
+          "paragraph": "Record how the supplier handles a specific open question, not just how friendly the sales conversation feels. Ask for the answer, owner, date, revised document or sample and the next action. When there is a mismatch, note whether the supplier identifies the cause, protects the affected order line and returns a correction that the buyer can verify. The score should reflect the evidence delivered for this project and the risk still open; it should not become a permanent judgment about a company from one email. Keep a short log of questions that were answered late, partially or with a substitute assumption. This gives purchasing a factual basis for follow-up and gives the supplier a clear path to improve the score before the final decision."
+        },
+        {
+          "heading": "Release the supplier choice and keep the scorecard current",
+          "paragraph": "At the end of the comparison, write the decision in plain language: selected for this scope, conditional pending evidence, or not selected for this project. List the exact model or variant, sample and artwork revision, packing scope, commercial assumptions, open documents and the event that would trigger a re-review. Store the scorecard with the approved quote and sample record, then update only when new evidence arrives. Do not reuse an old green status for a new bottle, new destination or changed component without checking the affected rows. A compact, evidence-based scorecard makes future RFQs faster and helps a new buyer understand why the supplier was chosen. It also keeps the website's public guidance honest: a sourcing checklist can explain the decision process without claiming that every supplier or product has passed a test."
+        }
+      ],
+      "checklist": [
+        "Write the exact OEM project scope before scoring.",
+        "Use the same questions for every supplier.",
+        "Separate product fit from quality, packing and commercial status.",
+        "Link each positive status to a retrievable source or sample.",
+        "Keep unknown specifications as pending, not as a score.",
+        "Record change-control and sample-approval evidence.",
+        "Check inspection and corrective-action ownership.",
+        "Add carton, marks, documents and fulfilment fields.",
+        "Log the answer, owner and date for open questions.",
+        "Release the selected or conditional supplier with a re-review trigger."
+      ],
+      "faqs": [
+        {
+          "question": "Is a supplier scorecard the same as a factory audit?",
+          "answer": "No. A scorecard is a buyer decision tool that compares evidence for a defined project; an audit may examine a broader site or management system."
+        },
+        {
+          "question": "Should an attractive unit price receive the highest score?",
+          "answer": "Not by itself. Compare the same product, decoration, packing, quantity and commercial scope, then record what evidence and risk sit behind the price."
+        },
+        {
+          "question": "How should a buyer score a missing answer?",
+          "answer": "Mark it pending or amber, name the follow-up owner and define the evidence needed before release. Do not convert an unknown into a positive point."
+        },
+        {
+          "question": "Can a scorecard be reused for the next order?",
+          "answer": "Use it as a starting record only. Recheck rows affected by a new model, component, market, packaging plan, sample or supplier change."
+        }
+      ],
+      "buyerDecisionTable": {
+        "title": "What should a supplier scorecard make visible?",
+        "intro": "A status is useful only when the buyer can explain the evidence behind it.",
+        "head": [
+          "Question",
+          "Evidence to keep",
+          "Buyer decision"
+        ],
+        "rows": [
+          [
+            "Does the supplier fit the product?",
+            "Model, variant, ml, components and sample",
+            "Continue, clarify or change the shortlist."
+          ],
+          [
+            "Can the supplier control changes?",
+            "Proof, sample and revision process",
+            "Set a release gate or hold."
+          ],
+          [
+            "Is quality evidence relevant?",
+            "Process owner, record and scope",
+            "Accept evidence or request verification."
+          ],
+          [
+            "Can fulfilment be controlled?",
+            "Packing, marks, documents and balance plan",
+            "Release the operational scope."
+          ],
+          [
+            "What remains risky?",
+            "Open question, owner and due action",
+            "Select, conditionally select or do not select."
+          ]
+        ]
+      },
+      "evidence": {
+        "insight": "A useful supplier evaluation compares project evidence and leaves open questions visible; these references do not certify a supplier or XUYI bottle.",
+        "next_step": "Send the same scorecard to each supplier with the model, sample, packing scope, required evidence and open questions.",
+        "sources": [
+          {
+            "label": "ISO 9001 quality management systems overview",
+            "url": "https://www.iso.org/iso-9001-quality-management.html"
+          },
+          {
+            "label": "ASQ quality tools and structured problem solving",
+            "url": "https://asq.org/quality-resources/quality-tools"
+          },
+          {
+            "label": "GS1 standards and support resources",
+            "url": "https://support.gs1.org/"
+          }
+        ]
+      },
+      "related": [
+        "how-should-buyers-audit-a-water-bottle-supplier-before-an-oem-order",
+        "how-to-vet-plastic-water-bottle-factory-bulk-order",
+        "how-should-importers-use-a-water-bottle-supplier-capability-questionnaire-before-an-oem-order"
+      ],
+      "product_notes": [
+        {
+          "sku": "cp01001",
+          "section": 1,
+          "label": {
+            "en": "Model cp01001",
+            "es": "Modelo cp01001",
+            "pt": "Modelo cp01001",
+            "ru": "Модель cp01001",
+            "tr": "Model cp01001"
+          },
+          "text": {
+            "en": "Use {product} as a real comparison row only after the model, variant and available evidence are confirmed.",
+            "es": "Use {product} como fila de comparación real solo después de confirmar modelo, variante y evidencia disponible.",
+            "pt": "Use {product} como linha real de comparação só depois de confirmar modelo, variante e evidência disponível.",
+            "ru": "Используйте {product} как реальную строку сравнения после подтверждения модели, варианта и доказательств.",
+            "tr": "{product} model, varyant ve mevcut kanıt teyit edildikten sonra gerçek karşılaştırma satırı olsun."
+          }
+        },
+        {
+          "sku": "cp03001",
+          "section": 3,
+          "label": {
+            "en": "Model cp03001",
+            "es": "Modelo cp03001",
+            "pt": "Modelo cp03001",
+            "ru": "Модель cp03001",
+            "tr": "Model cp03001"
+          },
+          "text": {
+            "en": "Score {product} by the evidence for its exact configuration, not by a generic catalogue statement.",
+            "es": "Evalúe {product} por la evidencia de su configuración exacta, no por una frase genérica de catálogo.",
+            "pt": "Avalie {product} pela evidência da configuração exata, não por uma frase genérica de catálogo.",
+            "ru": "Оценивайте {product} по доказательствам точной конфигурации, а не по общей фразе каталога.",
+            "tr": "{product} genel katalog cümlesiyle değil, tam konfigürasyon kanıtıyla puanlansın."
+          }
+        },
+        {
+          "sku": "2302",
+          "section": 5,
+          "label": {
+            "en": "Model 2302",
+            "es": "Modelo 2302",
+            "pt": "Modelo 2302",
+            "ru": "Модель 2302",
+            "tr": "Model 2302"
+          },
+          "text": {
+            "en": "Keep {product} linked to its packing and fulfilment questions until the buyer releases the operational scope.",
+            "es": "Mantenga {product} ligado a las preguntas de embalaje y cumplimiento hasta liberar el alcance operativo.",
+            "pt": "Mantenha {product} ligado às perguntas de embalagem e execução até o comprador libertar o âmbito.",
+            "ru": "Связывайте {product} с вопросами упаковки и выполнения до выпуска операционного объёма.",
+            "tr": "{product} operasyonel kapsam serbest kalana kadar ambalaj ve uygulama sorularına bağlı kalsın."
+          }
+        }
+      ],
+      "updated": "2027-01-01",
+      "publishedAt": "2027-01-01T06:30:00Z",
+      "category": "Supplier scorecard for OEM sourcing",
+      "locales": {
+        "es": {
+          "title": "¿Cómo deben crear los compradores una ficha de evaluación de proveedores de botellas antes de un pedido OEM?",
+          "description": "Guía B2B para comparar proveedores de botellas con evidencia de producto, cambios, calidad, embalaje, entrega y comunicación.",
+          "intro": "Una ficha útil no premia adjetivos: compara el mismo proyecto, exige evidencia recuperable y deja visibles las preguntas pendientes antes de elegir proveedor.",
+          "category": "Ficha B2B de evaluación de proveedores",
+          "coverAlt": "Compradora revisando documentos de producción en una línea de botellas para completar una evaluación de proveedor.",
+          "sections": [
+            {
+              "heading": "Use la ficha para decidir, no para decorar una lista",
+              "paragraph": "Empiece con el proyecto OEM exacto: modelo, capacidad en ml, cierre, dudas de material, decoración, embalaje, destino y escenario de pedido. Cree las mismas preguntas para cada proveedor y deje una columna para fuente, muestra o confirmación escrita. Un proveedor rápido pero impreciso no tiene el mismo estado que uno con alcance trazable. Cada estado debe llevar a una acción: pedir evidencia, comparar muestra, aclarar oferta o retirar la opción."
+            },
+            {
+              "heading": "Defina categorías antes de leer respuestas",
+              "paragraph": "Use pocas categorías que coincidan con la compra: encaje del producto, desarrollo y cambios, evidencia de calidad, embalaje y cumplimiento, claridad comercial y comunicación o corrección. Defina qué cuenta como evidencia y qué es solo una afirmación. Puede usar rojo, ámbar y verde o una ponderación interna, pero escriba el método antes de comparar para que una presentación atractiva no gane por usar mejores adjetivos."
+            },
+            {
+              "heading": "Puntúe primero producto y desarrollo",
+              "paragraph": "Registre SKU o modelo, variante, capacidad en ml, cuerpo, cierre, accesorios, zona de decoración y supuestos de embalaje. Enlace la respuesta a una página, foto de muestra, plano o confirmación recuperable. Un sustituto es una fila nueva. Pregunte cómo se controlan cambios de arte, color, componentes o caja después de la muestra. Un material, MOQ, certificado o rendimiento no confirmado queda pendiente, no se convierte en punto positivo."
+            },
+            {
+              "heading": "Compruebe procesos y calidad sin exagerar",
+              "paragraph": "Pregunte quién controla muestras, entradas, producción, inspección final, no conformidades y revisiones documentales. Registre qué se mostró, qué se escribió y qué falta. No puntúe un certificado sin alcance, vigencia y evidencia relevante. Una foto o promesa genérica no equivale a un sistema de inspección. La pregunta útil es si el proveedor puede producir un registro repetible para la configuración exacta y explicar qué ocurre cuando el resultado queda fuera del alcance."
+            },
+            {
+              "heading": "Haga visible el embalaje y el cumplimiento",
+              "paragraph": "Añada unidad, inner y caja exterior, unidades por caja, medidas o peso cuando estén confirmados, marcas, documentos de destino, hitos de producción y respuesta ante un envío parcial. No significa que todos usen la misma caja; revela si la configuración cotizada está lista para el canal. Si falta un valor, use ámbar y una acción asignada, no una suposición de catálogo."
+            },
+            {
+              "heading": "Puntúe la comunicación y la corrección",
+              "paragraph": "Registre cómo responde el proveedor a una pregunta concreta: respuesta, responsable, fecha, documento o muestra revisada y siguiente acción. Si hay una discrepancia, observe si identifica la causa, protege la línea afectada y devuelve una corrección verificable. La puntuación refleja la evidencia de este proyecto, no un juicio permanente sobre la empresa. Conserve un registro breve de respuestas tardías, incompletas o basadas en sustituciones."
+            },
+            {
+              "heading": "Libere la elección y mantenga la ficha vigente",
+              "paragraph": "Escriba seleccionado para este alcance, condicional pendiente de evidencia o no seleccionado. Liste modelo, variante, muestra y arte, embalaje, supuestos comerciales, documentos abiertos y evento de revisión. Guarde la ficha con la oferta y la muestra aprobadas. No reutilice un estado verde para otra botella, destino o componente sin revisar las filas afectadas."
+            }
+          ],
+          "checklist": [
+            "Escriba el alcance OEM exacto antes de puntuar.",
+            "Use las mismas preguntas para cada proveedor.",
+            "Separe producto, calidad, embalaje y comercio.",
+            "Vincule cada estado positivo a una fuente o muestra.",
+            "Mantenga especificaciones desconocidas como pendientes.",
+            "Registre control de cambios y aprobación de muestra.",
+            "Compruebe responsables de inspección y corrección.",
+            "Añada cajas, marcas, documentos y cumplimiento.",
+            "Anote respuesta, responsable y fecha.",
+            "Libere la elección con un disparador de revisión."
+          ],
+          "faqs": [
+            {
+              "question": "¿La ficha de proveedor es lo mismo que una auditoría de fábrica?",
+              "answer": "No. Es una herramienta de decisión para un proyecto definido; una auditoría puede revisar una planta o sistema más amplio."
+            },
+            {
+              "question": "¿Debe ganar el menor precio unitario?",
+              "answer": "No por sí solo. Compare el mismo producto, decoración, embalaje, cantidad y alcance comercial, y registre el riesgo detrás del precio."
+            },
+            {
+              "question": "¿Cómo se puntúa una respuesta que falta?",
+              "answer": "Como pendiente o ámbar, con responsable y evidencia requerida antes de liberar. No convierta lo desconocido en un punto positivo."
+            },
+            {
+              "question": "¿Se puede reutilizar la ficha en el siguiente pedido?",
+              "answer": "Solo como punto de partida. Revise las filas afectadas por otro modelo, componente, mercado, embalaje, muestra o cambio del proveedor."
+            }
+          ],
+          "matrix": {
+            "title": "¿Qué debe hacer visible una ficha de proveedor?",
+            "intro": "Un estado solo sirve si se puede explicar su evidencia.",
+            "head": [
+              "Pregunta",
+              "Evidencia",
+              "Decisión"
+            ],
+            "rows": [
+              [
+                "¿Encaja con el producto?",
+                "Modelo, variante, ml, componentes y muestra",
+                "Continuar, aclarar o cambiar la lista."
+              ],
+              [
+                "¿Controla cambios?",
+                "Prueba, muestra y revisión",
+                "Crear una barrera de liberación."
+              ],
+              [
+                "¿La calidad es relevante?",
+                "Responsable, registro y alcance",
+                "Aceptar evidencia o pedir verificación."
+              ],
+              [
+                "¿Puede cumplir?",
+                "Embalaje, marcas, documentos y saldo",
+                "Liberar el alcance operativo."
+              ],
+              [
+                "¿Qué riesgo queda?",
+                "Pregunta, responsable y acción",
+                "Elegir, condicionar o descartar."
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Una evaluación útil compara evidencia del proyecto y deja visibles las preguntas abiertas; estas fuentes no certifican un proveedor o una botella XUYI.",
+            "next_step": "Envíe a cada proveedor la misma ficha con modelo, muestra, embalaje, evidencia requerida y preguntas pendientes.",
+            "sources": [
+              {
+                "label": "ISO 9001 quality management systems overview",
+                "url": "https://www.iso.org/iso-9001-quality-management.html"
+              },
+              {
+                "label": "ASQ quality tools and structured problem solving",
+                "url": "https://asq.org/quality-resources/quality-tools"
+              },
+              {
+                "label": "GS1 standards and support resources",
+                "url": "https://support.gs1.org/"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Resumen de gestión de calidad ISO 9001",
+            "Herramientas de calidad de ASQ",
+            "Recursos de estándares y soporte de GS1"
+          ],
+          "ui": {
+            "home": "Inicio",
+            "blog": "Blog",
+            "buyingGuide": "Guía de compras",
+            "inThisGuide": "EN ESTA GUÍA",
+            "articleSections": "Secciones del artículo",
+            "discussProject": "Hablemos de su proyecto →",
+            "authorByline": "Por XUYI Bottles · Equipo editorial de abastecimiento de productos",
+            "beforeOrder": "Antes de liberar un pedido mayorista",
+            "sourceCheckedNotes": "NOTAS DE COMPRA CON FUENTES",
+            "practicalNextStep": "Siguiente paso práctico:",
+            "primaryReferences": "Referencias principales",
+            "evidenceCaveat": "Estas referencias independientes no certifican una botella, fábrica, material ni prueba de XUYI. Verifique el modelo, el mercado de destino y los requisitos vigentes.",
+            "matrixNote": "Son criterios de decisión del comprador, no una certificación de XUYI, un MOQ publicado ni una garantía de plazo. Verifique el modelo exacto y el mercado.",
+            "buyerChecklist": "Lista de verificación del comprador",
+            "faqHeading": "Preguntas frecuentes",
+            "quoteHeading": "¿Necesita una cotización para un modelo concreto?",
+            "quoteBody": "Indique el modelo, la cantidad prevista, la personalización y el mercado de destino para revisar el alcance confirmado.",
+            "quoteButton": "Solicitar cotización de botellas plásticas →",
+            "continueReading": "SEGUIR LEYENDO",
+            "relatedGuides": "Otras guías de compras",
+            "readArticle": "Leer el artículo →"
+          }
+        },
+        "pt": {
+          "title": "Como devem os compradores criar uma ficha de avaliação de fornecedores de garrafas antes de uma encomenda OEM?",
+          "description": "Guia B2B para comparar fornecedores de garrafas com evidência de produto, alterações, qualidade, embalagem, entrega e comunicação.",
+          "intro": "Uma ficha útil não premia adjetivos: compara o mesmo projeto, exige evidência recuperável e mostra perguntas pendentes antes da escolha.",
+          "category": "Ficha B2B de avaliação de fornecedores",
+          "coverAlt": "Compradora a rever documentos de produção numa linha de garrafas para avaliar um fornecedor.",
+          "sections": [
+            {
+              "heading": "Use a ficha para decidir, não para enfeitar uma lista",
+              "paragraph": "Comece pelo projeto OEM exato: modelo, capacidade em ml, fecho, dúvidas de material, decoração, embalagem, destino e cenário de encomenda. Faça as mesmas perguntas a cada fornecedor e deixe espaço para fonte, amostra ou confirmação escrita. Um fornecedor rápido mas impreciso não deve ter o mesmo estado de um fornecedor rastreável. Cada estado deve levar a uma ação."
+            },
+            {
+              "heading": "Defina categorias antes das respostas",
+              "paragraph": "Use poucas categorias ligadas à compra: adequação do produto, desenvolvimento e alterações, evidência de qualidade, embalagem e cumprimento, clareza comercial e comunicação ou correção. Defina o que é evidência e o que é apenas afirmação. Pode usar vermelho, âmbar e verde, mas escreva o método antes da comparação."
+            },
+            {
+              "heading": "Avalie primeiro produto e desenvolvimento",
+              "paragraph": "Registe SKU ou modelo, variante, capacidade em ml, corpo, fecho, acessórios, área de decoração e pressupostos de embalagem. Ligue a resposta a página, foto de amostra, desenho ou confirmação recuperável. Um substituto é uma nova linha. Material, MOQ, certificado ou desempenho não confirmados ficam pendentes."
+            },
+            {
+              "heading": "Verifique processos e qualidade sem exagerar",
+              "paragraph": "Pergunte quem controla amostras, entradas, produção, inspeção final, não conformidades e revisões documentais. Registe o que foi mostrado, escrito e o que falta. Não pontue um certificado sem âmbito, validade e evidência relevante. Uma foto ou promessa genérica não substitui um registo repetível para a configuração exata."
+            },
+            {
+              "heading": "Torne embalagem e cumprimento visíveis",
+              "paragraph": "Inclua unidade, inner e caixa exterior, unidades por caixa, medidas ou peso confirmados, marcas, documentos de destino, marcos de produção e resposta a envio parcial. Isto não exige a mesma caixa para todos; mostra se a configuração cotada está pronta para o canal. Dado em falta fica âmbar com ação atribuída."
+            },
+            {
+              "heading": "Avalie comunicação e correção",
+              "paragraph": "Registe a resposta a uma pergunta concreta: resposta, responsável, data, documento ou amostra revista e ação seguinte. Perante divergência, veja se o fornecedor identifica a causa, protege a linha e devolve correção verificável. A pontuação vale para este projeto, não é um julgamento permanente da empresa."
+            },
+            {
+              "heading": "Liberte a escolha e mantenha a ficha atual",
+              "paragraph": "Escreva selecionado para este âmbito, condicional pendente de evidência ou não selecionado. Liste modelo, variante, amostra e arte, embalagem, pressupostos, documentos abertos e gatilho de revisão. Guarde a ficha com proposta e amostra. Não reutilize estado verde noutra garrafa ou mercado sem rever."
+            }
+          ],
+          "checklist": [
+            "Escreva o âmbito OEM antes de pontuar.",
+            "Use as mesmas perguntas para cada fornecedor.",
+            "Separe produto, qualidade, embalagem e comércio.",
+            "Ligue cada estado positivo a fonte ou amostra.",
+            "Mantenha especificações desconhecidas pendentes.",
+            "Registe controlo de alterações e aprovação da amostra.",
+            "Confirme responsáveis por inspeção e correção.",
+            "Inclua caixas, marcas, documentos e cumprimento.",
+            "Anote resposta, responsável e data.",
+            "Liberte a escolha com gatilho de revisão."
+          ],
+          "faqs": [
+            {
+              "question": "A ficha é o mesmo que uma auditoria de fábrica?",
+              "answer": "Não. É uma ferramenta de decisão para um projeto; uma auditoria pode avaliar uma instalação ou sistema mais amplo."
+            },
+            {
+              "question": "Deve ganhar o menor preço unitário?",
+              "answer": "Não sozinho. Compare o mesmo produto, decoração, embalagem, quantidade e âmbito e registe o risco por trás do preço."
+            },
+            {
+              "question": "Como pontuar uma resposta em falta?",
+              "answer": "Marque pendente ou âmbar, atribua responsável e defina a evidência necessária antes da libertação."
+            },
+            {
+              "question": "A ficha pode ser reutilizada na próxima encomenda?",
+              "answer": "Só como ponto de partida. Reveja linhas afetadas por modelo, componente, mercado, embalagem, amostra ou alteração do fornecedor."
+            }
+          ],
+          "matrix": {
+            "title": "O que deve tornar visível uma ficha de fornecedor?",
+            "intro": "Um estado só vale quando a sua evidência pode ser explicada.",
+            "head": [
+              "Pergunta",
+              "Evidência",
+              "Decisão"
+            ],
+            "rows": [
+              [
+                "Serve para o produto?",
+                "Modelo, variante, ml, componentes e amostra",
+                "Continuar, esclarecer ou mudar a lista."
+              ],
+              [
+                "Controla alterações?",
+                "Prova, amostra e revisão",
+                "Criar barreira de libertação."
+              ],
+              [
+                "A qualidade é relevante?",
+                "Responsável, registo e âmbito",
+                "Aceitar evidência ou pedir verificação."
+              ],
+              [
+                "Consegue cumprir?",
+                "Embalagem, marcas, documentos e saldo",
+                "Libertar âmbito operacional."
+              ],
+              [
+                "Que risco fica?",
+                "Pergunta, responsável e ação",
+                "Escolher, condicionar ou rejeitar."
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Uma avaliação útil compara evidência do projeto e mostra perguntas abertas; estas fontes não certificam um fornecedor ou garrafa XUYI.",
+            "next_step": "Envie a mesma ficha a cada fornecedor com modelo, amostra, embalagem, evidência pedida e perguntas pendentes.",
+            "sources": [
+              {
+                "label": "ISO 9001 quality management systems overview",
+                "url": "https://www.iso.org/iso-9001-quality-management.html"
+              },
+              {
+                "label": "ASQ quality tools and structured problem solving",
+                "url": "https://asq.org/quality-resources/quality-tools"
+              },
+              {
+                "label": "GS1 standards and support resources",
+                "url": "https://support.gs1.org/"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Resumo de gestão da qualidade ISO 9001",
+            "Ferramentas da qualidade da ASQ",
+            "Recursos de normas e suporte da GS1"
+          ],
+          "ui": {
+            "home": "Início",
+            "blog": "Blog",
+            "buyingGuide": "Guia de compras",
+            "inThisGuide": "NESTE GUIA",
+            "articleSections": "Secções do artigo",
+            "discussProject": "Falar sobre o seu projeto →",
+            "authorByline": "Por XUYI Bottles · Equipa editorial de aprovisionamento de produtos",
+            "beforeOrder": "Antes de libertar uma encomenda por grosso",
+            "sourceCheckedNotes": "NOTAS DE COMPRA COM FONTES",
+            "practicalNextStep": "Próximo passo prático:",
+            "primaryReferences": "Referências principais",
+            "evidenceCaveat": "Estas referências independentes não certificam uma garrafa, fábrica, material ou ensaio da XUYI. Confirme o modelo, o mercado de destino e os requisitos atuais.",
+            "matrixNote": "São critérios de decisão do comprador, não uma certificação XUYI, MOQ publicado ou garantia de prazo. Confirme o modelo exato e o mercado.",
+            "buyerChecklist": "Lista de verificação do comprador",
+            "faqHeading": "Perguntas frequentes",
+            "quoteHeading": "Precisa de uma cotação para um modelo específico?",
+            "quoteBody": "Indique o modelo, a quantidade prevista, a personalização e o mercado de destino para analisarmos o âmbito confirmado.",
+            "quoteButton": "Pedir cotação de garrafas plásticas →",
+            "continueReading": "CONTINUE A LER",
+            "relatedGuides": "Outros guias de compras",
+            "readArticle": "Ler o artigo →"
+          }
+        },
+        "ru": {
+          "title": "Как закупщику составить оценочную карту поставщика бутылок до OEM-заказа?",
+          "description": "B2B-руководство по сравнению поставщиков бутылок по продукту, изменениям, качеству, упаковке, поставке и коммуникации перед выбором.",
+          "intro": "Хорошая карта не награждает прилагательные: она сравнивает один проект, требует проверяемые доказательства и показывает открытые вопросы.",
+          "category": "B2B-карта оценки поставщика",
+          "coverAlt": "Закупщица изучает производственные документы на линии бутылок для оценки поставщика.",
+          "sections": [
+            {
+              "heading": "Используйте карту для решения, а не для списка",
+              "paragraph": "Начните с точного OEM-проекта: модель, объём в мл, крышка, вопросы по материалу, декор, упаковка, рынок и сценарий заказа. Задайте одинаковые вопросы всем поставщикам и оставьте поле для источника, образца или письменного подтверждения. Быстрый, но неточный ответ не равен прослеживаемому. Каждый статус должен вести к действию."
+            },
+            {
+              "heading": "Определите категории до чтения ответов",
+              "paragraph": "Выберите категории закупки: соответствие продукта, разработка и изменения, доказательства качества, упаковка и выполнение, коммерческая ясность, коммуникация и исправления. Определите, что считается доказательством, а что утверждением. Используйте красный, жёлтый и зелёный или внутренние веса, но запишите метод заранее."
+            },
+            {
+              "heading": "Сначала оцените продукт и разработку",
+              "paragraph": "Запишите SKU или модель, вариант, объём в мл, корпус, крышку, аксессуары, зону декора и предположения по упаковке. Привяжите ответ к странице, фото образца, чертежу или доступному подтверждению. Замена получает отдельную строку. Неподтверждённые материал, MOQ, сертификат или результат остаются ожидаемыми."
+            },
+            {
+              "heading": "Проверяйте процессы и качество без преувеличений",
+              "paragraph": "Спросите, кто отвечает за образцы, входной контроль, производство, финальную инспекцию, несоответствия и версии документов. Запишите показанное, написанное и отсутствующее. Не ставьте балл сертификату без области, срока и относящегося доказательства. Фото или общая гарантия не заменяют повторяемую запись для конкретной конфигурации."
+            },
+            {
+              "heading": "Сделайте упаковку и выполнение видимыми",
+              "paragraph": "Добавьте единичную упаковку, inner и внешний короб, единиц в коробе, подтверждённые размеры или вес, маркировку, документы рынка, этапы производства и ответ на частичную отгрузку. Это не означает одинаковую коробку у всех; поле показывает готовность конфигурации. Отсутствующее значение отметьте жёлтым и назначьте действие."
+            },
+            {
+              "heading": "Оценивайте коммуникацию и исправления",
+              "paragraph": "Записывайте ответ на конкретный вопрос: ответ, ответственный, дата, новая версия документа или образца и следующий шаг. При расхождении смотрите, нашёл ли поставщик причину, защитил ли строку заказа и вернул ли проверяемое исправление. Оценка относится к этому проекту, а не является вечным выводом о компании."
+            },
+            {
+              "heading": "Выпустите выбор и поддерживайте карту",
+              "paragraph": "Укажите выбран, условно выбран до доказательства или не выбран. Перечислите модель, вариант, образец и макет, упаковку, коммерческие допущения, открытые документы и событие пересмотра. Храните карту с предложением и образцом. Зелёный статус нельзя переносить на другую бутылку или рынок без проверки."
+            }
+          ],
+          "checklist": [
+            "Опишите OEM-объём до оценки.",
+            "Задайте одинаковые вопросы всем поставщикам.",
+            "Разделите продукт, качество, упаковку и коммерцию.",
+            "Привяжите положительный статус к источнику или образцу.",
+            "Оставьте неизвестные параметры ожидаемыми.",
+            "Запишите контроль изменений и утверждение образца.",
+            "Проверьте ответственных за инспекцию и исправления.",
+            "Добавьте короба, маркировку, документы и выполнение.",
+            "Запишите ответ, ответственного и дату.",
+            "Выпустите выбор с условием пересмотра."
+          ],
+          "faqs": [
+            {
+              "question": "Оценочная карта — это аудит фабрики?",
+              "answer": "Нет. Это инструмент решения для конкретного проекта; аудит может охватывать площадку или систему шире."
+            },
+            {
+              "question": "Должен ли победить самый низкий прайс?",
+              "answer": "Не сам по себе. Сравните один продукт, декор, упаковку, количество и коммерческий объём и запишите риск."
+            },
+            {
+              "question": "Как оценить отсутствующий ответ?",
+              "answer": "Отметить ожидается или жёлтый статус, назначить владельца и потребовать доказательство до выпуска."
+            },
+            {
+              "question": "Можно ли перенести карту на следующий заказ?",
+              "answer": "Только как основу. Проверьте строки, затронутые новой моделью, деталью, рынком, упаковкой, образцом или изменением поставщика."
+            }
+          ],
+          "matrix": {
+            "title": "Что должна показывать карта поставщика?",
+            "intro": "Статус полезен, если можно объяснить его доказательство.",
+            "head": [
+              "Вопрос",
+              "Доказательство",
+              "Решение"
+            ],
+            "rows": [
+              [
+                "Подходит ли продукт?",
+                "Модель, вариант, мл, детали и образец",
+                "Продолжить, уточнить или сменить список."
+              ],
+              [
+                "Контролирует изменения?",
+                "Проба, образец и ревизия",
+                "Создать барьер выпуска."
+              ],
+              [
+                "Релевантно ли качество?",
+                "Ответственный, запись и область",
+                "Принять доказательство или проверить."
+              ],
+              [
+                "Справится ли с выполнением?",
+                "Упаковка, маркировка, документы и остаток",
+                "Выпустить операционный объём."
+              ],
+              [
+                "Какой риск остался?",
+                "Вопрос, ответственный и действие",
+                "Выбрать, ограничить или отклонить."
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "Полезная оценка сравнивает доказательства проекта и показывает открытые вопросы; эти источники не сертифицируют поставщика или бутылку XUYI.",
+            "next_step": "Отправьте каждому поставщику одну карту с моделью, образцом, упаковкой, нужными доказательствами и открытыми вопросами.",
+            "sources": [
+              {
+                "label": "ISO 9001 quality management systems overview",
+                "url": "https://www.iso.org/iso-9001-quality-management.html"
+              },
+              {
+                "label": "ASQ quality tools and structured problem solving",
+                "url": "https://asq.org/quality-resources/quality-tools"
+              },
+              {
+                "label": "GS1 standards and support resources",
+                "url": "https://support.gs1.org/"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "Обзор систем менеджмента качества ISO 9001",
+            "Инструменты качества ASQ",
+            "Ресурсы стандартов и поддержки GS1"
+          ],
+          "ui": {
+            "home": "Главная",
+            "blog": "Блог",
+            "buyingGuide": "Руководство по закупкам",
+            "inThisGuide": "В ЭТОМ РУКОВОДСТВЕ",
+            "articleSections": "Разделы статьи",
+            "discussProject": "Обсудить ваш проект →",
+            "authorByline": "XUYI Bottles · Редакция руководств по подбору продукции",
+            "beforeOrder": "До выпуска оптового заказа",
+            "sourceCheckedNotes": "ЗАМЕТКИ ЗАКУПЩИКА С ИСТОЧНИКАМИ",
+            "practicalNextStep": "Практический следующий шаг:",
+            "primaryReferences": "Основные источники",
+            "evidenceCaveat": "Эти независимые источники не сертифицируют бутылку, фабрику, материал или испытание XUYI. Проверьте модель, рынок назначения и действующие требования.",
+            "matrixNote": "Это критерии решения закупщика, а не сертификат XUYI, опубликованный MOQ или гарантия срока. Проверьте точную модель и требования рынка.",
+            "buyerChecklist": "Контрольный список закупщика",
+            "faqHeading": "Частые вопросы",
+            "quoteHeading": "Нужен расчёт для конкретной модели?",
+            "quoteBody": "Укажите модель, планируемый объём, кастомизацию и рынок назначения, чтобы согласовать подтверждённый состав предложения.",
+            "quoteButton": "Запросить расчёт на пластиковые бутылки →",
+            "continueReading": "ЧИТАЙТЕ ДАЛЬШЕ",
+            "relatedGuides": "Другие руководства по закупкам",
+            "readArticle": "Читать статью →"
+          }
+        },
+        "tr": {
+          "title": "OEM siparişinden önce alıcılar su şişesi tedarikçi puan kartını nasıl hazırlamalı?",
+          "description": "Ürün, değişiklik, kalite, ambalaj, teslim ve iletişim kanıtlarıyla tedarikçileri karşılaştıran B2B satın alma seçim rehberi.",
+          "intro": "İyi bir puan kartı sıfatları ödüllendirmez; aynı projeyi karşılaştırır, geri bulunabilir kanıt ister ve açık soruları gösterir.",
+          "category": "B2B tedarikçi değerlendirme puan kartı",
+          "coverAlt": "Alıcı, tedarikçi değerlendirmesi için şişe hattındaki üretim belgelerini inceliyor.",
+          "sections": [
+            {
+              "heading": "Puan kartını liste süslemek için değil karar için kullanın",
+              "paragraph": "Tam OEM projesiyle başlayın: model, ml kapasitesi, kapak, malzeme soruları, dekorasyon, ambalaj, hedef pazar ve sipariş senaryosu. Her tedarikçiye aynı soruları sorun; kaynak, numune veya yazılı teyit alanı bırakın. Hızlı ama belirsiz cevap izlenebilir kapsamla aynı değildir. Her durum kanıt iste, numune karşılaştır, teklifi netleştir veya seçimi kaldır gibi bir eyleme bağlansın."
+            },
+            {
+              "heading": "Cevapları okumadan kategorileri belirleyin",
+              "paragraph": "Ürüne uygunluk, geliştirme ve değişiklik, kalite kanıtı, ambalaj ve uygulama, ticari netlik, iletişim ve düzeltme gibi az sayıda kategori kullanın. Kanıt ile iddiayı ayırın. Kırmızı, sarı, yeşil veya kurum içi ağırlık kullanabilirsiniz; yöntemi tedarikçileri karşılaştırmadan önce yazın."
+            },
+            {
+              "heading": "Önce ürün ve geliştirme kanıtını puanlayın",
+              "paragraph": "SKU veya model, varyant, ml kapasitesi, gövde, kapak, aksesuar, dekorasyon alanı ve ambalaj varsayımını kaydedin. Cevabı sayfa, numune fotoğrafı, çizim veya geri bulunabilir teyide bağlayın. İkame ayrı satırdır. Teyitsiz malzeme, MOQ, sertifika veya performans iddiasını olumlu puana çevirmeyin; beklemede tutun."
+            },
+            {
+              "heading": "Süreç ve kaliteyi abartmadan kontrol edin",
+              "paragraph": "Numune, giriş, üretim, son kontrol, uygunsuzluk ve belge sürümlerinden kimin sorumlu olduğunu sorun. Gösterileni, yazılanı ve eksik olanı kaydedin. Kapsamı ve geçerliliği görünmeyen sertifikaya puan vermeyin. Fotoğraf veya genel kalite sözü, aynı konfigürasyon için tekrarlanabilir kaydın yerine geçmez."
+            },
+            {
+              "heading": "Ambalajı ve uygulamayı puanda görünür yapın",
+              "paragraph": "Birim, iç ve dış koli, koli içi adet, teyitli ölçü veya ağırlık, işaret, hedef belge, üretim aşaması ve kısmi sevkiyat cevabı için alan ekleyin. Her tedarikçinin aynı koli kullanması gerekmez; amaç teklifin kanal için hazır olup olmadığını görmektir. Eksik değeri sarı ve atanmış aksiyonla bırakın."
+            },
+            {
+              "heading": "İletişim ve düzeltmeyi kanıtla puanlayın",
+              "paragraph": "Somut soruya verilen cevabı yazın: cevap, sorumlu, tarih, yeni belge ya da numune ve sonraki adım. Uyuşmazlıkta tedarikçinin nedeni bulup bulmadığını, satırı koruyup korumadığını ve doğrulanabilir düzeltme verip vermediğini görün. Puan bu projeye aittir; şirket hakkında kalıcı hüküm değildir."
+            },
+            {
+              "heading": "Seçimi serbest bırakın ve kartı güncel tutun",
+              "paragraph": "Bu kapsam için seçildi, kanıt bekleyen koşullu seçim veya seçilmedi olarak yazın. Model, varyant, numune ve artwork, ambalaj, ticari varsayım, açık belge ve yeniden inceleme olayını listeleyin. Kartı teklif ve onaylı numuneyle saklayın. Yeni model, parça, pazar, ambalaj veya numune için yeşil durumu kontrol etmeden taşımayın."
+            }
+          ],
+          "checklist": [
+            "Puanlamadan önce OEM kapsamını yazın.",
+            "Her tedarikçiye aynı soruları sorun.",
+            "Ürün, kalite, ambalaj ve ticareti ayırın.",
+            "Olumlu durumu kaynak veya numuneye bağlayın.",
+            "Bilinmeyen özelliği beklemede tutun.",
+            "Değişiklik kontrolünü ve numune onayını kaydedin.",
+            "Muayene ve düzeltme sorumlularını kontrol edin.",
+            "Koli, işaret, belge ve uygulama alanı ekleyin.",
+            "Cevap, sorumlu ve tarihi not edin.",
+            "Seçimi yeniden inceleme tetikleyicisiyle serbest bırakın."
+          ],
+          "faqs": [
+            {
+              "question": "Tedarikçi puan kartı fabrika denetimiyle aynı mı?",
+              "answer": "Hayır. Belirli bir proje için karar aracıdır; denetim daha geniş bir tesis veya sistemi inceleyebilir."
+            },
+            {
+              "question": "En düşük birim fiyat kazanmalı mı?",
+              "answer": "Tek başına değil. Aynı ürün, dekorasyon, ambalaj, miktar ve ticari kapsamı karşılaştırıp fiyatın arkasındaki riski yazın."
+            },
+            {
+              "question": "Eksik cevap nasıl puanlanır?",
+              "answer": "Beklemede veya sarı olarak işaretleyin, sorumlu atayın ve serbest bırakmadan önce gereken kanıtı tanımlayın."
+            },
+            {
+              "question": "Kart sonraki siparişte kullanılabilir mi?",
+              "answer": "Yalnız başlangıç kaydı olarak. Yeni model, parça, pazar, ambalaj, numune veya tedarikçi değişikliği satırlarını yeniden kontrol edin."
+            }
+          ],
+          "matrix": {
+            "title": "Tedarikçi puan kartı neyi görünür yapmalı?",
+            "intro": "Durum ancak dayandığı kanıt açıklanabiliyorsa işe yarar.",
+            "head": [
+              "Soru",
+              "Kanıt",
+              "Karar"
+            ],
+            "rows": [
+              [
+                "Ürüne uygun mu?",
+                "Model, varyant, ml, parçalar ve numune",
+                "Devam edin, netleştirin veya listeyi değiştirin."
+              ],
+              [
+                "Değişikliği yönetiyor mu?",
+                "Prova, numune ve sürüm",
+                "Serbest bırakma bariyeri koyun."
+              ],
+              [
+                "Kalite kanıtı ilgili mi?",
+                "Sorumlu, kayıt ve kapsam",
+                "Kanıtı kabul edin veya doğrulayın."
+              ],
+              [
+                "Uygulamayı karşılar mı?",
+                "Ambalaj, işaret, belge ve bakiye",
+                "Operasyonel kapsamı serbest bırakın."
+              ],
+              [
+                "Hangi risk kaldı?",
+                "Soru, sorumlu ve aksiyon",
+                "Seçin, koşullayın veya eleyin."
+              ]
+            ]
+          },
+          "evidence": {
+            "insight": "İyi bir değerlendirme proje kanıtlarını karşılaştırır ve açık soruları gösterir; bu kaynaklar belirli bir XUYI tedarikçisini veya şişesini sertifikalandırmaz.",
+            "next_step": "Her tedarikçiye model, numune, ambalaj, istenen kanıt ve açık soruları içeren aynı kartı gönderin.",
+            "sources": [
+              {
+                "label": "ISO 9001 quality management systems overview",
+                "url": "https://www.iso.org/iso-9001-quality-management.html"
+              },
+              {
+                "label": "ASQ quality tools and structured problem solving",
+                "url": "https://asq.org/quality-resources/quality-tools"
+              },
+              {
+                "label": "GS1 standards and support resources",
+                "url": "https://support.gs1.org/"
+              }
+            ]
+          },
+          "sourceLabels": [
+            "ISO 9001 kalite yönetimi özeti",
+            "ASQ kalite araçları",
+            "GS1 standart ve destek kaynakları"
+          ],
+          "ui": {
+            "home": "Ana sayfa",
+            "blog": "Blog",
+            "buyingGuide": "Satın alma rehberi",
+            "inThisGuide": "BU REHBERDE",
+            "articleSections": "Makale bölümleri",
+            "discussProject": "Projenizi görüşelim →",
+            "authorByline": "XUYI Bottles · Ürün tedarik editör ekibi",
+            "beforeOrder": "Toptan siparişi serbest bırakmadan önce",
+            "sourceCheckedNotes": "KAYNAKLI ALICI NOTLARI",
+            "practicalNextStep": "Pratik sonraki adım:",
+            "primaryReferences": "Temel kaynaklar",
+            "evidenceCaveat": "Bu bağımsız kaynaklar XUYI şişesini, fabrikasını, malzemesini veya testini sertifikalandırmaz. Modeli, hedef pazarı ve güncel gereklilikleri doğrulayın.",
+            "matrixNote": "Bunlar alıcının karar ölçütleridir; XUYI sertifikası, ilan edilmiş MOQ veya teslim süresi garantisi değildir. Modeli ve pazar şartlarını doğrulayın.",
+            "buyerChecklist": "Alıcı kontrol listesi",
+            "faqHeading": "Sık sorulan sorular",
+            "quoteHeading": "Belirli bir model için fiyat teklifi mi gerekiyor?",
+            "quoteBody": "Onaylanmış kapsamı inceleyebilmemiz için model, tahmini miktar, özelleştirme ve hedef pazarı paylaşın.",
+            "quoteButton": "Plastik şişe fiyatı isteyin →",
+            "continueReading": "OKUMAYA DEVAM EDİN",
+            "relatedGuides": "İlgili satın alma rehberleri",
+            "readArticle": "Makaleyi okuyun →"
+          }
+        }
+      },
+      "localized_related": {
+        "es": {
+          "how-should-buyers-audit-a-water-bottle-supplier-before-an-oem-order": {
+            "title": "¿Cómo auditar a un proveedor de botellas antes de un pedido OEM?",
+            "description": "Método B2B para contrastar SKU, procesos, muestras, inspección y control de cambios."
+          },
+          "how-to-vet-plastic-water-bottle-factory-bulk-order": {
+            "title": "¿Cómo verificar una fábrica de botellas plásticas antes de comprar en volumen?",
+            "description": "Lista para identidad, muestras, documentos, calidad y preparación del pedido."
+          },
+          "how-should-importers-use-a-water-bottle-supplier-capability-questionnaire-before-an-oem-order": {
+            "title": "¿Cómo usar un cuestionario de capacidades antes de un pedido OEM?",
+            "description": "Método para comprobar responsables, evidencias, muestras y personalización."
+          }
+        },
+        "pt": {
+          "how-should-buyers-audit-a-water-bottle-supplier-before-an-oem-order": {
+            "title": "Como auditar um fornecedor de garrafas antes de uma encomenda OEM?",
+            "description": "Método B2B para confrontar SKU, processos, amostras, inspeção e alterações."
+          },
+          "how-to-vet-plastic-water-bottle-factory-bulk-order": {
+            "title": "Como verificar uma fábrica de garrafas plásticas antes de comprar em volume?",
+            "description": "Lista para identidade, amostras, documentos, qualidade e preparação."
+          },
+          "how-should-importers-use-a-water-bottle-supplier-capability-questionnaire-before-an-oem-order": {
+            "title": "Como usar um questionário de capacidade antes de uma encomenda OEM?",
+            "description": "Método para confirmar responsáveis, evidências, amostras e personalização."
+          }
+        },
+        "ru": {
+          "how-should-buyers-audit-a-water-bottle-supplier-before-an-oem-order": {
+            "title": "Как проверить поставщика бутылок до OEM-заказа?",
+            "description": "B2B-метод сверки SKU, процессов, образцов, инспекции и изменений."
+          },
+          "how-to-vet-plastic-water-bottle-factory-bulk-order": {
+            "title": "Как проверить фабрику пластиковых бутылок перед оптовой закупкой?",
+            "description": "Список для идентификации, образцов, документов, качества и готовности."
+          },
+          "how-should-importers-use-a-water-bottle-supplier-capability-questionnaire-before-an-oem-order": {
+            "title": "Как использовать анкету возможностей поставщика до OEM-заказа?",
+            "description": "Метод проверки ответственных, доказательств, образцов и кастомизации."
+          }
+        },
+        "tr": {
+          "how-should-buyers-audit-a-water-bottle-supplier-before-an-oem-order": {
+            "title": "Alıcı OEM siparişinden önce su şişesi tedarikçisini nasıl denetlemeli?",
+            "description": "SKU, süreç, numune, muayene ve değişiklikleri karşılaştıran B2B yöntem."
+          },
+          "how-to-vet-plastic-water-bottle-factory-bulk-order": {
+            "title": "Toplu alımdan önce plastik su şişesi fabrikası nasıl doğrulanır?",
+            "description": "Kimlik, numune, belge, kalite ve sipariş hazırlığı kontrolü."
+          },
+          "how-should-importers-use-a-water-bottle-supplier-capability-questionnaire-before-an-oem-order": {
+            "title": "OEM siparişinden önce tedarikçi yetenek anketi nasıl kullanılmalı?",
+            "description": "Sorumlu, kanıt, numune ve özelleştirmeyi doğrulama yöntemi."
+          }
+        }
+      }
+    }
+  ],
+  "media": [
+    {
+      "path": "/media/blog/water-bottle-order-change-after-approval.webp",
+      "sourcePath": "publish-20270101/water-bottle-order-change-after-approval.webp",
+      "sha256": "716d6b94c140d72315c2f53535d228b482866d0d5430e312573a12fd386e068b",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "/media/blog/custom-water-bottle-partial-shipment-plan.webp",
+      "sourcePath": "publish-20270101/custom-water-bottle-partial-shipment-plan.webp",
+      "sha256": "df56578aa56b6d96fa8d56242d21998da424b60a45c124651a434da014f8b108",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "/media/blog/water-bottle-supplier-scorecard.webp",
+      "sourcePath": "publish-20270101/water-bottle-supplier-scorecard.webp",
+      "sha256": "ca90054464bf9afd4b9531a3cfae34119345f276d4d58ae69700a4bb7cc4146d",
+      "contentType": "image/webp"
+    }
+  ],
+  "qualityGates": [
+    "7 substantive English sections of at least 650 characters",
+    "10 localized buyer checks and 4 localized FAQs per locale",
+    "5-row localized decision matrix",
+    "3 sources from the approved primary-reference domains",
+    "3 real product detail links per article",
+    "3 existing related guides per article, localized and unique",
+    "1200x800 WebP covers, 30-350KB, visually reviewed and independently sourced",
+    "D1/R2 source of truth, no Google API, no fabricated SKU/MOQ/price/lead-time claims"
+  ]
+}
